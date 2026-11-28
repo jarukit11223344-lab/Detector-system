@@ -2020,6 +2020,16 @@ body.light-mode .kl-rng i{background:#6b2fc4;box-shadow:0 0 0 3px #fff}
 body.light-mode .sc-px em{background:#fff}body.light-mode .lq-b i{background:#6b2fc4;box-shadow:0 0 0 3px #fff}
 body.light-mode .sc-chart{background:#f7f6fb;border-color:rgba(0,0,0,.08)}
 body.light-mode #structList .sc2{color:#3b45b8!important}body.light-mode #structList .ss3{color:#b3196f!important}body.light-mode #structList .sb3{color:#9a5b00!important}
+
+/* v21.27 — Pattern Lab: สีไล่เฉดตามภาพแคปซูล (1 ชมพู-เหลือง · 2 ม่วง-แมเจนต้า · 3 น้ำเงิน-ฟ้า) */
+.pl-gold{--c:#ff4f9a;--pg:linear-gradient(180deg,#8e2a9e 0%,#d02a8a 25%,#ff4f9a 45%,#ffb05a 62%,#ffe066 75%,#ff8a4d 90%,#c13bd8 100%)}
+.pl-purple{--c:#d24dff;--pg:linear-gradient(180deg,#c25cf5 0%,#7a2cc0 20%,#f23cff 45%,#ff7aff 62%,#a64df0 80%,#5a2ab0 100%)}
+.pl-green{--c:#3b9bf5;--pg:linear-gradient(180deg,#4a2fc0 0%,#4f5df0 25%,#3b9bf5 45%,#2de2f0 65%,#3a8fd8 85%,#35d8f0 100%)}
+html body .pl-card[class*="pl-"] .pl-title,html body .pl-card[class*="pl-"] .pl-num{background:var(--pg);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;}
+html body .pl-card[class*="pl-"] .pl-num{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--c) 55%,transparent));}
+html body.glass3d:not(.light-mode) .pl-card[class*="pl-"] .pl-ring{background:var(--pg);border:1.5px solid color-mix(in srgb,var(--c) 60%,#000);box-shadow:0 0 12px -4px var(--c);color:#fff;position:relative;}
+html body.glass3d:not(.light-mode) .pl-card[class*="pl-"] .pl-ring svg{filter:drop-shadow(0 1px 3px rgba(0,0,0,.55));color:#fff;stroke:#fff;}
+html body .pl-card[class*="pl-"] .pl-stats .l{background:var(--pg);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
 </style>
 <body>
 
@@ -3644,7 +3654,7 @@ body.light-mode #structList .sc2{color:#3b45b8!important}body.light-mode #struct
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.26 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.27 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -11577,7 +11587,8 @@ function _plChart(o){
   let lo=Math.min(...pool),hi=Math.max(...pool);const sp=(hi-lo)||1;lo-=sp*.05;hi+=sp*.05;
   const step=(W-PL-PR)/(n+ex),X=i=>PL+(i+.5)*step,Y=v=>PT+(1-(v-lo)/(hi-lo))*(H-PT-PB),f=x=>x.toFixed(1),col=o.color;
   const lastY=Y(K.c[n-1]);
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img"><defs><filter id="plf_${o.id}" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation=".8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  const cg=o.grad?`url(#plg_${o.id})`:col;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img"><defs>${o.grad?`<linearGradient id="plg_${o.id}" gradientUnits="userSpaceOnUse" x1="0" y1="${PT}" x2="0" y2="${H-PB}">${o.grad.map(g=>`<stop offset="${g[0]}" stop-color="${g[1]}"/>`).join('')}</linearGradient>`:''}<filter id="plf_${o.id}" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation=".8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
   for(let k=0;k<5;k++){const y=PT+k/4*(H-PT-PB);s+=`<line x1="${PL}" x2="${W-PR}" y1="${f(y)}" y2="${f(y)}" stroke="#fff" stroke-opacity=".09"/>`;if(Math.abs(y-lastY)>9)s+=`<text x="${W-PR+4}" y="${f(y+3)}" fill="#aab3c5" font-size="7.5" font-family="monospace">${_plF(hi-(hi-lo)*k/4,0)}</text>`;}
   for(let k=1;k<6;k++){const x=PL+k/6*(W-PL-PR);s+=`<line x1="${f(x)}" x2="${f(x)}" y1="${PT}" y2="${H-PB}" stroke="#fff" stroke-opacity=".035"/>`;}
   (o.zones||[]).forEach(z=>{const x0=X(n-1)+step/2,y1=Y(z.v1),y2=Y(z.v2);s+=`<rect x="${f(x0)}" y="${f(Math.min(y1,y2))}" width="${f(W-PR-x0)}" height="${f(Math.abs(y2-y1))}" fill="${z.color}" fill-opacity=".16" stroke="${z.color}" stroke-opacity=".55" stroke-width=".8"/>`;});
@@ -11586,7 +11597,7 @@ function _plChart(o){
   const bw=Math.max(2,step*.72);s+=`<g filter="url(#plf_${o.id})">`;
   for(let i=0;i<n;i++){
     const up=K.c[i]>=K.o[i],x=X(i),yH=Y(K.h[i]),yL=Y(K.l[i]),yO=Y(K.o[i]),yC=Y(K.c[i]),top=Math.min(yO,yC),hh=Math.max(.8,Math.abs(yO-yC));
-    s+=`<line x1="${f(x)}" x2="${f(x)}" y1="${f(yH)}" y2="${f(yL)}" stroke="${col}" stroke-width="1.15"/><rect x="${f(x-bw/2)}" y="${f(top)}" width="${f(bw)}" height="${f(hh)}" fill="${up?col:'#0b0d18'}" stroke="${col}" stroke-width="1"/>`;
+    s+=`<line x1="${f(x)}" x2="${f(x)}" y1="${f(yH)}" y2="${f(yL)}" stroke="${cg}" stroke-width="1.15"/><rect x="${f(x-bw/2)}" y="${f(top)}" width="${f(bw)}" height="${f(hh)}" fill="${up?cg:'#0b0d18'}" stroke="${cg}" stroke-width="1"/>`;
   }
   s+='</g>';
   s+=`<line x1="${PL}" x2="${W-PR}" y1="${f(lastY)}" y2="${f(lastY)}" stroke="${o.tagColor||col}" stroke-width=".7" stroke-dasharray="1.5 2.5" stroke-opacity=".7"/>`;
@@ -11620,10 +11631,10 @@ function _plCross(){
   let ci=null;for(let i=n-1;i>=200;i--){if((e50[i]>e200[i])!==(e50[i-1]>e200[i-1])){ci=i;break;}}
   const m=Math.min(56,n),off=n-m;
   const crossBull=ci!=null&&e50[ci]>e200[ci];
-  const marks=ci!=null&&ci>=off?[{i:ci-off,y:(e50[ci]+e200[ci])/2,label:crossBull?'GOLDEN CROSS':'DEATH CROSS',color:crossBull?'#facc15':'#fb7185'}]:[];
+  const marks=ci!=null&&ci>=off?[{i:ci-off,y:(e50[ci]+e200[ci])/2,label:crossBull?'GOLDEN CROSS':'DEATH CROSS',color:crossBull?'#ffe066':'#ff4f9a'}]:[];
   const sl=a=>a.slice(-m);
   _plCard('plCross',1,_PLI.cross,'Golden Cross',bull?'EMA50 อยู่เหนือ EMA200':'EMA50 อยู่ใต้ EMA200 (Death Cross)',
-    _plChart({id:'cross',color:'#facc15',ohlc:{o:sl(D.o),h:sl(D.h),l:sl(D.l),c:sl(c)},extras:[{vals:sl(e50),color:'#fde047',w:1.3,label:'50 EMA'},{vals:sl(e200),color:'#e5e7eb',w:1.2,label:'200 EMA',below:true}],marks}),
+    _plChart({id:'cross',color:'#ff4f9a',tagColor:'#ffb05a',grad:[[0,'#8e2a9e'],[.25,'#d02a8a'],[.45,'#ff4f9a'],[.62,'#ffb05a'],[.75,'#ffe066'],[.9,'#ff8a4d'],[1,'#c13bd8']],ohlc:{o:sl(D.o),h:sl(D.h),l:sl(D.l),c:sl(c)},extras:[{vals:sl(e50),color:'#ffe066',w:1.3,label:'50 EMA'},{vals:sl(e200),color:'#e5e7eb',w:1.2,label:'200 EMA',below:true}],marks}),
     [['PRICE',_plF(px,1)],['24H CHANGE',_plPct(ch),ch>=0?_plG:_plR],['VOLUME',_plVol(vol)],['RSI (14)',rsi==null?'—':rsi.toFixed(1)],['TREND',bull?'BULLISH ↗':'BEARISH ↘',bull?_plG:_plR]],
     `EMA50 ${_plF(e50[n-1],1)} ${bull?'>':'<'} EMA200 ${_plF(e200[n-1],1)} (ห่าง ${_plF(Math.abs(e50[n-1]-e200[n-1]),1)} จุด)`+(ci!=null?` · ${crossBull?'Golden':'Death'} Cross ล่าสุด ${n-1-ci} วันทำการก่อน`:' · ไม่พบการตัดใน ~2 ปี')+' · แท่งเทียนรายวัน 56 วันล่าสุด · Volume = จำนวนสัญญาณฟิวเจอร์สรายวัน');
 }
@@ -11636,7 +11647,7 @@ function _plSR(){
   if(px>res){st='BREAKOUT ↗';sc=_plG;}else if(px<sup){st='BREAKDOWN ↘';sc=_plR;}else{st=`RANGE ${((px-sup)/(res-sup)*100).toFixed(0)}%`;sc=_plA;}
   const m=Math.min(44,n),sl=a=>a.slice(-m);
   _plCard('plSR',2,_PLI.sr,'Support &amp; Resistance','แนวที่กำหนดเทรนด์',
-    _plChart({id:'sr',color:'#a78bfa',ohlc:{o:sl(D.o),h:sl(h),l:sl(l),c:sl(c)},hlines:[{v:res,label:'RESISTANCE',color:'#c4b5fd',pos:'center'},{v:sup,label:'SUPPORT',color:'#c4b5fd',pos:'center',below:true}]}),
+    _plChart({id:'sr',color:'#d24dff',tagColor:'#c25cf5',grad:[[0,'#c25cf5'],[.2,'#7a2cc0'],[.45,'#f23cff'],[.62,'#ff7aff'],[.8,'#a64df0'],[1,'#5a2ab0']],ohlc:{o:sl(D.o),h:sl(h),l:sl(l),c:sl(c)},hlines:[{v:res,label:'RESISTANCE',color:'#e0a8ff',pos:'center'},{v:sup,label:'SUPPORT',color:'#e0a8ff',pos:'center',below:true}]}),
     [['PRICE',_plF(px,1)],['24H CHANGE',_plPct(ch),ch>=0?_plG:_plR],['VOLUME',_plVol(vol)],['RSI (14)',rsi==null?'—':rsi.toFixed(1)],['STATUS',st,sc]],
     `ต้าน ${_plF(res,1)} (${px>res?'เหนือ +':'ห่าง '}${_plF(Math.abs(px-res),1)}) · รับ ${_plF(sup,1)} (${px<sup?'ใต้ −':'ห่าง '}${_plF(Math.abs(px-sup),1)}) · คำนวณจาก H1 ~1 เดือน ไม่นับ 6 แท่งล่าสุด · แท่งเทียน H1 44 แท่งล่าสุด · แนวละเอียดกว่านี้ดูการ์ด Nearest Level`);
 }
@@ -11647,9 +11658,9 @@ function _plRR(){
   const buy=px>=e50,risk=Math.max(atr*1.5,Math.max(px*0.0012,1.5)),sl=buy?px-risk:px+risk,tp=buy?px+3*risk:px-3*risk;
   const m=Math.min(34,n),s2=a=>a.slice(-m);
   _plCard('plRR',3,_PLI.rr,'Risk/Reward 1:3','ตัวอย่างคำนวณ '+(buy?'BUY':'SELL'),
-    _plChart({id:'rr',color:'#34d399',ohlc:{o:s2(D.o),h:s2(h),l:s2(l),c:s2(c)},extraX:14,zones:[{v1:px,v2:tp,color:'#34d399'},{v1:px,v2:sl,color:'#fb7185'}],
-      hlines:[{v:px,color:'#e5e7eb',dot:true}],arrow:{from:px,to:tp+(buy?1:-1)*risk*0.18,color:'#6ee7b7'},
-      texts:[{v:tp,t:'TARGET +3R',color:'#6ee7b7',dy:buy?-3:10},{v:px,t:'ENTRY',color:'#e5e7eb',dy:-3,zl:true},{v:sl,t:'STOP LOSS',color:'#fda4af',dy:buy?10:-3}]}),
+    _plChart({id:'rr',color:'#3b9bf5',tagColor:'#2de2f0',grad:[[0,'#4a2fc0'],[.25,'#4f5df0'],[.45,'#3b9bf5'],[.65,'#2de2f0'],[.85,'#3a8fd8'],[1,'#35d8f0']],ohlc:{o:s2(D.o),h:s2(h),l:s2(l),c:s2(c)},extraX:14,zones:[{v1:px,v2:tp,color:'#2de2f0'},{v1:px,v2:sl,color:'#ff4f9a'}],
+      hlines:[{v:px,color:'#e5e7eb',dot:true}],arrow:{from:px,to:tp+(buy?1:-1)*risk*0.18,color:'#7ae8f5'},
+      texts:[{v:tp,t:'TARGET +3R',color:'#7ae8f5',dy:buy?-3:10},{v:px,t:'ENTRY',color:'#e5e7eb',dy:-3,zl:true},{v:sl,t:'STOP LOSS',color:'#ff9ac8',dy:buy?10:-3}]}),
     [['PRICE',_plF(px,1)],['24H CHANGE',_plPct(ch),ch>=0?_plG:_plR],['RISK 1R','$'+_plF(risk,1)],['REWARD 3R','$'+_plF(risk*3,1)],['R/R RATIO','1 : 3',_plG]],
     `${buy?'BUY':'SELL'} @ ${_plF(px,1)} · SL ${_plF(sl,1)} · TP ${_plF(tp,1)} (ATR H1 ${_plF(atr,1)} ×1.5) · เสมอตัวที่ Win Rate 25% · ทิศสมมติตามราคาเทียบ EMA50 H1 · ใช้ดูสัดส่วนเท่านั้น ไม่ใช่สัญญาณ — ไม้จริงใช้ TP 1R/2R ตามระบบ`);
 }
