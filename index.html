@@ -1987,6 +1987,17 @@ body.light-mode .ig-seg .l{color:#2b8fd0}body.light-mode .ig-seg .r{color:#c4177
 .ec-pb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--e1),var(--e2))}
 body.light-mode .ec-now{background:#2a2a55}body.light-mode .ec-d{box-shadow:0 0 0 2px #fff}
 body.light-mode .ec-tb,body.light-mode .ec-pb,body.light-mode .ec-rb{background:rgba(0,0,0,.08);stroke:rgba(0,0,0,.09)}
+
+/* v21.24 — Trend Analysis: โทนฟ้า→ม่วง / ชมพู + แท่งตำแหน่งราคาใน Key Levels */
+#confNum{background:linear-gradient(90deg,#d6f4ff,#c9b5ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#confFill{box-shadow:none!important}
+#aiTrendTags .sc2{background:rgba(79,108,240,.16)!important;color:#8fa6ff!important}
+#aiTrendTags .ss3{background:rgba(255,79,192,.13)!important;color:#ff7ab8!important}
+#aiTrendTags .sc2 .sdot{background:#8fa6ff!important}#aiTrendTags .ss3 .sdot{background:#ff7ab8!important}
+.kl-rng{position:relative;height:6px;border-radius:6px;margin:8px 2px 4px;background:linear-gradient(90deg,#2de2f5,#8b5cf6 50%,#ff4fc0)}
+.kl-rng i{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(20,16,50,.9),0 0 6px rgba(214,184,255,.6)}
+body.light-mode #confNum{background:linear-gradient(90deg,#2a5fa8,#6b2fc4);-webkit-background-clip:text;background-clip:text}
+body.light-mode .kl-rng i{background:#6b2fc4;box-shadow:0 0 0 3px #fff}
 </style>
 <body>
 
@@ -2876,9 +2887,9 @@ body.light-mode .ec-tb,body.light-mode .ec-pb,body.light-mode .ec-rb{background:
   <!-- Big % like Nova big number -->
   <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;">
     <div>
-      <div style="font-family:var(--display);font-size:52px;font-weight:800;color:var(--t1);line-height:1;" id="confNum">—</div>
+      <div style="font-family:var(--display);font-size:46px;font-weight:800;color:var(--t1);line-height:1;" id="confNum">—</div>
       <div style="font-size:11px;color:var(--t2);margin-top:2px;">Confidence (= Confluence Score×10)</div>
-      <div class="cbar" style="width:160px;"><div class="cfill" id="confFill" style="width:0%;background:linear-gradient(90deg,var(--indigo),var(--green));"></div></div>
+      <div class="cbar" style="width:160px;"><div class="cfill" id="confFill" style="width:0%;background:linear-gradient(90deg,#2de2f5,#8b5cf6);"></div></div>
       <div style="font-size:13px;font-weight:700;color:var(--green);" id="confLabel">กำลังโหลด...</div>
     </div>
     <svg width="88" height="88" viewBox="0 0 88 88" style="flex-shrink:0;margin-top:4px;">
@@ -2887,9 +2898,9 @@ body.light-mode .ec-tb,body.light-mode .ec-pb,body.light-mode .ec-rb{background:
         stroke-dasharray="226.2" stroke-dashoffset="226.2" stroke-linecap="round"
         transform="rotate(-90 44 44)" id="trendRing"/>
       <defs><linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#22d3a0"/>
+        <stop offset="0%" stop-color="#2de2f5"/><stop offset="100%" stop-color="#8b5cf6"/>
       </linearGradient></defs>
-      <text x="44" y="49" text-anchor="middle" font-size="15" font-weight="800" fill="#22d3a0" font-family="Inter" id="ringTxt">—</text>
+      <text x="44" y="49" text-anchor="middle" font-size="15" font-weight="800" fill="#8fdcff" font-family="Inter" id="ringTxt">—</text>
     </svg>
   </div>
   <!-- Structure badges — เดิมเป็น "CHoCH H1 / BOS ✓ / SSL Sweep" ตายตัว ไม่เคยเปลี่ยน ตอนนี้ดึงจากสถานะจริง -->
@@ -3611,7 +3622,7 @@ body.light-mode .ec-tb,body.light-mode .ec-pb,body.light-mode .ec-rb{background:
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.23 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.24 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -4741,7 +4752,7 @@ function renderKeyLevels(price){
   else if(k.res&&k.sup)hint='ห่างแนวใกล้สุดทั้งสองฝั่งเกิน 1 ATR';
   el.innerHTML=(k.res||k.sup)?`<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--border);">
     <div style="font-size:10px;color:var(--t3);margin-bottom:3px;">🎯 Key Levels · แนวใกล้สุดจากทุกแหล่ง (ATR = H1)</div>
-    ${row(k.res,'▲ ต้าน','var(--red)')}${row(k.sup,'▼ รับ','var(--green)')}
+    ${row(k.res,'▲ ต้าน','#ff7ab8')}${row(k.sup,'▼ รับ','#5fd4ff')}${(k.res&&k.sup&&k.res.level>k.sup.level)?`<div class="kl-rng"><i style="left:${Math.max(0,Math.min(100,(price-k.sup.level)/(k.res.level-k.sup.level)*100)).toFixed(1)}%"></i></div>`:''}
     ${hint?`<div style="font-size:10px;color:var(--t3);margin-top:3px;">${hint}</div>`:''}</div>`:'';
 }
 // v20.48 — Liquidity Zones หุบไว้เป็นค่าเริ่มต้น (Key Levels ด้านล่างสรุปแนวใกล้สุดจากทุกแหล่งอยู่แล้ว) · ลดข้อมูลซ้ำซ้อน
@@ -12928,7 +12939,7 @@ function updateAITrendCard(){
     if(ringTxtEl)ringTxtEl.textContent=conf+'%';
     if(confLabelEl){
       confLabelEl.textContent=conf>=65?'Great Setup!':conf>=40?'Moderate Setup':'Weak Setup';
-      confLabelEl.style.color=conf>=65?'var(--green)':conf>=40?'var(--amber)':'var(--red)';
+      confLabelEl.style.color=conf>=65?'#5fd4ff':conf>=40?'#ffb070':'#ff7ab8';
     }
     // KPI card บนสุด (AI Confidence) — เดิมเลข 78% ตายตัวเหมือนกัน ผูกกับตัวเดียวกันนี้แล้ว
     const kpiConfEl=document.getElementById('kpiConf'),kpiConfDeltaEl=document.getElementById('kpiConfDelta');
@@ -12949,7 +12960,7 @@ function updateAITrendCard(){
       const t=mtfBadge.textContent;
       if(t==='BULLISH')tags.push(`<span class="sbg sc2"><span class="sdot"></span>MTF Aligned ↑</span>`);
       else if(t==='BEARISH')tags.push(`<span class="sbg ss3"><span class="sdot"></span>MTF Aligned ↓</span>`);
-      else if(t==='CONFLICT')tags.push(`<span class="sbg" style="background:rgba(244,63,94,.12);color:var(--red);">MTF Conflict</span>`);
+      else if(t==='CONFLICT')tags.push(`<span class="sbg" style="background:rgba(255,79,192,.13);color:#ff7ab8;">MTF Conflict</span>`);
       else if(t&&t!=='LOADING')tags.push(`<span class="sbg" style="background:rgba(255,255,255,.06);color:var(--t3);">MTF Mixed</span>`);
     }
     if(typeof sweepLog!=='undefined'&&sweepLog.length>0){
