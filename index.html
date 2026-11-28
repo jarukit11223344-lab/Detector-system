@@ -1998,6 +1998,28 @@ body.light-mode .ec-tb,body.light-mode .ec-pb,body.light-mode .ec-rb{background:
 .kl-rng i{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(20,16,50,.9),0 0 6px rgba(214,184,255,.6)}
 body.light-mode #confNum{background:linear-gradient(90deg,#2a5fa8,#6b2fc4);-webkit-background-clip:text;background-clip:text}
 body.light-mode .kl-rng i{background:#6b2fc4;box-shadow:0 0 0 3px #fff}
+
+/* v21.25 — Market Structure: วิดเจ็ตแคปซูล swing + แท่งช่วง SSL↔BSL สีตามภาพอ้างอิง */
+.sc-chart{position:relative;display:flex;gap:6px;justify-content:space-between;align-items:flex-end;padding:8px 6px 4px;margin-bottom:8px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06)}
+.sc-cap{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.sc-p{font-family:var(--mono);font-size:8px;color:var(--t3)}
+.sc-w{height:58px;display:flex;align-items:flex-end}
+.sc-w i{display:block;width:20px;border-radius:11px;position:relative}
+.sc-w i.up{background:linear-gradient(180deg,#8b5cf6 0%,#4f6cf0 45%,#2de2f5 100%);box-shadow:0 0 6px rgba(79,108,240,.35),inset 0 0 0 1px rgba(190,200,255,.35)}
+.sc-w i.dn{background:linear-gradient(180deg,#b91fd0 0%,#ff4f9a 50%,#ffb04d 100%);box-shadow:0 0 6px rgba(255,79,154,.35),inset 0 0 0 1px rgba(255,200,230,.35)}
+.sc-l{font-size:9px;font-weight:800;letter-spacing:.3px}.sc-l.up{color:#8fdcff}.sc-l.dn{color:#ff9ac8}
+.sc-px{position:absolute;left:6px;right:6px;height:0;border-top:1px dashed rgba(255,255,255,.4);pointer-events:none}
+.sc-px em{position:absolute;right:0;top:1px;font-style:normal;font-family:var(--mono);font-size:8px;color:var(--t1);background:#0b0c20;padding:0 3px;border-radius:3px}
+#structList .sc2{background:rgba(79,108,240,.16)!important;color:#8fdcff!important}
+#structList .ss3{background:rgba(255,79,154,.14)!important;color:#ff9ac8!important}
+#structList .sb3{background:rgba(255,176,77,.14)!important;color:#ffc27a!important}
+.lq-w{margin:2px 2px 9px}
+.lq-b{position:relative;height:7px;border-radius:7px;background:linear-gradient(90deg,#2de2f5,#8b5cf6 50%,#ff4fc0)}
+.lq-b i{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(20,16,50,.9),0 0 6px rgba(214,184,255,.6)}
+.lq-l{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;color:var(--t3);margin-top:5px}
+body.light-mode .sc-px em{background:#fff}body.light-mode .lq-b i{background:#6b2fc4;box-shadow:0 0 0 3px #fff}
+body.light-mode .sc-chart{background:#f7f6fb;border-color:rgba(0,0,0,.08)}
+body.light-mode #structList .sc2{color:#3b45b8!important}body.light-mode #structList .ss3{color:#b3196f!important}body.light-mode #structList .sb3{color:#9a5b00!important}
 </style>
 <body>
 
@@ -3622,7 +3644,7 @@ body.light-mode .kl-rng i{background:#6b2fc4;box-shadow:0 0 0 3px #fff}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.24 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.25 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -8861,8 +8883,20 @@ function renderStructure(price){
     const bullish=p.label==='HH'||p.label==='HL';
     events.push({t:p.label,tf:'H1',d:bullish?'Bullish':'Bearish',p:p.price.toFixed(2),cl:bullish?'sc2':'ss3',done:false});
   });
-  if(el)el.innerHTML=events.length?events.slice(0,5).map(e=>{
-    const dCol=e.d.includes('Bull')?'var(--green)':'var(--red)';
+  // v21.25 — วิดเจ็ตแท่งแคปซูล swing ล่าสุด (ซ้าย→ขวา = เก่า→ใหม่) สีตามภาพอ้างอิง: ขึ้น=ฟ้า→ม่วง · ลง=ชมพู→ส้ม + เส้นราคาปัจจุบัน
+  let swChart='';
+  try{
+    const sw6=ms.classified.slice(-6);
+    if(sw6.length>=2){
+      const prs=sw6.map(x=>x.price),mn=Math.min(...prs,price),mx=Math.max(...prs,price),rg=(mx-mn)||1,H=58;
+      const caps=sw6.map(x=>{const up=x.label==='HH'||x.label==='HL',h=Math.round(14+(x.price-mn)/rg*(H-14));
+        return `<div class="sc-cap"><span class="sc-p">${x.price.toFixed(0)}</span><div class="sc-w"><i class="${up?'up':'dn'}" style="height:${h}px"></i></div><span class="sc-l ${up?'up':'dn'}">${x.label}</span></div>`;}).join('');
+      const py=Math.round(14+(price-mn)/rg*(H-14));
+      swChart=`<div class="sc-chart"><div class="sc-px" style="bottom:${py+18}px"><em>${price.toFixed(0)}</em></div>${caps}</div>`;
+    }
+  }catch(e){}
+  if(el)el.innerHTML=swChart+(events.length?events.slice(0,5).map(e=>{
+    const dCol=e.d.includes('Bull')?'#5fd4ff':'#ff7ab8';
     return `<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04);">
       <div style="display:flex;align-items:center;gap:8px;">
         <div style="width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
@@ -8874,7 +8908,7 @@ function renderStructure(price){
       </div>
       <span style="font-family:var(--mono);font-size:11.5px;font-weight:700;color:${e.done?'var(--t3)':'var(--t1)'};">${e.p}</span>
     </div>`;
-  }).join(''):'<div style="font-size:11px;color:var(--t3);padding:10px 0;text-align:center;">ยังไม่พบ swing structure ที่ชัดเจนในช่วงนี้</div>';
+  }).join(''):'<div style="font-size:11px;color:var(--t3);padding:10px 0;text-align:center;">ยังไม่พบ swing structure ที่ชัดเจนในช่วงนี้</div>');
   }
   // BSL/SSL — อัพเดต: ใช้ swing high/low จริงจาก H1 candle ผ่าน getSweepLevels() (ตัวเดียวกับที่ detectSweep ใช้ ตัวเลขตรงกันเสมอ)
   // แทน day high/low เดิม — สวิงล่าสุดที่ยังไม่ถูกทะลุคือ liquidity pool ที่สมเหตุสมผลกว่าตามหลัก SMC จริง
@@ -8883,15 +8917,17 @@ function renderStructure(price){
   zones.push({l:sw.bslSource==='swing'?'BSL (Buy-side) — Swing High ล่าสุด':'BSL (Buy-side) — Day High (fallback)',p:sw.bslLevel.toFixed(2),t:'r'});
   zones.push({l:sw.sslSource==='swing'?'SSL (Sell-side) — Swing Low ล่าสุด':'SSL (Sell-side) — Day Low (fallback)',p:sw.sslLevel.toFixed(2),t:'s'});
   const el2=document.getElementById('sweepList');
-  if(el2)el2.innerHTML=zones.length?zones.map(z=>{
-    const bg=z.t==='r'?'rgba(244,63,94,.07)':'rgba(34,211,153,.07)';
-    const border=z.t==='r'?'rgba(244,63,94,.2)':'rgba(34,211,153,.2)';
-    const col=z.t==='r'?'var(--red)':'var(--green)';
+  const lqPos=(sw.bslLevel>sw.sslLevel)?Math.max(0,Math.min(100,(price-sw.sslLevel)/(sw.bslLevel-sw.sslLevel)*100)):null;
+  const lqBar=lqPos==null?'':`<div class="lq-w"><div class="lq-b"><i style="left:${lqPos.toFixed(1)}%"></i></div><div class="lq-l"><span>SSL ${sw.sslLevel.toFixed(0)}</span><span>${lqPos.toFixed(0)}% ของช่วง</span><span>BSL ${sw.bslLevel.toFixed(0)}</span></div></div>`;
+  if(el2)el2.innerHTML=lqBar+(zones.length?zones.map(z=>{
+    const bg=z.t==='r'?'linear-gradient(90deg,rgba(255,79,192,.14),rgba(255,160,77,.05))':'linear-gradient(90deg,rgba(45,226,245,.12),rgba(139,92,246,.06))';
+    const border=z.t==='r'?'rgba(255,122,184,.32)':'rgba(95,212,255,.3)';
+    const col=z.t==='r'?'#ff7ab8':'#5fd4ff';
     return `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 11px;border-radius:9px;margin-bottom:5px;background:${bg};border:1px solid ${border};">
       <span style="font-size:11px;color:${col};font-weight:600;">${z.l}</span>
       <span style="font-family:var(--mono);font-size:13px;font-weight:800;color:var(--t1);">${z.p}</span>
     </div>`;
-  }).join(''):'<div style="font-size:11px;color:var(--t3);padding:6px 0;">กำลังรอข้อมูล day high/low...</div>';
+  }).join(''):'<div style="font-size:11px;color:var(--t3);padding:6px 0;">กำลังรอข้อมูล day high/low...</div>');
 }
 
 // ═══ SESSION OVERLAP ═══
