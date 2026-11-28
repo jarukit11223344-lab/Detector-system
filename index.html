@@ -1957,6 +1957,36 @@ body.light-mode .wl-up .wl-chg{color:#6b2fc4!important}body.light-mode .wl-dn .w
 .ig-seg i.s{background:linear-gradient(90deg,#ff7ab8,#b91fd0)}
 .ig-seg .l{color:#5fd4ff}.ig-seg .r{color:#ff7ab8}
 body.light-mode .ig-seg .l{color:#2b8fd0}body.light-mode .ig-seg .r{color:#c4177f}
+
+/* v21.23 — Economic Calendar widgets */
+.ec-n{--e1:#4f6cf0;--e2:#a45cf6}.ec-f{--e1:#ff4fc0;--e2:#ffb3ec}.ec-c{--e1:#2de2f5;--e2:#4f9bff}.ec-o{--e1:#8b8fb8;--e2:#c3cde6}
+#econCalList{display:flex;flex-direction:column;gap:8px}
+.ec-hero{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--e1) 16%,transparent),transparent 70%),rgba(255,255,255,.02);border:1px solid color-mix(in srgb,var(--e1) 38%,transparent)}
+.ec-ring{position:relative;width:66px;height:66px;flex:none}
+.ec-ring svg{width:100%;height:100%;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--e1) 40%,transparent))}
+.ec-rb{fill:none;stroke:rgba(255,255,255,.08);stroke-width:5}
+.ec-rf{fill:none;stroke-width:5;stroke-linecap:round}
+.ec-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:19px;font-weight:800;color:var(--t1)}
+.ec-ring b small{font-size:8.5px;font-weight:700;color:var(--t3);margin-left:1px;align-self:flex-end;margin-bottom:19px}
+.ec-ht{min-width:0}
+.ec-tag{font-size:9px;font-weight:800;letter-spacing:.5px;background:linear-gradient(90deg,var(--e1),var(--e2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ec-nm{font-size:13px;font-weight:800;color:var(--t1);margin-top:2px;line-height:1.3}
+.ec-dt{font-size:9.5px;color:var(--t3);margin-top:2px}
+.ec-live{display:flex;gap:10px;font-size:9px;color:var(--t3);margin-top:4px}.ec-live b{color:var(--t1)}
+.ec-tl{padding:2px 2px 0}
+.ec-tb{position:relative;height:10px;border-radius:8px;background:rgba(255,255,255,.06)}
+.ec-now{position:absolute;left:0;top:-2px;width:3px;height:14px;border-radius:2px;background:#fff}
+.ec-d{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,var(--e1),var(--e2));box-shadow:0 0 0 2px #0b0c20}
+.ec-ax{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;color:var(--t3);margin-top:4px}
+.ec-lg{display:flex;gap:12px;font-size:8.5px;color:var(--t3);margin-top:3px}.ec-lg span{display:flex;align-items:center;gap:4px}.ec-lg i{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--e1),var(--e2))}
+.ec-row{padding:7px 10px 8px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+.ec-rt{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ec-rn{font-size:11.5px;font-weight:700;color:var(--t1)}.ec-rd{font-size:9px;color:var(--t3);margin-top:1px}
+.ec-rc{font-family:var(--mono);font-size:11.5px;font-weight:800;white-space:nowrap;background:linear-gradient(90deg,var(--e1),var(--e2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ec-pb{height:4px;border-radius:4px;background:rgba(255,255,255,.07);margin-top:6px;overflow:hidden}
+.ec-pb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--e1),var(--e2))}
+body.light-mode .ec-now{background:#2a2a55}body.light-mode .ec-d{box-shadow:0 0 0 2px #fff}
+body.light-mode .ec-tb,body.light-mode .ec-pb,body.light-mode .ec-rb{background:rgba(0,0,0,.08);stroke:rgba(0,0,0,.09)}
 </style>
 <body>
 
@@ -3581,7 +3611,7 @@ body.light-mode .ig-seg .l{color:#2b8fd0}body.light-mode .ig-seg .r{color:#c4177
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.22 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.23 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -4451,33 +4481,27 @@ function renderEconCalendar(){
     .sort((a,b)=>a.ts-b.ts)
     .slice(0,4); // แสดง 4 อีเวนต์ถัดไปที่ใกล้ที่สุด
   if(!upcoming.length){el.innerHTML='<div style="font-size:11px;color:var(--t3);">ไม่มีอีเวนต์ในตารางที่บันทึกไว้ — โปรดอัปเดตตารางปีถัดไป</div>';return;}
-  el.innerHTML=upcoming.map((ev,i)=>{
-    const ms=ev.ts-now;
-    const isNext=i===0;
-    const dt=new Date(ev.ts);
-    const dateStr=dt.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'});
-    const timeStr=dt.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'});
-    const live=matchLiveEconEvent(ev);
-    const liveRow=live&&(live.forecast||live.previous||live.actual)?
-      `<div style="font-size:9.5px;color:var(--t2);margin-top:5px;padding-top:5px;border-top:1px dashed var(--border);display:flex;gap:10px;">
-        ${live.previous?`<span>Previous: <strong style="color:var(--t1);">${live.previous}</strong></span>`:''}
-        ${live.forecast?`<span>Forecast: <strong style="color:var(--amber);">${live.forecast}</strong></span>`:''}
-        ${live.actual?`<span>Actual: <strong style="color:var(--green);">${live.actual}</strong></span>`:''}
-      </div>`:'';
-    return `<div style="display:flex;flex-direction:column;padding:9px 10px;border-radius:10px;background:${isNext?'rgba(244,63,94,.06)':'rgba(255,255,255,.03)'};border:1px solid ${isNext?'rgba(244,63,94,.25)':'rgba(255,255,255,.06)'};">
-      <div style="display:flex;align-items:center;justify-content:space-between;">
-        <div>
-          <div style="font-size:12px;font-weight:700;color:${isNext?'var(--red)':'var(--t1)'};">${ev.name}</div>
-          <div style="font-size:9.5px;color:var(--t3);margin-top:2px;">${dateStr} · ${timeStr} น. (เวลาไทย)</div>
-        </div>
-        <div style="text-align:right;">
-          <div style="font-family:var(--mono);font-size:12px;font-weight:800;color:${isNext?'var(--red)':'var(--t2)'};">${formatCountdown(ms)}</div>
-          ${isNext?'<div style="font-size:8.5px;color:var(--red);font-weight:700;">ถัดไป</div>':''}
-        </div>
-      </div>
-      ${liveRow}
-    </div>`;
+  // v21.23 — วิดเจ็ต: วงแหวนนับถอยหลังอีเวนต์ถัดไป + เส้นเวลา 45 วัน + แท่งความใกล้ต่อแถว (ข้อมูลชุดเดิมทั้งหมด ไม่เพิ่มแหล่งข้อมูล)
+  const DAY=86400000,WIN=45*DAY;
+  const kind=n=>/NFP/i.test(n)?'n':/FOMC/i.test(n)?'f':/CPI/i.test(n)?'c':'o';
+  const KL={n:'NFP',f:'FOMC',c:'CPI',o:'อื่นๆ'};
+  const fmtD=ts=>{const dt=new Date(ts);return dt.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'})+' · '+dt.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'})+' น.';};
+  const ev0=upcoming[0],ms0=ev0.ts-now,k0=kind(ev0.name);
+  const dd=Math.floor(ms0/DAY),hh=Math.floor((ms0%DAY)/3600000),mm=Math.floor((ms0%3600000)/60000);
+  const big=dd>=1?dd+'<small>วัน</small>':hh>=1?hh+'<small>ชม.</small>':mm+'<small>น.</small>';
+  const sub=dd>=1?hh+' ชม.':hh>=1?mm+' นาที':'';
+  const C=163.36,frac=Math.max(.04,Math.min(1,1-ms0/WIN));
+  const live0=matchLiveEconEvent(ev0);
+  const liveRow=live0&&(live0.forecast||live0.previous||live0.actual)?`<div class="ec-live">${live0.previous?`<span>Prev <b>${live0.previous}</b></span>`:''}${live0.forecast?`<span>Fcst <b style="color:var(--amber)">${live0.forecast}</b></span>`:''}${live0.actual?`<span>Act <b style="color:#5fd4ff">${live0.actual}</b></span>`:''}</div>`:'';
+  const hero=`<div class="ec-hero ec-${k0}"><div class="ec-ring"><svg viewBox="0 0 64 64"><defs><linearGradient id="ecg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--e1)"/><stop offset="1" stop-color="var(--e2)"/></linearGradient></defs><circle cx="32" cy="32" r="26" class="ec-rb"/><circle cx="32" cy="32" r="26" class="ec-rf" stroke="url(#ecg)" stroke-dasharray="${(frac*C).toFixed(1)} ${C}" transform="rotate(-90 32 32)"/></svg><b>${big}</b></div><div class="ec-ht"><div class="ec-tag">ถัดไป · ${KL[k0]}${sub?' · อีก '+sub:''}</div><div class="ec-nm">${ev0.name}</div><div class="ec-dt">${fmtD(ev0.ts)} (เวลาไทย)</div>${liveRow}</div></div>`;
+  const tl=MAJOR_EVENTS_2026.map(e=>({n:e.name,ts:new Date(e.date).getTime()})).filter(e=>e.ts>now&&e.ts-now<=WIN);
+  const dots=tl.map(e=>`<i class="ec-d ec-${kind(e.n)}" style="left:${((e.ts-now)/WIN*100).toFixed(1)}%" title="${e.n}"></i>`).join('');
+  const tline=`<div class="ec-tl"><div class="ec-tb"><i class="ec-now"></i>${dots}</div><div class="ec-ax"><span>วันนี้</span><span>15 วัน</span><span>30 วัน</span><span>45 วัน</span></div><div class="ec-lg"><span><i class="ec-n"></i>NFP</span><span><i class="ec-f"></i>FOMC</span><span><i class="ec-c"></i>CPI</span></div></div>`;
+  const rows=upcoming.slice(1).map(ev=>{
+    const ms=ev.ts-now,k=kind(ev.name),near=Math.max(.03,Math.min(1,1-ms/WIN));
+    return `<div class="ec-row ec-${k}"><div class="ec-rt"><div><div class="ec-rn">${ev.name}</div><div class="ec-rd">${fmtD(ev.ts)}</div></div><div class="ec-rc">${formatCountdown(ms)}</div></div><div class="ec-pb"><i style="width:${(near*100).toFixed(0)}%"></i></div></div>`;
   }).join('');
+  el.innerHTML=hero+tline+rows;
 }
 
 function updateDOM(cur,chg,prev,hi,lo){
