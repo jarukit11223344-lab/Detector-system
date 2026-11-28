@@ -3472,7 +3472,7 @@ body.light-mode #structList .sc2{color:#3b45b8!important}body.light-mode #struct
   <!-- Legend -->
   <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;">
     <span style="font-size:9px;color:var(--t3);">Low</span>
-    <div style="flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(99,102,241,.15),rgba(99,102,241,.4),rgba(245,197,24,.6),rgba(244,63,94,.8));"></div>
+    <div style="flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(88,64,170,.5),rgba(79,108,240,.8),rgba(45,226,245,.9),rgba(40,235,150,.9),rgba(255,214,64,.95),rgba(255,120,50,.95),rgba(255,60,160,1));"></div>
     <span style="font-size:9px;color:var(--t3);">High</span>
   </div>
   <!-- Hour labels -->
@@ -3644,7 +3644,7 @@ body.light-mode #structList .sc2{color:#3b45b8!important}body.light-mode #struct
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.25 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.26 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -14818,6 +14818,19 @@ async function updateDeltaVolume(price,chg){
 }
 
 // ═══ SESSION ACTIVITY PATTERN (เดิมชื่อ Volume Heatmap) — รูปแบบชั่วโมงคึกคักตามธรรมเนียมตลาดจริง (London/NY overlap) ไม่ใช่ volume จริงวันนี้ ตัดสุ่มออกแล้วให้เป็นค่าคงที่ตามตาราง ═══
+// v21.26 — สี neon: ม่วง→น้ำเงิน→ฟ้า→เขียว→เหลือง→ส้ม→ชมพูแดง
+const _HM_STOPS=[[0,[88,64,170,.16]],[.18,[79,108,240,.38]],[.36,[45,226,245,.5]],[.52,[40,235,150,.55]],[.68,[255,214,64,.68]],[.84,[255,120,50,.82]],[1,[255,60,160,.95]]];
+function _hmCol(t){
+  t=Math.max(0,Math.min(1,t));
+  for(let i=1;i<_HM_STOPS.length;i++){
+    if(t<=_HM_STOPS[i][0]){
+      const a=_HM_STOPS[i-1],b=_HM_STOPS[i],k=(t-a[0])/(b[0]-a[0]);
+      const c=a[1].map((v,j)=>v+(b[1][j]-v)*k);
+      return `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${c[3].toFixed(2)})`;
+    }
+  }
+  return 'rgba(255,60,160,.95)';
+}
 function updateVolumeHeatmap(price){
   const el=document.getElementById('volHeatmap');
   const advEl=document.getElementById('heatmapAdvice');
@@ -14848,7 +14861,7 @@ function updateVolumeHeatmap(price){
     html+=`<div style="font-family:var(--mono);font-size:7.5px;color:${isPOC?'var(--amber)':'var(--t3)'};text-align:right;padding-right:5px;display:flex;align-items:center;justify-content:flex-end;font-weight:${isPOC?700:400};">${row.price.toFixed(1)}</div>`;
     for(let h=0;h<HOURS;h++){
       const int=Math.max(0,Math.min(1,hourAct[h]*(1-row.dist*1.4)));
-      const bg=int<0.2?'rgba(99,102,241,.08)':int<0.4?'rgba(99,102,241,.25)':int<0.6?'rgba(245,197,24,.4)':int<0.8?'rgba(251,146,60,.65)':'rgba(244,63,94,.85)';
+      const bg=_hmCol(int);
       html+=`<div style="background:${bg};border-radius:1px;${h===curH?'outline:1px solid rgba(255,255,255,.3);':''}"></div>`;
     }
   });
@@ -14859,7 +14872,7 @@ function updateVolumeHeatmap(price){
     const curAct=hourAct[curH];
     const lvl=curAct>0.7?'สูงมาก 🔥':curAct>0.45?'ปานกลาง':'ต่ำ 💤';
     const lvlCol=curAct>0.7?'var(--red)':curAct>0.45?'var(--amber)':'var(--t3)';
-    advEl.innerHTML=`⏰ ตอนนี้ activity <strong style="color:${lvlCol};">${lvl}</strong> · Peak: <strong style="color:var(--gold);">${peakLbl}</strong> · สีแดง = ช่วงตลาดคึกคักตามธรรมเนียม (ไม่ใช่ volume จริงวันนี้)`;
+    advEl.innerHTML=`⏰ ตอนนี้ activity <strong style="color:${lvlCol};">${lvl}</strong> · Peak: <strong style="color:var(--gold);">${peakLbl}</strong> · สีชมพูแดง = ช่วงตลาดคึกคักตามธรรมเนียม (ไม่ใช่ volume จริงวันนี้)`;
   }
 }
 
