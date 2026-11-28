@@ -1948,6 +1948,15 @@ html body .wl-row.wl-up,html body .wl-row.wl-dn{background:linear-gradient(100de
 body.light-mode .wl-up .wl-price{background:linear-gradient(90deg,#5b1fc0,#9b5ff0);-webkit-background-clip:text;background-clip:text}
 body.light-mode .wl-dn .wl-price{background:linear-gradient(90deg,#d6188f,#ff6fc8);-webkit-background-clip:text;background-clip:text}
 body.light-mode .wl-up .wl-chg{color:#6b2fc4!important}body.light-mode .wl-dn .wl-chg{color:#c4177f!important}
+
+/* v21.22 — Indicator Summary: สีตามภาพอ้างอิง + ลดแสงเรือง */
+.ig-ring.gr::before{opacity:.16;filter:blur(7px)}
+.ig-ring.gr .ar{filter:drop-shadow(0 0 2.5px color-mix(in srgb,var(--b) 40%,transparent))}
+.ig-ring.gr b{text-shadow:0 0 4px color-mix(in srgb,var(--a) 30%,transparent)}
+.ig-seg i.b{background:linear-gradient(90deg,#2de2f5,#8b5cf6)}
+.ig-seg i.s{background:linear-gradient(90deg,#ff7ab8,#b91fd0)}
+.ig-seg .l{color:#5fd4ff}.ig-seg .r{color:#ff7ab8}
+body.light-mode .ig-seg .l{color:#2b8fd0}body.light-mode .ig-seg .r{color:#c4177f}
 </style>
 <body>
 
@@ -3572,7 +3581,7 @@ body.light-mode .wl-up .wl-chg{color:#6b2fc4!important}body.light-mode .wl-dn .w
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.21 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.22 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -8466,21 +8475,21 @@ function updateIndicators(price,chg){
     if(i.n==='BB'){pct=bbDetail&&bbDetail.upper>bbDetail.lower?Math.max(4,Math.min(100,((price-bbDetail.lower)/(bbDetail.upper-bbDetail.lower))*100)):({Upper:90,Mid:50,Lower:10}[i.v]||50);}
     const vTxt=i.v==='Upper'?'UP':i.v==='Lower'?'LOW':i.v==='Mid'?'MID':i.v;
     const vSz=String(vTxt).length>=3?'12px':'15px';
-    const GR={green:['#2ee6ff','#8cff3d'],amber:['#ffe566','#ffb000'],orange:['#ffc247','#ff6a1a'],red:['#ff93a6','#ff2e5a']};
+    const GR={green:['#2de2f5','#8b5cf6'],amber:['#ffe066','#ff8a4d'],orange:['#ffa04d','#ff4f9a'],red:['#ff7ab8','#b91fd0']}; // v21.22 โทนภาพอ้างอิง: ฟ้า→ม่วง · เหลือง→ส้ม · ส้ม→ชมพู · ชมพู→ม่วงแมเจนต้า
     const gk=/green/.test(i.c)?'green':/amber/.test(i.c)?'amber':/orange/.test(i.c)?'orange':/red/.test(i.c)?'red':null;
     const gc=gk?GR[gk]:['#c3cde6','#7586ad'];
     const deg=Math.round(pct/100*360);
     return `<div class="ind-cell ig-cell">
       <div class="ig-ring gr" style="--a:${gc[0]};--b:${gc[1]};--d:${deg}deg"><span class="tr"></span><span class="ar"></span><b style="font-size:${vSz}">${vTxt}</b></div>
       <div class="ig-n">${i.n}</div>
-      <div class="ig-s" style="color:${i.c}">${i.s}</div>
+      <div class="ig-s" style="color:${gc[0]}">${i.s}</div>
     </div>`;
   }).join('');
   const buyCount=INDS.filter(i=>['Buy','Cross','Oversold'].includes(i.s)).length;
   const sellCount=INDS.filter(i=>['Sell','Below','Overbought'].includes(i.s)).length;
   const bias=buyCount>sellCount?'BUY':sellCount>buyCount?'SELL':'NEUTRAL';
   const ob=document.getElementById('overallBias');
-  if(ob){const dom=bias==='BUY'?buyCount:bias==='SELL'?sellCount:Math.max(0,INDS.length-buyCount-sellCount);ob.textContent=bias==='NEUTRAL'?'NEUTRAL':`${bias} ${dom}/${INDS.length}`;ob.style.color=bias==='BUY'?'var(--green)':bias==='SELL'?'var(--red)':'var(--amber)';}
+  if(ob){const dom=bias==='BUY'?buyCount:bias==='SELL'?sellCount:Math.max(0,INDS.length-buyCount-sellCount);ob.textContent=bias==='NEUTRAL'?'NEUTRAL':`${bias} ${dom}/${INDS.length}`;ob.style.color=bias==='BUY'?'#5fd4ff':bias==='SELL'?'#ff7ab8':'var(--amber)';}
   try{
     let bb=document.getElementById('overallSeg');
     if(!bb&&ob){bb=document.createElement('div');bb.id='overallSeg';bb.className='ig-seg';ob.closest('div').parentNode.insertBefore(bb,ob.closest('div').nextSibling);}
