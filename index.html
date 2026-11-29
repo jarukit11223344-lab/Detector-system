@@ -2257,6 +2257,14 @@ html body .ag-tile.ag-b .ag-bar i{background:linear-gradient(90deg,#3a2ae0,#7a4c
 html body .ag-tile.ag-s .ag-bar i{background:linear-gradient(90deg,#b13bd8,#ff4fa8 55%,#ffb0e0);box-shadow:0 0 8px rgba(255,100,190,.7)}
 html body .ag-tile .ag-bar{background:rgba(255,255,255,.08)}
 html body .ag-htf{background:transparent}
+
+/* v21.41 — H1×M15: ตัวอักษร BUY/SELL กลับเป็นแบบเดิม (ไม่มีขอบขาว) · พื้นไทล์เป็นสีเดียวกับพื้นการ์ดเหมือนการ์ดอื่น */
+html body .ag-tile,html body .ag-tile.ag-b,html body .ag-tile.ag-s{--c1:#4f6cf0;--c2:#a45cf6;background:color-mix(in srgb,var(--t1) 3%,var(--card));border:1px solid color-mix(in srgb,var(--c2) 38%,transparent);box-shadow:none}
+html body .ag-tile.ag-s{--c1:#c13bd8;--c2:#ff3d7a}
+html body .ag-d{-webkit-text-stroke:0;paint-order:normal;letter-spacing:0;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c2) 55%,transparent))}
+html body .ag-tile .ag-l{color:var(--t3)}
+html body .ag-tile.ag-b .ag-bar i,html body .ag-tile.ag-s .ag-bar i{background:linear-gradient(90deg,var(--c1),var(--c2));box-shadow:0 0 8px color-mix(in srgb,var(--c2) 70%,transparent)}
+html body .ag-tile .ag-bar{background:rgba(255,255,255,.07)}
 </style>
 <body>
 
@@ -3881,7 +3889,7 @@ html body .ag-htf{background:transparent}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.40 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.41 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
