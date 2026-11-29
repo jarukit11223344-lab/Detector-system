@@ -2179,6 +2179,19 @@ html body .ss-verdict{background:none!important;-webkit-text-fill-color:initial!
 html body .ss-vt{background:linear-gradient(90deg,var(--a),var(--b) 55%,var(--c));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 html body .ss-ve{display:inline-block;margin-right:2px}
 html body .ss-ring b{text-shadow:0 0 10px rgba(180,120,255,.6)}
+
+/* v21.34b — Multi-TF SMC: Bullish = ชมพู-ม่วงขอบขาวร้อน · Bearish = แดงส้มขอบครีม (ตามภาพไอคอนเบลอ-เกรน) */
+html body .mz{border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+html body .mz.mz-u{--za:#7a22d8;--zb:#ff4fd8;--zg:rgba(255,79,216,.55);--zh:#ffd6f6;background:radial-gradient(120% 140% at 100% 0%,rgba(138,43,226,.28),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgba(255,79,216,.16),transparent 60%),#10132b}
+html body .mz.mz-d2{--za:#7a1408;--zb:#ff4a1a;--zg:rgba(255,74,26,.55);--zh:#ffe2cc;background:radial-gradient(120% 140% at 100% 0%,rgba(232,37,10,.30),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgba(255,120,60,.14),transparent 60%),#1a0f0c}
+html body .mz::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:.07;mix-blend-mode:overlay}
+html body .mz::before{background:linear-gradient(180deg,var(--zh),var(--zb) 45%,var(--za))!important;box-shadow:0 0 12px var(--zg)}
+html body .mz .mz-k,html body .mz .mz-f b{background-image:linear-gradient(90deg,var(--zb),var(--zh))}
+html body .mz.mz-d2 .mz-k,html body .mz.mz-d2 .mz-f b{background-image:linear-gradient(90deg,#ff4a1a,#ffb08a 70%,var(--zh))}
+html body .mz .zc-bar .zb{background:linear-gradient(90deg,var(--za),var(--zb) 70%,var(--zh))!important;box-shadow:0 0 12px -1px var(--zg),0 0 3px var(--zg)}
+html body .mz.mz-d2 .zc-bar .zb{background:linear-gradient(90deg,var(--za),#e8250a 35%,var(--zb) 72%,var(--zh))!important}
+html body .mz .zc-bar .zp{box-shadow:0 0 0 1px var(--zh),0 0 9px var(--zg)}
+html body .mz .mz-ov{color:#f3e8ff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.26)}
 </style>
 <body>
 
@@ -3803,7 +3816,7 @@ html body .ss-ring b{text-shadow:0 0 10px rgba(180,120,255,.6)}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.34 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.35 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
