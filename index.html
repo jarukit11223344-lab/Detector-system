@@ -2150,6 +2150,19 @@ body.light-mode .ico-btn{background:linear-gradient(#f4f2ff,#f4f2ff) padding-box
 .ss-tip-pos{background-image:linear-gradient(90deg,#2de88a,#2de2f5,#4f6cf0)}
 .ss-tip-mid{background-image:linear-gradient(90deg,#ffe066,#ff8a4d,#ff3dc8)}
 .ss-tip-neg{background-image:linear-gradient(90deg,#ff3dc8,#ff4a3a,#ff9a3a)}
+
+/* v21.33 — TPO Profile: สีตามภาพแคปซูลนีออน (ชมพู-ม่วง · ส้มแดง-อำพัน · ม่วงน้ำเงิน) */
+html body .tp-fill.a{background:linear-gradient(90deg,#7a1f48,#ff3d5a 40%,#ff6a2a 75%,#ffa040);box-shadow:0 0 8px -2px rgba(255,90,60,.55)}
+html body .tp-fill.b{background:linear-gradient(90deg,#3a2fd0,#6a5bf0 40%,#b44cf0 80%,#ff6ad5);box-shadow:0 0 8px -2px rgba(150,90,255,.5)}
+html body .tp-fill.p{background:linear-gradient(90deg,#ff6a2a,#ffa040 55%,#ffe08a);box-shadow:0 0 12px rgba(255,160,64,.75),inset 0 1px 0 rgba(255,255,255,.4)}
+html body .tp-row.va{background:linear-gradient(90deg,rgba(255,106,213,.09),rgba(255,160,64,.06))}
+html body .tp-row.poc .tp-px{color:#ffb85a}
+html body .tp-rb .va{background:linear-gradient(90deg,#5a4cf0,#b44cf0 40%,#ff4a7a 72%,#ffa040)!important;opacity:.92;box-shadow:0 0 8px -2px rgba(255,100,150,.5)}
+html body .tp-rb .pc{background:#ffe08a;box-shadow:0 0 9px #ffa040}
+html body .tp-rb .pr{box-shadow:0 0 0 1px #ff8ad8,0 0 8px rgba(255,106,213,.6)}
+html body .tp-now{color:#fff}
+body.light-mode .tp-row.poc .tp-px,body.light-mode #pocVal,body.light-mode .tp-poc-l,body.light-mode .tp-rb-top b{color:#c4640f!important}
+body.light-mode .tp-fill.p{background:linear-gradient(90deg,#ff7a2a,#ffb040);box-shadow:none}
 </style>
 <body>
 
@@ -3540,10 +3553,10 @@ body.light-mode .ico-btn{background:linear-gradient(#f4f2ff,#f4f2ff) padding-box
   <div style="display:flex;flex-direction:column;gap:2.5px;margin-bottom:10px;" id="volProfile"></div>
   <div class="hdiv"></div>
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;margin-top:6px;text-align:center;">
-    <div><div style="font-size:9px;color:var(--t3);">VAH</div><div style="font-family:var(--mono);font-size:11px;font-weight:700;color:#ff5c93;" id="vahVal">—</div></div>
-    <div><div class="tp-poc-l" style="font-size:9px;color:#d6b8ff;font-weight:700;">POC</div><div style="font-family:var(--mono);font-size:11px;font-weight:700;color:#d6b8ff;" id="pocVal">—</div></div>
-    <div><div style="font-size:9px;color:var(--t3);">VAL</div><div style="font-family:var(--mono);font-size:11px;font-weight:700;color:#7c8cff;" id="valVal">—</div></div>
-    <div><div style="font-size:9px;color:var(--violet);font-weight:700;">VWAP*</div><div style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--violet);" id="vwapVal">—</div></div>
+    <div><div style="font-size:9px;color:var(--t3);">VAH</div><div style="font-family:var(--mono);font-size:11px;font-weight:700;color:#ff6a4a;" id="vahVal">—</div></div>
+    <div><div class="tp-poc-l" style="font-size:9px;color:#ffb85a;font-weight:700;">POC</div><div style="font-family:var(--mono);font-size:11px;font-weight:700;color:#ffb85a;" id="pocVal">—</div></div>
+    <div><div style="font-size:9px;color:var(--t3);">VAL</div><div style="font-family:var(--mono);font-size:11px;font-weight:700;color:#8f9bff;" id="valVal">—</div></div>
+    <div><div style="font-size:9px;color:#ff7ae0;font-weight:700;">VWAP*</div><div style="font-family:var(--mono);font-size:11px;font-weight:700;color:#ff7ae0;" id="vwapVal">—</div></div>
   </div>
   <div style="font-size:8.5px;color:var(--t3);margin-top:6px;">* VWAP คำนวณจาก candle H1 จริงย้อนหลัง ~24 ชม. แบบ time-weighted (TWAP) เพราะ retail forex ไม่มี tick volume จริงให้ถ่วงน้ำหนัก</div>
 </div>
@@ -3774,7 +3787,7 @@ body.light-mode .ico-btn{background:linear-gradient(#f4f2ff,#f4f2ff) padding-box
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.32 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.33 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -9224,7 +9237,7 @@ function updateVolProfile(price,chg){
       const vH=vahSrc.hi,vL=valSrc.lo,span=Math.max(0.01,hi-lo);
       const pos=v=>Math.max(0,Math.min(100,(v-lo)/span*100)).toFixed(1);
       const inside=price>=vL&&price<=vH;
-      const st=inside?['อยู่ใน Value Area','#d6b8ff']:price>vH?['เหนือ Value Area','#ff5c93']:['ใต้ Value Area','#7c8cff'];
+      const st=inside?['อยู่ใน Value Area','#ffb85a']:price>vH?['เหนือ Value Area','#ff6a4a']:['ใต้ Value Area','#8f9bff'];
       rb.innerHTML=`<div class="tp-rb-top"><span>ช่วงราคาวันนี้ ${lo.toFixed(0)}–${hi.toFixed(0)}</span><b style="color:${st[1]}">${st[0]}</b></div>
         <div class="tp-rb"><i class="va" style="left:${pos(vL)}%;width:${(pos(vH)-pos(vL)).toFixed(1)}%"></i><i class="pc" style="left:${pos(poc.midPrice)}%"></i><i class="pr" style="left:${pos(price)}%"></i></div>`;
     }
