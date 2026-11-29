@@ -2312,6 +2312,16 @@ html body #secDailyPlan .dp-tl i.l{--sg:rgba(70,190,255,.4);background:linear-gr
 html body #secDailyPlan .dp-tl i.n{--sg:rgba(255,150,40,.45);background:linear-gradient(135deg,#ff4f78 0%,#ff8a2a 55%,#ffd23a 100%)}
 html body #secDailyPlan .dp-tl i.o{--sg:rgba(200,80,240,.55);background:linear-gradient(135deg,#e255f0 0%,#a14cf0 55%,#6d5cf0 100%)}
 html body #secDailyPlan .dp-tl i.now{opacity:1;box-shadow:0 0 10px rgba(214,184,255,.85);outline:1.5px solid #f3e6ff}
+
+/* v21.49 Watchlist — stacked-glass palette: up = violet→blue→cyan, down = pink-red→orange→yellow */
+.wl-up{--w1:#8a54f2;--wm:#4f7cf0;--w2:#3ec8ff}
+.wl-dn{--w1:#ff4f78;--wm:#ff8a2a;--w2:#ffd23a}
+html body .wl-row.wl-up,html body .wl-row.wl-dn{background:linear-gradient(100deg,color-mix(in srgb,var(--w1) 16%,transparent),color-mix(in srgb,var(--w2) 5%,transparent) 55%,transparent 80%),rgba(255,255,255,.02);border-color:color-mix(in srgb,var(--wm) 22%,transparent);border-left-color:var(--w1)}
+.wl-row.wl-up .wl-bar,.wl-row.wl-dn .wl-bar{background:linear-gradient(90deg,var(--w1),var(--wm),var(--w2));box-shadow:0 0 8px color-mix(in srgb,var(--wm) 70%,transparent)}
+.wl-up .wl-price,.wl-dn .wl-price{background:linear-gradient(90deg,var(--w1),var(--wm),var(--w2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--wm) 55%,transparent))}
+body.light-mode .wl-up .wl-price{background:linear-gradient(90deg,#5b2fd0,#2f6fe0,#0f9ad0);-webkit-background-clip:text;background-clip:text}
+body.light-mode .wl-dn .wl-price{background:linear-gradient(90deg,#d6224f,#e06a10,#c99a00);-webkit-background-clip:text;background-clip:text}
+body.light-mode .wl-up .wl-chg{color:#2a62c8!important}body.light-mode .wl-dn .wl-chg{color:#c25a00!important}
 </style>
 <body>
 
@@ -2693,7 +2703,7 @@ html body #secDailyPlan .dp-tl i.now{opacity:1;box-shadow:0 0 10px rgba(214,184,
     <span class="sh-badge sb-y">Watchlist Only</span>
   </div>
   <div style="font-size:10px;color:var(--amber);line-height:1.6;padding:8px 10px;border-radius:9px;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.2);margin-bottom:10px;">
-    ⚠️ <strong>สัญญาณคุณภาพต่ำกว่า Quick Signal หลัก — ใช้เป็นข้อมูลเฝ้าดู ไม่ใช่คำสั่งเข้าเทรด</strong> โชว์เมื่อ Confluence อยู่ระหว่าง <span id="wlRangeTxt">4.0–6.4</span>/10 (Quick Signal หลักต้องการ ≥<span class="qsThresholdRef">6.5</span> ขึ้นไป) และ<strong>ไม่บังคับ</strong>ผ่าน ADX/M15 confirm — ไม่บันทึกลง Signal History, ไม่ auto-fill Risk Calculator, ไม่กระทบ Quick Signal หลักแม้แต่น้อย
+    ⚠️ <strong>ข้อมูลเฝ้าดู ไม่ใช่คำสั่งเข้าเทรด</strong> — โชว์เมื่อ Confluence <span id="wlRangeTxt">4.0–6.4</span>/10 (Quick Signal หลักต้อง ≥<span class="qsThresholdRef">6.5</span>) ไม่บังคับ ADX/M15 · ไม่บันทึก History / ไม่ auto-fill Risk Calc / ไม่กระทบสัญญาณหลัก
   </div>
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;cursor:pointer;" onclick="const el=document.getElementById('wlSettingsBox');el.style.display=el.style.display==='none'?'flex':'none';">
     <span style="font-size:9.5px;color:var(--t3);">⚙️ ตั้งค่าเกณฑ์ Watchlist เอง</span>
@@ -3936,7 +3946,7 @@ html body #secDailyPlan .dp-tl i.now{opacity:1;box-shadow:0 0 10px rgba(214,184,
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.48 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.49 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -8593,9 +8603,9 @@ function renderWatchlist(){
   el.innerHTML=wlShown.map(({w,i})=>{
     const p=w.price?w.price.toFixed(w.price>100?2:4):'—';
     const c=w.chg;
-    const col=c===null?'var(--t3)':c>=0?'#a45cf6':'#ff4fc0';
+    const col=c===null?'var(--t3)':c>=0?'#6fb6ff':'#ff9a3a';
     const cStr=c===null?'—':`${c>=0?'+':''}${c.toFixed(2)}%`;
-    const chgBg=c===null?'rgba(255,255,255,.04)':c>=0?'rgba(139,63,232,.16)':'rgba(255,63,176,.14)';
+    const chgBg=c===null?'rgba(255,255,255,.04)':c>=0?'rgba(79,124,240,.18)':'rgba(255,120,50,.16)';
     const wk=c===null?'':c>=0?'wl-up':'wl-dn';
     const mag=c===null?0:Math.min(100,Math.abs(c)/2*100);
     return `<div class="wl-row ${wk}" style="--wc:${col}">
