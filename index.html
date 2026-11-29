@@ -2266,30 +2266,33 @@ html body .ag-tile .ag-l{color:var(--t3)}
 html body .ag-tile.ag-b .ag-bar i,html body .ag-tile.ag-s .ag-bar i{background:linear-gradient(90deg,var(--c1),var(--c2));box-shadow:0 0 8px color-mix(in srgb,var(--c2) 70%,transparent)}
 html body .ag-tile .ag-bar{background:rgba(255,255,255,.07)}
 
-/* v21.43 — Trend Rider (ไม้ที่ถืออยู่): พาเลตต์นีออนจากภาพ — เขียวมิ้นต์ · แดง · น้ำเงิน · เหลืองอำพัน */
-#trRes{--green:#34f09a;--red:#ff4a56;--indigo:#5b8cff;--amber:#ffcf3f}
-#trRes.hud-buy{--hc:#34f09a}#trRes.hud-sell{--hc:#ff4a56}
-html body #trRes.hud .sr-dir{background:linear-gradient(90deg,#34f09a,#2de2d0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 0 8px rgba(52,240,154,.4))}
-html body #trRes.hud-sell .sr-dir{background:linear-gradient(90deg,#ff4a3a,#ff3d8a);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 8px rgba(255,74,86,.45))}
-html body #trRes .hud-arrow{background:linear-gradient(160deg,color-mix(in srgb,var(--hc) 30%,transparent),color-mix(in srgb,var(--hc) 6%,transparent));border:1.5px solid color-mix(in srgb,var(--hc) 65%,transparent);box-shadow:0 0 12px -2px var(--hc),inset 0 1px 0 rgba(255,255,255,.2)}
-html body #trRes .hud-chip{border-color:color-mix(in srgb,var(--hc) 45%,transparent)}
-html body #trRes .hud-state.lk{color:#ffd04a;border:1.5px solid rgba(255,208,74,.65);background:linear-gradient(90deg,rgba(255,208,74,.2),rgba(255,138,61,.12));box-shadow:0 0 10px -2px rgba(255,190,60,.55)}
-html body #trRes .sr-box{border-width:1px}
-html body #trRes .sr-grid .sr-box:nth-child(1){--bd:#5b8cff;border-color:rgba(91,140,255,.45);background:linear-gradient(160deg,rgba(91,140,255,.12),transparent 70%)}
-html body #trRes .sr-grid .sr-box:nth-child(2){--bd:#ff4a56;border-color:rgba(255,74,86,.45);background:linear-gradient(160deg,rgba(255,74,86,.12),transparent 70%)}
-html body #trRes .sr-grid .sr-box:nth-child(3),html body #trRes .sr-grid .sr-box:nth-child(4){--bd:#34f09a;border-color:rgba(52,240,154,.4);background:linear-gradient(160deg,rgba(52,240,154,.1),transparent 70%)}
-html body #trRes .sr-grid .sr-box:nth-child(5){--bd:#ffcf3f;border-color:rgba(255,207,63,.4);background:linear-gradient(160deg,rgba(255,207,63,.1),transparent 70%)}
-html body #trRes .sr-grid .sr-box:nth-child(6){--bd:#5b8cff;border-color:rgba(91,140,255,.3)}
-html body #trRes .sr-grid .sr-box .sr-bv{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-html body #trRes .sr-grid .sr-box:nth-child(1) .sr-bv{background-image:linear-gradient(90deg,#6fa0ff,#9a8bff)}
-html body #trRes .sr-grid .sr-box:nth-child(2) .sr-bv{background-image:linear-gradient(90deg,#ff4a3a,#ff3d8a)}
-html body #trRes .sr-grid .sr-box:nth-child(3) .sr-bv,html body #trRes .sr-grid .sr-box:nth-child(4) .sr-bv{background-image:linear-gradient(90deg,#34f09a,#2de2d0)}
-html body #trRes .sr-grid .sr-box:nth-child(5) .sr-bv{background-image:linear-gradient(90deg,#ffd84a,#ffa83d)}
-html body #trRes .sr-grid .sr-box:nth-child(6) .sr-bv{background-image:linear-gradient(90deg,#7aa4ff,#c0b4ff)}
-html body #trRes .hud-pg .pg-tr{height:8px;box-shadow:0 0 10px -2px rgba(120,120,255,.5)}
-html body #trRes .hud-pg .pg-mk{box-shadow:0 0 6px currentColor}
-html body #trRes .hud-pl{border-color:color-mix(in srgb,var(--hc) 35%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--hc) 8%,transparent),transparent)}
-html body #trRes #trPL{text-shadow:0 0 14px color-mix(in srgb,currentColor 45%,transparent)}
+/* v21.44 — การ์ดสัญญาณ HUD ทั้งหมด (Quick Signal / Early Signal-Watchlist / M15 Confirmation / M15 Entry / Trend Rider): พาเลตต์นีออนจากภาพ — เขียวมิ้นต์ · แดง · น้ำเงิน · เหลืองอำพัน */
+.sig-res.hud.hud-buy{--hc:#34f09a}.sig-res.hud.hud-sell{--hc:#ff4a56}
+html body .sig-res.hud .sr-dir{background:linear-gradient(90deg,#34f09a,#2de2d0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 0 8px rgba(52,240,154,.4))}
+html body .sig-res.hud.hud-sell .sr-dir{background:linear-gradient(90deg,#ff4a3a,#ff3d8a);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 8px rgba(255,74,86,.45))}
+html body .sig-res.hud .hud-arrow{background:linear-gradient(160deg,color-mix(in srgb,var(--hc) 30%,transparent),color-mix(in srgb,var(--hc) 6%,transparent));border:1.5px solid color-mix(in srgb,var(--hc) 65%,transparent);box-shadow:0 0 12px -2px var(--hc),inset 0 1px 0 rgba(255,255,255,.2)}
+html body .sig-res.hud .hud-chip{border-color:color-mix(in srgb,var(--hc) 45%,transparent)}
+html body .sig-res.hud .hud-state.lk{color:#ffd04a;border:1.5px solid rgba(255,208,74,.65);background:linear-gradient(90deg,rgba(255,208,74,.2),rgba(255,138,61,.12));box-shadow:0 0 10px -2px rgba(255,190,60,.55)}
+html body .sig-res.hud .sr-box{border-width:1px}
+html body .sig-res.hud .sr-grid .sr-box:nth-child(1){--bd:#5b8cff;border-color:rgba(91,140,255,.45);background:linear-gradient(160deg,rgba(91,140,255,.12),transparent 70%)}
+html body .sig-res.hud .sr-grid .sr-box:nth-child(2){--bd:#ff4a56;border-color:rgba(255,74,86,.45);background:linear-gradient(160deg,rgba(255,74,86,.12),transparent 70%)}
+html body .sig-res.hud .sr-grid .sr-box:nth-child(3),html body .sig-res.hud .sr-grid .sr-box:nth-child(4){--bd:#34f09a;border-color:rgba(52,240,154,.4);background:linear-gradient(160deg,rgba(52,240,154,.1),transparent 70%)}
+html body .sig-res.hud .sr-grid .sr-box:nth-child(5){--bd:#ffcf3f;border-color:rgba(255,207,63,.4);background:linear-gradient(160deg,rgba(255,207,63,.1),transparent 70%)}
+html body .sig-res.hud .sr-grid .sr-box:nth-child(6){--bd:#5b8cff;border-color:rgba(91,140,255,.3)}
+html body .sig-res.hud .sr-grid .sr-box .sr-bv{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+html body .sig-res.hud .sr-grid .sr-box:nth-child(1) .sr-bv{background-image:linear-gradient(90deg,#6fa0ff,#9a8bff)}
+html body .sig-res.hud .sr-grid .sr-box:nth-child(2) .sr-bv{background-image:linear-gradient(90deg,#ff4a3a,#ff3d8a)}
+html body .sig-res.hud .sr-grid .sr-box:nth-child(3) .sr-bv,html body .sig-res.hud .sr-grid .sr-box:nth-child(4) .sr-bv{background-image:linear-gradient(90deg,#34f09a,#2de2d0)}
+html body .sig-res.hud .sr-grid .sr-box:nth-child(5) .sr-bv{background-image:linear-gradient(90deg,#ffd84a,#ffa83d)}
+html body .sig-res.hud .sr-grid .sr-box:nth-child(6) .sr-bv{background-image:linear-gradient(90deg,#7aa4ff,#c0b4ff)}
+html body .sig-res.hud .hud-pg .pg-tr{height:8px;box-shadow:0 0 10px -2px rgba(120,120,255,.5)}
+html body .sig-res.hud .hud-pg .pg-mk{box-shadow:0 0 6px currentColor}
+html body .sig-res.hud .hud-pl{border-color:color-mix(in srgb,var(--hc) 35%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--hc) 8%,transparent),transparent)}
+html body .sig-res.hud #trPL{text-shadow:0 0 14px color-mix(in srgb,currentColor 45%,transparent)}
+
+.sig-res.hud{--green:#34f09a;--red:#ff4a56;--indigo:#5b8cff;--amber:#ffcf3f}
+.sig-res.hud.hud-wait{--hc:#ffcf3f}
+html body .sig-res.hud.hud-wait .sr-dir{background:linear-gradient(90deg,#ffd84a,#ffa83d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 0 8px rgba(255,200,60,.4))}
 </style>
 <body>
 
@@ -3914,7 +3917,7 @@ html body #trRes #trPL{text-shadow:0 0 14px color-mix(in srgb,currentColor 45%,t
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.43 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.44 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
