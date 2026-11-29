@@ -3889,7 +3889,7 @@ html body .ag-tile .ag-bar{background:rgba(255,255,255,.07)}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.41 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.42 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -13066,7 +13066,9 @@ function toggleCSAlert(el){
 function checkCSThresholdCross(score){
   const above=score>=QS_THRESHOLD;
   if(_lastCSAboveThreshold===null){_lastCSAboveThreshold=above;return;}
+  if(above&&!_lastCSAboveThreshold&&Date.now()-(window._csCrossT||0)<30*60000){_lastCSAboveThreshold=above;return;} // v21.42 กันคะแนนแกว่งรอบเกณฑ์แล้วเด้งซ้ำ
   if(above&&!_lastCSAboveThreshold){
+    window._csCrossT=Date.now();
     showToast(`🔔 Confluence กลับมาน่าเข้าแล้ว! ${score.toFixed(1)}/10 (≥ เกณฑ์ ${QS_THRESHOLD.toFixed(1)})`,4500);
     if(loadCSAlertEnabled()){
       sendTelegramMessage(`🔔 <b>Confluence Score กลับมาน่าเข้า</b>\nคะแนนล่าสุด: ${score.toFixed(1)}/10 (เกณฑ์ ${QS_THRESHOLD.toFixed(1)})\nเช็คแอปเพื่อดูว่าออกสัญญาณจริงหรือยังโดนบล็อกด้วยเงื่อนไขอื่นอยู่ (ADX/HTF Lock/News)`);
@@ -13092,7 +13094,9 @@ function checkADXTrendCross(){
   if(adxVal==null)return;
   const above=adxVal>=18;
   if(_lastADXAbove18===null){_lastADXAbove18=above;return;}
+  if(above&&!_lastADXAbove18&&Date.now()-(window._adxCrossT||0)<30*60000){_lastADXAbove18=above;return;} // v21.42
   if(above&&!_lastADXAbove18){
+    window._adxCrossT=Date.now();
     showToast(`📈 ADX ข้าม 18 แล้ว! (${adxVal.toFixed(0)}) — ตลาดเริ่มมีเทรนด์ชัดเจน หลุด sideways`,4500);
     if(loadADXAlertEnabled()){
       sendTelegramMessage(`📈 <b>ADX เริ่มมีเทรนด์</b>\nADX ล่าสุด: ${adxVal.toFixed(0)} (ข้ามเกณฑ์ 18 จาก sideways)\nตลาดเริ่มมีเทรนด์ชัดเจนแล้ว — เช็คแอปเพื่อดู Confluence Score ประกอบการตัดสินใจต่อ`);
@@ -14067,6 +14071,17 @@ function detectSweep(price,chg){
     }
   }
   prevPrice=price;
+  // v21.42 — กัน sweep เดิมเด้งซ้ำ: เงื่อนไข "ราคาอยู่ในระยะ 0.5 ใต้/เหนือ level" เป็นจริงต่อเนื่องทุก tick ที่ราคาแกว่งแถวนั้น
+  // → toast/log ซ้ำรัวๆ · ตอนนี้ระดับเดียวกัน (ปัดเป็นจำนวนเต็ม) เตือนครั้งเดียวต่อ 6 ชม. และจำข้ามการรีโหลดหน้า
+  let _seen={};try{_seen=JSON.parse(localStorage.getItem('gtSweepSeen')||'{}')||{};}catch(_){}
+  const _nowT=Date.now();Object.keys(_seen).forEach(k=>{if(_nowT-_seen[k]>6*3600000)delete _seen[k];});
+  for(let i=swept.length-1;i>=0;i--){
+    const k=swept[i].type+'@'+Math.round(parseFloat(swept[i].level));
+    const kT=swept[i].type+'*';
+    if(_seen[k]||(_nowT-(_seen[kT]||0)<30*60000))swept.splice(i,1);
+    else{_seen[k]=_nowT;_seen[kT]=_nowT;}
+  }
+  try{localStorage.setItem('gtSweepSeen',JSON.stringify(_seen));}catch(_){}
   // Add to log
   swept.forEach(s=>{
     sweepLog.unshift({...s,time:new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),price:price.toFixed(2)});
