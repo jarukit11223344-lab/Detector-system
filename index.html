@@ -2098,6 +2098,58 @@ html body .ico-btn{width:23px;height:23px;border-radius:7px;border:1.3px solid t
 html body .ico-btn svg{width:12px;height:12px;filter:drop-shadow(0 0 3px rgba(190,200,255,.6))}
 html body .ico-btn:hover,html body .ico-btn:active{background:linear-gradient(#11123a,#11123a) padding-box,linear-gradient(135deg,#b49bff 0%,#6a85ff 38%,#ffa05a 100%) border-box;box-shadow:inset 0 0 11px rgba(100,130,255,.6),0 0 11px rgba(255,150,70,.4)}
 body.light-mode .ico-btn{background:linear-gradient(#f4f2ff,#f4f2ff) padding-box,linear-gradient(135deg,#9a7bff 0%,#4f6cf0 38%,#ff8a3d 100%) border-box;color:#4f3bd0}
+
+/* v21.32 — Smart Summary widgets (สีนีออนจากภาพตัวอย่าง: ม่วงแดง · ส้มแดง · เหลืองอำพัน · เขียว · ฟ้า · น้ำเงิน) */
+.ss-hero{display:flex;align-items:center;gap:14px;padding:6px 2px 10px}
+.ss-ring{position:relative;width:74px;height:74px;flex:none}
+.ss-ring svg{width:100%;height:100%;filter:drop-shadow(0 0 6px var(--ssg1))}
+.ss-ring b{position:absolute;left:0;right:0;top:50%;transform:translateY(-62%);text-align:center;font-family:var(--mono);font-size:17px;font-weight:900;color:#fff}
+.ss-ring small{position:absolute;left:0;right:0;top:50%;margin-top:9px;text-align:center;font-size:8.5px;color:var(--t3);font-family:var(--mono)}
+.ss-pos{--ssg1:rgba(45,226,245,.5);--a:#2de88a;--b:#2de2f5;--c:#4f6cf0}
+.ss-mid{--ssg1:rgba(255,160,64,.5);--a:#ffe066;--b:#ff8a4d;--c:#ff3dc8}
+.ss-neg{--ssg1:rgba(255,61,120,.5);--a:#ff3dc8;--b:#ff4a3a;--c:#ff9a3a}
+.ss-s1{stop-color:var(--a)}.ss-s2{stop-color:var(--b)}.ss-s3{stop-color:var(--c)}
+.ss-hmain{flex:1;min-width:0}
+.ss-verdict{font-size:19px;font-weight:900;line-height:1.15;margin-bottom:7px;background:linear-gradient(90deg,var(--a),var(--b) 55%,var(--c));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.ss-meter{display:flex;gap:3px;margin-bottom:8px}
+.ss-meter i{flex:1;height:8px;border-radius:3px;background:rgba(255,255,255,.07)}
+.ss-meter i.on{background:linear-gradient(180deg,color-mix(in srgb,var(--a) calc(100% - var(--k)*10%),var(--c)),var(--b));box-shadow:0 0 6px -1px var(--b),inset 0 1px 0 rgba(255,255,255,.3)}
+.ss-chips{display:flex;gap:5px;flex-wrap:wrap}
+.ss-chip{font-size:9px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid}
+.ss-cg{color:#7ef0c8;border-color:rgba(45,232,138,.45);background:linear-gradient(90deg,rgba(45,232,138,.16),rgba(45,226,245,.12))}
+.ss-ca{color:#ffd37a;border-color:rgba(255,200,80,.45);background:linear-gradient(90deg,rgba(255,224,102,.14),rgba(255,138,77,.12))}
+.ss-cr{color:#ff8ad8;border-color:rgba(255,61,200,.45);background:linear-gradient(90deg,rgba(255,61,200,.16),rgba(255,74,58,.12))}
+.ss-bal{display:flex;gap:3px;height:7px;margin:2px 0 4px}
+.ss-bal i{border-radius:4px;min-width:0}
+.ss-bg{background:linear-gradient(90deg,#2de88a,#2de2f5,#4f6cf0);box-shadow:0 0 7px -1px rgba(45,226,245,.55)}
+.ss-ba{background:linear-gradient(90deg,#ffe066,#ff8a4d);opacity:.85}
+.ss-br{background:linear-gradient(90deg,#ff3dc8,#ff4a3a,#ff9a3a);box-shadow:0 0 7px -1px rgba(255,74,58,.55)}
+.ss-bl{display:flex;justify-content:space-between;font-size:8.5px;color:var(--t3);font-family:var(--mono);margin-bottom:10px}
+.ss-h{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin:0 0 5px;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;display:inline-block}
+.ss-hg{background-image:linear-gradient(90deg,#2de88a,#2de2f5)}
+.ss-hr{background-image:linear-gradient(90deg,#ff3dc8,#ff4a3a 60%,#ff9a3a)}
+.ss-hv{background-image:linear-gradient(90deg,#4f6cf0,#a45cf6 60%,#ff6ad5)}
+.ss-row{padding:6px 10px 7px;margin-bottom:5px;border-radius:11px;border:1px solid var(--rc);background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 10%,transparent),transparent 75%);position:relative}
+.ss-row::before{content:'';position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:2px;background:var(--rg)}
+.ss-rg{--rc:rgba(45,226,245,.28);--rg:linear-gradient(180deg,#2de88a,#2de2f5)}
+.ss-rr{--rc:rgba(255,74,90,.3);--rg:linear-gradient(180deg,#ff3dc8,#ff4a3a 60%,#ff9a3a)}
+.ss-rv{--rc:rgba(139,92,246,.28);--rg:linear-gradient(180deg,#4f6cf0,#a45cf6,#ff6ad5)}
+.ss-rt{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.ss-rt strong{font-size:11px;color:var(--t1)}
+.ss-rw{font-size:8px;font-family:var(--mono);color:var(--t3);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:0 5px;line-height:14px}
+.ss-rs{margin-left:auto;font-size:10px;font-family:var(--mono);font-weight:800;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.ss-tg{background-image:linear-gradient(90deg,#2de88a,#2de2f5)}
+.ss-tr{background-image:linear-gradient(90deg,#ff3dc8,#ff9a3a)}
+.ss-rb{display:block;height:4px;border-radius:3px;background:rgba(255,255,255,.07);margin-bottom:5px;overflow:hidden}
+.ss-rb b{display:block;height:100%;border-radius:3px}
+.ss-rg .ss-rb b{background:linear-gradient(90deg,#2de88a,#2de2f5,#4f6cf0)}
+.ss-rr .ss-rb b{background:linear-gradient(90deg,#ff3dc8,#ff4a3a,#ff9a3a)}
+.ss-rd{font-size:10.5px;line-height:1.55;color:var(--t2)}
+.ss-rv .ss-rd{color:var(--t3)}
+.ss-tip{font-size:11px;font-weight:700;line-height:1.6;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.ss-tip-pos{background-image:linear-gradient(90deg,#2de88a,#2de2f5,#4f6cf0)}
+.ss-tip-mid{background-image:linear-gradient(90deg,#ffe066,#ff8a4d,#ff3dc8)}
+.ss-tip-neg{background-image:linear-gradient(90deg,#ff3dc8,#ff4a3a,#ff9a3a)}
 </style>
 <body>
 
@@ -3722,7 +3774,7 @@ body.light-mode .ico-btn{background:linear-gradient(#f4f2ff,#f4f2ff) padding-box
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.31 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.32 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -13117,19 +13169,26 @@ function renderSmartSummary(){
 
   const nameMap={rsi:'RSI',macd:'MACD',ema:'EMA Cross',mtf:'Multi-Timeframe',session:'Session',atr:'ATR/Volatility',bb:'Bollinger Band',news:'ระยะห่างข่าว',sweep:'Liquidity Sweep',fvg:'Fair Value Gap',dxy:'DXY Correlation',adx:'ADX Trend Strength',deltaVol:'Delta Volume',ob:'Order Block',cot:'COT Positioning',vix:'VIX Risk Sentiment',silverCorr:'Silver Correlation'};
 
-  let html=`<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:10px;">
-    <span style="font-size:16px;font-weight:900;color:${verdictCol};">${verdict}</span>
-    <span style="font-family:var(--mono);font-size:12px;color:var(--t3);">(${score.toFixed(1)}/10)</span>
-  </div>`;
+  const tier=score>=6.5?'pos':score>=4.5?'mid':'neg';
+  const nSup=scored.filter(f=>f.score>=1.5).length,nCon=scored.filter(f=>f.score<=0.5).length,nMid=scored.length-nSup-nCon,nAll=Math.max(1,scored.length);
+  const C=2*Math.PI*24,off=(C*(1-Math.max(0,Math.min(10,score))/10)).toFixed(1);
+  const segs=Array.from({length:10},(_,k)=>`<i class="${k<Math.round(score)?'on':''}" style="--k:${k}"></i>`).join('');
+  let html=`<div class="ss-hero ss-${tier}">
+    <div class="ss-ring"><svg viewBox="0 0 60 60"><defs><linearGradient id="ssg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="ss-s1"/><stop offset=".5" class="ss-s2"/><stop offset="1" class="ss-s3"/></linearGradient></defs><circle cx="30" cy="30" r="24" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/><circle cx="30" cy="30" r="24" fill="none" stroke="url(#ssg)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off}" transform="rotate(-90 30 30)"/></svg><b>${score.toFixed(1)}</b><small>/10</small></div>
+    <div class="ss-hmain"><div class="ss-verdict">${verdict}</div><div class="ss-meter">${segs}</div>
+      <div class="ss-chips"><span class="ss-chip ss-cg">▲ ${nSup} สนับสนุน</span><span class="ss-chip ss-ca">● ${nMid} กลาง</span><span class="ss-chip ss-cr">▼ ${nCon} ขัดแย้ง</span></div></div>
+  </div>
+  <div class="ss-bal"><i class="ss-bg" style="flex:${nSup}"></i><i class="ss-ba" style="flex:${nMid}"></i><i class="ss-br" style="flex:${nCon}"></i></div>
+  <div class="ss-bl"><span>${Math.round(nSup/nAll*100)}%</span><span>สัดส่วนปัจจัยทั้งหมด ${scored.length} ตัว</span><span>${Math.round(nCon/nAll*100)}%</span></div>`;
 
   if(supporting.length){
-    html+=`<div style="margin-bottom:8px;"><div style="font-size:9.5px;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">✅ ปัจจัยที่สนับสนุน</div>`;
-    html+=supporting.map(f=>`<div style="font-size:11px;color:var(--t2);line-height:1.6;padding-left:10px;border-left:2px solid var(--green);margin-bottom:4px;"><strong style="color:var(--t1);">${nameMap[f.id]||f.id}:</strong> ${f.detail}</div>`).join('');
+    html+=`<div style="margin-bottom:8px;"><div class="ss-h ss-hg">✅ ปัจจัยที่สนับสนุน</div>`;
+    html+=supporting.map(f=>`<div class="ss-row ss-rg"><div class="ss-rt"><strong>${nameMap[f.id]||f.id}</strong><span class="ss-rw">w×${WEIGHTS[f.id]}</span><span class="ss-rs ss-tg">${(f.score||0).toFixed(1)}/2</span></div><i class="ss-rb"><b style="width:${Math.max(6,(f.score||0)/2*100).toFixed(0)}%"></b></i><div class="ss-rd">${f.detail}</div></div>`).join('');
     html+=`</div>`;
   }
   if(conflicting.length){
-    html+=`<div style="margin-bottom:8px;"><div style="font-size:9.5px;color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">⚠️ ปัจจัยที่ยังขัดแย้ง/อ่อนแอ</div>`;
-    html+=conflicting.map(f=>`<div style="font-size:11px;color:var(--t2);line-height:1.6;padding-left:10px;border-left:2px solid var(--red);margin-bottom:4px;"><strong style="color:var(--t1);">${nameMap[f.id]||f.id}:</strong> ${f.detail}</div>`).join('');
+    html+=`<div style="margin-bottom:8px;"><div class="ss-h ss-hr">⚠️ ปัจจัยที่ยังขัดแย้ง/อ่อนแอ</div>`;
+    html+=conflicting.map(f=>`<div class="ss-row ss-rr"><div class="ss-rt"><strong>${nameMap[f.id]||f.id}</strong><span class="ss-rw">w×${WEIGHTS[f.id]}</span><span class="ss-rs ss-tr">${(f.score||0).toFixed(1)}/2</span></div><i class="ss-rb"><b style="width:${Math.max(6,(f.score||0)/2*100).toFixed(0)}%"></b></i><div class="ss-rd">${f.detail}</div></div>`).join('');
     html+=`</div>`;
   }
 
@@ -13150,12 +13209,12 @@ function renderSmartSummary(){
     structCtx.push(`HTF Bias Lock (D1×3+H4×2+H1×1): ${htfBadge.textContent}`);
   }
   if(structCtx.length){
-    html+=`<div style="margin-bottom:8px;"><div style="font-size:9.5px;color:var(--violet);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">🧭 บริบทเชิงโครงสร้าง (ไม่รวมในคะแนน Confluence)</div>`;
-    html+=structCtx.map(t=>`<div style="font-size:10.5px;color:var(--t3);line-height:1.6;padding-left:10px;border-left:2px solid var(--violet);margin-bottom:4px;">${t}</div>`).join('');
+    html+=`<div style="margin-bottom:8px;"><div class="ss-h ss-hv">🧭 บริบทเชิงโครงสร้าง (ไม่รวมในคะแนน Confluence)</div>`;
+    html+=structCtx.map(t=>`<div class="ss-row ss-rv"><div class="ss-rd">${t}</div></div>`).join('');
     html+=`</div>`;
   }
 
-  html+=`<div class="hdiv" style="margin:8px 0;"></div><div style="font-size:11px;color:${verdictCol};font-weight:700;line-height:1.6;">${tipText}</div>`;
+  html+=`<div class="hdiv" style="margin:8px 0;"></div><div class="ss-tip ss-tip-${tier}">${tipText}</div>`;
 
   el.innerHTML=html;
 }
