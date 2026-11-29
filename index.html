@@ -2090,8 +2090,8 @@ html body .zc.bear .zc-px b[style]{background:linear-gradient(90deg,#ff5a5a,#ffa
 /* v21.31 — Correlation bars สีไล่เฉด + ปุ่มรีเฟรช System Status สไตล์ปุ่มย่อ/ยุบ */
 .cr-half i.on{box-shadow:0 0 6px -1px var(--cc),inset 0 1px 0 rgba(255,255,255,.28)}
 .cr-vb,.cr-vs,.cr-va{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.cr-vb{background-image:linear-gradient(90deg,#2de2f5,#4f6cf0 60%,#8b5cf6)}
-.cr-vs{background-image:linear-gradient(90deg,#c13bd8,#ff4f9a 55%,#ff8a4d)}
+.cr-vb{background-image:linear-gradient(90deg,#19e650,#2de2f5 35%,#3b6cff 70%,#b04cff)}
+.cr-vs{background-image:linear-gradient(90deg,#ff2fd8,#ff2a3a 40%,#ff8a1a 75%,#ffe030)}
 .cr-va{background-image:linear-gradient(90deg,#ffe066,#ff8a4d)}
 .cr-val small{-webkit-text-fill-color:var(--t3);color:var(--t3)}
 html body .ico-btn{width:23px;height:23px;border-radius:7px;border:1.3px solid transparent;background:linear-gradient(#0b0c20,#0b0c20) padding-box,linear-gradient(135deg,#9a7bff 0%,#4f6cf0 38%,#ff8a3d 100%) border-box;color:#fff;box-shadow:inset 0 0 4px rgba(79,108,240,.3),0 0 3px rgba(255,138,61,.12)}
@@ -3953,7 +3953,7 @@ html body .mz.mz-u .mz-ov{color:#d8fff0;background:rgba(40,240,130,.1);border-co
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.51 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.52 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -11498,8 +11498,8 @@ async function updateCorrelation(){
   el.innerHTML=rows.map(r=>{
     const pct=((r.val+1)/2)*100; // map -1..1 to 0..100
     const vcls=r.val>0.3?'cr-vb':r.val<-0.3?'cr-vs':'cr-va';
-    const _mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));const _ramp=(st,t)=>{const k=t<.5?0:1,u=t<.5?t*2:(t-.5)*2,c=_mix(st[k],st[k+1],u);return `rgb(${c[0]},${c[1]},${c[2]})`;};
-    const _P=[[45,226,245],[79,108,240],[139,92,246]],_N=[[193,59,216],[255,79,154],[255,138,77]];
+    const _mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));const _ramp=(st,t)=>{const n=st.length-1,x=Math.max(0,Math.min(.9999,t))*n,k=Math.floor(x),u=x-k,c=_mix(st[k],st[k+1],u);return `rgb(${c[0]},${c[1]},${c[2]})`;};
+    const _P=[[25,230,80],[45,226,245],[59,108,255],[176,76,255]],_N=[[255,47,216],[255,42,58],[255,138,26],[255,224,48]];
     const badge=r.isLive?'<span style="font-size:7px;color:#2de2f5;font-weight:800;margin-left:4px;">●LIVE</span>':'<span style="font-size:7px;color:var(--t3);font-weight:700;margin-left:4px;">est.</span>';
     const a=Math.abs(r.val),n=Math.round(a*10);
     const strength=a>=0.6?'แรง':a>=0.3?'กลาง':'อ่อน';
