@@ -3928,7 +3928,7 @@ html body .sig-res.hud.hud-wait .sr-dir{background:linear-gradient(90deg,#ffd84a
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.45 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.46 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -6658,9 +6658,14 @@ function renderTRHud(cur){
     if(vd)new MutationObserver(()=>{const lb=document.getElementById('csSegLbl');if(lb)lb.textContent=vd.textContent;}).observe(vd,{childList:true,characterData:true,subtree:true});
   }
   // ── สถิติ History: วงแหวน (เหมือน sleep rings) ──
+  // v21.46 — วงแหวนสถิติ: เขียว(รูปหนังเขียว-ฟ้า) · แดง(แคปซูลแดงส้ม) · เหลือง(ส้มอำพัน) ไล่สีตามภาพตัวอย่าง
+  const RG={G:[['#19e650',0],['#5affa0',.55],['#8ad4ff',1],'rgba(60,255,140,.55)'],R:[['#ff3d8a',0],['#ff4a2a',.5],['#ffa040',1],'rgba(255,80,60,.55)'],Y:[['#ffd447',0],['#ffa010',.6],['#e07a00',1],'rgba(255,170,20,.55)']};
+  let _rgN=0;
   function ringSvg(frac,col,txt){
     const R=21,C=2*Math.PI*R,f=Math.max(0,Math.min(1,frac||0));
-    return `<svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="${R}" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="6"/><circle cx="27" cy="27" r="${R}" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(f*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 27 27)"/><text x="27" y="31" text-anchor="middle" font-size="${String(txt).length>3?11:13}" font-weight="800" fill="var(--t1)" font-family="monospace">${txt}</text></svg>`;
+    let stroke=col,defs='',flt='';
+    if(RG[col]){const g=RG[col],id='rgg'+(++_rgN);defs=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${g.slice(0,3).map(z=>`<stop offset="${z[1]}" stop-color="${z[0]}"/>`).join('')}</linearGradient></defs>`;stroke=`url(#${id})`;flt=` style="filter:drop-shadow(0 0 3px ${g[3]})"`;}
+    return `<svg viewBox="0 0 54 54">${defs}<circle cx="27" cy="27" r="${R}" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="6"/><circle cx="27" cy="27" r="${R}" fill="none" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(f*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 27 27)"${flt}/><text x="27" y="31" text-anchor="middle" font-size="${String(txt).length>3?11:13}" font-weight="800" fill="var(--t1)" font-family="monospace">${txt}</text></svg>`;
   }
   ['shStats','m15shStats','m15ccStats'].forEach(id=>{
     const box=document.getElementById(id);if(!box)return;
@@ -6671,7 +6676,7 @@ function renderTRHud(cur){
       const n=x=>{const m=/-?\d+(?:\.\d+)?/.exec(x);return m?parseFloat(m[0]):0;};
       const wr=st[0].v.indexOf('%')>-1?n(st[0].v)/100:0,w=n(st[1].v),l=n(st[2].v),p4=n(st[3].v);
       const tot=Math.max(1,w+l+(/pend/i.test(st[3].l)?p4:0));
-      const cols=['var(--green)','var(--green)','var(--red)','var(--amber)'];
+      const cols=['G','G','R','Y'];
       const fr=[wr,w/tot,l/tot,/pend/i.test(st[3].l)?p4/tot:(p4>0?1:0)];
       row.innerHTML=st.slice(0,4).map((s,i)=>`<div class="rg">${ringSvg(fr[i],cols[i],i===0?s.v:s.v)}<div class="rg-l">${s.l}</div></div>`).join('');
     });
