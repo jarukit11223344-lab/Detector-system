@@ -3966,7 +3966,7 @@ html body .mz.mz-u .mz-ov{color:#d8fff0;background:rgba(40,240,130,.1);border-co
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.53 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.54 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -4903,10 +4903,11 @@ function updateDOM(cur,chg,prev,hi,lo){
 // ═══ v20.39 — SPARKLINES จริง (แทนชุดเดิมที่ไม่เคยถูกเรียกใช้ และเคยมีข้อมูลตัวอย่างปลอมฝังไว้) ═══
 // ทอง = ราคาปิด H1 ล่าสุด · DXY/US10Y/VIX/เงิน = Yahoo รายชั่วโมง 5 วัน (แคช ~25 นาที) · Regime = ATR(H1) · แนวใกล้สุด = ราคาทอง + เส้นประที่ระดับแนว
 // AI Confidence = บันทึกค่าจริงสะสมในเครื่องนี้ทุก ~3 นาที (เริ่มว่างแล้วค่อยๆ มีเส้น) · ไม่มีข้อมูลพอ = แสดงข้อความ ไม่วาดเส้นปลอม
-const SPARK_COL={gold:'#f5c518',dxy:'#ff4d7a',bond:'#b07cff',vix:'#9a8bff',conf:'#22e0a0',ag:'#38e1ff',reg:'#b79cff',near:'#6aa8ff'};
+const SPARK_COL={gold:'#f5c518',dxy:'#ff4d7a',bond:'#ffd23a|#ff8a1a',vix:'#9a8bff',conf:'#22e0a0',ag:'#38e1ff',reg:'#b79cff',near:'#6aa8ff'};
 let _sparkHist={},_sparkHistT=0,_sparkHistBusy=false;
 function renderSpark(id,vals,color,ref){
   const el=document.getElementById(id);if(!el)return;
+  const _cc=String(color||'').split('|'),c1=_cc[0];color=_cc[1]||_cc[0]; // 'a|b' = เส้นไล่สี a→b
   let v=(vals||[]).filter(x=>typeof x==='number'&&isFinite(x));
   if(v.length<3){el.innerHTML='<div class="spark-empty">กำลังสะสมข้อมูล…</div>';return;}
   if(v.length>60){const st=(v.length-1)/59;v=Array.from({length:60},(_,i)=>v[Math.round(i*st)]);}
@@ -4925,7 +4926,7 @@ function renderSpark(id,vals,color,ref){
   }
   const gid='sg_'+id,last=pts[pts.length-1];
   const refLine=refOk?`<line x1="0" x2="${W}" y1="${f(Y(ref))}" y2="${f(Y(ref))}" stroke="${color}" stroke-opacity=".55" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>`:'';
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".38"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${W} ${H}L0 ${H}Z" fill="url(#${gid})"/>${refLine}<path d="${d}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="filter:drop-shadow(0 0 3px ${color})"/></svg><i class="spark-dot" style="top:${(last[1]/H*100).toFixed(1)}%;background:${color};box-shadow:0 0 8px ${color}"></i>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".38"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient><linearGradient id="${gid}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${color}"/></linearGradient></defs><path d="${d}L${W} ${H}L0 ${H}Z" fill="url(#${gid})"/>${refLine}<path d="${d}" fill="none" stroke="url(#${gid}s)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="filter:drop-shadow(0 0 3px ${color})"/></svg><i class="spark-dot" style="top:${(last[1]/H*100).toFixed(1)}%;background:${color};box-shadow:0 0 8px ${color}"></i>`;
 }
 function _goldSparkSeries(){
   return (typeof realTA!=='undefined'&&realTA&&realTA.closes&&realTA.closes.length>=10)?realTA.closes.slice(-48):sparkData;
@@ -5004,7 +5005,7 @@ function initCharts(){
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false}}}});
   // Other KPI sparks
   mkSpark('sparkDXY',[104.5,104.2,103.9,104.1,103.8,103.5,103.42],'#f43f5e',true);
-  mkSpark('sparkBond',[4.1,4.15,4.18,4.2,4.22,4.25,4.28],'#b07cff',true);
+  mkSpark('sparkBond',[4.1,4.15,4.18,4.2,4.22,4.25,4.28],'#ffa51e',true);
   mkSpark('sparkConf',[70,72,75,74,76,78,78],'#22d3a0',true);
   mkSpark('sparkAg',[26.8,27.0,26.9,27.1,27.2,27.3,27.34],'#22d3ee',true);
 }
