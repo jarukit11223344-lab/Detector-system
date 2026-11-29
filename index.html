@@ -2329,6 +2329,17 @@ html body .mz.mz-u::before{background:linear-gradient(180deg,#19f070 0%,#7fe8c8 
 html body .mz.mz-u .mz-k,html body .mz.mz-u .mz-f b{background-image:linear-gradient(90deg,#19f070,#8ff5c0 60%,#bfe9ff)}
 html body .mz.mz-u .zc-bar .zb{background:linear-gradient(90deg,#2f5bff,#3fb0ff 35%,#19f070 72%,#bfffe0)!important;box-shadow:0 0 12px -1px rgba(30,240,120,.55),0 0 3px rgba(30,240,120,.5)}
 html body .mz.mz-u .mz-ov{color:#d8fff0;background:rgba(40,240,130,.1);border-color:rgba(60,240,150,.35)}
+
+/* v21.53 Markets & Events widgets */
+#mkEvCard .mk-bar{position:relative;width:112px;height:4px;margin-top:6px;border-radius:3px;background:rgba(255,255,255,.07)}
+#mkEvCard .mk-bar::before{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:rgba(255,255,255,.28)}
+#mkEvCard .mk-bar i{position:absolute;top:0;bottom:0;border-radius:3px;width:var(--p,0%)}
+#mkEvCard .mk-bar[data-d=up] i{left:50%;background:linear-gradient(90deg,#19e650,#2de2f5);box-shadow:0 0 8px rgba(40,230,150,.55)}
+#mkEvCard .mk-bar[data-d=dn] i{right:50%;background:linear-gradient(270deg,#ff2a3a,#ff8a1a);box-shadow:0 0 8px rgba(255,70,50,.55)}
+#mkEvCard .mk-gauge{position:relative;height:8px;margin:9px 0 3px;border-radius:5px;background:linear-gradient(90deg,#ff2a3a,#ff8a1a 28%,rgba(255,255,255,.12) 43%,rgba(255,255,255,.12) 57%,#2de2f5 72%,#19e650)}
+#mkEvCard .mk-gauge i{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 10px rgba(130,120,255,.25)}
+#mkEvCard .mk-gauge b{position:absolute;top:50%;left:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:2px solid #1a1d3a;box-shadow:0 0 9px rgba(255,255,255,.8);transition:left .5s;opacity:0}
+#mkEvCard .mk-gl{display:flex;justify-content:space-between;font-size:8px;color:var(--t3);letter-spacing:.3px}
 </style>
 <body>
 
@@ -3244,7 +3255,7 @@ html body .mz.mz-u .mz-ov{color:#d8fff0;background:rgba(40,240,130,.1);border-co
 </div>
 
 <!-- ── MARKET DATA + EVENTS (merged) ── -->
-<div class="section-card">
+<div class="section-card" id="mkEvCard">
   <div class="sh">
     <div><div class="sh-title">Markets & Events</div><div class="sh-sub">Correlated assets · Upcoming news</div></div>
     <span class="sh-badge sb-i">Live</span>
@@ -3258,6 +3269,8 @@ html body .mz.mz-u .mz-ov{color:#d8fff0;background:rgba(40,240,130,.1);border-co
       <span style="font-size:10px;color:var(--t2);font-weight:700;">🧭 External Risk Score <span style="font-weight:400;color:var(--t3);">(DXY+Real Yield+Silver รวม)</span></span>
       <span id="extRiskBadge" style="font-size:11px;font-weight:800;">—</span>
     </div>
+    <div class="mk-gauge" id="extRiskGauge"><i></i><b id="extRiskMark"></b></div>
+    <div class="mk-gl"><span>กดดันทอง</span><span>กลาง</span><span>หนุนทอง</span></div>
     <div id="extRiskDetail" style="font-size:9.5px;color:var(--t3);margin-top:4px;">กำลังรอข้อมูลครบ 3 ตัว...</div>
     <div class="hdiv" style="margin:8px 0;"></div>
     <div style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;">🔀 Correlation Divergence (DXY vs Real Yield)</div>
@@ -3953,7 +3966,7 @@ html body .mz.mz-u .mz-ov{color:#d8fff0;background:rgba(40,240,130,.1);border-co
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.52 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.53 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -12434,6 +12447,24 @@ async function checkSystemStatus(){
   el.innerHTML=cronHtml+dsHtml+errHtml+tgDeliveryHtml+proxyHtml+aiHtml;
   renderAuthKeyRow();
 }
+
+// v21.53 — Markets & Events: แถบ % เปลี่ยนแปลงแบบ diverging ใต้ชื่อแต่ละแถว (อ่านจากตัวหนังสือในชิป % ที่มีอยู่แล้ว ไม่แตะ logic เดิม)
+(function(){
+  const MAP=[['mdDXYChg',1],['mdUS10YChg',1],['mdRealYieldChg',.1],['mdSilverChg',2],['mdBTCChg',3],['mdSPXChg',2],['mdWTIChg',3]];
+  function upd(){
+    try{MAP.forEach(([id,full])=>{
+      const e=document.getElementById(id);if(!e)return;const row=e.closest('.dr');if(!row||!row.firstElementChild)return;
+      let bar=row.querySelector('.mk-bar');
+      if(!bar){bar=document.createElement('div');bar.className='mk-bar';bar.innerHTML='<i></i>';row.firstElementChild.appendChild(bar);}
+      const t=e.textContent||'',m=t.match(/(\d+(?:\.\d+)?)/);
+      if(!m){bar.style.setProperty('--p','0%');return;}
+      const neg=/[▼\-−]/.test(t),p=Math.min(1,parseFloat(m[1])/full)*50;
+      bar.dataset.d=neg?'dn':'up';bar.style.setProperty('--p',(p>0?Math.max(2,p):0).toFixed(1)+'%');
+    });}catch(_){}
+  }
+  let q=0;function sched(){if(q)return;q=requestAnimationFrame(()=>{q=0;upd();});}
+  document.addEventListener('DOMContentLoaded',()=>{const c=document.getElementById('mkEvCard');if(!c)return;upd();new MutationObserver(sched).observe(c,{subtree:true,childList:true,characterData:true});});
+})();
 // ═══ EXTERNAL RISK SCORE — รวม DXY + Real Yield + Silver เป็นคะแนนเดียว (เดิมแยกโชว์ 3 การ์ด ดูรวมยาก) ═══
 function renderExternalRiskScore(){
   const badgeEl=document.getElementById('extRiskBadge');
@@ -12457,6 +12488,7 @@ function renderExternalRiskScore(){
   }
   if(parts.length===0){
     badgeEl.textContent='—';badgeEl.style.color='var(--t3)';
+    try{const mk=document.getElementById('extRiskMark');if(mk)mk.style.opacity='0';}catch(e){}
     detailEl.textContent='กำลังรอข้อมูลครบ 3 ตัว...';
     renderCorrelationDivergence();
     return;
@@ -12468,6 +12500,7 @@ function renderExternalRiskScore(){
   else{label='⚪ กลางๆ';col='var(--t2);';}
   badgeEl.textContent=`${label} (${clamped>=0?'+':''}${clamped.toFixed(0)})`;
   badgeEl.style.color=col;
+  try{const mk=document.getElementById('extRiskMark');if(mk){mk.style.left=((clamped+100)/2).toFixed(1)+'%';mk.style.opacity='1';}}catch(e){}
   detailEl.textContent=`คำนวณจาก: ${parts.join(' · ')}${parts.length<3?' (ยังไม่ครบ 3 ตัว คะแนนอาจไม่แม่นเต็มที่)':''}`;
   renderCorrelationDivergence();
 }
