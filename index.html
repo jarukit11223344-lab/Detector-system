@@ -3953,7 +3953,7 @@ html body .mz.mz-u .mz-ov{color:#d8fff0;background:rgba(40,240,130,.1);border-co
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.50 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.51 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -4890,7 +4890,7 @@ function updateDOM(cur,chg,prev,hi,lo){
 // ═══ v20.39 — SPARKLINES จริง (แทนชุดเดิมที่ไม่เคยถูกเรียกใช้ และเคยมีข้อมูลตัวอย่างปลอมฝังไว้) ═══
 // ทอง = ราคาปิด H1 ล่าสุด · DXY/US10Y/VIX/เงิน = Yahoo รายชั่วโมง 5 วัน (แคช ~25 นาที) · Regime = ATR(H1) · แนวใกล้สุด = ราคาทอง + เส้นประที่ระดับแนว
 // AI Confidence = บันทึกค่าจริงสะสมในเครื่องนี้ทุก ~3 นาที (เริ่มว่างแล้วค่อยๆ มีเส้น) · ไม่มีข้อมูลพอ = แสดงข้อความ ไม่วาดเส้นปลอม
-const SPARK_COL={gold:'#f5c518',dxy:'#ff4d7a',bond:'#ffc940',vix:'#9a8bff',conf:'#22e0a0',ag:'#38e1ff',reg:'#b79cff',near:'#6aa8ff'};
+const SPARK_COL={gold:'#f5c518',dxy:'#ff4d7a',bond:'#b07cff',vix:'#9a8bff',conf:'#22e0a0',ag:'#38e1ff',reg:'#b79cff',near:'#6aa8ff'};
 let _sparkHist={},_sparkHistT=0,_sparkHistBusy=false;
 function renderSpark(id,vals,color,ref){
   const el=document.getElementById(id);if(!el)return;
@@ -4991,7 +4991,7 @@ function initCharts(){
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false}}}});
   // Other KPI sparks
   mkSpark('sparkDXY',[104.5,104.2,103.9,104.1,103.8,103.5,103.42],'#f43f5e',true);
-  mkSpark('sparkBond',[4.1,4.15,4.18,4.2,4.22,4.25,4.28],'#fbbf24',true);
+  mkSpark('sparkBond',[4.1,4.15,4.18,4.2,4.22,4.25,4.28],'#b07cff',true);
   mkSpark('sparkConf',[70,72,75,74,76,78,78],'#22d3a0',true);
   mkSpark('sparkAg',[26.8,27.0,26.9,27.1,27.2,27.3,27.34],'#22d3ee',true);
 }
