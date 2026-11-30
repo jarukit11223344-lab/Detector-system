@@ -2385,8 +2385,9 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 #secDailyPlan .sh>div:first-child,.section-card .sh:has(.sub-collapsed-only)>div:first-child{flex:1 1 0;min-width:0}
 #secDailyPlan .sh-title{white-space:nowrap}
 
-/* v21.65 Circuit Breaker — แถวที่ยังไม่มีข้อมูล (0) จางทั้งแถว */
-#secDailyPlan .dp-cb.idle{opacity:.38;transition:opacity .3s}
+/* v21.66 Circuit Breaker — ช่องที่ยังไม่มีข้อมูล (0): ราง/แคปซูลเทา → สีจางๆ ของสีจริง (ข้อความคงเดิม) */
+#secDailyPlan .dp-cb.idle .dp-cd{background:linear-gradient(90deg,rgba(79,108,240,.26),rgba(164,92,246,.26) 55%,rgba(255,179,71,.26))}
+#secDailyPlan .dp-cb.idle .dp-caps i{background:linear-gradient(90deg,rgba(193,59,216,.26),rgba(255,61,122,.26))}
 </style>
 <body>
 
@@ -4013,7 +4014,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.65 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.66 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
