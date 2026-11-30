@@ -2380,6 +2380,10 @@ html body #secDailyPlan .dp-ring span{font-size:8px;margin-top:0}
 #secDailyPlan .bm-lg{display:none}
 #secDailyPlan .bm-d{margin-top:5px;font-size:8.5px}
 html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
+
+/* v21.64 กันชื่อการ์ดตกบรรทัด (Daily \n Plan) ตอนซ่อน sub ในโหมดเปิด — ให้กล่องชื่อกินพื้นที่ที่เหลือทั้งหมด */
+#secDailyPlan .sh>div:first-child,.section-card .sh:has(.sub-collapsed-only)>div:first-child{flex:1 1 0;min-width:0}
+#secDailyPlan .sh-title{white-space:nowrap}
 </style>
 <body>
 
@@ -4006,7 +4010,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.63 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.64 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
