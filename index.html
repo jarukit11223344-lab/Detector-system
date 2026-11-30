@@ -2350,6 +2350,16 @@ html body .mz.mz-u .mz-ov{color:#d8fff0;background:rgba(40,240,130,.1);border-co
 #heroCard .hr-bar{position:relative;height:3px;border-radius:3px;background:linear-gradient(90deg,#ff2a3a,#ff8a1a 35%,#ffd23a 60%,#19e650);opacity:.9}
 #heroCard .hr-bar i{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 8px rgba(255,170,40,.25)}
 #heroCard .hr-bar b{position:absolute;top:50%;left:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;border:1.5px solid #1a1d3a;box-shadow:0 0 8px rgba(255,255,255,.85);transition:left .5s}
+
+/* v21.58 Session chips — gradient borders (active = เต็ม+เรือง · off = จาง) */
+#heroCard .sess-row .sp{--a:#8a54f2;--b:#3ec8ff;--ma:var(--a);--mb:var(--b);border:1.5px solid transparent!important;background:linear-gradient(#0e1130,#0e1130) padding-box,linear-gradient(100deg,var(--ma),var(--mb)) border-box!important}
+#heroCard .sess-row .sp:nth-child(1){--a:#8a54f2;--b:#3ec8ff}
+#heroCard .sess-row .sp:nth-child(2){--a:#19e650;--b:#2de2f5}
+#heroCard .sess-row .sp:nth-child(3){--a:#ff2fd8;--b:#ff8a1a}
+#heroCard .sess-row .sp:nth-child(4){--a:#ffd23a;--b:#ff8a1a}
+#heroCard .sess-row .sp.sp-off{--ma:color-mix(in srgb,var(--a) 42%,transparent);--mb:color-mix(in srgb,var(--b) 42%,transparent)}
+#heroCard .sess-row .sp:not(.sp-off){box-shadow:0 0 10px color-mix(in srgb,var(--a) 38%,transparent)}
+body.light-mode #heroCard .sess-row .sp{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(100deg,var(--ma),var(--mb)) border-box!important}
 </style>
 <body>
 
@@ -3976,7 +3986,7 @@ html body .mz.mz-u .mz-ov{color:#d8fff0;background:rgba(40,240,130,.1);border-co
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.57 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.58 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
