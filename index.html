@@ -2384,6 +2384,9 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 /* v21.64 กันชื่อการ์ดตกบรรทัด (Daily \n Plan) ตอนซ่อน sub ในโหมดเปิด — ให้กล่องชื่อกินพื้นที่ที่เหลือทั้งหมด */
 #secDailyPlan .sh>div:first-child,.section-card .sh:has(.sub-collapsed-only)>div:first-child{flex:1 1 0;min-width:0}
 #secDailyPlan .sh-title{white-space:nowrap}
+
+/* v21.65 Circuit Breaker — แถวที่ยังไม่มีข้อมูล (0) จางทั้งแถว */
+#secDailyPlan .dp-cb.idle{opacity:.38;transition:opacity .3s}
 </style>
 <body>
 
@@ -4010,7 +4013,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.64 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.65 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -6907,9 +6910,9 @@ function updateDailyPlan(){
     let cbW='',cbTxt='—';
     try{const cb=getCircuitBreakerStatus();const dl=Math.max(0,-cb.todayR),dp=Math.min(1,dl/CB_MAX_DAILY_LOSS_R),wl=Math.max(0,-cb.weeklyR),wp=Math.min(1,wl/CB_MAX_WEEKLY_LOSS_R);
       cbTxt=cb.tripped?'หยุดสัญญาณอยู่':'ปกติ';
-      cbW=`<div class="dp-w dp-cbw"><div class="dp-cb"><span>วันนี้</span><div class="dp-cd ${dp>=.67?'hot':''}"><i style="width:${(dp*100).toFixed(0)}%"></i></div><em>${cb.todayR>=0?'+':''}${cb.todayR.toFixed(1)} / -${CB_MAX_DAILY_LOSS_R}R</em></div>
-      <div class="dp-cb"><span>สัปดาห์</span><div class="dp-cd ${wp>=.67?'hot':''}"><i style="width:${(wp*100).toFixed(0)}%"></i></div><em>${cb.weeklyR>=0?'+':''}${cb.weeklyR.toFixed(1)} / -${CB_MAX_WEEKLY_LOSS_R}R</em></div>
-      <div class="dp-cb"><span>แพ้ติด</span><div class="dp-caps s">${Array.from({length:CB_MAX_CONSECUTIVE_LOSSES},(_,i)=>`<i class="${i<cb.streak?'on':''}"></i>`).join('')}</div><em>${cb.streak}/${CB_MAX_CONSECUTIVE_LOSSES}</em></div></div>`;
+      cbW=`<div class="dp-w dp-cbw"><div class="dp-cb${Math.abs(cb.todayR)<0.05?' idle':''}"><span>วันนี้</span><div class="dp-cd ${dp>=.67?'hot':''}"><i style="width:${(dp*100).toFixed(0)}%"></i></div><em>${cb.todayR>=0?'+':''}${cb.todayR.toFixed(1)} / -${CB_MAX_DAILY_LOSS_R}R</em></div>
+      <div class="dp-cb${Math.abs(cb.weeklyR)<0.05?' idle':''}"><span>สัปดาห์</span><div class="dp-cd ${wp>=.67?'hot':''}"><i style="width:${(wp*100).toFixed(0)}%"></i></div><em>${cb.weeklyR>=0?'+':''}${cb.weeklyR.toFixed(1)} / -${CB_MAX_WEEKLY_LOSS_R}R</em></div>
+      <div class="dp-cb${cb.streak===0?' idle':''}"><span>แพ้ติด</span><div class="dp-caps s">${Array.from({length:CB_MAX_CONSECUTIVE_LOSSES},(_,i)=>`<i class="${i<cb.streak?'on':''}"></i>`).join('')}</div><em>${cb.streak}/${CB_MAX_CONSECUTIVE_LOSSES}</em></div></div>`;
       if(cb.tripped)cbTxt='🛑 '+cbTxt;
     }catch(e){}
     const row=(k,v,c,w)=>`<div class="dp-r"><div class="dp-rt"><span class="dp-k">${k}</span><span class="dp-v ${c||''}">${v}</span></div>${w||''}</div>`;
