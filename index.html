@@ -2343,13 +2343,9 @@ html body .mz.mz-u .mz-ov{color:#d8fff0;background:rgba(40,240,130,.1);border-co
 
 /* v21.55 Hero card widgets + แก้กล่องเรืองสี่เหลี่ยมหลังราคา (filter + background-clip:text บน Safari) */
 #heroPrice.price-hero{filter:none!important;text-shadow:none!important}
-#heroCard .hr-rng{position:absolute;left:0;right:0;bottom:-7px;height:3px;pointer-events:none}
 #heroCard .hr-sp .ba-val{color:#ffd23a}
 #heroCard .sess-row{flex-wrap:nowrap;gap:4px;margin-top:20px}
 #heroCard .sess-row .sp{flex:1 1 auto;justify-content:center;gap:3px;padding:6px 3px;font-size:10px;white-space:nowrap;min-width:0}
-#heroCard .hr-bar{position:relative;height:3px;border-radius:3px;background:linear-gradient(90deg,#ff2a3a,#ff8a1a 35%,#ffd23a 60%,#19e650);opacity:.9}
-#heroCard .hr-bar i{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 8px rgba(255,170,40,.25)}
-#heroCard .hr-bar b{position:absolute;top:50%;left:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;border:1.5px solid #1a1d3a;box-shadow:0 0 8px rgba(255,255,255,.85);transition:left .5s}
 
 /* v21.58 Session chips — gradient borders (active = เต็ม+เรือง · off = จาง) */
 #heroCard .sess-row .sp{--a:#8a54f2;--b:#3ec8ff;--ma:var(--a);--mb:var(--b);border:1.5px solid transparent!important;background:linear-gradient(#0e1130,#0e1130) padding-box,linear-gradient(100deg,var(--ma),var(--mb)) border-box!important}
@@ -2373,6 +2369,17 @@ body.light-mode #heroCard .sess-row .sp{background:linear-gradient(#fff,#fff) pa
 #secDailyPlan .bm-lg{display:flex;justify-content:space-between;font-size:8px;color:var(--t3);margin-top:5px;letter-spacing:.4px}
 #secDailyPlan .bm-d{display:flex;justify-content:space-between;gap:8px;font-size:9px;color:var(--t3);margin-top:4px;font-family:var(--mono)}
 #secDailyPlan .bm-d b{font-weight:700;color:var(--t3)}#secDailyPlan .bm-d b.b{color:#19e650}#secDailyPlan .bm-d b.s{color:#ff4a56}
+
+/* v21.61 Daily Plan — ย่อให้สั้นลง */
+html body #secDailyPlan .dp-r{padding:3.5px 0!important}
+html body #secDailyPlan .dp-w{margin-top:4px}
+html body #secDailyPlan .dp-rings{padding:4px 0 3px}
+html body #secDailyPlan .dp-ring svg{width:44px;height:44px}
+html body #secDailyPlan .dp-ring b{height:44px;font-size:11px}
+html body #secDailyPlan .dp-ring span{font-size:8px;margin-top:0}
+#secDailyPlan .bm-lg{display:none}
+#secDailyPlan .bm-d{margin-top:5px;font-size:8.5px}
+html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 </style>
 <body>
 
@@ -3999,7 +4006,7 @@ body.light-mode #heroCard .sess-row .sp{background:linear-gradient(#fff,#fff) pa
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.59 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.61 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -12522,13 +12529,9 @@ async function checkSystemStatus(){
   function upd(){
     try{
       const card=document.getElementById('heroCard'),row=card&&card.querySelector('.ba-row');if(!row)return;
-      let box=document.getElementById('heroRange'),sp=document.getElementById('hrSp');
-      if(!box){row.style.position='relative';box=document.createElement('div');box.id='heroRange';box.className='hr-rng';box.innerHTML='<div class="hr-bar"><i></i><b id="hrMark"></b></div>';row.appendChild(box);}
-      if(!sp){sp=document.createElement('div');sp.id='hrSp';sp.className='ba-item hr-sp';sp.innerHTML='<div class="ba-lbl">Spread</div><div class="ba-val" id="hrSpV"></div>';row.insertBefore(sp,box);}
-      const p=num('heroPrice'),hi=num('hHigh'),lo=num('hLow'),bid=num('hBid'),ask=num('hAsk');
-      const ok=isFinite(p)&&isFinite(hi)&&isFinite(lo)&&hi>lo;
-      box.style.display=ok?'':'none';
-      if(ok){const r=Math.max(0,Math.min(1,(p-lo)/(hi-lo)));document.getElementById('hrMark').style.left=(r*100).toFixed(1)+'%';}
+      let sp=document.getElementById('hrSp');
+            if(!sp){sp=document.createElement('div');sp.id='hrSp';sp.className='ba-item hr-sp';sp.innerHTML='<div class="ba-lbl">Spread</div><div class="ba-val" id="hrSpV"></div>';row.appendChild(sp);}
+      const bid=num('hBid'),ask=num('hAsk');
       const st=(isFinite(bid)&&isFinite(ask)&&ask>=bid)?(ask-bid).toFixed(2):'';
       const sv=document.getElementById('hrSpV');if(sv.textContent!==st)sv.textContent=st;sp.style.display=st?'':'none';
     }catch(_){}
