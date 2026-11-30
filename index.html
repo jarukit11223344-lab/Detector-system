@@ -2340,6 +2340,18 @@ html body .mz.mz-u .mz-ov{color:#d8fff0;background:rgba(40,240,130,.1);border-co
 #mkEvCard .mk-gauge i{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 10px rgba(130,120,255,.25)}
 #mkEvCard .mk-gauge b{position:absolute;top:50%;left:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:2px solid #1a1d3a;box-shadow:0 0 9px rgba(255,255,255,.8);transition:left .5s;opacity:0}
 #mkEvCard .mk-gl{display:flex;justify-content:space-between;font-size:8px;color:var(--t3);letter-spacing:.3px}
+
+/* v21.55 Hero card widgets + แก้กล่องเรืองสี่เหลี่ยมหลังราคา (filter + background-clip:text บน Safari) */
+#heroPrice.price-hero{filter:none!important;text-shadow:none!important}
+#heroCard .hr-rng{margin:12px 0 12px}
+#heroCard .hr-top{display:flex;align-items:baseline;gap:8px;font-size:9.5px;color:var(--t3);margin-bottom:6px;letter-spacing:.3px}
+#heroCard .hr-t{text-transform:uppercase;letter-spacing:.8px}
+#heroCard .hr-p{font-family:var(--mono);font-weight:700;color:var(--t2)}
+#heroCard .hr-sp{margin-left:auto;font-family:var(--mono);font-weight:700;color:#ffd23a;padding:1px 8px;border-radius:999px;background:rgba(255,190,40,.1);border:1px solid rgba(255,190,40,.25)}
+#heroCard .hr-sp:empty{display:none}
+#heroCard .hr-bar{position:relative;height:6px;border-radius:4px;background:linear-gradient(90deg,#ff2a3a,#ff8a1a 35%,#ffd23a 60%,#19e650)}
+#heroCard .hr-bar i{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 10px rgba(255,170,40,.22)}
+#heroCard .hr-bar b{position:absolute;top:50%;left:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#fff;border:2px solid #1a1d3a;box-shadow:0 0 9px rgba(255,255,255,.85);transition:left .5s}
 </style>
 <body>
 
@@ -2600,7 +2612,7 @@ html body .mz.mz-u .mz-ov{color:#d8fff0;background:rgba(40,240,130,.1);border-co
 </div>
 
 <!-- ── PRICE HERO CARD ── -->
-<div class="section-card sc-gold no-collapse">
+<div class="section-card sc-gold no-collapse" id="heroCard">
   <div class="sh">
     <div>
       <div class="sh-title">Good Evening,</div>
@@ -3966,7 +3978,7 @@ html body .mz.mz-u .mz-ov{color:#d8fff0;background:rgba(40,240,130,.1);border-co
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.54 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.55 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -12465,6 +12477,33 @@ async function checkSystemStatus(){
   }
   let q=0;function sched(){if(q)return;q=requestAnimationFrame(()=>{q=0;upd();});}
   document.addEventListener('DOMContentLoaded',()=>{const c=document.getElementById('mkEvCard');if(!c)return;upd();new MutationObserver(sched).observe(c,{subtree:true,childList:true,characterData:true});});
+})();
+
+// v21.55 — Hero card: แถบ Day range (ตำแหน่งราคาระหว่าง Low–High) + Spread · อ่านจากตัวเลขที่แสดงอยู่แล้ว ไม่แตะ logic ราคา
+(function(){
+  const num=id=>{const e=document.getElementById(id);if(!e)return NaN;const m=(e.textContent||'').replace(/,/g,'').match(/-?\d+(?:\.\d+)?/);return m?parseFloat(m[0]):NaN;};
+  function upd(){
+    try{
+      const card=document.getElementById('heroCard'),row=card&&card.querySelector('.ba-row');if(!row)return;
+      let box=document.getElementById('heroRange');
+      if(!box){box=document.createElement('div');box.id='heroRange';box.className='hr-rng';box.innerHTML='<div class="hr-top"><span class="hr-t">Day range</span><span class="hr-p" id="hrPos"></span><span class="hr-sp" id="hrSp"></span></div><div class="hr-bar"><i></i><b id="hrMark"></b></div>';row.insertAdjacentElement('afterend',box);}
+      const p=num('heroPrice'),hi=num('hHigh'),lo=num('hLow'),bid=num('hBid'),ask=num('hAsk');
+      const ok=isFinite(p)&&isFinite(hi)&&isFinite(lo)&&hi>lo;
+      box.style.display=ok||(isFinite(bid)&&isFinite(ask))?'':'none';
+      const bar=box.querySelector('.hr-bar');bar.style.visibility=ok?'visible':'hidden';
+      const pos=document.getElementById('hrPos'),sp=document.getElementById('hrSp'),mk=document.getElementById('hrMark');
+      if(ok){const r=Math.max(0,Math.min(1,(p-lo)/(hi-lo)));mk.style.left=(r*100).toFixed(1)+'%';const t=Math.round(r*100)+'% ของช่วงวัน';if(pos.textContent!==t)pos.textContent=t;}
+      else if(pos.textContent)pos.textContent='';
+      const st=(isFinite(bid)&&isFinite(ask)&&ask>=bid)?'Spread '+(ask-bid).toFixed(2):'';
+      if(sp.textContent!==st)sp.textContent=st;
+    }catch(_){}
+  }
+  let q=0;function sched(){if(q)return;q=requestAnimationFrame(()=>{q=0;upd();});}
+  document.addEventListener('DOMContentLoaded',()=>{
+    const mo=new MutationObserver(sched);
+    ['heroPrice','hHigh','hLow','hBid','hAsk'].forEach(id=>{const e=document.getElementById(id);if(e)mo.observe(e,{subtree:true,childList:true,characterData:true});});
+    upd();
+  });
 })();
 // ═══ EXTERNAL RISK SCORE — รวม DXY + Real Yield + Silver เป็นคะแนนเดียว (เดิมแยกโชว์ 3 การ์ด ดูรวมยาก) ═══
 function renderExternalRiskScore(){
