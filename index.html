@@ -2388,6 +2388,12 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 /* v21.66 Circuit Breaker — ช่องที่ยังไม่มีข้อมูล (0): ราง/แคปซูลเทา → สีจางๆ ของสีจริง (ข้อความคงเดิม) */
 #secDailyPlan .dp-cb.idle .dp-cd{background:linear-gradient(90deg,rgba(79,108,240,.26),rgba(164,92,246,.26) 55%,rgba(255,179,71,.26))}
 #secDailyPlan .dp-cb.idle .dp-caps i{background:linear-gradient(90deg,rgba(193,59,216,.26),rgba(255,61,122,.26))}
+
+/* v21.68 ย้าย "ทิศ HTF" ไปอยู่กลางแถวคะแนน H1/M15 ใต้มิเตอร์ (แถวเดี่ยวเดิมถูกเอาออก ถ้ามิเตอร์ยังไม่มีข้อมูลจะกลับมาโชว์แถวเดิมเอง) */
+#secDailyPlan .bm-h2{font-family:var(--sans);font-size:9px;font-weight:700;letter-spacing:.2px;white-space:nowrap;padding:1px 8px;border-radius:999px;border:1px solid rgba(255,190,40,.35);background:rgba(255,190,40,.08);color:#ffd23a}
+#secDailyPlan .bm-h2.b{border-color:rgba(40,230,120,.4);background:rgba(40,230,120,.1);color:#19e650}
+#secDailyPlan .bm-h2.s{border-color:rgba(255,74,86,.4);background:rgba(255,74,86,.1);color:#ff4a56}
+#secDailyPlan .bm-d{align-items:center}
 </style>
 <body>
 
@@ -4014,7 +4020,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.67 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.68 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -6927,12 +6933,12 @@ function updateDailyPlan(){
         const lean=d=>Math.abs(d)<0.8?'n':d>0?'b':'s';
         const l1=lean(d1);
         const txt=l1==='n'?'ยังกลางๆ — ไม่เอนไปทางไหนชัด':(l1==='b'?'เอนไปทาง BUY':'เอนไปทาง SELL');
-        const detail=`<span class="bm-n">H1 <b class="${bs.h1b>=bs.h1s?'b':''}">B ${bs.h1b.toFixed(1)}</b> · <b class="${bs.h1s>bs.h1b?'s':''}">S ${bs.h1s.toFixed(1)}</b></span><span class="bm-n">M15 <b class="${bs.m15b>=bs.m15s?'b':''}">B ${bs.m15b.toFixed(1)}</b> · <b class="${bs.m15s>bs.m15b?'s':''}">S ${bs.m15s.toFixed(1)}</b></span>`;
+        const detail=`<span class="bm-n">H1 <b class="${bs.h1b>=bs.h1s?'b':''}">B ${bs.h1b.toFixed(1)}</b> · <b class="${bs.h1s>bs.h1b?'s':''}">S ${bs.h1s.toFixed(1)}</b></span><span class="bm-h2 ${htfCls}">HTF · ${htfTxt}</span><span class="bm-n">M15 <b class="${bs.m15b>=bs.m15s?'b':''}">B ${bs.m15b.toFixed(1)}</b> · <b class="${bs.m15s>bs.m15b?'s':''}">S ${bs.m15s.toFixed(1)}</b></span>`;
         const w=`<div class="dp-w"><div class="bm-bar"><i class="bm-s"></i><i class="bm-b"></i><u class="bm-m" style="left:${pos(d2)}%"></u><b class="bm-h ${l1}" style="left:${pos(d1)}%"></b></div><div class="bm-lg"><span>SELL</span><span>กลาง</span><span>BUY</span></div><div class="bm-d">${detail}</div></div>`;
         biasRow=row('ตอนนี้เอนไปทาง',txt,'bm'+l1,w);
       }
     }catch(e){}
-    el.innerHTML=row('ทิศ HTF',htfTxt,htfCls,htfW)+ringsW+biasRow+row('Session',sessTxt,'',sessW)+row('ข่าวถัดไป',newsTxt,newsCls,newsW)+row('แนวใกล้สุด',lvTxt,'',lvW)+row('Circuit Breaker',cbTxt,cbTxt.startsWith('🛑')?'r':'',cbW);
+    el.innerHTML=(biasRow?'':row('ทิศ HTF',htfTxt,htfCls,htfW))+ringsW+biasRow+row('Session',sessTxt,'',sessW)+row('ข่าวถัดไป',newsTxt,newsCls,newsW)+row('แนวใกล้สุด',lvTxt,'',lvW)+row('Circuit Breaker',cbTxt,cbTxt.startsWith('🛑')?'r':'',cbW);
   }catch(e){el.innerHTML='<div class="dp-wait">ข้อมูลยังไม่พอ</div>';}
 }
 // ═══ H1 × M15 Agreement Summary — การ์ดใหม่ ไม่คำนวณคะแนนเองเลย แค่เรียก evalConfluence()/_qsScoreOf() ที่มีอยู่
