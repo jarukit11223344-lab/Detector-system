@@ -2360,6 +2360,19 @@ html body .mz.mz-u .mz-ov{color:#d8fff0;background:rgba(40,240,130,.1);border-co
 #heroCard .sess-row .sp.sp-off{--ma:color-mix(in srgb,var(--a) 42%,transparent);--mb:color-mix(in srgb,var(--b) 42%,transparent)}
 #heroCard .sess-row .sp:not(.sp-off){box-shadow:0 0 10px color-mix(in srgb,var(--a) 38%,transparent)}
 body.light-mode #heroCard .sess-row .sp{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(100deg,var(--ma),var(--mb)) border-box!important}
+
+/* v21.59 Daily Plan — มิเตอร์เอนไป BUY/SELL */
+#secDailyPlan .dp-v.bmb{background:linear-gradient(90deg,#19e650,#2de2f5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}#secDailyPlan .dp-v.bms{background:linear-gradient(90deg,#ff2a3a,#ff8a1a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}#secDailyPlan .dp-v.bmn{color:var(--t2)}
+#secDailyPlan .bm-bar{position:relative;height:8px;border-radius:5px;display:flex;overflow:visible;background:rgba(255,255,255,.06)}
+#secDailyPlan .bm-bar .bm-s{flex:1;border-radius:5px 0 0 5px;background:linear-gradient(270deg,rgba(255,42,58,.15),#ff2a3a 0%,#ff8a1a);opacity:.85;background:linear-gradient(90deg,#ff2a3a,#ff8a1a 80%,rgba(255,138,26,.25))}
+#secDailyPlan .bm-bar .bm-b{flex:1;border-radius:0 5px 5px 0;background:linear-gradient(90deg,rgba(45,226,245,.25),#2de2f5 20%,#19e650);opacity:.85}
+#secDailyPlan .bm-bar::before{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.4);z-index:1}
+#secDailyPlan .bm-h{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:2px solid #1a1d3a;box-shadow:0 0 10px rgba(255,255,255,.85);transition:left .5s;z-index:2}
+#secDailyPlan .bm-h.b{box-shadow:0 0 12px #19e650}#secDailyPlan .bm-h.s{box-shadow:0 0 12px #ff4a56}
+#secDailyPlan .bm-m{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;border:1.5px solid #fff;background:transparent;opacity:.75;transition:left .5s;z-index:2}
+#secDailyPlan .bm-lg{display:flex;justify-content:space-between;font-size:8px;color:var(--t3);margin-top:5px;letter-spacing:.4px}
+#secDailyPlan .bm-d{display:flex;justify-content:space-between;gap:8px;font-size:9px;color:var(--t3);margin-top:4px;font-family:var(--mono)}
+#secDailyPlan .bm-d b{font-weight:700;color:var(--t3)}#secDailyPlan .bm-d b.b{color:#19e650}#secDailyPlan .bm-d b.s{color:#ff4a56}
 </style>
 <body>
 
@@ -3986,7 +3999,7 @@ body.light-mode #heroCard .sess-row .sp{background:linear-gradient(#fff,#fff) pa
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.58 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.59 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -6889,7 +6902,22 @@ function updateDailyPlan(){
       if(cb.tripped)cbTxt='🛑 '+cbTxt;
     }catch(e){}
     const row=(k,v,c,w)=>`<div class="dp-r"><div class="dp-rt"><span class="dp-k">${k}</span><span class="dp-v ${c||''}">${v}</span></div>${w||''}</div>`;
-    el.innerHTML=row('ทิศ HTF',htfTxt,htfCls,htfW)+ringsW+row('Session',sessTxt,'',sessW)+row('ข่าวถัดไป',newsTxt,newsCls,newsW)+row('แนวใกล้สุด',lvTxt,'',lvW)+row('Circuit Breaker',cbTxt,cbTxt.startsWith('🛑')?'r':'',cbW);
+    // v21.59 — มิเตอร์ "ตอนนี้เอนไปทางไหน": ใช้คะแนน BUY/SELL ของ H1 (Quick Signal) + M15 ที่ updateAgreementSummary คำนวณไว้แล้ว
+    let biasRow='';
+    try{
+      const bs=window._lastBS;
+      if(bs&&Date.now()-bs.ts<180000){
+        const d1=bs.h1b-bs.h1s,d2=bs.m15b-bs.m15s;
+        const pos=d=>(50+Math.max(-1,Math.min(1,d/6))*50).toFixed(1);
+        const lean=d=>Math.abs(d)<0.8?'n':d>0?'b':'s';
+        const l1=lean(d1);
+        const txt=l1==='n'?'ยังกลางๆ — ไม่เอนไปทางไหนชัด':(l1==='b'?'เอนไปทาง BUY':'เอนไปทาง SELL');
+        const detail=`<span class="bm-n">H1 <b class="${bs.h1b>=bs.h1s?'b':''}">B ${bs.h1b.toFixed(1)}</b> · <b class="${bs.h1s>bs.h1b?'s':''}">S ${bs.h1s.toFixed(1)}</b></span><span class="bm-n">M15 <b class="${bs.m15b>=bs.m15s?'b':''}">B ${bs.m15b.toFixed(1)}</b> · <b class="${bs.m15s>bs.m15b?'s':''}">S ${bs.m15s.toFixed(1)}</b></span>`;
+        const w=`<div class="dp-w"><div class="bm-bar"><i class="bm-s"></i><i class="bm-b"></i><u class="bm-m" style="left:${pos(d2)}%"></u><b class="bm-h ${l1}" style="left:${pos(d1)}%"></b></div><div class="bm-lg"><span>SELL</span><span>กลาง</span><span>BUY</span></div><div class="bm-d">${detail}</div></div>`;
+        biasRow=row('ตอนนี้เอนไปทาง',txt,'bm'+l1,w);
+      }
+    }catch(e){}
+    el.innerHTML=row('ทิศ HTF',htfTxt,htfCls,htfW)+ringsW+biasRow+row('Session',sessTxt,'',sessW)+row('ข่าวถัดไป',newsTxt,newsCls,newsW)+row('แนวใกล้สุด',lvTxt,'',lvW)+row('Circuit Breaker',cbTxt,cbTxt.startsWith('🛑')?'r':'',cbW);
   }catch(e){el.innerHTML='<div class="dp-wait">ข้อมูลยังไม่พอ</div>';}
 }
 // ═══ H1 × M15 Agreement Summary — การ์ดใหม่ ไม่คำนวณคะแนนเองเลย แค่เรียก evalConfluence()/_qsScoreOf() ที่มีอยู่
@@ -6917,6 +6945,7 @@ function updateAgreementSummary(){
     const m15BuyScore=_qsScoreOf(m15Buy),m15SellScore=_qsScoreOf(m15Sell);
     m15Dir=m15BuyScore>=m15SellScore?'BUY':'SELL';
     m15Score=Math.max(m15BuyScore,m15SellScore);
+    window._lastBS={h1b:h1BuyScore,h1s:h1SellScore,m15b:m15BuyScore,m15s:m15SellScore,ts:Date.now()}; // v21.59 — ให้มิเตอร์ BUY/SELL ใน Daily Plan ใช้ต่อ (ไม่คำนวณซ้ำ)
   }finally{
     csTF=savedTF; // ⚠️ คืนค่าเสมอไม่ว่า evalConfluence จะ throw หรือไม่ กันไปรบกวนการ์ด Confluence Score หลักที่ผู้ใช้อาจตั้ง TF ไว้คนละค่า
   }
