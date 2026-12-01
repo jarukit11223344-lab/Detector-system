@@ -4039,7 +4039,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.78 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.79 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -14552,12 +14552,17 @@ async function syncTRServer(cur){
   finally{_trSrvBusy=false;}
 }
 // v21.78 — สถิติไม้จริงของ Trend Rider (จาก log ฝั่ง server /trend-rider-history) เทียบกับ backtest — หลักฐานที่ดีกว่า backtest ย้อนหลัง
+function getTRLiveStats(){return window._trLive||null;}
 function renderTRLiveStats(){
   const trs=(window._trSrv&&window._trSrv.trades)||[];
   let el=document.getElementById('trLiveStats');
-  if(!el){const strip=document.getElementById('trStrip');if(!strip)return;strip.insertAdjacentHTML('beforebegin','<div id="trLiveStats" style="margin:0 0 10px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--border);font-size:10.5px;line-height:1.55;"></div>');el=document.getElementById('trLiveStats');}
+  if(!el){const strip=document.getElementById('trStrip');if(!strip)return;strip.insertAdjacentHTML('beforebegin','<div id="trLiveStats" style="margin:0 0 10px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--border);font-size:10.5px;line-height:1.55;display:none;"></div>');el=document.getElementById('trLiveStats');}
   const rs=trs.map(x=>x&&x.rMultiple).filter(x=>typeof x==='number'&&isFinite(x));
   const n=rs.length;
+  // v21.79 — ซ่อนกล่องบนหน้าจอ แต่ยังคำนวณและเก็บสถิติไว้ใน window._trLive (เปิดดูได้: localStorage.gtShowTRLive='1' แล้วรีเฟรช หรือเรียก getTRLiveStats() ในคอนโซล)
+  let show=false;try{show=localStorage.getItem('gtShowTRLive')==='1';}catch(e){}
+  el.style.display=show?'':'none';
+  try{const tot0=rs.reduce((a,b)=>a+b,0);window._trLive={n,wins:rs.filter(x=>x>0).length,totalR:+tot0.toFixed(2),avgR:n?+(tot0/n).toFixed(3):null,exBestR:n>1?+(tot0-Math.max(...rs)).toFixed(2):null,updated:Date.now()};}catch(e){}
   if(!n){el.innerHTML='<div style="color:var(--t3);">📊 ผลไม้จริง: ยังไม่มีไม้ที่ปิด — เมื่อมีจะสรุป Win% / R รวมตรงนี้เทียบกับ backtest</div>';return;}
   const tot=rs.reduce((a,b)=>a+b,0),w=rs.filter(x=>x>0).length,ex=n>1?tot-Math.max(...rs):null,avg=tot/n;
   const days=trs.map(x=>x&&x.days).filter(x=>typeof x==='number');const avgD=days.length?days.reduce((a,b)=>a+b,0)/days.length:null;
