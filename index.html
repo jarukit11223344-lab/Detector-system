@@ -2413,6 +2413,10 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 .hf-bar .hf-pill.on{color:#e9d8ff;background:linear-gradient(135deg,rgba(124,92,255,.30),rgba(59,130,246,.22));border-color:rgba(167,139,250,.75);box-shadow:0 0 12px rgba(139,92,246,.28)}
 .hf-bar .hf-col{color:#a9b4ff;border-color:rgba(139,124,255,.38);background:rgba(120,110,255,.07)}
 .hf-bar .hf-col.on{color:#e9d8ff;border-color:rgba(167,139,250,.75);background:linear-gradient(135deg,rgba(124,92,255,.30),rgba(59,130,246,.22));box-shadow:0 0 12px rgba(139,92,246,.28)}
+
+/* v21.80 — Telegram badge โทนม่วงเข้ากับการ์ด + ไม่ตัดบรรทัด */
+#tgStatusBadge{white-space:nowrap;flex-shrink:0}
+.sh-badge.sb-ind{color:#c9b8ff;background:linear-gradient(135deg,rgba(124,92,255,.22),rgba(59,130,246,.14));border:1px solid rgba(167,139,250,.55);box-shadow:0 0 10px rgba(139,92,246,.2)}
 </style>
 <body>
 
@@ -2896,7 +2900,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 <!-- ── TELEGRAM NOTIFICATION ── -->
 <div class="section-card sc-indigo" id="secTelegram">
   <div class="sh">
-    <div><div class="sh-title">Telegram แจ้งเตือน</div><div class="sh-sub">✅ มีระบบแจ้งเตือน background ทำงานอยู่แล้ว (ผ่าน Cloudflare Worker แยกต่างหาก รันทุก 15 นาที ไม่ต้องเปิดแท็บนี้ค้างไว้) — ปุ่ม "ทดสอบส่งข้อความ" ด้านล่างเป็นแค่การทดสอบจากหน้านี้โดยตรง ต้องเปิดแท็บถึงจะกดทดสอบได้ตอนนั้นเท่านั้น ไม่ได้แปลว่าแจ้งเตือนหลักต้องเปิดแท็บด้วย</div></div>
+    <div><div class="sh-title">Telegram แจ้งเตือน</div><div class="sh-sub">ทำงานเบื้องหลังผ่าน Cloudflare Worker ทุก 15 นาที ไม่ต้องเปิดแท็บค้างไว้</div></div>
     <span class="sh-badge sb-g" id="tgStatusBadge">ยังไม่ตั้งค่า</span>
   </div>
   <div style="font-size:10.5px;color:var(--t3);line-height:1.6;margin-bottom:10px;">
@@ -2968,8 +2972,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 <div class="section-card sc-indigo" id="secSignalHistory">
   <div class="sh">
     <div><div class="sh-title">Signal History</div><div id="shLastSync" style="font-size:9px;color:var(--t3);margin-top:2px;"></div></div>
-    <div style="display:flex;gap:6px;flex-shrink:0;"><button onclick="exportSignalHistoryCSV()" title="ดาวน์โหลดประวัติทั้งหมดเป็นไฟล์ CSV" style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);color:var(--indigo);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;">⬇️ CSV</button>
-    <button onclick="clearSignalHistory()" style="background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.2);color:var(--red);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;">ล้าง</button></div>
+    <div style="display:flex;gap:6px;flex-shrink:0;"><button onclick="exportSignalHistoryCSV()" title="ดาวน์โหลดประวัติทั้งหมดเป็นไฟล์ CSV" style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);color:var(--indigo);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;">⬇️ CSV</button></div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;" id="shStats">
     <div class="ds-stat"><div class="ds-stat-lbl">Win Rate</div><div class="ds-stat-val" style="color:var(--green);">—</div></div>
@@ -3026,8 +3029,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 <div class="section-card sc-indigo" id="secM15SignalHistory">
   <div class="sh">
     <div><div class="sh-title">M15 Signal History</div></div>
-    <div style="display:flex;gap:6px;flex-shrink:0;"><button onclick="exportM15EntryHistoryCSV()" title="ดาวน์โหลดประวัติทั้งหมดเป็นไฟล์ CSV" style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);color:var(--indigo);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;">⬇️ CSV</button>
-    <button onclick="clearM15EntryHistory()" style="background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.2);color:var(--red);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;">ล้าง</button></div>
+    <div style="display:flex;gap:6px;flex-shrink:0;"><button onclick="exportM15EntryHistoryCSV()" title="ดาวน์โหลดประวัติทั้งหมดเป็นไฟล์ CSV" style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);color:var(--indigo);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;">⬇️ CSV</button></div>
   </div>
   <div id="m15shSourceBadge" style="font-size:9.5px;color:var(--t3);margin-bottom:8px;"></div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;" id="m15shStats">
@@ -3063,7 +3065,6 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 <div class="section-card sc-indigo" id="secM15ConfirmHistory">
   <div class="sh">
     <div><div class="sh-title">M15 Confirmation History</div></div>
-    <button onclick="clearM15ConfirmHistory()" style="background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.2);color:var(--red);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;">ล้าง</button>
   </div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;" id="m15ccStats">
     <div class="ds-stat"><div class="ds-stat-lbl">Win Rate</div><div class="ds-stat-val" style="color:var(--green);">—</div></div>
@@ -4039,7 +4040,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.79 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.80 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -5326,8 +5327,8 @@ function updateTgStatusBadge(){
   if(!badge)return;
   const cfg=loadTelegramConfig();
   if(cfg.token&&cfg.chatId){
-    badge.textContent='✅ พร้อมใช้งาน';
-    badge.className='sh-badge sb-g';
+    badge.textContent='พร้อมใช้งาน';
+    badge.className='sh-badge sb-ind';
   }else{
     badge.textContent='ยังไม่ตั้งค่า';
     badge.className='sh-badge sb-o';
