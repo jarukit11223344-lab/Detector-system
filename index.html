@@ -2401,6 +2401,11 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 .hf-col.on{color:var(--green);border-color:color-mix(in srgb,var(--green) 45%,transparent)}
 .hf-col.on svg{transform:rotate(180deg)}
 [data-c="1"].hr-list,[id$="List"][data-c="1"]{display:none!important}
+
+/* v21.72 — ปุ่มยุบอยู่แถวเดียวกับ filter (ไม่ตกบรรทัดใหม่) */
+.hf-bar{flex-wrap:nowrap;gap:5px;align-items:center}
+.hf-bar .hf-pill{padding:7px 9px;font-size:10px;letter-spacing:.1px;white-space:nowrap;flex:0 1 auto;min-width:0}
+.hf-bar .hf-col{width:30px;height:30px;margin-left:auto}
 </style>
 <body>
 
@@ -4027,7 +4032,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.71 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.72 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
