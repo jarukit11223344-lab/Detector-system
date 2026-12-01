@@ -4039,7 +4039,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.77 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.78 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -14546,10 +14546,24 @@ async function syncTRServer(cur){
     if(!r.ok)throw new Error('HTTP '+r.status);
     const j=await r.json();
     const prev=window._trSrv;
-    window._trSrv={t:Date.now(),ok:true,open:j.open||null};
+    window._trSrv={t:Date.now(),ok:true,open:j.open||null,trades:Array.isArray(j.trades)?j.trades:[]};try{renderTRLiveStats();}catch(e){}
     if(!prev||!prev.ok||JSON.stringify(prev.open)!==JSON.stringify(window._trSrv.open)){try{generateTrendRider(cur);}catch(e){}}
   }catch(e){window._trSrv={t:Date.now(),ok:false,open:null};}
   finally{_trSrvBusy=false;}
+}
+// v21.78 — สถิติไม้จริงของ Trend Rider (จาก log ฝั่ง server /trend-rider-history) เทียบกับ backtest — หลักฐานที่ดีกว่า backtest ย้อนหลัง
+function renderTRLiveStats(){
+  const trs=(window._trSrv&&window._trSrv.trades)||[];
+  let el=document.getElementById('trLiveStats');
+  if(!el){const strip=document.getElementById('trStrip');if(!strip)return;strip.insertAdjacentHTML('beforebegin','<div id="trLiveStats" style="margin:0 0 10px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--border);font-size:10.5px;line-height:1.55;"></div>');el=document.getElementById('trLiveStats');}
+  const rs=trs.map(x=>x&&x.rMultiple).filter(x=>typeof x==='number'&&isFinite(x));
+  const n=rs.length;
+  if(!n){el.innerHTML='<div style="color:var(--t3);">📊 ผลไม้จริง: ยังไม่มีไม้ที่ปิด — เมื่อมีจะสรุป Win% / R รวมตรงนี้เทียบกับ backtest</div>';return;}
+  const tot=rs.reduce((a,b)=>a+b,0),w=rs.filter(x=>x>0).length,ex=n>1?tot-Math.max(...rs):null,avg=tot/n;
+  const days=trs.map(x=>x&&x.days).filter(x=>typeof x==='number');const avgD=days.length?days.reduce((a,b)=>a+b,0)/days.length:null;
+  const c=v=>v>=0?'var(--green)':'var(--red)';const sg=v=>(v>=0?'+':'')+v.toFixed(1);
+  const warn=n<30?`<div style="color:var(--amber);font-size:9.5px;margin-top:3px;">⚠️ ${n} ไม้ — ยังน้อยกว่า 30 ไม้ อย่าเพิ่งสรุป (ถ้าตัดไม้ที่ดีที่สุดออกยังบวกถึงจะน่าเชื่อ)</div>`:(ex!=null&&tot>0&&ex<0?'<div style="color:var(--amber);font-size:9.5px;margin-top:3px;">⚠️ กำไรมาจากไม้เดียว</div>':'');
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;"><b style="color:var(--t1);">📊 ผลไม้จริง (ปิดแล้ว ${n} ไม้)</b><b style="font-family:var(--mono);color:${c(tot)};">${sg(tot)}R</b></div><div style="color:var(--t3);">Win ${Math.round(w/n*100)}% · เฉลี่ย ${avg>=0?'+':''}${avg.toFixed(2)}R/ไม้${ex!=null?` · ตัดไม้ดีที่สุดออก <b style="color:${c(ex)};">${sg(ex)}R</b>`:''}${avgD!=null?` · ถือเฉลี่ย ${avgD.toFixed(1)} วัน`:''}</div><div style="color:var(--t3);font-size:9.5px;">อ้างอิง backtest GC=F 1 ปี: Win ~55–62% · เฉลี่ย +0.28–0.34R/ไม้ · ~22 ไม้</div>${warn}`;
 }
 // v20.48 — แถบ "ความเสี่ยง + ระยะจาก Entry ระบบ + M15 พร้อมเข้าไหม" ใต้หัวการ์ด Trend Rider (ทุกสถานะ)
 function renderTRStrip(cur){
