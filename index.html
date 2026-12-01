@@ -4039,7 +4039,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.76 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.77 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -14748,7 +14748,7 @@ function _generateTrendRiderCore(cur){
 // TR_CHANDELIER_MULT, TR_MAX_EXT_ATR, TR_RSI_MAX/MIN — const ตัวเดียวกัน ไม่มี duplicate)
 // ═══ item — H4 OHLC เต็ม (มี high/low ด้วย ต่างจาก fetchBacktestH4() เดิมที่ใช้แค่ close ทำ bias series อย่างเดียว)
 // จำเป็นเพราะต้องคำนวณ ATR/ADX จริงต่อบาร์ + เช็ค intrabar stop-hit ด้วย high/low ไม่ใช่แค่ close ═══
-async function fetchTrendRiderH4OHLC(){
+async function fetchTrendRiderH4OHLC(onlySym){
   async function fetchOne(sym){
     const target=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=60m&range=1y`;
     try{
@@ -14778,6 +14778,7 @@ async function fetchTrendRiderH4OHLC(){
       return{c:h4c,h:h4h,l:h4l,t:h4t,o:h4o,sym};
     }catch(e){return null;}
   }
+  if(onlySym)return await fetchOne(onlySym);
   return(await fetchOne('GC=F'))||(await fetchOne('XAUUSD=X'));
 }
 // จำลองไม้ Trend Rider ทั้งหมดในช่วงข้อมูล — ไม่ lookahead (ทุก index ใช้ข้อมูลถึงจุดนั้นเท่านั้น) HTF Lock ประมาณ
@@ -14911,6 +14912,21 @@ async function runTrendRiderBacktest(){
       ADXS.forEach(a=>MULTS.forEach(m=>{grid[a+'_'+m]=simulateTrendRiderTrades(h4,d1,{strong:TR_STRONG_MODE,adx:a,mult:m});}));
       _renderTRSensitivity(grid,ADXS,MULTS,TR_STRONG_MODE?tStrong:tStrict,h4.c.length);
     }catch(e2){console.warn('TR sensitivity',e2);}
+    try{ // v21.77 — เทียบแหล่งข้อมูล: กฎปัจจุบันเดียวกัน รันบน GC=F (ฟิวเจอร์ส) กับ XAUUSD=X (spot) เพราะระบบเทรดบน spot แต่ผลอาจต่างกันมาก
+      const el=document.getElementById('trbtResult');
+      if(el){
+        const syms=['GC=F','XAUUSD=X'],rows=[];
+        for(const sy of syms){
+          const hh=(h4.sym===sy)?h4:await fetchTrendRiderH4OHLC(sy);
+          if(!hh){rows.push(`<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:10px;color:var(--t3);"><b>${sy}</b><span>ดึงข้อมูลไม่ได้</span></div>`);continue;}
+          const tt=simulateTrendRiderTrades(hh,d1,{strong:TR_STRONG_MODE});
+          const n=tt.length,sumR=tt.reduce((a,x)=>a+(x.r||0),0),w=tt.filter(x=>x.pl>0).length,ex=n>1?sumR-Math.max(...tt.map(x=>x.r||0)):null;
+          rows.push(`<div style="padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:10px;color:var(--t2);"><div style="display:flex;justify-content:space-between;gap:6px;"><b style="color:var(--t1);">${sy}${hh.sym===h4.sym&&sy===h4.sym?' (ใช้ในตารางด้านบน)':''}</b><span style="font-family:var(--mono);color:${sumR>=0?'var(--green)':'var(--red)'};">${sumR>=0?'+':''}${sumR.toFixed(1)}R</span></div><div style="font-size:9px;color:var(--t3);margin-top:2px;">${n} ไม้ · Win ${n?Math.round(w/n*100):'—'}% · H4 ${hh.c.length} แท่ง${ex!=null?` · ตัดไม้ดีที่สุดออก ${ex>=0?'+':''}${ex.toFixed(1)}R`:''}</div></div>`);
+        }
+        const box=`<div style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.03);margin-bottom:10px;"><div style="font-size:10px;font-weight:700;color:var(--t1);margin-bottom:2px;">🔀 เทียบแหล่งข้อมูล (กฎปัจจุบันเดียวกัน)</div><div style="font-size:9px;color:var(--t3);margin-bottom:4px;">ระบบเทรดบนราคา spot — ถ้าสองแหล่งให้ผลต่างกันมาก อย่าเชื่อตัวเลขของแหล่งใดแหล่งหนึ่งเดี่ยวๆ</div>${rows.join('')}</div>`;
+        const anchor=el.firstElementChild;if(anchor)anchor.insertAdjacentHTML('afterend',box);else el.insertAdjacentHTML('afterbegin',box);
+      }
+    }catch(e3){console.warn('TR source compare',e3);}
   }catch(e){
     if(resultEl)resultEl.innerHTML=`<div style="font-size:11px;color:var(--red);text-align:center;padding:14px 0;">❌ เกิดข้อผิดพลาด: ${_escH(String(e).slice(0,120))}</div>`;
   }
