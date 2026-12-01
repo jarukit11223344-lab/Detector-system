@@ -4020,7 +4020,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.69 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.70 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -4176,8 +4176,9 @@ function refreshSpotBasis(){
   _spotBasisLast=Date.now();
   _spotBasisBusy=(async()=>{
     try{
-      if(typeof CRON_WORKER_URL==='undefined'||!WORKER_AUTH_KEY)return;
-      const r=await fetch(`${CRON_WORKER_URL}/status`,{headers:{'X-Auth-Key':WORKER_AUTH_KEY},signal:AbortSignal.timeout(8000)});
+      if(!WORKER_AUTH_KEY)return;
+      let base='https://gold-trade-ai-cron.jarukit11223344.workers.dev';try{base=CRON_WORKER_URL;}catch(e){} // CRON_WORKER_URL เป็น const ที่ประกาศท้ายสคริปต์ — ตอนเปิดแอปครั้งแรกยังเรียกไม่ได้ (TDZ) จึงมีค่าสำรอง
+      const r=await fetch(`${base}/status`,{headers:{'X-Auth-Key':WORKER_AUTH_KEY},signal:AbortSignal.timeout(8000)});
       if(!r.ok)return;
       const d=await r.json();
       const pb=d&&d.lastRunStatus&&d.lastRunStatus.priceBasis;
@@ -12421,7 +12422,7 @@ function sysPriceBasisRowInfo(pb,nowMs){
   const prem=pb.premium!=null?pb.premium:pb.futures-pb.spot, abs=Math.abs(prem);
   const dirTxt=prem>=0?'ฟิวเจอร์สแพงกว่า spot':'ฟิวเจอร์สถูกกว่า spot';
   const diagTxt=pb.spotDiag&&Object.keys(pb.spotDiag).length?'<br>แหล่ง spot ที่ล้มรอบนั้น: '+Object.entries(pb.spotDiag).map(([k,v])=>`${_escH(k)} → ${_escH(v)}`).join(' · '):''; // v20.24 — บอกสาเหตุ (HTTP/timeout/รูปแบบข้อมูลเปลี่ยน)
-  const txt=`GC=F ${pb.futures.toFixed(2)} · spot ${pb.spot.toFixed(2)} · ส่วนต่าง ${prem>=0?'+':''}${prem.toFixed(1)} จุด (${dirTxt})${pb.spotSources>=2?` · spot median ${pb.spotSources} แหล่ง`:''}${pb.basisAdj?` · ปรับ gold-api ${pb.basisAdj.pts>=0?'−':'+'}${Math.abs(pb.basisAdj.pts).toFixed(1)} จุดให้ตรง spot (วัดจาก ${pb.basisAdj.n} รอบ)`:''}${ageMin!=null?` · ${ageMin} นาทีที่แล้ว`:''}${diagTxt}`;
+  const txt=`GC=F ${pb.futures.toFixed(2)} · spot ${pb.spot.toFixed(2)} · ส่วนต่าง ${prem>=0?'+':''}${prem.toFixed(1)} จุด (${dirTxt})${pb.spotSources>=2?` · spot median ${pb.spotSources} แหล่ง`:''}${pb.basisAdj?` · ปรับ gold-api ${pb.basisAdj.pts>=0?'−':'+'}${Math.abs(pb.basisAdj.pts).toFixed(1)} จุดให้ตรง spot (วัดจาก ${pb.basisAdj.n} รอบ)`:(pb.basisDiag?' · ยังไม่ปรับราคา gold-api: '+({samples:'เก็บตัวอย่างส่วนต่างได้ '+(pb.basisDiag.n||0)+' รอบ (ต้อง ≥4)',mad:'ส่วนต่างแกว่ง (MAD '+pb.basisDiag.mad+' จุด)',max:'ส่วนต่างใหญ่ผิดปกติ ('+pb.basisDiag.med+' จุด)',noproxy:'ยังไม่มีราคา spot จาก proxy เทียบ',noA:'gold-api.com ไม่ตอบ',small:'ส่วนต่างเล็กมาก ไม่ต้องปรับ'}[pb.basisDiag.why]||''):'')}${ageMin!=null?` · ${ageMin} นาทีที่แล้ว`:''}${diagTxt}`;
   if(pb.mixed)return {ok:'warn',detail:txt+'<br>รอบนั้นมีข้อมูลบางส่วนมาจาก TwelveData (spot) ตัวเลขส่วนต่างจึงไม่แน่นอน',extra:'ใช้แหล่งสำรอง'};
   if(pb.spotSources===1)return {ok:'warn',detail:txt+'<br>ราคา spot รอบนั้นมาจากแหล่งเดียว (อีก 2 แหล่งไม่ตอบ) — ระบบข้ามการล็อก/ตัดสินไม้ M15 และ TP/SL ของ H1 ในรอบนั้นเพื่อกันราคาเพี้ยน ถ้าเห็นข้อความนี้ติดกันหลายรอบ แปลว่า metals.live หรือ goldprice.org ล่ม',extra:'spot แหล่งเดียว'};
   if(abs>80)return {ok:false,detail:txt+'<br>เกิน 80 จุด — M15 Entry / M15 Confirmation ถูกข้ามอัตโนมัติ (กันระดับ SL/TP ผิดฐานราคา) เช็คว่าราคาฟีดตัวไหนเพี้ยน หรือเพิ่งเปลี่ยนสัญญาฟิวเจอร์ส',extra:'⚠️ เกินเกณฑ์'};
