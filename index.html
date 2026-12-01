@@ -4040,7 +4040,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.80 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.81 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -4210,6 +4210,34 @@ function refreshSpotBasis(){
   })();
   return _spotBasisBusy;
 }
+// v21.81 — ตัววัดส่วนต่าง spot ฝั่งแอปเอง (สำรอง) — ถ้า cron ไม่ส่งค่า basis มา/เก่า/ไม่นิ่ง แอปวัดเองจาก gold-api เทียบ spot XAUUSD=X (ผ่าน proxy เดิม)
+// เก็บตัวอย่างล่าสุดใน localStorage ใช้มัธยฐาน ≥3 ตัวอย่างใน 2 ชม. และกระจายตัว (MAD) ≤10 จุดเท่านั้น ไม่งั้นใช้ราคาดิบเหมือนเดิม · ค่าจาก cron มาก่อนเสมอ
+let _locSamples=[];try{const a=JSON.parse(localStorage.getItem('gtSpotLoc')||'[]');if(Array.isArray(a))_locSamples=a.filter(x=>Array.isArray(x)&&Number.isFinite(x[0])&&Number.isFinite(x[1]));}catch(e){}
+let _locLast=0,_locBusy=false;
+function _locBasis(){
+  const now=Date.now(),a=_locSamples.filter(x=>now-x[0]<=2*3600000);
+  if(a.length<3)return null;
+  const v=a.map(x=>x[1]),med=medianOf(v),mad=medianOf(v.map(x=>Math.abs(x-med)));
+  if(!(Math.abs(med)<=60)||!(Math.abs(med)>=1.5)||!(mad<=10))return null;
+  return{pts:+med.toFixed(2),n:a.length,at:now,local:true};
+}
+async function sampleLocalSpotBasis(rawCur){
+  if(_locBusy||!(rawCur>100)||Date.now()-_locLast<90000)return;
+  _locBusy=true;_locLast=Date.now();
+  try{
+    const target='https://query1.finance.yahoo.com/v8/finance/chart/XAUUSD=X?interval=1m&range=1d';
+    const r=await fetch(`https://gold-data-proxy.jarukit11223344.workers.dev/?url=${encodeURIComponent(target)}`,{signal:AbortSignal.timeout(8000)});
+    if(!r.ok)return;
+    const j=await r.json(),res=j&&j.chart&&j.chart.result&&j.chart.result[0];if(!res)return;
+    const m=res.meta||{};let spot=m.regularMarketPrice,tm=m.regularMarketTime;
+    const cl=res.indicators&&res.indicators.quote&&res.indicators.quote[0]&&res.indicators.quote[0].close,ts=res.timestamp;
+    if(Array.isArray(cl)&&Array.isArray(ts)){for(let i=cl.length-1;i>=0;i--){if(cl[i]!=null){spot=cl[i];tm=ts[i];break;}}}
+    if(!(spot>100)||(tm&&Date.now()/1000-tm>360))return; // ไม่มีราคา/ราคาเก่าเกิน 6 นาที → ไม่เก็บตัวอย่าง
+    _locSamples.push([Date.now(),+(rawCur-spot).toFixed(2)]);
+    _locSamples=_locSamples.filter(x=>Date.now()-x[0]<=2*3600000).slice(-12);
+    try{localStorage.setItem('gtSpotLoc',JSON.stringify(_locSamples));}catch(e){}
+  }catch(e){}finally{_locBusy=false;}
+}
 async function fetchFromGoldApi(){
   try{
     const r=await fetch('https://api.gold-api.com/price/XAU',{signal:AbortSignal.timeout(6000)});
@@ -4218,8 +4246,10 @@ async function fetchFromGoldApi(){
     let cur=d?.price??d?.rate??d?.XAU??null;
     let prev=d?.prev_close_price??d?.previousClose??null;
     let hi=d?.high_price||null,lo=d?.low_price||null,src='gold-api.com';
-    if(cur&&cur>100&&_spotBasis&&Number.isFinite(_spotBasis.pts)&&Math.abs(_spotBasis.pts)<=60&&Date.now()-_spotBasis.at<=6*3600000){
-      const b=_spotBasis.pts,rd=x=>+(x-b).toFixed(2);cur=rd(cur);if(prev)prev=rd(prev);if(hi)hi=rd(hi);if(lo)lo=rd(lo);
+    if(cur&&cur>100)sampleLocalSpotBasis(cur); // v21.81 เก็บตัวอย่างส่วนต่าง (ไม่รอผล)
+    const _sb=(_spotBasis&&Number.isFinite(_spotBasis.pts)&&Math.abs(_spotBasis.pts)<=60&&Date.now()-_spotBasis.at<=6*3600000)?_spotBasis:_locBasis();
+    if(cur&&cur>100&&_sb){
+      const b=_sb.pts,rd=x=>+(x-b).toFixed(2);cur=rd(cur);if(prev)prev=rd(prev);if(hi)hi=rd(hi);if(lo)lo=rd(lo);
       src='gold-api.com (spot '+(b>=0?'−':'+')+Math.abs(b).toFixed(1)+')';
     }
     if(cur&&cur>100)return{cur,prev:prev||null,hi,lo,src};
