@@ -4020,7 +4020,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.68 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.69 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -4163,14 +4163,45 @@ function setStatus(cls,txt){
   ['lsTxt','lsTxt2'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=txt;});
 }
 // ═══ แหล่งราคาทองแบบ direct (ไม่ผ่าน proxy, CORS เปิดตรง) — ดึงพร้อมกันแล้วหา median แทนเชื่อแหล่งแรกที่ตอบสำเร็จ ═══
+// v21.69 — ราคา gold-api.com อ่านสูงกว่า spot จริง (TradingView / TwelveData XAU/USD) ราว 22–28 จุด แบบคงที่ (คล้ายราคาฟิวเจอร์ส)
+// cron วัดส่วนต่างนี้ทุกรอบ (gold-api − spot, มัธยฐานหลายรอบ) แล้วเก็บใน lastRunStatus.priceBasis.basisAdj → แอปอ่านมาหักออกจาก gold-api
+// ให้ราคา/prev/high/low เป็นฐาน spot เหมือนที่ cron ใช้ตัดสิน TP/SL (ราคาแอป = ราคา cron = TradingView) · ไม่มีค่า/เก่าเกิน 90 นาที → ใช้ราคาดิบเหมือนเดิม
+let _spotBasis=null; // {pts,n,at}
+try{const o=JSON.parse(localStorage.getItem('gtSpotBasis')||'null');if(o&&Number.isFinite(o.pts)&&Date.now()-o.at<=6*3600000)_spotBasis=o;}catch(e){}
+let _spotBasisBusy=null;
+let _spotBasisLast=0;
+function refreshSpotBasis(){
+  if(_spotBasisBusy)return _spotBasisBusy;
+  if(Date.now()-_spotBasisLast<300000&&_spotBasis)return Promise.resolve(); // มีค่าแล้ว → ถามใหม่ทุก 5 นาที
+  _spotBasisLast=Date.now();
+  _spotBasisBusy=(async()=>{
+    try{
+      if(typeof CRON_WORKER_URL==='undefined'||!WORKER_AUTH_KEY)return;
+      const r=await fetch(`${CRON_WORKER_URL}/status`,{headers:{'X-Auth-Key':WORKER_AUTH_KEY},signal:AbortSignal.timeout(8000)});
+      if(!r.ok)return;
+      const d=await r.json();
+      const pb=d&&d.lastRunStatus&&d.lastRunStatus.priceBasis;
+      const b=pb&&pb.basisAdj;
+      const fresh=pb&&pb.at&&Date.now()-new Date(pb.at).getTime()<=90*60000;
+      if(b&&Number.isFinite(b.pts)&&Math.abs(b.pts)<=60&&fresh){_spotBasis={pts:b.pts,n:b.n||0,at:Date.now()};try{localStorage.setItem('gtSpotBasis',JSON.stringify(_spotBasis));}catch(e){}}
+      else if(fresh&&d.lastRunStatus.priceBasis&&!b){_spotBasis=null;try{localStorage.removeItem('gtSpotBasis');}catch(e){}} // cron บอกว่ารอบล่าสุดไม่ได้ปรับ (ส่วนต่างหาย/ไม่นิ่ง) → ใช้ราคาดิบ
+    }catch(e){}finally{setTimeout(()=>{_spotBasisBusy=null;},60000);} // เรียกถี่สุดนาทีละครั้ง
+  })();
+  return _spotBasisBusy;
+}
 async function fetchFromGoldApi(){
   try{
     const r=await fetch('https://api.gold-api.com/price/XAU',{signal:AbortSignal.timeout(6000)});
     if(!r.ok)return null;
     const d=await r.json();
-    const cur=d?.price??d?.rate??d?.XAU??null;
-    const prev=d?.prev_close_price??d?.previousClose??null;
-    if(cur&&cur>100)return{cur,prev:prev||null,hi:d?.high_price||null,lo:d?.low_price||null,src:'gold-api.com'};
+    let cur=d?.price??d?.rate??d?.XAU??null;
+    let prev=d?.prev_close_price??d?.previousClose??null;
+    let hi=d?.high_price||null,lo=d?.low_price||null,src='gold-api.com';
+    if(cur&&cur>100&&_spotBasis&&Number.isFinite(_spotBasis.pts)&&Math.abs(_spotBasis.pts)<=60&&Date.now()-_spotBasis.at<=6*3600000){
+      const b=_spotBasis.pts,rd=x=>+(x-b).toFixed(2);cur=rd(cur);if(prev)prev=rd(prev);if(hi)hi=rd(hi);if(lo)lo=rd(lo);
+      src='gold-api.com (spot '+(b>=0?'−':'+')+Math.abs(b).toFixed(1)+')';
+    }
+    if(cur&&cur>100)return{cur,prev:prev||null,hi,lo,src};
   }catch(e){}
   return null;
 }
@@ -4210,6 +4241,7 @@ async function _spotBreaker(name,fn){
 }
 async function fetchGoldPrice(){
   setStatus('ls-loading','Fetching...');
+  try{await Promise.race([refreshSpotBasis(),new Promise(r=>setTimeout(r,2500))]);}catch(e){} // v21.69 — ขอ spot basis จาก cron ก่อน (รอไม่เกิน 2.5 วิ · เรียกจริงห่างกันอย่างน้อย 1 นาที)
   // ดึง 3 แหล่ง direct พร้อมกัน (ของเดิมดึงทีละแหล่งตามลำดับ พึ่งแหล่งแรกที่ตอบสำเร็จเพียงแหล่งเดียว
   // ถ้าแหล่งนั้นราคาหลุด/ค้าง สัญญาณทั้งระบบจะเพี้ยนตาม — median ของหลายแหล่งช่วยกรอง outlier ออกได้)
   const settled=await Promise.allSettled([fetchFromGoldApi(),_spotBreaker('metals.live',fetchFromMetalsLive),_spotBreaker('GoldPrice.org',fetchFromGoldPriceOrg)]);
@@ -12389,7 +12421,7 @@ function sysPriceBasisRowInfo(pb,nowMs){
   const prem=pb.premium!=null?pb.premium:pb.futures-pb.spot, abs=Math.abs(prem);
   const dirTxt=prem>=0?'ฟิวเจอร์สแพงกว่า spot':'ฟิวเจอร์สถูกกว่า spot';
   const diagTxt=pb.spotDiag&&Object.keys(pb.spotDiag).length?'<br>แหล่ง spot ที่ล้มรอบนั้น: '+Object.entries(pb.spotDiag).map(([k,v])=>`${_escH(k)} → ${_escH(v)}`).join(' · '):''; // v20.24 — บอกสาเหตุ (HTTP/timeout/รูปแบบข้อมูลเปลี่ยน)
-  const txt=`GC=F ${pb.futures.toFixed(2)} · spot ${pb.spot.toFixed(2)} · ส่วนต่าง ${prem>=0?'+':''}${prem.toFixed(1)} จุด (${dirTxt})${pb.spotSources>=2?` · spot median ${pb.spotSources} แหล่ง`:''}${ageMin!=null?` · ${ageMin} นาทีที่แล้ว`:''}${diagTxt}`;
+  const txt=`GC=F ${pb.futures.toFixed(2)} · spot ${pb.spot.toFixed(2)} · ส่วนต่าง ${prem>=0?'+':''}${prem.toFixed(1)} จุด (${dirTxt})${pb.spotSources>=2?` · spot median ${pb.spotSources} แหล่ง`:''}${pb.basisAdj?` · ปรับ gold-api ${pb.basisAdj.pts>=0?'−':'+'}${Math.abs(pb.basisAdj.pts).toFixed(1)} จุดให้ตรง spot (วัดจาก ${pb.basisAdj.n} รอบ)`:''}${ageMin!=null?` · ${ageMin} นาทีที่แล้ว`:''}${diagTxt}`;
   if(pb.mixed)return {ok:'warn',detail:txt+'<br>รอบนั้นมีข้อมูลบางส่วนมาจาก TwelveData (spot) ตัวเลขส่วนต่างจึงไม่แน่นอน',extra:'ใช้แหล่งสำรอง'};
   if(pb.spotSources===1)return {ok:'warn',detail:txt+'<br>ราคา spot รอบนั้นมาจากแหล่งเดียว (อีก 2 แหล่งไม่ตอบ) — ระบบข้ามการล็อก/ตัดสินไม้ M15 และ TP/SL ของ H1 ในรอบนั้นเพื่อกันราคาเพี้ยน ถ้าเห็นข้อความนี้ติดกันหลายรอบ แปลว่า metals.live หรือ goldprice.org ล่ม',extra:'spot แหล่งเดียว'};
   if(abs>80)return {ok:false,detail:txt+'<br>เกิน 80 จุด — M15 Entry / M15 Confirmation ถูกข้ามอัตโนมัติ (กันระดับ SL/TP ผิดฐานราคา) เช็คว่าราคาฟีดตัวไหนเพี้ยน หรือเพิ่งเปลี่ยนสัญญาฟิวเจอร์ส',extra:'⚠️ เกินเกณฑ์'};
@@ -14736,6 +14768,7 @@ function _trRoomBlocked(h4,i,dir,price,atr){
 function simulateTrendRiderTrades(h4,d1,opts){
   const strongOn=!!(opts&&opts.strong);
   const exitMode=(opts&&opts.exit)||'trail',roomOn=!!(opts&&opts.room);
+  const adxMin=(opts&&opts.adx!=null)?opts.adx:TR_ADX_MIN,cm=(opts&&opts.mult!=null)?opts.mult:TR_CHANDELIER_MULT; // v21.69 — พารามิเตอร์ทดสอบ sensitivity (ค่าเริ่มต้น = ค่าจริงของระบบ)
   const{c,h,l,t}=h4;
   const n=c.length;
   const series=computeBacktestSeries(c,h,l); // ema20/ema50/rsi/atr/adx ต่อบาร์
@@ -14761,12 +14794,12 @@ function simulateTrendRiderTrades(h4,d1,opts){
     if(pos){
       if(pos.dir==='BUY'){if(hi>pos.extreme)pos.extreme=hi;}else{if(lo<pos.extreme)pos.extreme=lo;}
       const atrNow=series.atr[i]!=null?series.atr[i]:pos.atr;
-      const candidateSl=pos.dir==='BUY'?pos.extreme-atrNow*TR_CHANDELIER_MULT:pos.extreme+atrNow*TR_CHANDELIER_MULT;
+      const candidateSl=pos.dir==='BUY'?pos.extreme-atrNow*cm:pos.extreme+atrNow*cm;
       const better=pos.dir==='BUY'?candidateSl>pos.sl:candidateSl<pos.sl;
       if(better)pos.sl=candidateSl;
       const hit=pos.dir==='BUY'?lo<=pos.sl:hi>=pos.sl;
       const htfFlipped=htfLocked&&htfBias&&((pos.dir==='BUY'&&htfBias==='BEARISH')||(pos.dir==='SELL'&&htfBias==='BULLISH'));
-      const risk0=pos.atr*TR_CHANDELIER_MULT;
+      const risk0=pos.atr*cm;
       const reachedR=r=>pos.dir==='BUY'?hi>=pos.entry+risk0*r:lo<=pos.entry-risk0*r;
       if(hit||htfFlipped){
         const exitPrice=hit?pos.sl:price;
@@ -14787,7 +14820,7 @@ function simulateTrendRiderTrades(h4,d1,opts){
     if(!htfLocked){pendingDir=null;pendingSinceIdx=null;continue;}
     const dir=bullW>bearW?'BUY':'SELL';
     const adxNow=series.adx[i],atrNow=series.atr[i],ema50Now=series.ema50[i],rsiNow=series.rsi[i];
-    if(adxNow==null||adxNow<TR_ADX_MIN){pendingDir=null;pendingSinceIdx=null;continue;}
+    if(adxNow==null||adxNow<adxMin){pendingDir=null;pendingSinceIdx=null;continue;}
     if(atrNow==null||ema50Now==null){pendingDir=null;pendingSinceIdx=null;continue;}
     const _distNow=Math.abs(price-ema50Now);
     const _overDist=_distNow>atrNow*TR_MAX_EXT_ATR;
@@ -14807,7 +14840,7 @@ function simulateTrendRiderTrades(h4,d1,opts){
     if(i-pendingSinceIdx<1)continue; // ยังไม่ครบ 2 แท่งติดกัน (แท่งนี้เป็นแท่งที่ 2 พอดีถึงจะเข้าได้)
     pendingDir=null;pendingSinceIdx=null;
     if(roomOn&&_trRoomBlocked(h4,i,dir,price,atrNow))continue; // v20.99 โหมดทดสอบกรอง: โซนฝั่งตรงข้ามใกล้เกิน → ข้าม
-    pos={dir,entry:price,extreme:price,atr:atrNow,sl:dir==='BUY'?price-atrNow*TR_CHANDELIER_MULT:price+atrNow*TR_CHANDELIER_MULT,entryIdx:i,mode:_entryMode};
+    pos={dir,entry:price,extreme:price,atr:atrNow,sl:dir==='BUY'?price-atrNow*cm:price+atrNow*cm,entryIdx:i,mode:_entryMode};
   }
   return trades; // position ที่ยังเปิดค้างตอนจบข้อมูลไม่นับ (เหมือน backtest อื่นๆ ที่ไม่นับไม้ pending)
 }
@@ -14833,6 +14866,12 @@ async function runTrendRiderBacktest(){
       {k:'room',lbl:`Trailing + กรองโซน H4 ฝั่งตรงข้าม <${TR_ROOM_R}R`,t:simulateTrendRiderTrades(h4,d1,{...base,room:true})}
     ];
     renderTrendRiderBacktestResult(TR_STRONG_MODE?tStrong:tStrict,h4.c.length,{strict:tStrict,strong:tStrong},variants);
+    try{
+      // v21.69 — ตารางทดสอบความทนทานของค่า (ADX × Chandelier) + แยกผลครึ่งแรก/ครึ่งหลัง · ใช้ดูว่ากฎมั่นคงไหม ไม่ได้ใช้เลือกค่า "ดีที่สุด"
+      const ADXS=[18,20,22,25],MULTS=[2.5,3,3.5],grid={};
+      ADXS.forEach(a=>MULTS.forEach(m=>{grid[a+'_'+m]=simulateTrendRiderTrades(h4,d1,{strong:TR_STRONG_MODE,adx:a,mult:m});}));
+      _renderTRSensitivity(grid,ADXS,MULTS,TR_STRONG_MODE?tStrong:tStrict,h4.c.length);
+    }catch(e2){console.warn('TR sensitivity',e2);}
   }catch(e){
     if(resultEl)resultEl.innerHTML=`<div style="font-size:11px;color:var(--red);text-align:center;padding:14px 0;">❌ เกิดข้อผิดพลาด: ${_escH(String(e).slice(0,120))}</div>`;
   }
@@ -14900,6 +14939,36 @@ function renderTrendRiderBacktestResult(trades,barCount,cmp,variants){
   el.innerHTML=box+vbox+el.innerHTML;
 }
 
+
+function _trCell(t){
+  const n=t.length;if(!n)return{n:0,sumR:0,win:null,pts:0};
+  const sumR=t.reduce((a,x)=>a+(x.r||0),0),w=t.filter(x=>x.pl>0).length;
+  return{n,sumR,win:Math.round(w/n*100),pts:t.reduce((a,x)=>a+x.pl,0)};
+}
+function _renderTRSensitivity(grid,ADXS,MULTS,main,barCount){
+  const el=document.getElementById('trbtResult');if(!el)return;
+  const cells=Object.values(grid).map(_trCell);
+  const pos=cells.filter(c=>c.sumR>0).length,minR=Math.min(...cells.map(c=>c.sumR)),maxR=Math.max(...cells.map(c=>c.sumR));
+  const col=r=>r>0?'var(--green)':r<0?'var(--red)':'var(--t3)';
+  const hdr=`<div></div>${MULTS.map(m=>`<div style="text-align:center;color:var(--t3);font-size:9px;">Chand ${m}×${m===TR_CHANDELIER_MULT?' ●':''}</div>`).join('')}`;
+  const rows=ADXS.map(a=>`<div style="color:var(--t3);font-size:9px;align-self:center;">ADX ≥${a}${a===TR_ADX_MIN?' ●':''}</div>`+MULTS.map(m=>{const c=_trCell(grid[a+'_'+m]),cur=(a===TR_ADX_MIN&&m===TR_CHANDELIER_MULT);return `<div style="text-align:center;padding:5px 2px;border-radius:8px;background:rgba(255,255,255,${cur?'.07':'.03'});${cur?'border:1px solid rgba(244,180,0,.45);':'border:1px solid transparent;'}"><div style="font-weight:800;font-size:11px;color:${col(c.sumR)};">${c.sumR>=0?'+':''}${c.sumR.toFixed(1)}R</div><div style="font-size:8.5px;color:var(--t3);">${c.win==null?'—':c.win+'%'} · ${c.n} ไม้</div></div>`;}).join('')).join('');
+  const half=Math.floor(barCount/2);
+  const h1=_trCell(main.filter(x=>x.entryIdx<half)),h2=_trCell(main.filter(x=>x.entryIdx>=half));
+  const hl=(lbl,c)=>`<div style="flex:1;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.03);text-align:center;"><div style="font-size:9px;color:var(--t3);">${lbl}</div><div style="font-weight:800;font-size:12px;color:${col(c.sumR)};">${c.sumR>=0?'+':''}${c.sumR.toFixed(1)}R</div><div style="font-size:8.5px;color:var(--t3);">${c.win==null?'—':c.win+'%'} · ${c.n} ไม้ · ${c.pts>=0?'+':''}${c.pts.toFixed(0)} จุด</div></div>`;
+  const sym=(h1.n&&h2.n&&h1.sumR>0&&h2.sumR>0)?'✅ กำไรทั้งสองครึ่ง':(h1.n&&h2.n)?'⚠️ กำไรมาจากช่วงเดียว (อีกครึ่งไม่เป็นบวก)':'ไม้น้อยเกินแยกครึ่ง';
+  const verdict=pos===cells.length?'✅ ทุกชุดค่าเป็นบวก — กฎค่อนข้างทนทานต่อการเปลี่ยนค่า':pos>=cells.length*0.7?'🟡 ส่วนใหญ่เป็นบวก — พอทนทาน แต่บางชุดค่าไม่ดี':'⚠️ ผลสั่นไหวตามค่า — ระวังกำไรมาจากโชคของข้อมูลชุดนี้';
+  el.insertAdjacentHTML('afterbegin',`<div style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.03);margin-bottom:10px;">
+    <div style="font-size:10px;font-weight:700;color:var(--t1);margin-bottom:2px;">🔬 ความทนทานของค่า (ADX × Chandelier)</div>
+    <div style="font-size:9px;color:var(--t3);margin-bottom:8px;line-height:1.5;">รันกฎเดิมซ้ำด้วยค่าข้างเคียง ● = ค่าที่ใช้อยู่ · ถ้าค่าข้างเคียงให้ผลใกล้กัน แปลว่าค่าปัจจุบันไม่ได้ฟลุ๊ค · หน่วย R จึงเทียบข้ามค่าได้</div>
+    <div style="display:grid;grid-template-columns:52px repeat(${MULTS.length},1fr);gap:4px;">${hdr}${rows}</div>
+    <div style="font-size:10px;color:var(--t2);margin-top:8px;line-height:1.6;">${verdict}<br><span style="color:var(--t3);font-size:9px;">เป็นบวก ${pos}/${cells.length} ชุด · ต่ำสุด ${minR>=0?'+':''}${minR.toFixed(1)}R · สูงสุด ${maxR>=0?'+':''}${maxR.toFixed(1)}R</span></div>
+    <div class="hdiv"></div>
+    <div style="font-size:10px;font-weight:700;color:var(--t1);margin:6px 0 6px;">✂️ แยกผลครึ่งปีแรก / ครึ่งปีหลัง (กฎปัจจุบัน)</div>
+    <div style="display:flex;gap:6px;">${hl('ครึ่งแรก',h1)}${hl('ครึ่งหลัง',h2)}</div>
+    <div style="font-size:10px;color:var(--t2);margin-top:6px;">${sym}</div>
+    <div style="font-size:9px;color:var(--t3);margin-top:6px;line-height:1.5;">⚠️ ใช้ดูความมั่นคงเท่านั้น อย่าเลือกค่า "ดีที่สุด" จากตารางนี้ — จะกลายเป็นจูนให้เข้ากับข้อมูลชุดเดียว (ไม้น้อย)</div>
+  </div>`);
+}
 // ── 4. FVG AUTO-DETECT ──
 // ═══ ORDER BLOCK AUTO-DETECT — จาก OHLC จริงของ H1 (เดิม SMC section มีแค่ FVG ไม่มี Order Block เลย) ═══
 // นิยามแบบง่าย (มาตรฐานทั่วไปที่ retail SMC indicator ใช้เมื่อไม่มี volume profile ประกอบ):
