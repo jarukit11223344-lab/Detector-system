@@ -2394,6 +2394,13 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 #secDailyPlan .bm-h2.b{border-color:rgba(40,230,120,.4);background:rgba(40,230,120,.1);color:#19e650}
 #secDailyPlan .bm-h2.s{border-color:rgba(255,74,86,.4);background:rgba(255,74,86,.1);color:#ff4a56}
 #secDailyPlan .bm-d{align-items:center}
+
+/* v21.71 — ปุ่มยุบ/ขยายรายการประวัติ ข้างแถบ filter */
+.hf-col{width:34px;height:34px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:0;margin-left:auto;border-radius:50%;cursor:pointer;color:var(--t2);background:color-mix(in srgb,var(--t1) 5%,transparent);border:1px solid var(--border,rgba(255,255,255,.12));transition:transform .2s,color .2s}
+.hf-col svg{transition:transform .25s}
+.hf-col.on{color:var(--green);border-color:color-mix(in srgb,var(--green) 45%,transparent)}
+.hf-col.on svg{transform:rotate(180deg)}
+[data-c="1"].hr-list,[id$="List"][data-c="1"]{display:none!important}
 </style>
 <body>
 
@@ -4020,7 +4027,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.70 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.71 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -8000,6 +8007,17 @@ function histPills(listId,rows){
   const defs=[['all','ทั้งหมด'],['win','WIN'],['loss','LOSS'],['pend','PENDING']];
   bar.innerHTML=defs.map(([k,l])=>`<button type="button" class="hf-pill${cur===k?' on':''}" data-f="${k}" onclick="histFilter('${listId}','${k}')">${l}${k==='all'?' ('+cnt.all+')':cnt[k]?' '+cnt[k]:''}</button>`).join('');
   list.dataset.f=cur;
+  let col='';try{col=localStorage.getItem('gtHistCol_'+listId)||'';}catch(e){}
+  list.dataset.c=col?'1':'';
+  bar.insertAdjacentHTML('beforeend',`<button type="button" class="hf-col${col?' on':''}" aria-label="ยุบ/ขยายรายการ" title="ยุบ/ขยายรายการ" onclick="histCollapse('${listId}')"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>`);
+}
+function histCollapse(listId){
+  const list=document.getElementById(listId);if(!list)return;
+  const on=list.dataset.c!=='1';
+  list.dataset.c=on?'1':'';
+  const b=document.getElementById(listId+'Pills');
+  if(b){const x=b.querySelector('.hf-col');if(x)x.classList.toggle('on',on);}
+  try{if(on)localStorage.setItem('gtHistCol_'+listId,'1');else localStorage.removeItem('gtHistCol_'+listId);}catch(e){}
 }
 function histFilter(listId,f){
   const list=document.getElementById(listId);if(!list)return;
