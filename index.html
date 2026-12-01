@@ -4039,7 +4039,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.75 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.76 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -14775,7 +14775,7 @@ async function fetchTrendRiderH4OHLC(){
         h4t.push(t[Math.min(i+cChunk.length-1,t.length-1)]);
       }
       if(h4c.length<150)return null;
-      return{c:h4c,h:h4h,l:h4l,t:h4t,o:h4o};
+      return{c:h4c,h:h4h,l:h4l,t:h4t,o:h4o,sym};
     }catch(e){return null;}
   }
   return(await fetchOne('GC=F'))||(await fetchOne('XAUUSD=X'));
@@ -14893,6 +14893,7 @@ async function runTrendRiderBacktest(){
       if(btn){btn.disabled=false;btn.textContent='📐 Run Backtest (~1 ปี)';}
       return;
     }
+    window._trDataInfo={sym:h4.sym,n:h4.c.length,t0:h4.t[0],t1:h4.t[h4.t.length-1],d1:d1&&d1.c?d1.c.length:0};
     const tStrict=simulateTrendRiderTrades(h4,d1,{strong:false});
     const tStrong=simulateTrendRiderTrades(h4,d1,{strong:true});
     const base={strong:TR_STRONG_MODE};
@@ -14974,7 +14975,10 @@ function renderTrendRiderBacktestResult(trades,barCount,cmp,variants){
     const minN=Math.min(...rs.map(r=>r.n));
     vbox=`<div style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.03);margin-bottom:10px;"><div style="font-size:10px;font-weight:700;color:var(--t1);margin-bottom:2px;">🧪 ทดสอบเทียบวิธีออก/กรอง (ข้อมูลชุดเดียวกัน)</div><div style="font-size:9px;color:var(--t3);margin-bottom:4px;">เทียบเป็นหน่วย R (1R = ระยะ SL เริ่มต้นของแต่ละไม้) เพื่อไม่ให้ไม้ช่วงราคาสูงได้เปรียบ</div>${rows}<div style="font-size:9px;color:${minN<30?'var(--amber)':'var(--t3)'};margin-top:6px;line-height:1.5;">${minN<30?'⚠️ มีวิธีที่ไม้น้อยกว่า 30 ไม้ — ตัวอย่างเล็กเกินสรุป อย่าเปลี่ยนระบบจริงจากตารางนี้ ใช้ดูแนวโน้มเท่านั้น':'ตัวอย่าง≥30 ไม้ทุกวิธี — พอดูแนวโน้มได้ แต่ยังเป็นข้อมูลอดีต ~1 ปี ช่วงเดียว'}<br>ข้อสมมติ: แท่งที่ชนทั้ง SL และเป้า นับว่าโดน SL ก่อน · fill เป้าตรงราคา ไม่มี slippage · โหมดกรองโซนใช้ OB/FVG H4 สูตรเดียวกับการ์ด Multi-TF SMC</div></div>`;
   }
-  el.innerHTML=box+vbox+el.innerHTML;
+  const di=window._trDataInfo;
+  const fd=x=>new Date(x*1000).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'});
+  const dbox=di?`<div style="padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.03);margin-bottom:10px;font-size:9.5px;color:var(--t3);line-height:1.6;">🗂️ ข้อมูลที่ใช้รอบนี้: <b style="color:var(--t2);">${di.sym||'?'}</b> · H4 ${di.n} แท่ง · ${fd(di.t0)} – ${fd(di.t1)} · D1 ${di.d1} แท่ง<br>ถ้าแหล่งข้อมูล/ช่วงเวลาเปลี่ยนระหว่างรอบ (เช่น GC=F ↔ XAUUSD=X) ผลจะต่างกันมาก — เทียบผลข้ามรอบเฉพาะเมื่อบรรทัดนี้ตรงกัน</div>`:'';
+  el.innerHTML=dbox+box+vbox+el.innerHTML;
 }
 
 
