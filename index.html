@@ -4039,7 +4039,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.74 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.75 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -14798,7 +14798,7 @@ function _trRoomBlocked(h4,i,dir,price,atr){
 }
 function simulateTrendRiderTrades(h4,d1,opts){
   const strongOn=!!(opts&&opts.strong);
-  const exitMode=(opts&&opts.exit)||'trail',roomOn=!!(opts&&opts.room),extraFilter=(opts&&opts.filter)||null; // v21.74 extraFilter: 'adxrise'|'volcap'|'brk' (ทดสอบใน backtest เท่านั้น)
+  const exitMode=(opts&&opts.exit)||'trail',roomOn=!!(opts&&opts.room),extraFilter=(opts&&opts.filter)||null,brkN=(opts&&opts.brkN)||TR_BREAK_LOOKBACK; // v21.74 extraFilter: 'adxrise'|'volcap'|'brk' (ทดสอบใน backtest เท่านั้น)
   const adxMin=(opts&&opts.adx!=null)?opts.adx:TR_ADX_MIN,cm=(opts&&opts.mult!=null)?opts.mult:TR_CHANDELIER_MULT; // v21.69 — พารามิเตอร์ทดสอบ sensitivity (ค่าเริ่มต้น = ค่าจริงของระบบ)
   const{c,h,l,t}=h4;
   const n=c.length;
@@ -14875,7 +14875,7 @@ function simulateTrendRiderTrades(h4,d1,opts){
       const w=series.atr.slice(Math.max(0,i-59),i+1).filter(x=>x!=null).sort((a,b)=>a-b);
       if(w.length>=20&&atrNow>1.5*w[Math.floor(w.length/2)])continue;
     }
-    if(extraFilter==='brk'&&!(i>=TR_BREAK_LOOKBACK&&(dir==='BUY'?price>Math.max(...h.slice(i-TR_BREAK_LOOKBACK,i)):price<Math.min(...l.slice(i-TR_BREAK_LOOKBACK,i)))))continue; // v21.74 ต้องทำ high/low ใหม่ (breakout จริง ไม่ใช่แค่ยืนบนเทรนด์)
+    if(extraFilter==='brk'&&!(i>=brkN&&(dir==='BUY'?price>Math.max(...h.slice(i-brkN,i)):price<Math.min(...l.slice(i-brkN,i)))))continue; // v21.74 ต้องทำ high/low ใหม่ (breakout จริง ไม่ใช่แค่ยืนบนเทรนด์)
     if(roomOn&&_trRoomBlocked(h4,i,dir,price,atrNow))continue; // v20.99 โหมดทดสอบกรอง: โซนฝั่งตรงข้ามใกล้เกิน → ข้าม
     pos={dir,entry:price,extreme:price,atr:atrNow,sl:dir==='BUY'?price-atrNow*cm:price+atrNow*cm,entryIdx:i,mode:_entryMode};
   }
@@ -14901,9 +14901,7 @@ async function runTrendRiderBacktest(){
       {k:'partial',lbl:'ปิดครึ่งที่ 2R + Trailing ต่อ',t:simulateTrendRiderTrades(h4,d1,{...base,exit:'partial'})},
       {k:'fixed3',lbl:'เป้า 3R ตายตัว',t:simulateTrendRiderTrades(h4,d1,{...base,exit:'fixed3'})},
       {k:'room',lbl:`Trailing + กรองโซน H4 ฝั่งตรงข้าม <${TR_ROOM_R}R`,t:simulateTrendRiderTrades(h4,d1,{...base,room:true})},
-      {k:'adxrise',lbl:'Trailing + เข้าเมื่อ ADX กำลังเพิ่ม',t:simulateTrendRiderTrades(h4,d1,{...base,filter:'adxrise'})},
-      {k:'volcap',lbl:'Trailing + ข้ามตอน ATR พุ่งผิดปกติ',t:simulateTrendRiderTrades(h4,d1,{...base,filter:'volcap'})},
-      {k:'brk',lbl:`Trailing + ต้องทำ High/Low ใหม่ ${TR_BREAK_LOOKBACK} แท่ง`,t:simulateTrendRiderTrades(h4,d1,{...base,filter:'brk'})}
+      ...[3,4,5,TR_BREAK_LOOKBACK].filter((v,i,arr)=>arr.indexOf(v)===i).map(N=>({k:'brk'+N,lbl:`Trailing + ต้องทำ High/Low ใหม่ ${N} แท่ง`,t:simulateTrendRiderTrades(h4,d1,{...base,filter:'brk',brkN:N})}))
     ];
     renderTrendRiderBacktestResult(TR_STRONG_MODE?tStrong:tStrict,h4.c.length,{strict:tStrict,strong:tStrong},variants);
     try{
