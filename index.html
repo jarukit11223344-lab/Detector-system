@@ -2469,6 +2469,14 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 #dsStats{background:none!important;box-shadow:none!important;border:0!important;filter:none!important}
 #dsStats .ds-stat{overflow:visible;box-shadow:inset 0 0 14px var(--g,transparent),inset 0 1px 0 rgba(255,255,255,.14)!important}
 #sweepDetBadge,#pmBadge{white-space:nowrap}
+
+/* v21.90 — สีจากภาพ neon chevron: เส้นขอบนีออนไล่สี + แสงนวลด้านในบนพื้นมืด */
+#dsStats .ds-hi{border:1px solid transparent!important;background:linear-gradient(150deg,rgba(255,90,54,.30) 0%,rgba(0,0,0,0) 75%) padding-box,linear-gradient(rgba(8,10,28,.92),rgba(8,10,28,.92)) padding-box,linear-gradient(135deg,#ff5a36,#ff3db8) border-box!important;--g:rgba(255,90,54,.30)}
+#dsStats .ds-lo{border:1px solid transparent!important;background:linear-gradient(150deg,rgba(34,211,238,.26) 0%,rgba(0,0,0,0) 75%) padding-box,linear-gradient(rgba(8,10,28,.92),rgba(8,10,28,.92)) padding-box,linear-gradient(135deg,#4ade80,#22d3ee) border-box!important;--g:rgba(34,211,238,.26)}
+#dsStats .ds-rg{border:1px solid transparent!important;background:linear-gradient(150deg,rgba(255,176,46,.30) 0%,rgba(0,0,0,0) 75%) padding-box,linear-gradient(rgba(8,10,28,.92),rgba(8,10,28,.92)) padding-box,linear-gradient(135deg,#ffb02e,#ffe27a) border-box!important;--g:rgba(255,176,46,.30)}
+#dsStats .ds-up{border:1px solid transparent!important;background:linear-gradient(150deg,rgba(139,92,246,.30) 0%,rgba(0,0,0,0) 75%) padding-box,linear-gradient(rgba(8,10,28,.92),rgba(8,10,28,.92)) padding-box,linear-gradient(135deg,#3b82f6,#8b5cf6) border-box!important;--g:rgba(139,92,246,.30)}
+#dsStats .ds-dn{border:1px solid transparent!important;background:linear-gradient(150deg,rgba(139,92,246,.30) 0%,rgba(0,0,0,0) 75%) padding-box,linear-gradient(rgba(8,10,28,.92),rgba(8,10,28,.92)) padding-box,linear-gradient(135deg,#3b82f6,#8b5cf6) border-box!important;--g:rgba(139,92,246,.30)}
+#dsStats .ds-stat{box-shadow:inset 0 0 14px var(--g,transparent)!important}
 </style>
 <body>
 
@@ -4091,7 +4099,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.89 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.90 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -9508,7 +9516,7 @@ function updateSessionOverlap(){
       ov.textContent=`${active.join(' + ')} overlap — Volume สูง spread แคบ เหมาะ trade ที่สุด`;
       if(ob2){ob2.textContent='OVERLAP';ob2.style.cssText='font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;background:rgba(99,102,241,.15);color:var(--indigo);border:1px solid rgba(99,102,241,.3);';}
     }else if(overlaps===1){
-      ov.style.cssText='padding:9px 11px;border-radius:9px;font-size:11px;line-height:1.55;background:linear-gradient(120deg,rgba(4,70,52,.75) 0%,rgba(16,150,105,.38) 55%,rgba(110,231,183,.26) 100%);border:1px solid rgba(74,222,160,.6);color:#d9fbe9;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 12px rgba(52,211,153,.14);';
+      ov.style.cssText='padding:9px 11px;border-radius:9px;font-size:11px;line-height:1.55;border:1px solid transparent;background:linear-gradient(120deg,rgba(74,222,128,.20) 0%,rgba(34,211,238,.10) 100%) padding-box,linear-gradient(rgba(5,14,16,.92),rgba(5,14,16,.92)) padding-box,linear-gradient(90deg,#4ade80,#22d3ee) border-box;color:#d6fff0;box-shadow:inset 0 0 16px rgba(52,211,153,.12),0 0 10px rgba(34,211,238,.12);';
       ov.textContent=`${active[0]} session เปิดอยู่ — ตลาดมี liquidity ดี เหมาะ trade`;
       if(ob2){ob2.textContent='ACTIVE';ob2.style.cssText='font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;background:rgba(34,211,153,.1);color:var(--green);border:1px solid rgba(34,211,153,.25);';}
     }else{
