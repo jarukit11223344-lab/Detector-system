@@ -2456,6 +2456,14 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 #dsDetail .c-r{color:var(--red);border-color:rgba(244,63,94,.45);background:rgba(244,63,94,.1)}
 #dsDetail .c-v{color:#c4b5fd;border-color:rgba(167,139,250,.45);background:rgba(139,92,246,.1)}
 #dsDetail .ds-tail{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;color:var(--t2)}
+
+/* v21.88 — Daily Summary tiles: สีจากภาพ stacked-glass (ม่วง-ชมพู / ชมพู-ส้ม / ส้ม-เหลือง / น้ำเงิน-ฟ้า) แบบกระจกมีขอบเรืองแสง */
+#dsStats .ds-stat{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 14px var(--g,transparent)}
+#dsStats .ds-hi{--g:rgba(240,80,138,.22);border-color:rgba(255,120,150,.6);background:linear-gradient(160deg,rgba(236,72,153,.30) 0%,rgba(244,114,60,.22) 100%)}
+#dsStats .ds-lo{--g:rgba(56,189,248,.20);border-color:rgba(96,165,250,.6);background:linear-gradient(160deg,rgba(99,102,241,.32) 0%,rgba(56,189,248,.20) 100%)}
+#dsStats .ds-rg{--g:rgba(255,170,40,.22);border-color:rgba(255,190,70,.6);background:linear-gradient(160deg,rgba(251,146,60,.32) 0%,rgba(250,204,21,.20) 100%)}
+#dsStats .ds-up,#dsStats .ds-dn{--g:rgba(192,100,255,.22);border-color:rgba(192,132,252,.6);background:linear-gradient(160deg,rgba(139,92,246,.34) 0%,rgba(217,70,239,.22) 100%)}
+#dsStats .ds-stat-lbl{color:rgba(255,255,255,.72)}
 </style>
 <body>
 
@@ -4078,7 +4086,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.87 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.88 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -13705,7 +13713,7 @@ function updateDailySummary(price,chg,hi,lo){
     statsEl.innerHTML=`
       <div class="ds-stat ds-hi"><div class="ds-stat-lbl">Day High</div><div class="ds-stat-val" style="color:var(--red);">${hi?hi.toFixed(2):'—'}</div></div>
       <div class="ds-stat ds-lo"><div class="ds-stat-lbl">Day Low</div><div class="ds-stat-val" style="color:var(--green);">${lo?lo.toFixed(2):'—'}</div></div>
-      <div class="ds-stat ds-rg" title="จุดขาว = ราคาปัจจุบันในกรอบ Low–High ของวัน"><div class="ds-stat-lbl">Range</div><div class="ds-stat-val" style="color:var(--amber);">${rangePct}%</div>${(hi&&lo&&hi>lo&&cur)?`<i class="ds-pos"><b style="left:${Math.max(4,Math.min(96,((cur-lo)/(hi-lo))*100)).toFixed(1)}%"></b></i>`:''}</div>
+      <div class="ds-stat ds-rg"><div class="ds-stat-lbl">Range</div><div class="ds-stat-val" style="color:var(--amber);">${rangePct}%</div></div>
       <div class="ds-stat ${dayChg>=0?'ds-up':'ds-dn'}"><div class="ds-stat-lbl">Chg Today</div><div class="ds-stat-val" style="color:${dayChg>=0?'var(--green)':'var(--red)'};">${dayChg>=0?'▲':'▼'} ${dayChg>=0?'+':''}${dayChg.toFixed(2)}%</div></div>`;
   }
   // Detail line
