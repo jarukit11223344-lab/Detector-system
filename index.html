@@ -2431,6 +2431,15 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
   background:linear-gradient(135deg,#8b5cf6 0%,#3b82f6 55%,#22d3ee 100%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.9}
 .live-badge::before{background:linear-gradient(135deg,#22e58a 0%,#14b8a6 55%,#22d3ee 100%)}
+
+/* v21.84 — ซ่อนส่วนข่าว (News Sentiment) ชั่วคราว: ดึงข่าวไม่ได้และไม่มีผลต่อสัญญาณ */
+.news-off{display:none!important}
+
+/* v21.85 — Divergence badge: บรรทัดเดียว ไม่ซ้อน + ขอบสี */
+#divergenceBadge{white-space:nowrap!important;flex:0 0 auto;margin-right:8px;padding:4px 10px!important;border-radius:20px!important;font-size:9.5px!important;letter-spacing:.4px;border:1px solid rgba(139,124,255,.4)}
+
+/* v21.86 — ซ่อนแถว "ตั้งค่าเกณฑ์ Watchlist เอง" (ลบ .wl-set-off นี้ออกถ้าอยากให้กลับมา) */
+.wl-set-off{display:none!important}
 </style>
 <body>
 
@@ -2814,7 +2823,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
   <div style="font-size:10px;color:var(--amber);line-height:1.6;padding:6px 9px;border-radius:9px;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.2);margin-bottom:6px;">
     ⚠️ <strong>เฝ้าดูเท่านั้น ไม่ใช่คำสั่งเข้าเทรด</strong> · โชว์เมื่อ Confluence <span id="wlRangeTxt">4.0–6.4</span>/10 (สัญญาณหลักต้อง ≥<span class="qsThresholdRef">6.5</span>) · ไม่บันทึก History
   </div>
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;cursor:pointer;" onclick="const el=document.getElementById('wlSettingsBox');el.style.display=el.style.display==='none'?'flex':'none';">
+  <div class="wl-set-off" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;cursor:pointer;" onclick="const el=document.getElementById('wlSettingsBox');el.style.display=el.style.display==='none'?'flex':'none';">
     <span style="font-size:9.5px;color:var(--t3);">⚙️ ตั้งค่าเกณฑ์ Watchlist เอง</span>
     <span style="font-size:9.5px;color:var(--t3);">▾</span>
   </div>
@@ -2833,7 +2842,6 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
     <div class="sr-txt" id="wlReason">—</div>
   </div>
   <div id="wlEmpty" style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">ยังไม่มีสัญญาณเฝ้าดูตอนนี้ — รอ Confluence อยู่ในช่วงเกณฑ์หลวมก่อน (นอกช่วงนี้แปลว่าอ่อนเกินไป หรือแรงพอที่ Quick Signal หลักจะจับได้แล้ว ไปดูการ์ดด้านบนแทน)</div>
-  <div style="font-size:10.5px;color:var(--t3);text-align:center;margin-top:8px;">อัปเดตอัตโนมัติพร้อม Quick Signal ทุก 30s · ไม่ต้องกดปุ่มเอง</div>
 </div>
 
 <!-- ── H1 × M15 AGREEMENT SUMMARY (สรุปว่า H1/M15/HTF Lock ตรงกันไหม ไม่คำนวณคะแนนเอง แค่เรียกของเดิมซ้ำ) ── -->
@@ -3987,14 +3995,14 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
   <div class="sh">
     <div><div class="sh-title">Correlation & Sentiment</div><div class="sh-sub">XAUUSD vs key assets <span style="color:var(--t3);">(คำนวณจริงจาก daily % change ย้อนหลัง ~30 วัน · ดูป้าย ●LIVE ต่อรายการ ถ้าดึงข้อมูลไม่สำเร็จจะ fallback เป็นค่าประมาณการ)</span></div></div>
     <button onclick="liveCorrelationTime=0;updateCorrelation();showToast('🔄 กำลังคำนวณ correlation ใหม่...');" style="margin-left:auto;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);color:var(--indigo);font-size:9.5px;font-weight:700;padding:4px 9px;border-radius:7px;cursor:pointer;white-space:nowrap;">🔄 รีเฟรช</button>
-    <span class="sh-badge sb-v" id="newsSentBadge">—</span>
+    <span class="sh-badge sb-v news-off" id="newsSentBadge">—</span>
   </div>
   <div id="corrList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;"></div>
   <div class="hdiv"></div>
   <div style="font-size:10.5px;color:var(--t2);line-height:1.6;margin-bottom:10px;" id="corrAdvice"></div>
-  <div class="hdiv"></div>
-  <div style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;">📰 News Sentiment <span style="text-transform:none;letter-spacing:0;">(ข่าวจริงจาก Yahoo Finance · sentiment ประมาณจาก keyword)</span></div>
-  <div id="newsList" style="display:flex;flex-direction:column;gap:7px;"></div>
+  <div class="hdiv news-off"></div>
+  <div class="news-off" style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;">📰 News Sentiment <span style="text-transform:none;letter-spacing:0;">(ข่าวจริงจาก Yahoo Finance · sentiment ประมาณจาก keyword)</span></div>
+  <div id="newsList" class="news-off" style="display:flex;flex-direction:column;gap:7px;"></div>
 </div>
 
 <div id="secPositionSize"></div>
@@ -4054,7 +4062,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.83 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.86 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -9285,19 +9293,19 @@ function renderDivergence(){
   if(!badge||!listEl)return;
   const results=detectDivergence();
   if(results===null){
-    badge.textContent='กำลังโหลด';badge.style.background='rgba(255,255,255,.04)';badge.style.color='var(--t3)';
+    badge.textContent='Loading';badge.style.background='rgba(120,110,255,.08)';badge.style.color='#a9b4ff';badge.style.border='1px solid rgba(139,124,255,.4)';
     listEl.textContent='⏳ กำลังรอข้อมูล H1 candle ให้ครบพอหา swing point...';
     return;
   }
   if(results.length===0){
-    badge.textContent='ไม่พบ';badge.style.background='rgba(255,255,255,.04)';badge.style.color='var(--t3)';
+    badge.textContent='None';badge.style.background='rgba(120,110,255,.08)';badge.style.color='#a9b4ff';badge.style.border='1px solid rgba(139,124,255,.4)';
     listEl.textContent='ตอนนี้ไม่พบ divergence ระหว่างราคากับ RSI/MACD ใน swing point ล่าสุด (60 แท่งย้อนหลัง)';
     return;
   }
   const hasBear=results.some(r=>r.type==='bearish'),hasBull=results.some(r=>r.type==='bullish');
-  if(hasBear&&!hasBull){badge.textContent='🔴 BEARISH';badge.style.background='rgba(244,63,94,.15)';badge.style.color='var(--red)';badge.style.border='1px solid rgba(244,63,94,.3)';}
-  else if(hasBull&&!hasBear){badge.textContent='🟢 BULLISH';badge.style.background='rgba(34,211,153,.15)';badge.style.color='var(--green)';badge.style.border='1px solid rgba(34,211,153,.3)';}
-  else{badge.textContent='⚠️ ผสม';badge.style.background='rgba(245,197,24,.15)';badge.style.color='var(--amber)';badge.style.border='1px solid rgba(245,197,24,.3)';}
+  if(hasBear&&!hasBull){badge.textContent='BEARISH';badge.style.background='rgba(244,63,94,.15)';badge.style.color='var(--red)';badge.style.border='1px solid rgba(244,63,94,.3)';}
+  else if(hasBull&&!hasBear){badge.textContent='BULLISH';badge.style.background='rgba(34,211,153,.15)';badge.style.color='var(--green)';badge.style.border='1px solid rgba(34,211,153,.3)';}
+  else{badge.textContent='MIXED';badge.style.background='rgba(245,197,24,.15)';badge.style.color='var(--amber)';badge.style.border='1px solid rgba(245,197,24,.3)';}
   listEl.innerHTML=results.map(r=>{
     const col=r.type==='bearish'?'var(--red)':'var(--green)';
     const lbl=r.type==='bearish'?'🔴 Bearish Divergence':'🟢 Bullish Divergence';
@@ -11727,6 +11735,7 @@ function guessNewsSentiment(title){
   if(bear&&!bull)return 'bearish';
   return 'neutral';
 }
+const NEWS_ENABLED=false; // v21.84
 let newsCache=null,newsCacheTime=0;
 async function fetchRealNews(){
   if(newsCache&&Date.now()-newsCacheTime<300000)return newsCache; // cache 5 นาที ข่าวไม่จำเป็นต้องดึงถี่
@@ -13860,7 +13869,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     if(changed){renderSignalHistory();generateQuickSignal(false);}
     renderM15EntryHistory(); // ═══ item — refresh M15 Signal History จาก server ทุกรอบ (independent จาก clientState, cadence เดียวกันเพื่อความง่าย) ═══
   },45000);
-  renderNews(); setInterval(renderNews, 180000);
+  if(NEWS_ENABLED){renderNews(); setInterval(renderNews, 180000);} // v21.84 ปิดข่าวไว้ก่อน (แสดงผลอย่างเดียว ไม่มีผลต่อสัญญาณ) — เปิดกลับ: NEWS_ENABLED=true + ลบ .news-off ใน CSS
   // (renderEcoCalendar ถูกลบไปแล้ว — เดิม countdown เป็นเลขตายตัว ไม่ใช่ของจริง)
   renderStructure(null);
 
