@@ -2464,6 +2464,11 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 #dsStats .ds-rg{--g:rgba(255,170,40,.22);border-color:rgba(255,190,70,.6);background:linear-gradient(160deg,rgba(251,146,60,.32) 0%,rgba(250,204,21,.20) 100%)}
 #dsStats .ds-up,#dsStats .ds-dn{--g:rgba(192,100,255,.22);border-color:rgba(192,132,252,.6);background:linear-gradient(160deg,rgba(139,92,246,.34) 0%,rgba(217,70,239,.22) 100%)}
 #dsStats .ds-stat-lbl{color:rgba(255,255,255,.72)}
+
+/* v21.89 — Daily Summary tiles: ไม่มีกรอบ/เงาเหลี่ยมด้านหลัง (เงาอยู่ข้างในกล่อง) พื้นหลังเป็นสีเดียวกับการ์ด */
+#dsStats{background:none!important;box-shadow:none!important;border:0!important;filter:none!important}
+#dsStats .ds-stat{overflow:visible;box-shadow:inset 0 0 14px var(--g,transparent),inset 0 1px 0 rgba(255,255,255,.14)!important}
+#sweepDetBadge,#pmBadge{white-space:nowrap}
 </style>
 <body>
 
@@ -3504,7 +3509,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 <div class="section-card" style="border-color:rgba(244,63,94,.18);">
   <div class="sh">
     <div><div class="sh-title">Sweep Detector</div><div class="sh-sub">BSL / SSL sweep real-time</div></div>
-    <span class="sh-badge" id="sweepDetBadge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;background:rgba(255,255,255,.04);color:var(--t3);border:1px solid var(--border);">WATCHING</span>
+    <span class="sh-badge" id="sweepDetBadge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;background:rgba(120,110,255,.08);color:#a9b4ff;border:1px solid rgba(139,124,255,.5);">WATCHING</span>
   </div>
   <!-- Live sweep alert -->
   <div id="sweepAlert" style="display:none;padding:12px 14px;border-radius:12px;margin-bottom:10px;"></div>
@@ -3580,7 +3585,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 <div class="section-card" id="pmCard" style="border-color:rgba(99,102,241,.25);">
   <div class="sh">
     <div><div class="sh-title">Performance Monitor</div></div>
-    <span class="sh-badge" id="pmBadge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;">—</span>
+    <span class="sh-badge" id="pmBadge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;border:1px solid rgba(139,124,255,.5);">—</span>
   </div>
   <div id="pmToday" style="margin-top:6px;"></div>
   <div class="hdiv" style="margin:8px 0;"></div>
@@ -4086,7 +4091,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.88 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.89 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -9500,15 +9505,15 @@ function updateSessionOverlap(){
   if(ov){
     if(overlaps>=2){
       ov.style.cssText='padding:9px 11px;border-radius:9px;font-size:11px;line-height:1.55;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.22);color:var(--indigo);';
-      ov.textContent=`🔥 ${active.join(' + ')} overlap — Volume สูง spread แคบ เหมาะ trade ที่สุด`;
+      ov.textContent=`${active.join(' + ')} overlap — Volume สูง spread แคบ เหมาะ trade ที่สุด`;
       if(ob2){ob2.textContent='OVERLAP';ob2.style.cssText='font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;background:rgba(99,102,241,.15);color:var(--indigo);border:1px solid rgba(99,102,241,.3);';}
     }else if(overlaps===1){
-      ov.style.cssText='padding:9px 11px;border-radius:9px;font-size:11px;line-height:1.55;background:rgba(34,211,153,.06);border:1px solid rgba(34,211,153,.18);color:var(--green);';
-      ov.textContent=`✅ ${active[0]} session เปิดอยู่ — ตลาดมี liquidity ดี เหมาะ trade`;
+      ov.style.cssText='padding:9px 11px;border-radius:9px;font-size:11px;line-height:1.55;background:linear-gradient(120deg,rgba(4,70,52,.75) 0%,rgba(16,150,105,.38) 55%,rgba(110,231,183,.26) 100%);border:1px solid rgba(74,222,160,.6);color:#d9fbe9;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 12px rgba(52,211,153,.14);';
+      ov.textContent=`${active[0]} session เปิดอยู่ — ตลาดมี liquidity ดี เหมาะ trade`;
       if(ob2){ob2.textContent='ACTIVE';ob2.style.cssText='font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;background:rgba(34,211,153,.1);color:var(--green);border:1px solid rgba(34,211,153,.25);';}
     }else{
       ov.style.cssText='padding:9px 11px;border-radius:9px;font-size:11px;line-height:1.55;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--t3);';
-      ov.textContent='😴 Off-hours — ตลาดเงียบ spread กว้าง ควรรอ session ถัดไปเปิด';
+      ov.textContent='Off-hours — ตลาดเงียบ spread กว้าง ควรรอ session ถัดไปเปิด';
       if(ob2){ob2.textContent='OFF-HOURS';ob2.style.cssText='font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;background:rgba(255,255,255,.04);color:var(--t3);border:1px solid var(--border);';}
     }
   }
@@ -12280,10 +12285,10 @@ function renderPerfMonitor(){
     document.getElementById('pmLevels').innerHTML=_pmLevelsHTML();
     const b=document.getElementById('pmBadge'),l=window._pmLevel||0;
     if(b){
-      b.textContent=l===2?'🛑 ถึงเพดาน':l===1?'⚠️ ระวัง':'✓ ปกติ';
+      b.textContent=l===2?'LIMIT':l===1?'CAUTION':'NORMAL';
       b.style.color=l===2?'var(--red)':l===1?'var(--amber)':'var(--green)';
       b.style.background=l===2?'rgba(244,63,94,.1)':l===1?'rgba(245,197,24,.08)':'rgba(34,211,153,.08)';
-      b.style.borderColor=l===2?'rgba(244,63,94,.25)':l===1?'rgba(245,197,24,.2)':'rgba(34,211,153,.2)';
+      b.style.border='1px solid '+(l===2?'rgba(244,63,94,.55)':l===1?'rgba(245,197,24,.55)':'rgba(34,211,153,.55)');
     }
   }catch(e){console.warn('renderPerfMonitor',e);}
 }
@@ -14425,8 +14430,8 @@ function detectSweep(price,chg){
   const histEl=document.getElementById('sweepHistory');
   const advEl=document.getElementById('sweepAdvice');
   if(badge){
-    if(swept.length>0){badge.textContent=`🌊 SWEPT`;badge.style.color='var(--amber)';badge.style.background='rgba(245,197,24,.1)';badge.style.borderColor='rgba(245,197,24,.25)';}
-    else{badge.textContent='WATCHING';badge.style.color='var(--t3)';badge.style.background='rgba(255,255,255,.04)';badge.style.borderColor='var(--border)';}
+    if(swept.length>0){badge.textContent='SWEPT';badge.style.color='var(--amber)';badge.style.background='rgba(245,197,24,.1)';badge.style.border='1px solid rgba(245,197,24,.55)';}
+    else{badge.textContent='WATCHING';badge.style.color='#a9b4ff';badge.style.background='rgba(120,110,255,.08)';badge.style.border='1px solid rgba(139,124,255,.5)';}
   }
   if(histEl){
     histEl.innerHTML=sweepLog.length?sweepLog.map(s=>`
