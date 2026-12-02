@@ -2477,6 +2477,10 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 #dsStats .ds-up{border:1px solid transparent!important;background:linear-gradient(150deg,rgba(139,92,246,.30) 0%,rgba(0,0,0,0) 75%) padding-box,linear-gradient(rgba(8,10,28,.92),rgba(8,10,28,.92)) padding-box,linear-gradient(135deg,#3b82f6,#8b5cf6) border-box!important;--g:rgba(139,92,246,.30)}
 #dsStats .ds-dn{border:1px solid transparent!important;background:linear-gradient(150deg,rgba(139,92,246,.30) 0%,rgba(0,0,0,0) 75%) padding-box,linear-gradient(rgba(8,10,28,.92),rgba(8,10,28,.92)) padding-box,linear-gradient(135deg,#3b82f6,#8b5cf6) border-box!important;--g:rgba(139,92,246,.30)}
 #dsStats .ds-stat{box-shadow:inset 0 0 14px var(--g,transparent)!important}
+
+/* v21.91 — กล่อง session active: เล็กลง พื้นโปร่ง (สีเดียวกับการ์ด) ขอบนีออนเขียว→ฟ้าอมเขียว ตัวอักษรสีมิ้นต์ */
+#overlapAdvice.ov-neon{position:relative;padding:5px 10px;border-radius:9px;font-size:10.5px;line-height:1.5;background:transparent;border:1px solid transparent;color:#6ef0cf;font-weight:600;letter-spacing:.1px}
+#overlapAdvice.ov-neon::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(90deg,#4ade80,#22d3ee);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 </style>
 <body>
 
@@ -4099,7 +4103,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.90 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.91 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -9512,15 +9516,15 @@ function updateSessionOverlap(){
   const overlaps=active.length;
   if(ov){
     if(overlaps>=2){
-      ov.style.cssText='padding:9px 11px;border-radius:9px;font-size:11px;line-height:1.55;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.22);color:var(--indigo);';
+      ov.className='';ov.style.cssText='padding:9px 11px;border-radius:9px;font-size:11px;line-height:1.55;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.22);color:var(--indigo);';
       ov.textContent=`${active.join(' + ')} overlap — Volume สูง spread แคบ เหมาะ trade ที่สุด`;
       if(ob2){ob2.textContent='OVERLAP';ob2.style.cssText='font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;background:rgba(99,102,241,.15);color:var(--indigo);border:1px solid rgba(99,102,241,.3);';}
     }else if(overlaps===1){
-      ov.style.cssText='padding:9px 11px;border-radius:9px;font-size:11px;line-height:1.55;border:1px solid transparent;background:linear-gradient(120deg,rgba(74,222,128,.20) 0%,rgba(34,211,238,.10) 100%) padding-box,linear-gradient(rgba(5,14,16,.92),rgba(5,14,16,.92)) padding-box,linear-gradient(90deg,#4ade80,#22d3ee) border-box;color:#d6fff0;box-shadow:inset 0 0 16px rgba(52,211,153,.12),0 0 10px rgba(34,211,238,.12);';
+      ov.className='ov-neon';ov.style.cssText='';
       ov.textContent=`${active[0]} session เปิดอยู่ — ตลาดมี liquidity ดี เหมาะ trade`;
       if(ob2){ob2.textContent='ACTIVE';ob2.style.cssText='font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;background:rgba(34,211,153,.1);color:var(--green);border:1px solid rgba(34,211,153,.25);';}
     }else{
-      ov.style.cssText='padding:9px 11px;border-radius:9px;font-size:11px;line-height:1.55;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--t3);';
+      ov.className='';ov.style.cssText='padding:9px 11px;border-radius:9px;font-size:11px;line-height:1.55;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--t3);';
       ov.textContent='Off-hours — ตลาดเงียบ spread กว้าง ควรรอ session ถัดไปเปิด';
       if(ob2){ob2.textContent='OFF-HOURS';ob2.style.cssText='font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;background:rgba(255,255,255,.04);color:var(--t3);border:1px solid var(--border);';}
     }
