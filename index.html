@@ -2481,6 +2481,11 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 /* v21.91 — กล่อง session active: เล็กลง พื้นโปร่ง (สีเดียวกับการ์ด) ขอบนีออนเขียว→ฟ้าอมเขียว ตัวอักษรสีมิ้นต์ */
 #overlapAdvice.ov-neon{position:relative;padding:5px 10px;border-radius:9px;font-size:10.5px;line-height:1.5;background:transparent;border:1px solid transparent;color:#6ef0cf;font-weight:600;letter-spacing:.1px}
 #overlapAdvice.ov-neon::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(90deg,#4ade80,#22d3ee);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+
+/* v21.93 — Trend Rider: ชื่อการ์ดไม่ตกบรรทัด (Trend \n Rider) ให้กล่องชื่อกินพื้นที่ที่เหลือ ป้ายสถานะชิดขวา */
+.sh:has(#trBadge)>div:first-child{flex:1 1 0;min-width:0}
+.sh:has(#trBadge) .sh-title{white-space:nowrap}
+.sh:has(#trBadge) #trBadge{flex:0 0 auto;white-space:nowrap;margin-right:6px}
 </style>
 <body>
 
@@ -4102,7 +4107,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.92 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.93 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
