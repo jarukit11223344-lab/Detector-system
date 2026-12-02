@@ -2440,6 +2440,22 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 /* v21.86 — ซ่อนแถว "ตั้งค่าเกณฑ์ Watchlist เอง" (ลบ .wl-set-off นี้ออกถ้าอยากให้กลับมา) */
 .wl-set-off{display:none!important}
+
+/* v21.87 — Daily Summary: ขอบ/พื้นสีตามชนิดข้อมูล · แถบตำแหน่งราคาในกรอบวัน · chip RSI/MACD (ไม่เพิ่มความสูงการ์ด) */
+#dsStats .ds-stat{position:relative;overflow:hidden}
+#dsStats .ds-hi{border-color:rgba(244,63,94,.38);background:linear-gradient(180deg,rgba(244,63,94,.09),rgba(255,255,255,.02))}
+#dsStats .ds-lo{border-color:rgba(34,211,153,.38);background:linear-gradient(180deg,rgba(34,211,153,.09),rgba(255,255,255,.02))}
+#dsStats .ds-rg{border-color:rgba(251,191,36,.38);background:linear-gradient(180deg,rgba(251,191,36,.09),rgba(255,255,255,.02))}
+#dsStats .ds-up{border-color:rgba(34,211,153,.38);background:linear-gradient(180deg,rgba(34,211,153,.09),rgba(255,255,255,.02))}
+#dsStats .ds-dn{border-color:rgba(244,63,94,.38);background:linear-gradient(180deg,rgba(244,63,94,.09),rgba(255,255,255,.02))}
+#dsStats .ds-pos{position:absolute;left:8px;right:8px;bottom:3px;height:3px;border-radius:3px;background:linear-gradient(90deg,#22d399,#fbbf24 50%,#f43f5e)}
+#dsStats .ds-pos b{position:absolute;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.8)}
+#dsDetail{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+#dsDetail .ds-chip{flex:none;font-family:var(--mono);font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:20px;border:1px solid}
+#dsDetail .c-g{color:var(--green);border-color:rgba(34,211,153,.45);background:rgba(34,211,153,.1)}
+#dsDetail .c-r{color:var(--red);border-color:rgba(244,63,94,.45);background:rgba(244,63,94,.1)}
+#dsDetail .c-v{color:#c4b5fd;border-color:rgba(167,139,250,.45);background:rgba(139,92,246,.1)}
+#dsDetail .ds-tail{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;color:var(--t2)}
 </style>
 <body>
 
@@ -4062,7 +4078,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.86 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.87 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -13687,17 +13703,18 @@ function updateDailySummary(price,chg,hi,lo){
   if(statsEl){
     const rangePct=hi&&lo?(((hi-lo)/lo)*100).toFixed(2):'—';
     statsEl.innerHTML=`
-      <div class="ds-stat"><div class="ds-stat-lbl">Day High</div><div class="ds-stat-val" style="color:var(--red);">${hi?hi.toFixed(2):'—'}</div></div>
-      <div class="ds-stat"><div class="ds-stat-lbl">Day Low</div><div class="ds-stat-val" style="color:var(--green);">${lo?lo.toFixed(2):'—'}</div></div>
-      <div class="ds-stat"><div class="ds-stat-lbl">Range</div><div class="ds-stat-val" style="color:var(--amber);">${rangePct}%</div></div>
-      <div class="ds-stat"><div class="ds-stat-lbl">Chg Today</div><div class="ds-stat-val" style="color:${dayChg>=0?'var(--green)':'var(--red)'};">${dayChg>=0?'+':''}${dayChg.toFixed(2)}%</div></div>`;
+      <div class="ds-stat ds-hi"><div class="ds-stat-lbl">Day High</div><div class="ds-stat-val" style="color:var(--red);">${hi?hi.toFixed(2):'—'}</div></div>
+      <div class="ds-stat ds-lo"><div class="ds-stat-lbl">Day Low</div><div class="ds-stat-val" style="color:var(--green);">${lo?lo.toFixed(2):'—'}</div></div>
+      <div class="ds-stat ds-rg" title="จุดขาว = ราคาปัจจุบันในกรอบ Low–High ของวัน"><div class="ds-stat-lbl">Range</div><div class="ds-stat-val" style="color:var(--amber);">${rangePct}%</div>${(hi&&lo&&hi>lo&&cur)?`<i class="ds-pos"><b style="left:${Math.max(4,Math.min(96,((cur-lo)/(hi-lo))*100)).toFixed(1)}%"></b></i>`:''}</div>
+      <div class="ds-stat ${dayChg>=0?'ds-up':'ds-dn'}"><div class="ds-stat-lbl">Chg Today</div><div class="ds-stat-val" style="color:${dayChg>=0?'var(--green)':'var(--red)'};">${dayChg>=0?'▲':'▼'} ${dayChg>=0?'+':''}${dayChg.toFixed(2)}%</div></div>`;
   }
   // Detail line
   const detailEl=document.getElementById('dsDetail');
   if(detailEl){
-    const rsiTxt=realTA?.rsi!=null?`RSI ${realTA.rsi.toFixed(0)}`:'RSI กำลังคำนวณ';
-    const macdTxt=realTA?.macd?(realTA.macd.bullish?'MACD Bullish':'MACD Bearish'):'';
-    detailEl.innerHTML=`💡 ${rsiTxt}${macdTxt?' · '+macdTxt:''} · ${curBias==='BUY'?'แนวโน้มเอนไปทาง Buy':curBias==='SELL'?'แนวโน้มเอนไปทาง Sell':'ตลาดยังไม่ชัดเจน รอ confirmation'}`;
+    const rv=realTA?.rsi;
+    const rsiChip=rv!=null?`<span class="ds-chip ${rv>=70?'c-r':rv<=30?'c-g':'c-v'}">RSI ${rv.toFixed(0)}</span>`:'<span class="ds-chip c-v">RSI …</span>';
+    const macdChip=realTA?.macd?`<span class="ds-chip ${realTA.macd.bullish?'c-g':'c-r'}">MACD ${realTA.macd.bullish?'Bullish':'Bearish'}</span>`:'';
+    detailEl.innerHTML=`${rsiChip}${macdChip}<span class="ds-tail">${curBias==='BUY'?'เอนไปทาง Buy':curBias==='SELL'?'เอนไปทาง Sell':'ยังไม่ชัดเจน รอ confirmation'}</span>`;
   }
 }
 
