@@ -2417,6 +2417,13 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 /* v21.80 — Telegram badge โทนม่วงเข้ากับการ์ด + ไม่ตัดบรรทัด */
 #tgStatusBadge{white-space:nowrap;flex-shrink:0}
 .sh-badge.sb-ind{color:#c9b8ff;background:linear-gradient(135deg,rgba(124,92,255,.22),rgba(59,130,246,.14));border:1px solid rgba(167,139,250,.55);box-shadow:0 0 10px rgba(139,92,246,.2)}
+
+/* v21.82 — Win Rate แยก Session: ทุกการ์ดเรียงบรรทัดเดียว ความสูงเท่ากัน (กันชื่อ London+NY Overlap ตกบรรทัด) */
+#shSessionStats>.sw-box,#m15shSessionStats>.sw-box,#m15ccSessionStats>.sw-box{flex-wrap:nowrap!important;align-items:center!important;min-height:30px;gap:3px!important;padding:5px 6px!important}
+#shSessionStats .sw-r,#m15shSessionStats .sw-r,#m15ccSessionStats .sw-r{flex:none!important;gap:4px!important;flex-wrap:nowrap!important}
+#shSessionStats .sw-n,#m15shSessionStats .sw-n,#m15ccSessionStats .sw-n{font-size:8.5px!important;letter-spacing:-.1px;flex:1 1 0!important;min-width:0!important}
+#shSessionStats .sw-c,#m15shSessionStats .sw-c,#m15ccSessionStats .sw-c{font-size:8px!important}
+#shSessionStats .sw-p,#m15shSessionStats .sw-p,#m15ccSessionStats .sw-p{font-size:10px!important;min-width:26px!important}
 </style>
 <body>
 
@@ -4040,7 +4047,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.81 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.82 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -11717,6 +11724,7 @@ let newsCache=null,newsCacheTime=0;
 async function fetchRealNews(){
   if(newsCache&&Date.now()-newsCacheTime<300000)return newsCache; // cache 5 นาที ข่าวไม่จำเป็นต้องดึงถี่
   const proxies=[
+    q=>`https://gold-data-proxy.jarukit11223344.workers.dev/?url=${encodeURIComponent('https://query1.finance.yahoo.com/v1/finance/search?q='+encodeURIComponent(q)+'&newsCount=8&quotesCount=0')}`, // v21.82 proxy ของเราเองก่อน (อนุญาต query1.finance.yahoo.com อยู่แล้ว) — proxy สาธารณะด้านล่างล่มบ่อยจนโหลดข่าวไม่ได้นาน
     q=>`https://r.jina.ai/https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(q)}&newsCount=8&quotesCount=0`,
     q=>`https://api.allorigins.win/raw?url=${encodeURIComponent('https://query1.finance.yahoo.com/v1/finance/search?q='+encodeURIComponent(q)+'&newsCount=8&quotesCount=0')}`,
     q=>`https://corsproxy.io/?url=${encodeURIComponent('https://query1.finance.yahoo.com/v1/finance/search?q='+encodeURIComponent(q)+'&newsCount=8&quotesCount=0')}`,
@@ -11738,6 +11746,7 @@ async function fetchRealNews(){
       if(items.length){newsCache=items;newsCacheTime=Date.now();return items;}
     }catch(e){}
   }
+  if(newsCache&&newsCache.length)return newsCache; // v21.82 ดึงใหม่ไม่ได้ → ใช้ข่าวชุดล่าสุดที่เคยโหลดได้แทนการขึ้น error
   return null;
 }
 async function renderNews(){
