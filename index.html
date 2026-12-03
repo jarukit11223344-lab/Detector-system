@@ -2507,6 +2507,16 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 /* v21.98 — เส้นแนวโน้ม Confluence มีแสงเรืองบางๆ · ป้าย WATCHING (Trend Rider) ฟ้า / No Kill Zone ม่วง พร้อมขอบ */
 #qsScoreTrendChart{filter:drop-shadow(0 0 3px rgba(110,231,183,.45)) drop-shadow(0 0 2px rgba(251,113,133,.3))}
+
+/* v21.99 — ป้าย Performance Monitor / COT: ทรงวงรี (pill) เปลี่ยนสี ไม่ตกบรรทัด */
+#pmBadge,#cotBadge{border-radius:999px!important;padding:4px 12px!important;white-space:nowrap;flex:0 0 auto;border:1px solid!important;letter-spacing:.4px}
+#pmBadge{color:#7dd3fc!important;border-color:rgba(56,189,248,.6)!important;background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(99,102,241,.12))!important}
+#pmBadge[data-lv="1"]{color:#fcd34d!important;border-color:rgba(251,191,36,.6)!important;background:linear-gradient(135deg,rgba(251,191,36,.18),rgba(249,115,22,.12))!important}
+#pmBadge[data-lv="2"]{color:#fda4af!important;border-color:rgba(251,113,133,.6)!important;background:linear-gradient(135deg,rgba(244,63,94,.2),rgba(236,72,153,.12))!important}
+#cotBadge{color:#c4b5fd!important;border-color:rgba(167,139,250,.6)!important;background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(59,130,246,.12))!important}
+#cotBadge[data-bias="dn"]{color:#fdba74!important;border-color:rgba(251,146,60,.6)!important;background:linear-gradient(135deg,rgba(249,115,22,.2),rgba(244,63,94,.12))!important}
+.sh:has(#cotBadge)>div:first-child{flex:1 1 0;min-width:0}
+.sh:has(#cotBadge) #cotBadge{margin-right:6px}
 </style>
 <body>
 
@@ -4126,7 +4136,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.98 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.99 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -4873,7 +4883,7 @@ function renderCOT(){
     netEl.textContent='—';
     return;
   }
-  const bias=cotData.netNow>0?'BULLISH (Net Long)':'BEARISH (Net Short)';
+  const bias=cotData.netNow>0?'BULLISH':'BEARISH';if(badgeEl)badgeEl.dataset.bias=cotData.netNow>0?'up':'dn';
   const biasCol=cotData.netNow>0?'var(--green)':'var(--red)';
   netEl.textContent=cotData.netNow.toLocaleString('en-US')+' สัญญา';
   netEl.style.color=biasCol;
@@ -12364,7 +12374,7 @@ function renderPerfMonitor(){
     document.getElementById('pmLevels').innerHTML=_pmLevelsHTML();
     const b=document.getElementById('pmBadge'),l=window._pmLevel||0;
     if(b){
-      b.textContent=l===2?'LIMIT':l===1?'CAUTION':'NORMAL';
+      b.textContent=l===2?'LIMIT':l===1?'CAUTION':'NORMAL';b.dataset.lv=l;
       b.style.color=l===2?'var(--red)':l===1?'var(--amber)':'var(--green)';
       b.style.background=l===2?'rgba(244,63,94,.1)':l===1?'rgba(245,197,24,.08)':'rgba(34,211,153,.08)';
       b.style.border='1px solid '+(l===2?'rgba(244,63,94,.55)':l===1?'rgba(245,197,24,.55)':'rgba(34,211,153,.55)');
