@@ -4151,7 +4151,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.101 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.102 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -4740,18 +4740,22 @@ async function fetchRealYield(){
     }
     return latest?{latest,prevVal}:null;
   };
-  const parseTsy=(txt)=>{ // แถวใหม่สุดอยู่บนสุด · คอลัมน์ "10 YR"
-    const lines=txt.trim().split('\n').filter(l=>l.trim());
+  const parseTsy=(txt)=>{ // คอลัมน์ "10 YR" · เรียงตามวันที่เองไม่พึ่งลำดับแถว (v21.102)
+    const lines=txt.replace(/^\uFEFF/,'').trim().split(/\r?\n/).filter(l=>l.trim());
     if(lines.length<2)return null;
     const hdr=lines[0].split(',').map(x=>x.replace(/"/g,'').trim());
     const ci=hdr.findIndex(x=>/^10\s*YR$/i.test(x));if(ci<0)return null;
-    let latest=null,prevVal=null;
+    const rows=[];
     for(let i=1;i<lines.length;i++){
       const parts=lines[i].split(',').map(x=>x.replace(/"/g,'').trim());
       const num=parseFloat(parts[ci]);if(isNaN(num))continue;
-      if(!latest)latest={date:parts[0],val:num};else{prevVal={date:parts[1]?parts[0]:'',val:num};break;}
+      const m=(parts[0]||'').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      const t=m?Date.UTC(+m[3],+m[1]-1,+m[2]):(Date.parse(parts[0])||0);
+      rows.push({date:parts[0],val:num,t});
     }
-    return latest?{latest,prevVal}:null;
+    if(!rows.length)return null;
+    rows.sort((x,y)=>y.t-x.t);
+    return {latest:rows[0],prevVal:rows[1]||null};
   };
   const prox=[
     u=>`https://gold-data-proxy.jarukit11223344.workers.dev/?url=${encodeURIComponent(u)}`,
@@ -4760,24 +4764,39 @@ async function fetchRealYield(){
     u=>`https://corsproxy.io/?url=${encodeURIComponent(u)}`,
     u=>`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`,
   ];
-  // ลำดับ: Worker ของเราเองก่อน (Treasury เร็วและเสถียรกว่า FRED) แล้วค่อย CORS proxy สาธารณะ
-  const jobs=[
-    {url:prox[0](tsyT),parse:parseTsy,src:'Treasury',to:16000},
-    {url:prox[0](fredT),parse:parseFred,src:'FRED',to:16000},
+  // v21.102 — ลิงก์สำรองเพิ่ม: Treasury แบบรายเดือน (ไฟล์เล็ก/ไม่พังช่วงต้นปี) และ FRED แบบไม่ระบุ coed
+  const _n=new Date(),_ym=`${_n.getFullYear()}${String(_n.getMonth()+1).padStart(2,'0')}`;
+  const tsyM=`https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/${_n.getFullYear()}/all?type=daily_treasury_real_yield_curve&field_tdr_date_value_month=${_ym}&page&_format=csv`;
+  const fredT2=`https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10&cosd=${cosd}`;
+  const g1=[ // Worker ของเราเอง — ยิงขนานกัน เอาตัวแรกที่สำเร็จ
+    {url:prox[0](tsyT),parse:parseTsy,src:'Treasury',to:16000,k:'wk-tsy'},
+    {url:prox[0](tsyM),parse:parseTsy,src:'Treasury',to:16000,k:'wk-tsyM'},
+    {url:prox[0](fredT),parse:parseFred,src:'FRED',to:16000,k:'wk-fred'},
+    {url:prox[0](fredT2),parse:parseFred,src:'FRED',to:16000,k:'wk-fred2'},
   ];
-  prox.slice(1).forEach(m=>jobs.push({url:m(tsyT),parse:parseTsy,src:'Treasury',to:9000}));
-  prox.slice(1).forEach(m=>jobs.push({url:m(fredT),parse:parseFred,src:'FRED',to:9000}));
-  for(const j of jobs){
+  const g2=[];
+  prox.slice(1).forEach((m,i)=>{
+    g2.push({url:m(tsyT),parse:parseTsy,src:'Treasury',to:10000,k:'px'+(i+1)+'-tsy'});
+    g2.push({url:m(fredT),parse:parseFred,src:'FRED',to:10000,k:'px'+(i+1)+'-fred'});
+  });
+  const diag={};window._ryDiag=diag;
+  const tryJob=async(j)=>{
     try{
       const r=await fetch(j.url,{signal:AbortSignal.timeout(j.to)});
-      if(!r.ok)continue;
+      if(!r.ok){diag[j.k]='HTTP '+r.status;throw new Error(diag[j.k]);}
       const txt=await r.text();
       const res=j.parse(txt);
-      if(res&&res.latest){
-        realYieldData={cur:res.latest.val,prev:res.prevVal?res.prevVal.val:res.latest.val,date:res.latest.date,src:j.src};
-        realYieldFailed=false;
-        return realYieldData;
-      }
+      if(res&&res.latest)return {res,src:j.src};
+      diag[j.k]='parse '+txt.slice(0,40).replace(/\s+/g,' ');
+    }catch(e){if(!diag[j.k])diag[j.k]=String(e&&e.name||e);}
+    throw new Error(diag[j.k]);
+  };
+  for(const grp of [g1,g2]){
+    try{
+      const {res,src}=await Promise.any(grp.map(tryJob));
+      realYieldData={cur:res.latest.val,prev:res.prevVal?res.prevVal.val:res.latest.val,date:res.latest.date,src};
+      realYieldFailed=false;
+      return realYieldData;
     }catch(e){}
   }
   realYieldFailed=true; // ทุกแหล่งล้มเหลวจริง — ให้ UI รู้ว่าไม่ใช่แค่ "กำลังโหลด" อยู่
@@ -4823,7 +4842,7 @@ function renderRealYield(){
   if(!realYieldData){
     el.textContent=realYieldFailed?'ไม่พร้อมใช้งาน':'กำลังโหลด...';
     el.style.color=realYieldFailed?'var(--t3)':'var(--violet)';
-    if(chgEl)chgEl.textContent=realYieldFailed?'เชื่อมต่อ FRED/Treasury ไม่สำเร็จ — ลองใหม่ใน 30 นาที':'—';
+    if(chgEl){chgEl.textContent=realYieldFailed?'เชื่อมต่อ FRED/Treasury ไม่สำเร็จ — ลองใหม่ใน 5 นาที':'—';try{if(realYieldFailed&&window._ryDiag)chgEl.title=JSON.stringify(window._ryDiag);}catch(e){}}
     return;
   }
   el.textContent=realYieldData.cur.toFixed(2)+'%';
@@ -14065,8 +14084,8 @@ document.addEventListener('DOMContentLoaded',async()=>{
   }, 900000);
 
   // ── REAL YIELD (10Y TIPS) — ข้อมูลรายวัน รีเฟรชไม่ต้องถี่ ──
-  fetchRealYield().then(renderRealYield);
-  setInterval(()=>{fetchRealYield().then(renderRealYield);}, 1800000); // ทุก 30 นาที
+  fetchRealYield().then(r=>{if(r)window._ryAt=Date.now();renderRealYield();});
+  setInterval(()=>{if(realYieldData&&Date.now()-(window._ryAt||0)<1740000)return;fetchRealYield().then(r=>{if(r)window._ryAt=Date.now();renderRealYield();});}, 300000); // ทุก 5 นาทีถ้ายังไม่มีข้อมูล · ทุก 30 นาทีเมื่อมีแล้ว
 
   // ── COT REPORT (Gold Futures) — ข้อมูลรายสัปดาห์ รีเฟรชนานๆ ครั้งพอ ──
   fetchCOTGold().then(renderCOT);
