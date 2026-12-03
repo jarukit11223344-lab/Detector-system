@@ -2504,6 +2504,9 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 #dsStats .ds-up{background:linear-gradient(150deg,rgba(139,92,246,.17) 0%,rgba(0,0,0,0) 75%) padding-box,linear-gradient(rgba(8,10,28,.92),rgba(8,10,28,.92)) padding-box,linear-gradient(135deg,#3b82f6,#8b5cf6) border-box!important;--g:rgba(139,92,246,.15)}
 #dsStats .ds-dn{background:linear-gradient(150deg,rgba(139,92,246,.17) 0%,rgba(0,0,0,0) 75%) padding-box,linear-gradient(rgba(8,10,28,.92),rgba(8,10,28,.92)) padding-box,linear-gradient(135deg,#3b82f6,#8b5cf6) border-box!important;--g:rgba(139,92,246,.15)}
 #dsStats .ds-stat{box-shadow:inset 0 0 10px var(--g,transparent)!important}
+
+/* v21.98 — เส้นแนวโน้ม Confluence มีแสงเรืองบางๆ · ป้าย WATCHING (Trend Rider) ฟ้า / No Kill Zone ม่วง พร้อมขอบ */
+#qsScoreTrendChart{filter:drop-shadow(0 0 3px rgba(110,231,183,.45)) drop-shadow(0 0 2px rgba(251,113,133,.3))}
 </style>
 <body>
 
@@ -4123,7 +4126,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.97 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.98 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -14446,7 +14449,7 @@ function updateKillZones(){
     }).sort((a,b)=>a.mins-b.mins)[0];
     if(nextKZ){
       const hh=Math.floor(nextKZ.mins/60),mm=nextKZ.mins%60;
-      badge.textContent='No Kill Zone';badge.style.color='var(--t3)';badge.style.background='rgba(255,255,255,.04)';badge.style.borderColor='var(--border)';
+      badge.textContent='No Kill Zone';badge.style.color='#c4b5fd';badge.style.background='rgba(139,92,246,.08)';badge.style.border='1px solid rgba(167,139,250,.55)';
       adv.innerHTML=`⏳ Kill Zone ถัดไป: <strong style="color:${nextKZ.col};">${nextKZ.n}</strong> ใน <strong>${hh}h ${mm}m</strong> — เตรียม watchlist ไว้`;
     }
   }
@@ -14864,7 +14867,7 @@ function _generateTrendRiderCore(cur){
       }
       emptyEl.innerHTML=trDiagHTML({locked:!!(htfState&&htfState.locked),bias:htfState?htfState.bias:null,adx:adxH4,distAtr:(distFromEma50!=null&&atr)?distFromEma50/atr:null,rsi:rsiH4,overRsi:overextendedByRsi,overBase,brk,dir,cur,atr,newsBlocked,headline});
       const badge=document.getElementById('trBadge');
-      if(badge){badge.textContent='WATCHING';badge.style.color='var(--t3)';badge.style.background='rgba(255,255,255,.04)';badge.style.borderColor='var(--border)';}
+      if(badge){badge.textContent='WATCHING';badge.style.color='#7dd3fc';badge.style.background='rgba(56,189,248,.08)';badge.style.border='1px solid rgba(56,189,248,.55)';}
       return;
     }
     // ═══ FIX (v10) — เงื่อนไขพร้อมเข้าแล้ว แต่ยังไม่เข้าทันที ต้องผ่าน entry confirm + cooldown ก่อน (ดูคอมเมนต์
