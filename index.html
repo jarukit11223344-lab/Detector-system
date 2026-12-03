@@ -4151,7 +4151,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.103 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.104 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -4769,6 +4769,17 @@ async function fetchRealYield(){
     rows.sort((x,y)=>y.t-x.t);
     return {latest:rows[0],prevVal:rows[1]||null};
   };
+  const parseFed=(txt)=>{ // v21.104 — Fed TIPS yield curve (feds200805.csv) คอลัมน์ TIPSY10 · อัปเดตรายสัปดาห์ (ใช้เป็นแหล่งสุดท้าย)
+    const lines=txt.replace(/^\uFEFF/,'').split(/\r?\n/);
+    const hi=lines.findIndex(l=>/^"?Date"?,/i.test(l.trim())&&/TIPSY10/.test(l));if(hi<0)return null;
+    const hdr=lines[hi].split(',').map(x=>x.replace(/"/g,'').trim());const ci=hdr.indexOf('TIPSY10');if(ci<0)return null;
+    const rows=[];
+    for(let i=hi+1;i<lines.length;i++){const pr=lines[i].split(',').map(x=>x.replace(/"/g,'').trim());
+      const num=parseFloat(pr[ci]);const t=Date.parse(pr[0]);if(isNaN(num)||isNaN(t))continue;rows.push({date:pr[0],val:num,t});}
+    if(!rows.length)return null;
+    rows.sort((x,y)=>y.t-x.t);
+    return {latest:rows[0],prevVal:rows[1]||null};
+  };
   const prox=[
     u=>`https://gold-data-proxy.jarukit11223344.workers.dev/?url=${encodeURIComponent(u)}`,
     u=>`https://r.jina.ai/${u}`,
@@ -4786,7 +4797,9 @@ async function fetchRealYield(){
     {url:prox[0](fredT),parse:parseFred,src:'FRED',to:16000,k:'wk-fred'},
     {url:prox[0](fredT2),parse:parseFred,src:'FRED',to:16000,k:'wk-fred2'},
     {url:prox[0](`https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value_month=${_ym}`),parse:parseTsyXml,src:'Treasury',to:16000,k:'wk-xml'},
+    {url:prox[0]('https://home.treasury.gov/sites/default/files/interest-rates/real_yield.xml'),parse:parseTsyXml,src:'Treasury',to:16000,k:'wk-xml2'},
   ];
+  const g3=[{url:prox[0]('https://www.federalreserve.gov/data/yield-curve-tables/feds200805.csv'),parse:parseFed,src:'Fed',to:25000,k:'wk-fed'}]; // แหล่งสุดท้าย (รายสัปดาห์ เก่ากว่า) — ลองเมื่อสองกลุ่มแรกล้มหมด
   const g2=[];
   prox.slice(1).forEach((m,i)=>{
     g2.push({url:m(tsyT),parse:parseTsy,src:'Treasury',to:10000,k:'px'+(i+1)+'-tsy'});
@@ -4804,7 +4817,7 @@ async function fetchRealYield(){
     }catch(e){if(!diag[j.k])diag[j.k]=String(e&&e.name||e);}
     throw new Error(diag[j.k]);
   };
-  for(const grp of [g1,g2]){
+  for(const grp of [g1,g2,g3]){
     try{
       const {res,src}=await Promise.any(grp.map(tryJob));
       realYieldData={cur:res.latest.val,prev:res.prevVal?res.prevVal.val:res.latest.val,date:res.latest.date,src};
