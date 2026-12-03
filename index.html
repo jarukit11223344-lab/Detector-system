@@ -4151,7 +4151,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.102 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.103 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -4757,6 +4757,18 @@ async function fetchRealYield(){
     rows.sort((x,y)=>y.t-x.t);
     return {latest:rows[0],prevVal:rows[1]||null};
   };
+  const parseTsyXml=(txt)=>{ // v21.103 — Treasury XML feed (ลิงก์คนละ path กับ CSV เผื่อ CSV โดนบล็อก)
+    const rows=[];const re=/<m:properties>([\s\S]*?)<\/m:properties>/g;let m;
+    while((m=re.exec(txt))){
+      const d=(m[1].match(/<d:NEW_DATE[^>]*>([^<]+)</)||[])[1];
+      const v=(m[1].match(/<d:(?:TC|BC)_10YEAR[^>]*>([^<]+)</)||[])[1];
+      const num=parseFloat(v);if(!d||isNaN(num))continue;
+      rows.push({date:d.slice(0,10),val:num,t:Date.parse(d)||0});
+    }
+    if(!rows.length)return null;
+    rows.sort((x,y)=>y.t-x.t);
+    return {latest:rows[0],prevVal:rows[1]||null};
+  };
   const prox=[
     u=>`https://gold-data-proxy.jarukit11223344.workers.dev/?url=${encodeURIComponent(u)}`,
     u=>`https://r.jina.ai/${u}`,
@@ -4773,6 +4785,7 @@ async function fetchRealYield(){
     {url:prox[0](tsyM),parse:parseTsy,src:'Treasury',to:16000,k:'wk-tsyM'},
     {url:prox[0](fredT),parse:parseFred,src:'FRED',to:16000,k:'wk-fred'},
     {url:prox[0](fredT2),parse:parseFred,src:'FRED',to:16000,k:'wk-fred2'},
+    {url:prox[0](`https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value_month=${_ym}`),parse:parseTsyXml,src:'Treasury',to:16000,k:'wk-xml'},
   ];
   const g2=[];
   prox.slice(1).forEach((m,i)=>{
@@ -4842,7 +4855,7 @@ function renderRealYield(){
   if(!realYieldData){
     el.textContent=realYieldFailed?'ไม่พร้อมใช้งาน':'กำลังโหลด...';
     el.style.color=realYieldFailed?'var(--t3)':'var(--violet)';
-    if(chgEl){chgEl.textContent=realYieldFailed?'เชื่อมต่อ FRED/Treasury ไม่สำเร็จ — ลองใหม่ใน 5 นาที':'—';try{if(realYieldFailed&&window._ryDiag)chgEl.title=JSON.stringify(window._ryDiag);}catch(e){}}
+    if(chgEl){chgEl.textContent=realYieldFailed?'เชื่อมต่อ FRED/Treasury ไม่สำเร็จ — ลองใหม่ใน 5 นาที':'—';try{if(realYieldFailed&&window._ryDiag){const d=window._ryDiag;chgEl.title=JSON.stringify(d);chgEl.innerHTML+=`<div style="font-size:9px;opacity:.75;margin-top:2px;word-break:break-all">${Object.keys(d).filter(k=>k.startsWith('wk')).map(k=>k.slice(3)+': '+String(d[k]).slice(0,22)).join(' · ')}</div>`;}}catch(e){}}
     return;
   }
   el.textContent=realYieldData.cur.toFixed(2)+'%';
