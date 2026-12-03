@@ -4151,7 +4151,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.104 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.105 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -6421,7 +6421,7 @@ function renderM15ConfirmHistoryCard(){
         LOSS:{lbl:'❌ LOSS',col:'var(--red)'},
       };
       const HK=[];
-      listEl.innerHTML=arr.slice().reverse().slice(0,50).map(s=>{
+      listEl.innerHTML=arr.slice().reverse().slice(0,500).map(s=>{
         const sm=statusMap[s.status]||{lbl:s.status,col:'var(--t3)'};
         const r=computeRMultiple(s);
         const kind=histKind(s.status,r);HK.push(kind);
@@ -6811,7 +6811,7 @@ async function renderM15EntryHistory(){
         EXPIRED:{lbl:'⏱️ EXPIRED',col:'var(--t3)'},
       };
       const HK=[];
-      listEl.innerHTML=arr.slice().reverse().slice(0,50).map(s=>{
+      listEl.innerHTML=arr.slice().reverse().slice(0,500).map(s=>{
         const sm=statusMap[s.status]||{lbl:s.status,col:'var(--t3)'};
         const r=M15E_CLOSED_STATUSES.includes(s.status)?computeM15EntryRMultiple(s):null;
         const kind=histKind(s.status,r);HK.push(kind);
