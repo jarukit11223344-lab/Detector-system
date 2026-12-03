@@ -2489,6 +2489,13 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 /* v21.94 — หมายเหตุใต้ตัวเลข SL (trailing / breakeven): ตัวเล็ก ไม่รบกวนช่องอื่น */
 .sr-bv .sl-sfx{display:block;font-size:9px;font-weight:600;line-height:1.3;letter-spacing:.2px;margin-top:1px;color:rgba(255,160,160,.72);font-family:var(--font,inherit);white-space:nowrap}
+
+/* v21.96 — ชื่อการ์ด Risk Calculator / Indicator Summary ไม่ตกบรรทัดซ้อนบรรทัดย่อย · ป้าย Journal/ATR-Based และกล่องสรุป Performance Monitor มีขอบสี */
+.sh.sh-nw>div:first-child{flex:1 1 0;min-width:0}
+.sh.sh-nw .sh-title{white-space:nowrap}
+.sh.sh-nw .sh-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#journalCount,.sh-badge.sb-atr{color:#6ef0cf;background:linear-gradient(135deg,rgba(74,222,128,.16),rgba(34,211,238,.10));border:1px solid rgba(52,211,153,.6);box-shadow:inset 0 0 10px rgba(34,211,238,.12)}
+#pmToday .ds-stat{border:1px solid transparent!important;background:linear-gradient(150deg,rgba(139,92,246,.22) 0%,rgba(0,0,0,0) 75%) padding-box,linear-gradient(rgba(8,10,28,.92),rgba(8,10,28,.92)) padding-box,linear-gradient(135deg,#3b82f6,#8b5cf6) border-box!important;box-shadow:inset 0 0 12px rgba(139,92,246,.18)!important}
 </style>
 <body>
 
@@ -2934,7 +2941,6 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
     <div class="sr-txt" id="m15cReason">—</div>
   </div>
   <div id="m15cEmpty" style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">⏳ รอข้อมูล H1/M15 ให้ครบก่อน...</div>
-  <div style="font-size:10.5px;color:var(--t3);text-align:center;margin-top:8px;">อัปเดตอัตโนมัติพร้อม Quick Signal ทุก 30s · ไม่ต้องกดปุ่มเอง</div>
 </div>
 
 <!-- ── item C — M15 ENTRY SIGNAL (แสดงผลอย่างเดียว ไม่ auto-log — สำหรับคนเทรดสไตล์ M15+H1) ── -->
@@ -2965,7 +2971,6 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
     <div class="sr-txt" id="m15eReason">—</div>
   </div>
   <div id="m15eEmpty" style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">⏳ กำลังโหลดข้อมูล M15...</div>
-  <div style="font-size:10.5px;color:var(--t3);text-align:center;margin-top:8px;">อัปเดตอัตโนมัติพร้อม Quick Signal ทุก 30s · ไม่ต้องกดปุ่มเอง</div>
 </div>
 
 <!-- ── TELEGRAM NOTIFICATION ── -->
@@ -3042,7 +3047,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 <!-- ── SIGNAL HISTORY / BACKTEST ── -->
 <div class="section-card sc-indigo" id="secSignalHistory">
   <div class="sh">
-    <div><div class="sh-title">Signal History</div><div id="shLastSync" style="font-size:9px;color:var(--t3);margin-top:2px;"></div></div>
+    <div><div class="sh-title">Signal History</div></div>
     <div style="display:flex;gap:6px;flex-shrink:0;"><button onclick="exportSignalHistoryCSV()" title="ดาวน์โหลดประวัติทั้งหมดเป็นไฟล์ CSV" style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);color:var(--indigo);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;">⬇️ CSV</button></div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;" id="shStats">
@@ -3448,7 +3453,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- ── RISK CALCULATOR (Nova card) ── -->
 <div class="section-card sc-indigo">
-  <div class="sh"><div><div class="sh-title">Risk Calculator</div><div class="sh-sub">Auto-fill จาก Signal</div></div><span class="sh-badge sb-i">Smart</span></div>
+  <div class="sh sh-nw"><div><div class="sh-title">Risk Calculator</div><div class="sh-sub">Auto-fill จาก Signal</div></div><span class="sh-badge sb-i">Smart</span></div>
   <div class="rc-src" id="rcSrcRow"><span class="rc-src-l">ดึงค่าจาก</span><button type="button" data-s="qs" onclick="setRCSrc('qs')">Quick Signal</button><button type="button" data-s="tr" onclick="setRCSrc('tr')">Trend Rider</button></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px;">
     <div><div class="clbl">Account ($)</div><input class="cinp" type="number" id="cAcc" value="10000"></div>
@@ -3476,7 +3481,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 <div class="desk-grid">
 <!-- ── INDICATOR SUMMARY ── -->
 <div class="section-card sc-indigo">
-  <div class="sh">
+  <div class="sh sh-nw">
     <div><div class="sh-title">Indicator Summary</div><div class="sh-sub" id="indSrcBadge" style="font-size:9px;font-weight:700;">○ EST.</div></div>
     <button id="scoreModeBtn" onclick="cycleScore()" style="background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.3);color:var(--indigo);border-radius:7px;padding:3px 10px;font-size:9.5px;font-weight:700;cursor:pointer;letter-spacing:.7px;">SCORE</button>
   </div>
@@ -4058,7 +4063,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 <div class="section-card sc-green">
   <div class="sh">
     <div><div class="sh-title">Position Size Calculator</div><div class="sh-sub">ATR-adjusted lot sizing</div></div>
-    <span class="sh-badge sb-g">ATR-Based</span>
+    <span class="sh-badge sb-g sb-atr">ATR-Based</span>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
     <div><div class="clbl">Account Balance ($)</div><input class="cinp" type="number" id="psBalance" placeholder="1000"/></div>
@@ -4110,7 +4115,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.95 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.96 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
