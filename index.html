@@ -4151,7 +4151,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.106 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.107 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -6772,6 +6772,18 @@ async function fetchM15ServerHistory(){
     return null;
   }
 }
+async function purgeM15Legacy(){ // v21.107 — ลบไม้ช่วงเก่า/ไม้ค้างล็อกออกถาวร (server เก็บสำเนาสำรองไว้ 1 ชุด)
+  if(!confirm('ลบไม้ช่วงเก่า (ฐานราคาไม่ชัด) และไม้ที่ค้างล็อกผิดปกติออกถาวร?\n\nเหลือเฉพาะไม้ที่วัดผลด้วยราคา spot · ควรกด CSV เก็บไว้ก่อน'))return;
+  try{
+    const r=await fetch(M15_HISTORY_API,{method:'POST',headers:{'Content-Type':'application/json','X-Auth-Key':WORKER_AUTH_KEY},body:JSON.stringify({purgeLegacy:true}),signal:AbortSignal.timeout(10000)});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    try{saveM15EntryHistory(loadM15EntryHistory().filter(x=>x&&x.px==='spot'));}catch(e){}
+    try{localStorage.removeItem('gtM15ShowLegacy');}catch(e){}
+    showToast(`🗑️ ลบแล้ว ${d.removed} ไม้ · เหลือ ${d.kept} ไม้`);
+    renderM15EntryHistory();
+  }catch(e){showToast('❌ ลบไม่สำเร็จ — ต้อง deploy cron worker เวอร์ชันใหม่ก่อน ('+(e&&e.message||e)+')');}
+}
 async function renderM15EntryHistory(){
   // ═══ item — server เป็น "แหล่งความจริง" หลัก (ข้ามอุปกรณ์/โหมดได้จริง) fallback เป็น local เฉพาะตอนดึงจาก
   // server ไม่สำเร็จ (เช่น cron worker ล่มชั่วคราว) — ค่า local ยังถูกบันทึกคู่ขนานอยู่เสมอจาก
@@ -6789,7 +6801,7 @@ async function renderM15EntryHistory(){
       :'🟡 เชื่อมต่อ server ไม่ได้ตอนนี้ — โชว์ข้อมูลสำรองที่เก็บในเครื่องนี้แทน (อาจไม่ตรงกับอุปกรณ์อื่น)';
   }
   if(badgeEl&&_legacyN>0){
-    badgeEl.innerHTML+=`<div style="margin-top:3px;color:var(--amber);">${_showLegacy?`รวมไม้ช่วงเก่า ${_legacyN} ไม้ (ฐานราคาไม่ชัด · ผลเอนเอียง)`:`ซ่อนไม้ช่วงเก่า ${_legacyN} ไม้ (ฐานราคาไม่ชัด · ผลเอนเอียง)`} · <a href="#" onclick="try{localStorage.setItem('gtM15ShowLegacy','${_showLegacy?'0':'1'}');}catch(e){}renderM15EntryHistory();return false;" style="color:var(--indigo);text-decoration:underline;">${_showLegacy?'ซ่อน':'แสดง'}</a></div>`;
+    badgeEl.innerHTML+=`<div style="margin-top:3px;color:var(--amber);">${_showLegacy?`รวมไม้ช่วงเก่า ${_legacyN} ไม้ (ฐานราคาไม่ชัด · ผลเอนเอียง)`:`ซ่อนไม้ช่วงเก่า ${_legacyN} ไม้ (ฐานราคาไม่ชัด · ผลเอนเอียง)`} · <a href="#" onclick="try{localStorage.setItem('gtM15ShowLegacy','${_showLegacy?'0':'1'}');}catch(e){}renderM15EntryHistory();return false;" style="color:var(--indigo);text-decoration:underline;">${_showLegacy?'ซ่อน':'แสดง'}</a> · <a href="#" onclick="purgeM15Legacy();return false;" style="color:var(--red);text-decoration:underline;">ลบถาวร</a></div>`;
   }
   const wins=arr.filter(s=>M15E_WIN_STATUSES.includes(s.status)).length;
   const losses=arr.filter(s=>s.status==='LOSS').length;
