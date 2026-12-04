@@ -2539,6 +2539,10 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 .sh.sh-hist .sh-title .tic{width:16px;height:16px;margin-right:7px}
 .sh.sh-hist>div:last-child{gap:4px!important}
 .sh.sh-hist button[onclick^="export"]{padding:4px 8px!important}
+
+/* v21.110 — Daily Plan: แถวสรุปคำตัดสิน + ไม้ที่เปิดอยู่ */
+#secDailyPlan .dp-v b.b{color:#2de2a0;font-weight:700}#secDailyPlan .dp-v b.s{color:#ff5d7d;font-weight:700}
+#secDailyPlan .dp-w .dp-rl span{font-size:9.5px;color:var(--t2)}
 </style>
 <body>
 
@@ -4158,7 +4162,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.109 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.110 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7247,7 +7251,39 @@ function updateDailyPlan(){
         biasRow=row('ตอนนี้เอนไปทาง',txt,'bm'+l1,w);
       }
     }catch(e){}
-    el.innerHTML=(biasRow?'':row('ทิศ HTF',htfTxt,htfCls,htfW))+ringsW+biasRow+row('Session',sessTxt,'',sessW)+row('ข่าวถัดไป',newsTxt,newsCls,newsW)+row('แนวใกล้สุด',lvTxt,'',lvW)+row('Circuit Breaker',cbTxt,cbTxt.startsWith('🛑')?'r':'',cbW);
+    // v21.110 — สรุปคำตัดสิน (rule-based จากคะแนน H1/M15 + HTF + ข่าว + Circuit Breaker ที่มีอยู่แล้ว ไม่ใช่การทำนายใหม่) + ไม้ที่เปิดอยู่
+    let vRow='',tRow='';
+    try{
+      const bs=window._lastBS,fresh=bs&&Date.now()-bs.ts<180000;
+      let cbT=false;try{cbT=!!getCircuitBreakerStatus().tripped;}catch(e){}
+      let vTxt,vCls='n',vSub='',vPct=null;
+      if(typeof isMarketClosed==='function'&&isMarketClosed()){vTxt='ตลาดปิด';}
+      else if(cbT){vTxt='งดเทรด · Circuit Breaker';vCls='r';vSub='ถึงเพดานขาดทุน/แพ้ติด — ระบบหยุดสัญญาณใหม่';}
+      else if(newsWarn){vTxt='WAIT · ช่วงข่าว';vCls='r';vSub='งดเข้าออเดอร์จนกว่าข่าวผ่าน';}
+      else if(!fresh){vTxt='รอข้อมูล…';}
+      else{
+        const dir=bs.h1b>=bs.h1s?'BUY':'SELL',sc=Math.max(bs.h1b,bs.h1s),gap=QS_THRESHOLD-sc;
+        const m15sc=Math.max(bs.m15b,bs.m15s),m15dir=bs.m15b>=bs.m15s?'BUY':'SELL';
+        const htfOpp=htfLocked&&((dir==='BUY'&&htf.bias==='BEARISH')||(dir==='SELL'&&htf.bias==='BULLISH'));
+        const m15Txt=`M15 ${m15dir[0]} ${m15sc.toFixed(1)}/${M15_THRESHOLD}`;
+        vPct=Math.max(0,Math.min(100,sc/QS_THRESHOLD*100));
+        if(Math.abs(bs.h1b-bs.h1s)<0.8){vTxt='WAIT · ยังกลางๆ';vSub=`H1 B ${bs.h1b.toFixed(1)} · S ${bs.h1s.toFixed(1)} ยังไม่เอนชัด`;}
+        else if(htfOpp){vTxt=`WAIT · ${dir} ขัด HTF`;vCls='a';vSub=`H1 ${dir[0]} ${sc.toFixed(1)} แต่ HTF ล็อก${htf.bias==='BULLISH'?'ขาขึ้น':'ขาลง'} — ไม่เข้าสวนเทรนด์ใหญ่`;}
+        else if(gap>0.05){vTxt=`WAIT · เอนไป ${dir}`;vCls='a';vSub=`H1 ${dir[0]} ${sc.toFixed(1)}/${QS_THRESHOLD} ขาดอีก ${gap.toFixed(1)} · ${m15Txt}${htfLocked?'':' · HTF ยังไม่ล็อก'}`;}
+        else{vTxt=`${dir} · คะแนนผ่านเกณฑ์`;vCls=dir==='BUY'?'b':'s';vSub=`H1 ${dir[0]} ${sc.toFixed(1)}/${QS_THRESHOLD} · ${m15Txt}${htfLocked?'':' · HTF ยังไม่ล็อก'} · ดูจุดเข้าที่ Quick Signal`;}
+      }
+      const vW=`<div class="dp-w">${vPct!=null?`<div class="dp-cd"><i style="width:${vPct.toFixed(0)}%"></i></div>`:''}<div class="dp-rl" style="justify-content:flex-start;gap:6px;white-space:normal;line-height:1.4"><span>${vSub}</span></div></div>`;
+      vRow=row('สรุปตอนนี้',vTxt,vCls,vSub||vPct!=null?vW:'');
+      // ไม้ที่เปิดอยู่ — Quick Signal / M15 Entry / Trend Rider (R = กำไรปัจจุบันเทียบระยะ SL ตั้งต้น)
+      const rOf=(t)=>{if(!t||!cur||t.entry==null)return null;const sl0=t.origSl!=null?t.origSl:(t.sl0!=null?t.sl0:t.sl);const rk=Math.abs(t.entry-sl0);if(!(rk>0))return null;return (t.dir==='BUY'?cur-t.entry:t.entry-cur)/rk;};
+      const chip=(nm,t)=>{const r=rOf(t);return `${nm} <b class="${t.dir==='BUY'?'b':'s'}">${t.dir}</b>${r!=null?` <b class="${r>=0?'b':'s'}">${r>=0?'+':''}${r.toFixed(1)}R</b>`:''}`;};
+      const open=[];
+      try{const q=loadActiveQS();if(q&&q.dir)open.push(chip('Quick',q));}catch(e){}
+      try{const m=loadM15Lock(M15_ENTRY_LOCK_KEY)||((window._m15Srv&&window._m15Srv.ok&&window._m15Srv.lock&&window._m15Srv.lock.dir)?window._m15Srv.lock:null);if(m&&m.dir)open.push(chip('M15',m));}catch(e){}
+      try{const t=loadTrendRiderLock();if(t&&t.dir)open.push(chip('TR',t));}catch(e){}
+      tRow=row('ไม้ที่เปิดอยู่',open.length?open.join(' &nbsp;·&nbsp; '):'ไม่มีไม้เปิด',open.length?'':'n');
+    }catch(e){}
+    el.innerHTML=vRow+tRow+(biasRow?'':row('ทิศ HTF',htfTxt,htfCls,htfW))+ringsW+biasRow+row('Session',sessTxt,'',sessW)+row('ข่าวถัดไป',newsTxt,newsCls,newsW)+row('แนวใกล้สุด',lvTxt,'',lvW)+row('Circuit Breaker',cbTxt,cbTxt.startsWith('🛑')?'r':'',cbW);
   }catch(e){el.innerHTML='<div class="dp-wait">ข้อมูลยังไม่พอ</div>';}
 }
 // ═══ H1 × M15 Agreement Summary — การ์ดใหม่ ไม่คำนวณคะแนนเองเลย แค่เรียก evalConfluence()/_qsScoreOf() ที่มีอยู่
