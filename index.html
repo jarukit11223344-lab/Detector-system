@@ -2552,6 +2552,20 @@ html body #secDailyPlan .dp-w:has(>.dp-cd)>.dp-rl{display:none}
 html body #secDailyPlan .dp-r{padding:3px 0!important}
 html body #secDailyPlan .dp-w{margin-top:3px}
 html body #secDailyPlan .dp-rl{margin-top:1px}
+
+/* v21.117 — เงื่อนไข Trend Rider แบบ widget tile */
+.trt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.trt-grid>.trt:last-child:nth-child(odd){grid-column:1/-1}
+.trt{padding:9px 11px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#0b0e22;min-width:0}
+.trt-ok{border-color:rgba(34,211,153,.4);background:linear-gradient(135deg,rgba(34,211,153,.10),#0b0e22 70%)}
+.trt-no{border-color:rgba(244,63,94,.4);background:linear-gradient(135deg,rgba(244,63,94,.10),#0b0e22 70%)}
+.trt-h{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.trt-l{font-size:9.5px;color:var(--t2);line-height:1.4;font-weight:600}
+.trt-i{flex:0 0 auto;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900}
+.trt-ok .trt-i{background:rgba(34,211,153,.18);color:var(--green)}
+.trt-no .trt-i{background:rgba(244,63,94,.18);color:var(--red)}
+.trt-v{margin-top:5px;font-size:15px;font-weight:800;color:var(--t1);line-height:1.2}
+.trt-n{margin-top:4px;font-size:9px;color:var(--t3);line-height:1.5}
 </style>
 <body>
 
@@ -4172,7 +4186,7 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.116 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.117 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -14874,7 +14888,7 @@ function trLeanHTML(hs,adx){
 }
 function trDiagHTML(c){
   const ok=v=>v?'<span style="color:var(--green);">✅</span>':'<span style="color:var(--red);">❌</span>';
-  const row=(lbl,val,pass,note)=>`<div style="display:flex;align-items:flex-start;gap:6px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04);"><span style="width:16px;flex-shrink:0;">${ok(pass)}</span><span style="flex:1;color:var(--t2);">${lbl}</span><span style="text-align:right;color:var(--t1);font-weight:600;">${val}</span></div>${note?`<div style="font-size:9px;color:var(--t3);padding:0 0 3px 22px;line-height:1.5;">${note}</div>`:''}`;
+  const row=(lbl,val,pass,note)=>`<div class="trt ${pass?'trt-ok':'trt-no'}"><div class="trt-h"><span class="trt-l">${lbl}</span><span class="trt-i">${pass?'✓':'✕'}</span></div><div class="trt-v">${val}</div>${note?`<div class="trt-n">${note}</div>`:''}</div>`;
   const f=(v,d)=>v==null?'—':Number(v).toFixed(d==null?1:d);
   const rows=[];
   rows.push(row('HTF Lock (D1+H4+H1)',c.locked?_escH(String(c.bias||'')):'ยังไม่ล็อก',!!c.locked,''));
@@ -14895,7 +14909,7 @@ function trDiagHTML(c){
     preview=`<div style="margin-top:8px;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.03);font-size:10px;color:var(--t2);line-height:1.7;">📍 ถ้าเข้า <b style="color:${c.dir==='BUY'?'var(--green)':'var(--red)'};">${c.dir}</b> ตอนนี้ (ตัวอย่าง ยังไม่ใช่สัญญาณ) · Entry ${f(c.cur,2)} · SL ${f(t.sl0,2)} · TP1 ${f(t.tp1,2)} · TP2 ${f(t.tp2,2)}</div>`;
   }
   const head=c.headline?`<div style="font-size:11px;color:var(--t1);margin-bottom:6px;line-height:1.6;">${c.headline}</div>`:'';
-  return `<div style="text-align:left;font-size:10.5px;">${head}${rows.join('')}${preview}</div>`;
+  return `<div style="text-align:left;font-size:10.5px;">${head}<div class="trt-grid">${rows.join('')}</div>${preview}</div>`;
 }
 // ═══ FIX (v10) — Entry confirm + cooldown กันเข้าไม้ตรงจุดที่ HTF Lock เพิ่งพลิกทิศพอดี (มักเป็นจุดกลับตัว/
 // whipsaw ชั่วคราว ไม่ใช่ trend จริงเสมอไป) เดิม entry เข้าทันทีบาร์เดียวที่เงื่อนไขผ่าน ไม่มี confirm เลย ต่างจาก
