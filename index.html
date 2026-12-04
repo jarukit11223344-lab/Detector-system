@@ -2543,6 +2543,15 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 /* v21.110 — Daily Plan: แถวสรุปคำตัดสิน + ไม้ที่เปิดอยู่ */
 #secDailyPlan .dp-v b.b{color:#2de2a0;font-weight:700}#secDailyPlan .dp-v b.s{color:#ff5d7d;font-weight:700}
 #secDailyPlan .dp-w .dp-rl span{font-size:9.5px;color:var(--t2)}
+
+/* v21.111 — Daily Plan สั้นลง: วงแหวนเล็กลง · ซ่อนป้ายแกน "ตอนนี้/24 ชม." ใต้แท่งข่าว · ระยะห่างแถวแน่นขึ้น */
+html body #secDailyPlan .dp-ring svg{width:46px;height:46px}
+html body #secDailyPlan .dp-ring b{height:46px;font-size:11px}
+html body #secDailyPlan .dp-rings{padding:3px 0 2px}
+html body #secDailyPlan .dp-w:has(>.dp-cd)>.dp-rl{display:none}
+html body #secDailyPlan .dp-r{padding:3px 0!important}
+html body #secDailyPlan .dp-w{margin-top:3px}
+html body #secDailyPlan .dp-rl{margin-top:1px}
 </style>
 <body>
 
@@ -4162,7 +4171,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.110 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.111 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7272,8 +7281,8 @@ function updateDailyPlan(){
         else if(gap>0.05){vTxt=`WAIT · เอนไป ${dir}`;vCls='a';vSub=`H1 ${dir[0]} ${sc.toFixed(1)}/${QS_THRESHOLD} ขาดอีก ${gap.toFixed(1)} · ${m15Txt}${htfLocked?'':' · HTF ยังไม่ล็อก'}`;}
         else{vTxt=`${dir} · คะแนนผ่านเกณฑ์`;vCls=dir==='BUY'?'b':'s';vSub=`H1 ${dir[0]} ${sc.toFixed(1)}/${QS_THRESHOLD} · ${m15Txt}${htfLocked?'':' · HTF ยังไม่ล็อก'} · ดูจุดเข้าที่ Quick Signal`;}
       }
-      const vW=`<div class="dp-w">${vPct!=null?`<div class="dp-cd"><i style="width:${vPct.toFixed(0)}%"></i></div>`:''}<div class="dp-rl" style="justify-content:flex-start;gap:6px;white-space:normal;line-height:1.4"><span>${vSub}</span></div></div>`;
-      vRow=row('สรุปตอนนี้',vTxt,vCls,vSub||vPct!=null?vW:'');
+      const vW=`<div class="dp-w"><div class="dp-rl" style="justify-content:flex-start;gap:6px;white-space:normal;line-height:1.4"><span>${vSub}</span></div></div>`;
+      vRow=row('สรุปตอนนี้',vTxt,vCls,vSub?vW:'');
       // ไม้ที่เปิดอยู่ — Quick Signal / M15 Entry / Trend Rider (R = กำไรปัจจุบันเทียบระยะ SL ตั้งต้น)
       const rOf=(t)=>{if(!t||!cur||t.entry==null)return null;const sl0=t.origSl!=null?t.origSl:(t.sl0!=null?t.sl0:t.sl);const rk=Math.abs(t.entry-sl0);if(!(rk>0))return null;return (t.dir==='BUY'?cur-t.entry:t.entry-cur)/rk;};
       const chip=(nm,t)=>{const r=rOf(t);return `${nm} <b class="${t.dir==='BUY'?'b':'s'}">${t.dir}</b>${r!=null?` <b class="${r>=0?'b':'s'}">${r>=0?'+':''}${r.toFixed(1)}R</b>`:''}`;};
