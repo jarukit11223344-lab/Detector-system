@@ -3197,6 +3197,7 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 <div class="section-card sc-indigo" id="secM15ConfirmHistory">
   <div class="sh sh-hist">
     <div><div class="sh-title">M15 Confirmation History</div></div>
+    <div style="display:flex;gap:6px;flex-shrink:0;"><button onclick="exportM15ConfirmHistoryCSV()" title="ดาวน์โหลดประวัติทั้งหมดเป็นไฟล์ CSV" style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);color:var(--indigo);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;">⬇️ CSV</button></div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;" id="m15ccStats">
     <div class="ds-stat"><div class="ds-stat-lbl">Win Rate</div><div class="ds-stat-val" style="color:var(--green);">—</div></div>
@@ -4171,7 +4172,7 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.111 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.112 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -8215,6 +8216,17 @@ async function exportSignalHistoryCSV(){
   const arr=loadSignalHistory();
   if(!arr.length){showToast('ยังไม่มีประวัติให้ export');return;}
   const r=await downloadCSV('gold-signal-history-'+csvStamp()+'.csv',buildSignalHistoryCSV(arr));
+  if(r!=='cancelled')showToast('⬇️ export '+arr.length+' รายการแล้ว');
+}
+async function exportM15ConfirmHistoryCSV(){ // v21.112
+  const arr=loadM15ConfirmHistory();
+  if(!arr.length){showToast('ยังไม่มีประวัติให้ export');return;}
+  const rows=arr.slice().sort((a,b)=>(a.lockedAt||0)-(b.lockedAt||0)).map(x=>{
+    let R='';try{R=Math.round(computeRMultiple(x)*1000)/1000;}catch(e){}
+    const t1=Date.parse(x.closedAt);
+    return {...x,lockedAtISO:isFinite(x.lockedAt)?new Date(x.lockedAt).toISOString():'',R,durationMin:(isFinite(x.lockedAt)&&isFinite(t1))?Math.round((t1-x.lockedAt)/60000):''};
+  });
+  const r=await downloadCSV('gold-m15-confirm-history-'+csvStamp()+'.csv',buildCSV(rows,['id','dir','entry','sl','tp1','tp2','h1Score','m15Votes','lockedAtISO','status','closedAt','closedPrice','partialAt','R','durationMin']));
   if(r!=='cancelled')showToast('⬇️ export '+arr.length+' รายการแล้ว');
 }
 async function exportM15EntryHistoryCSV(){
