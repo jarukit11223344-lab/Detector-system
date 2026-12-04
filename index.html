@@ -2553,19 +2553,38 @@ html body #secDailyPlan .dp-r{padding:3px 0!important}
 html body #secDailyPlan .dp-w{margin-top:3px}
 html body #secDailyPlan .dp-rl{margin-top:1px}
 
-/* v21.117 — เงื่อนไข Trend Rider แบบ widget tile */
-.trt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
-.trt-grid>.trt:last-child:nth-child(odd){grid-column:1/-1}
-.trt{padding:9px 11px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#0b0e22;min-width:0}
-.trt-ok{border-color:rgba(34,211,153,.4);background:linear-gradient(135deg,rgba(34,211,153,.10),#0b0e22 70%)}
-.trt-no{border-color:rgba(244,63,94,.4);background:linear-gradient(135deg,rgba(244,63,94,.10),#0b0e22 70%)}
-.trt-h{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
-.trt-l{font-size:9.5px;color:var(--t2);line-height:1.4;font-weight:600}
-.trt-i{flex:0 0 auto;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900}
-.trt-ok .trt-i{background:rgba(34,211,153,.18);color:var(--green)}
-.trt-no .trt-i{background:rgba(244,63,94,.18);color:var(--red)}
-.trt-v{margin-top:5px;font-size:15px;font-weight:800;color:var(--t1);line-height:1.2}
-.trt-n{margin-top:4px;font-size:9px;color:var(--t3);line-height:1.5}
+/* v21.118 — Trend Rider widget compact */
+.tw-hd{font-size:10.5px;color:var(--t1);margin-bottom:6px;line-height:1.5}
+.tw-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px}
+.tw{padding:8px 10px;border-radius:12px;background:#0b0e22;border:1px solid rgba(255,255,255,.08);min-width:0}
+.tw.ok{border-color:rgba(34,211,153,.4);background:linear-gradient(135deg,rgba(34,211,153,.10),#0b0e22 70%)}
+.tw.no{border-color:rgba(244,63,94,.35);background:linear-gradient(135deg,rgba(244,63,94,.09),#0b0e22 70%)}
+.tw-l{font-size:8.5px;font-weight:800;letter-spacing:.4px;color:var(--t3);display:flex;align-items:center;justify-content:space-between;gap:6px}
+.tw-l b{font-size:10px}
+.tw.ok .tw-l b{color:var(--green)}.tw.no .tw-l b{color:var(--red)}
+.tw-v{font-size:19px;font-weight:800;color:var(--t1);line-height:1.15;margin-top:2px}
+.tw-v small{font-size:11px;color:var(--t3);font-weight:700;margin-left:1px}
+.tw-pls{display:flex;gap:4px;margin-top:6px}
+.tw-pl{flex:1;height:11px;border-radius:6px;background:rgba(255,255,255,.08)}
+.tw-pl.on.tw-g{background:linear-gradient(90deg,#22d399,#2de2d0)}.tw-pl.on.tw-y{background:linear-gradient(90deg,#f5c518,#fb923c)}.tw-pl.on.tw-c{background:linear-gradient(90deg,#38bdf8,#6366f1)}
+.tw-gb{position:relative;height:9px;border-radius:5px;margin-top:8px;background:linear-gradient(90deg,#38bdf8,#6366f1 45%,#f5c518 70%,#22d399)}
+.tw-th{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:rgba(255,255,255,.7);border-radius:1px}
+.tw-mk{position:absolute;top:-4px;width:5px;height:17px;border-radius:3px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.6);transform:translateX(-50%)}
+.tw-gs{display:flex;font-size:8px;color:var(--t3);margin-top:5px}
+.tw-wide{margin-bottom:7px}
+.tw-dir{font-size:9px;padding:1px 8px;border-radius:999px;border:1px solid;font-weight:800;letter-spacing:0}
+.tw-rr{display:flex;align-items:center;gap:10px;margin-top:2px}
+.tw-rr .tw-v{flex:0 0 auto;min-width:52px}
+.tw-tks{flex:1;display:flex;gap:2px;align-items:flex-end;height:20px}
+.tw-tk{flex:1;height:100%;border-radius:2px;background:rgba(255,255,255,.08)}
+.tw-tk.on.tw-g{background:#22d399}.tw-tk.on.tw-y{background:linear-gradient(#f5c518,#fb923c)}.tw-tk.on.tw-c{background:linear-gradient(#38bdf8,#6366f1)}
+.tw-chs{display:flex;flex-wrap:wrap;gap:5px}
+.tw-ch{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:9.5px;color:var(--t2);background:#0b0e22;border:1px solid rgba(255,255,255,.1)}
+.tw-ch em{font-style:normal;font-weight:800;color:var(--t1)}
+.tw-ch.ok{border-color:rgba(34,211,153,.4)}.tw-ch.ok b{color:var(--green)}
+.tw-ch.no{border-color:rgba(244,63,94,.4)}.tw-ch.no b{color:var(--red)}
+.tw-nt{margin-top:6px;font-size:9px;color:var(--t3);line-height:1.5}
+.tw-pv{margin-top:7px;padding:6px 9px;border-radius:9px;background:rgba(255,255,255,.03);font-size:9.5px;color:var(--t2);line-height:1.55}
 </style>
 <body>
 
@@ -4186,7 +4205,7 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.117 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.118 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -14869,47 +14888,47 @@ function trBreakoutInfo(dir,cur,highs,lows){
   return{ok:dir==='BUY'?cur>level:cur<level,level};
 }
 // ตารางสถานะเงื่อนไขเข้าไม้ที่โชว์ในการ์ดตอนยังไม่มีไม้ (แทนข้อความบรรทัดเดียวเดิม) — ทุกค่าเป็นตัวเลข/ข้อความของระบบเอง
-// v21.116 — Widget "ความพร้อมสัญญาณ" ระหว่างรอ (วงแหวน HTF/ADX/รวม + ทิศที่เอน) — ข้อมูลเท่านั้น ไม่ใช่สัญญาณ ไม่แตะกฎเข้าไม้
-function trLeanHTML(hs,adx){
-  try{
-    if(!hs||hs.bullW==null||adx==null)return '';
-    const b=hs.bullW,r=hs.bearW,lead=Math.max(b,r),tot=hs.totalW||6;
-    const pH=Math.min(1,lead/4),pA=Math.max(0,Math.min(1,adx/TR_ADX_MIN)),pAll=(pH+pA)/2;
-    const dirTxt=b===r?'ยังไม่ชัด':(b>r?'BUY':'SELL'),dirCol=b===r?'var(--t3)':(b>r?'var(--green)':'var(--red)');
-    const near=pAll>=0.85&&pAll<1;
-    const ring=(p,id,main,sub,lbl)=>{
-      const R=26,C=2*Math.PI*R,full=p>=1;
-      const c1=full?'#22d399':p>=0.75?'#f5c518':'#38bdf8',c2=full?'#2de2d0':p>=0.75?'#fb923c':'#6366f1';
-      return `<div style="flex:1;min-width:0;text-align:center;"><svg viewBox="0 0 64 64" style="width:62px;height:62px;display:block;margin:0 auto;"><defs><linearGradient id="trw${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="32" cy="32" r="${R}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="url(#trw${id})" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.max(.03,p))).toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="${sub?'31':'36'}" text-anchor="middle" font-size="${main.length>4?12:14}" font-weight="800" fill="#fff">${main}</text>${sub?`<text x="32" y="43" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)">${sub}</text>`:''}</svg><div style="font-size:10px;color:var(--t2);margin-top:3px;font-weight:600;">${lbl}</div></div>`;
-    };
-    const chip=`<span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:800;color:${dirCol};border:1px solid ${dirCol};">${dirTxt==='ยังไม่ชัด'?'ทิศยังไม่ชัด':'เอนไป '+dirTxt}</span>`;
-    return `<div style="margin-top:10px;padding:11px 10px 9px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid ${near?'rgba(245,197,24,.4)':'rgba(255,255,255,.08)'};"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:6px;"><span style="font-size:10.5px;font-weight:800;color:var(--t1);">📡 ความพร้อมสัญญาณ</span>${chip}</div><div style="display:flex;gap:4px;">${ring(pH,'h',lead+'/4','','HTF Lock')}${ring(pA,'a',adx.toFixed(1),'เกณฑ์ '+TR_ADX_MIN,'ADX H4')}${ring(pAll,'t',Math.round(pAll*100)+'%','','ความพร้อมรวม')}</div><div style="margin-top:8px;font-size:9.5px;color:var(--t3);text-align:center;line-height:1.6;">${near?'<b style="color:var(--amber);">ใกล้ครบเกณฑ์</b> · ':''}ข้อมูลเตือนเท่านั้น ไม่ใช่สัญญาณ — รอ HTF ล็อก (≥4/${tot}) และ ADX ≥ ${TR_ADX_MIN}</div></div>`;
-  }catch(e){return '';}
-}
 function trDiagHTML(c){
-  const ok=v=>v?'<span style="color:var(--green);">✅</span>':'<span style="color:var(--red);">❌</span>';
-  const row=(lbl,val,pass,note)=>`<div class="trt ${pass?'trt-ok':'trt-no'}"><div class="trt-h"><span class="trt-l">${lbl}</span><span class="trt-i">${pass?'✓':'✕'}</span></div><div class="trt-v">${val}</div>${note?`<div class="trt-n">${note}</div>`:''}</div>`;
   const f=(v,d)=>v==null?'—':Number(v).toFixed(d==null?1:d);
-  const rows=[];
-  rows.push(row('HTF Lock (D1+H4+H1)',c.locked?_escH(String(c.bias||'')):'ยังไม่ล็อก',!!c.locked,''));
-  rows.push(row('ADX H4 ≥ '+TR_ADX_MIN,f(c.adx),c.adx!=null&&c.adx>=TR_ADX_MIN,''));
+  // v21.118 — layout widget แบบ compact: HTF (pills) + ADX (gauge) + ความพร้อมรวม (tick bar) + chips เงื่อนไขอื่น
+  const hs=window.htfLockState||{};
+  const bw=hs.bullW,rw=hs.bearW;
+  const lead=(bw!=null&&rw!=null)?Math.max(bw,rw):(c.locked?4:0);
+  const adx=c.adx;
+  const pH=Math.min(1,lead/4),pA=adx==null?0:Math.max(0,Math.min(1,adx/TR_ADX_MIN)),pAll=(pH+pA)/2;
+  const tone=p=>p>=1?'g':p>=0.75?'y':'c';
+  const dirTxt=(bw==null||rw==null||bw===rw)?'':(bw>rw?'BUY':'SELL');
+  const dirCol=dirTxt==='BUY'?'var(--green)':dirTxt==='SELL'?'var(--red)':'var(--t3)';
+  const hOk=!!c.locked,aOk=adx!=null&&adx>=TR_ADX_MIN;
+  let pills='';for(let i=0;i<4;i++)pills+=`<i class="tw-pl ${i<Math.min(4,lead)?'on tw-'+tone(pH):''}"></i>`;
+  const mk=adx==null?0:Math.max(2,Math.min(98,adx/40*100));
+  const adxBar=`<div class="tw-gb"><i class="tw-th"></i><i class="tw-mk" style="left:${mk}%"></i></div><div class="tw-gs"><span>0</span><span style="margin-left:auto;margin-right:calc(50% - 22px)">เกณฑ์ ${TR_ADX_MIN}</span><span>40</span></div>`;
+  const N=20,fill=Math.round(pAll*N);let ticks='';for(let i=0;i<N;i++)ticks+=`<i class="tw-tk ${i<fill?'on tw-'+tone(pAll):''}"></i>`;
+  const chip=(l,v,p)=>`<span class="tw-ch ${p?'ok':'no'}"><b>${p?'✓':'✕'}</b>${l} <em>${v}</em></span>`;
   const distPass=c.distAtr!=null&&c.distAtr<=TR_MAX_EXT_ATR;
-  rows.push(row('ห่าง EMA50(H4) ≤ '+TR_MAX_EXT_ATR+'×ATR',c.distAtr!=null?f(c.distAtr)+'×ATR':'—',distPass,(!distPass&&c.distAtr!=null&&TR_STRONG_MODE)?'เกินเกณฑ์ปกติ — เข้าได้ผ่านโหมด Strong ถ้า ADX ≥ '+TR_STRONG_ADX+', ห่างไม่เกิน '+TR_STRONG_MAX_EXT_ATR+'×ATR และทำ '+(c.dir==='BUY'?'high':'low')+' ใหม่':''));
   const rsiPass=c.rsi!=null&&!c.overRsi;
-  rows.push(row('RSI H4 ไม่สุดขั้ว ('+TR_RSI_MIN_OVERSOLD+'–'+TR_RSI_MAX_OVERBOUGHT+')',f(c.rsi),rsiPass,''));
+  const chips=[chip('EMA50',c.distAtr!=null?f(c.distAtr)+'×ATR':'—',distPass),chip('RSI',f(c.rsi),rsiPass),chip('ข่าว',c.newsBlocked?'Blackout':'ปกติ',!c.newsBlocked)];
+  const notes=[];
+  if(!distPass&&c.distAtr!=null&&TR_STRONG_MODE)notes.push('ห่าง EMA50 เกินเกณฑ์ปกติ — เข้าได้ผ่านโหมด Strong ถ้า ADX ≥ '+TR_STRONG_ADX+', ห่างไม่เกิน '+TR_STRONG_MAX_EXT_ATR+'×ATR และทำ '+(c.dir==='BUY'?'high':'low')+' ใหม่');
   if(c.overBase&&TR_STRONG_MODE&&c.locked){
-    rows.push(row('โหมด Strong: ADX ≥ '+TR_STRONG_ADX,f(c.adx),c.adx!=null&&c.adx>=TR_STRONG_ADX,''));
-    rows.push(row('โหมด Strong: ห่าง ≤ '+TR_STRONG_MAX_EXT_ATR+'×ATR',c.distAtr!=null?f(c.distAtr)+'×ATR':'—',c.distAtr!=null&&c.distAtr<=TR_STRONG_MAX_EXT_ATR,''));
-    rows.push(row('โหมด Strong: '+(c.dir==='BUY'?'ทะลุ high':'หลุด low')+' '+TR_BREAK_LOOKBACK+' แท่ง H4',c.brk&&c.brk.level!=null?(c.dir==='BUY'?'> ':'< ')+f(c.brk.level,2):'—',!!(c.brk&&c.brk.ok),c.brk&&!c.brk.ok&&c.brk.level!=null?'รอราคา'+(c.dir==='BUY'?'ขึ้นเหนือ ':'ลงต่ำกว่า ')+f(c.brk.level,2)+' (ตอนนี้ '+f(c.cur,2)+') ถึงจะเข้าได้':''));
+    chips.push(chip('Strong ADX≥'+TR_STRONG_ADX,f(adx),adx!=null&&adx>=TR_STRONG_ADX));
+    chips.push(chip('Strong ห่าง≤'+TR_STRONG_MAX_EXT_ATR+'×',c.distAtr!=null?f(c.distAtr)+'×':'—',c.distAtr!=null&&c.distAtr<=TR_STRONG_MAX_EXT_ATR));
+    chips.push(chip('Strong '+(c.dir==='BUY'?'ทะลุ high':'หลุด low')+' '+TR_BREAK_LOOKBACK,c.brk&&c.brk.level!=null?(c.dir==='BUY'?'>':'<')+f(c.brk.level,2):'—',!!(c.brk&&c.brk.ok)));
+    if(c.brk&&!c.brk.ok&&c.brk.level!=null)notes.push('รอราคา'+(c.dir==='BUY'?'ขึ้นเหนือ ':'ลงต่ำกว่า ')+f(c.brk.level,2)+' (ตอนนี้ '+f(c.cur,2)+') ถึงจะเข้าได้');
   }
-  rows.push(row('ไม่อยู่ช่วงข่าวแรง',c.newsBlocked?'Blackout':'ปกติ',!c.newsBlocked,''));
   let preview='';
   if(c.cur!=null&&c.atr){
     const t=trTargets(c.dir,c.cur,c.atr);
-    preview=`<div style="margin-top:8px;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.03);font-size:10px;color:var(--t2);line-height:1.7;">📍 ถ้าเข้า <b style="color:${c.dir==='BUY'?'var(--green)':'var(--red)'};">${c.dir}</b> ตอนนี้ (ตัวอย่าง ยังไม่ใช่สัญญาณ) · Entry ${f(c.cur,2)} · SL ${f(t.sl0,2)} · TP1 ${f(t.tp1,2)} · TP2 ${f(t.tp2,2)}</div>`;
+    preview=`<div class="tw-pv">📍 ถ้าเข้า <b style="color:${c.dir==='BUY'?'var(--green)':'var(--red)'};">${c.dir}</b> (ตัวอย่าง ไม่ใช่สัญญาณ) · ${f(c.cur,2)} · SL ${f(t.sl0,2)} · TP1 ${f(t.tp1,2)} · TP2 ${f(t.tp2,2)}</div>`;
   }
-  const head=c.headline?`<div style="font-size:11px;color:var(--t1);margin-bottom:6px;line-height:1.6;">${c.headline}</div>`:'';
-  return `<div style="text-align:left;font-size:10.5px;">${head}<div class="trt-grid">${rows.join('')}</div>${preview}</div>`;
+  const head=c.headline?`<div class="tw-hd">${c.headline}</div>`:'';
+  return `<div style="text-align:left;font-size:10.5px;">${head}
+  <div class="tw-row">
+    <div class="tw ${hOk?'ok':'no'}"><div class="tw-l">HTF LOCK <b>${hOk?'✓':'✕'}</b></div><div class="tw-v">${lead}<small>/4</small></div><div class="tw-pls">${pills}</div></div>
+    <div class="tw ${aOk?'ok':'no'}"><div class="tw-l">ADX H4 <b>${aOk?'✓':'✕'}</b></div><div class="tw-v">${f(adx)}</div>${adxBar}</div>
+  </div>
+  <div class="tw tw-wide"><div class="tw-l">ความพร้อมรวม ${dirTxt?`<span class="tw-dir" style="color:${dirCol};border-color:${dirCol};">เอนไป ${dirTxt}</span>`:''}</div><div class="tw-rr"><div class="tw-v">${Math.round(pAll*100)}<small>%</small></div><div class="tw-tks">${ticks}</div></div></div>
+  <div class="tw-chs">${chips.join('')}</div>${notes.length?`<div class="tw-nt">${notes.join(' · ')}</div>`:''}${preview}</div>`;
 }
 // ═══ FIX (v10) — Entry confirm + cooldown กันเข้าไม้ตรงจุดที่ HTF Lock เพิ่งพลิกทิศพอดี (มักเป็นจุดกลับตัว/
 // whipsaw ชั่วคราว ไม่ใช่ trend จริงเสมอไป) เดิม entry เข้าทันทีบาร์เดียวที่เงื่อนไขผ่าน ไม่มี confirm เลย ต่างจาก
@@ -15109,7 +15128,6 @@ function _generateTrendRiderCore(cur){
         else if(newsBlocked)headline='ยังไม่มีสัญญาณ — อยู่ในช่วง News Blackout';
       }
       emptyEl.innerHTML=trDiagHTML({locked:!!(htfState&&htfState.locked),bias:htfState?htfState.bias:null,adx:adxH4,distAtr:(distFromEma50!=null&&atr)?distFromEma50/atr:null,rsi:rsiH4,overRsi:overextendedByRsi,overBase,brk,dir,cur,atr,newsBlocked,headline});
-      emptyEl.insertAdjacentHTML('beforeend',trLeanHTML(htfState,adxH4));
       const badge=document.getElementById('trBadge');
       if(badge){badge.textContent='WATCHING';badge.style.color='#7dd3fc';badge.style.background='rgba(56,189,248,.08)';badge.style.border='1px solid rgba(56,189,248,.55)';}
       return;
