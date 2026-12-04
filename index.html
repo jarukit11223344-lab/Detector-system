@@ -2532,6 +2532,13 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 #dsStats .ds-rg{border:1px solid transparent!important;background:linear-gradient(#0b0e22,#0b0e22) padding-box,linear-gradient(135deg,#ffb02e,#ffe27a) border-box!important;box-shadow:none!important}
 #dsStats .ds-up{border:1px solid transparent!important;background:linear-gradient(#0b0e22,#0b0e22) padding-box,linear-gradient(135deg,#3b82f6,#8b5cf6) border-box!important;box-shadow:none!important}
 #dsStats .ds-dn{border:1px solid transparent!important;background:linear-gradient(#0b0e22,#0b0e22) padding-box,linear-gradient(135deg,#3b82f6,#8b5cf6) border-box!important;box-shadow:none!important}
+
+/* v21.109 — การ์ดประวัติ 3 ใบ: ชื่อบรรทัดเดียวไม่ตกบรรทัดซ้อนกัน (ลดขนาด/ปุ่ม CSV กะทัดรัดขึ้นเล็กน้อย) */
+.sh.sh-hist>div:first-child{flex:1 1 0;min-width:0}
+.sh.sh-hist .sh-title{white-space:nowrap;font-size:14.5px;overflow:hidden;text-overflow:ellipsis}
+.sh.sh-hist .sh-title .tic{width:16px;height:16px;margin-right:7px}
+.sh.sh-hist>div:last-child{gap:4px!important}
+.sh.sh-hist button[onclick^="export"]{padding:4px 8px!important}
 </style>
 <body>
 
@@ -2593,7 +2600,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
     <div class="dsb-ico" data-tip="Price & Chart" onclick="navTo('secChart')">📈</div>
     <div class="dsb-ico" data-tip="Indicators" onclick="navTo('secIndicators')">🎯</div>
     <div class="dsb-ico" data-tip="Confluence Score" onclick="navTo('secConfluence')">⚡</div>
-    <div class="dsb-ico" data-tip="Signal History" onclick="navTo('secSignalHistory')">📊</div>
+    <div class="dsb-ico" data-tip="1H Signal History" onclick="navTo('secSignalHistory')">📊</div>
     <div class="dsb-ico" data-tip="Smart Money · Kill Zone · Sweep · HTF" onclick="navTo('secSMC')">🌊</div>
     <div class="dsb-ico" data-tip="Session & ATR" onclick="navTo('secSession')">🌐</div>
     <div class="dsb-ico" data-tip="Delta Volume & Heatmap" onclick="navTo('secDelta')">📊</div>
@@ -3082,8 +3089,8 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- ── SIGNAL HISTORY / BACKTEST ── -->
 <div class="section-card sc-indigo" id="secSignalHistory">
-  <div class="sh">
-    <div><div class="sh-title">Signal History</div></div>
+  <div class="sh sh-hist">
+    <div><div class="sh-title">1H Signal History</div></div>
     <div style="display:flex;gap:6px;flex-shrink:0;"><button onclick="exportSignalHistoryCSV()" title="ดาวน์โหลดประวัติทั้งหมดเป็นไฟล์ CSV" style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);color:var(--indigo);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;">⬇️ CSV</button></div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;" id="shStats">
@@ -3139,7 +3146,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 <!-- ── M15 SIGNAL HISTORY (ใหม่ — แยกจาก Quick Signal H1 ด้านบนโดยสมบูรณ์ เก็บเฉพาะผลของการ์ด M15 Entry Signal
      เท่านั้น ไม่รวม M15 Confirmation เพราะกันสถิติปนกันระหว่างสองมาตรฐานที่เข้มไม่เท่ากัน) ── -->
 <div class="section-card sc-indigo" id="secM15SignalHistory">
-  <div class="sh">
+  <div class="sh sh-hist">
     <div><div class="sh-title">M15 Signal History</div></div>
     <div style="display:flex;gap:6px;flex-shrink:0;"><button onclick="exportM15EntryHistoryCSV()" title="ดาวน์โหลดประวัติทั้งหมดเป็นไฟล์ CSV" style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);color:var(--indigo);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;">⬇️ CSV</button></div>
   </div>
@@ -3175,7 +3182,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
      เก็บ local-only (ไม่ sync server ต่างจาก M15 Signal History ด้านบน เพราะ M15 Confirmation เป็น Display Only
      ไม่มี server-side lock state ให้ sync ข้ามอุปกรณ์แบบ M15 Entry Signal) ── -->
 <div class="section-card sc-indigo" id="secM15ConfirmHistory">
-  <div class="sh">
+  <div class="sh sh-hist">
     <div><div class="sh-title">M15 Confirmation History</div></div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;" id="m15ccStats">
@@ -4151,7 +4158,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.108 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.109 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
