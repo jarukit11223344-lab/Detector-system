@@ -4172,7 +4172,7 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.112 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.114 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -6372,10 +6372,11 @@ async function pullM15ConfirmHistoryFromCloud(){
     const remote=await r.json();
     const remoteHist=Array.isArray(remote.history)?remote.history:[];
     const clearedAt=remote.clearedAt||0;
+    const rmSet=new Set(Array.isArray(remote.removedIds)?remote.removedIds:[]); // v21.113 — id ที่ถูกลบถาวรแล้ว
     // ตัดของในเครื่องที่เก่ากว่า tombstone (เครื่องอื่นกด 'ล้าง' ไปแล้ว) ก่อน merge
-    const local=loadM15ConfirmHistory().filter(e=>!(e.closedAt&&new Date(e.closedAt).getTime()<=clearedAt));
+    const local=loadM15ConfirmHistory().filter(e=>!(e.closedAt&&new Date(e.closedAt).getTime()<=clearedAt)&&!rmSet.has(e.id));
     const byId=new Map();
-    [...remoteHist,...local].forEach(e=>{if(e&&e.id&&!byId.has(e.id))byId.set(e.id,e);});
+    [...remoteHist,...local].forEach(e=>{if(e&&e.id&&!rmSet.has(e.id)&&!byId.has(e.id))byId.set(e.id,e);});
     const merged=[...byId.values()].sort((a,b)=>new Date(a.closedAt||0).getTime()-new Date(b.closedAt||0).getTime()).slice(-200);
     const before=loadM15ConfirmHistory().length;
     if(merged.length!==before||merged.length!==remoteHist.length){
@@ -6388,8 +6389,10 @@ async function pullM15ConfirmHistoryFromCloud(){
 }
 function logM15ConfirmResult(locked,status,closedPrice){
   const arr=loadM15ConfirmHistory();
+  // v21.113 — กันบันทึกซ้ำ: ไม้เดียวกัน (lockedAt+ทิศ) บันทึกได้ครั้งเดียว และ id ตายตัวเพื่อให้ merge ข้ามเครื่องไม่ซ้ำ (เดิม id สุ่ม → เคยลงซ้ำ 2–3 แถว)
+  if(arr.some(x=>x.lockedAt===locked.lockedAt&&x.dir===locked.dir))return;
   arr.push({
-    id:'m15c_'+locked.lockedAt+'_'+Math.random().toString(36).slice(2,8),
+    id:'m15c_'+locked.lockedAt+'_'+locked.dir,
     dir:locked.dir,entry:locked.entry,sl:locked.origSl,tp1:locked.tp1,tp2:locked.tp2, // sl=origSl เสมอ (risk denominator ต้องเป็น sl ตั้งต้น ไม่ใช่ตัวที่ trail ไปแล้ว)
     h1Score:locked.entryScore,m15Votes:locked.m15Votes,
     status,partialAt:!!locked.tp1Hit,closedPrice,
@@ -6416,7 +6419,36 @@ function renderM15ConfirmStatsLine(){
 // computeRMultiple() ของ H1 ตรงๆ เพราะ logM15ConfirmResult() (v11) ใช้ status vocabulary ชุดเดียวกับ H1 อยู่แล้ว
 // (WIN_TP2/BE_STOP/LOSS/WIN_TP2_TIMEOUT) ไม่ต้องสร้างชุดใหม่ (3) ไม่มี "Pending" เพราะบันทึกเฉพาะตอน resolve แล้ว
 // เท่านั้น (ไม้ที่ยังล็อกอยู่ดูสถานะสดได้จากการ์ด M15 Confirmation เองอยู่แล้ว ไม่ต้องซ้ำ)
+// v21.113 — ตรวจไม้ผิดปกติใน M15 Confirmation History: ซ้ำ (lockedAt+ทิศ เดียวกัน) · ตัดสินหลังเกินหน้าต่าง 24 ชม. (*_TIMEOUT ราคา ณ ตอนเปิดแอพ R ไม่ถูกจำกัดที่ TP2) · BE_STOP แต่ราคาปิดเลย TP2
+function m15cFlagged(arr){
+  const out=new Map(),seen=new Set();
+  arr.slice().sort((a,b)=>new Date(a.closedAt||0)-new Date(b.closedAt||0)).forEach(r=>{
+    const k=r.lockedAt+'|'+r.dir;
+    if(seen.has(k)){out.set(r.id,'dup');return;}seen.add(k);
+    if(typeof r.status==='string'&&r.status.endsWith('_TIMEOUT')){out.set(r.id,'timeout');return;}
+    if(r.status==='BE_STOP'&&typeof r.closedPrice==='number'&&typeof r.tp2==='number'&&((r.dir==='SELL'&&r.closedPrice<=r.tp2)||(r.dir==='BUY'&&r.closedPrice>=r.tp2)))out.set(r.id,'beyond');
+  });
+  return out;
+}
+// v21.114 — ลบไม้ผิดปกติอัตโนมัติ (ไม่มีปุ่ม/ไม่ถามยืนยัน): ตรวจทุกครั้งที่วาดการ์ด ถ้าเจอจะลบในเครื่อง + ส่ง removeIds ไป server (tombstone กันฟื้นคืนชีพ)
+let _m15cCleaning=false,_m15cToasted=false;
+async function cleanupM15Confirm(){
+  if(_m15cCleaning)return;
+  const arr=loadM15ConfirmHistory(),fl=m15cFlagged(arr);if(!fl.size)return;
+  _m15cCleaning=true;
+  try{
+    const ids=[...fl.keys()];
+    saveM15ConfirmHistory(arr.filter(r=>!fl.has(r.id)));
+    try{
+      const r=await fetch(M15_CONFIRM_HISTORY_API,{method:'POST',headers:{'Content-Type':'application/json','X-Auth-Key':WORKER_AUTH_KEY},body:JSON.stringify({removeIds:ids,history:[]}),signal:AbortSignal.timeout(10000)});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+    }catch(e){console.warn('⚠️ ส่งรายการลบ M15 Confirmation ไป server ไม่สำเร็จ (จะลองใหม่รอบถัดไป):',e);}
+    if(!_m15cToasted){_m15cToasted=true;showToast(`🧹 ลบไม้ผิดปกติ ${ids.length} ไม้ออกจาก M15 Confirmation History แล้ว`);}
+    renderM15ConfirmStatsLine();renderM15ConfirmHistoryCard();
+  }finally{_m15cCleaning=false;}
+}
 function renderM15ConfirmHistoryCard(){
+  try{if(m15cFlagged(loadM15ConfirmHistory()).size)setTimeout(cleanupM15Confirm,0);}catch(e){}
   const arr=loadM15ConfirmHistory();
   const wins=arr.filter(s=>SIG_WIN_STATUSES.includes(s.status)).length;
   const losses=arr.filter(s=>s.status==='LOSS').length;
