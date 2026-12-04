@@ -4151,7 +4151,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.107 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.108 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7420,6 +7420,27 @@ function updateM15EarlyWarning(locked,freshScoreSameDir){
 // ตอนนี้ดึงล็อกของ cron จาก /m15-history (ฟิลด์ lock) ทุก 60 วิ: ถ้าเครื่องนี้ยังไม่มีล็อกและ cron มี → การ์ดแสดงไม้ของ cron แบบอ่านอย่างเดียว
 // (ไม่สร้างล็อกซ้ำในหน้าเว็บ กันไม้ซ้ำสองชุด/ประวัติซ้ำ) · cron เป็นคนติดตาม TP/SL และปิดไม้เอง
 window._m15Srv=window._m15Srv||null;let _m15SrvBusy=false;
+// v21.108 — ไม้ที่หน้าแอพล็อก ส่งไปลงทะเบียนที่ server ทันที (ประวัติ/ตัดสินผลที่ server ที่เดียว) · ถ้า server มีไม้อื่นเปิดอยู่แล้วจะปฏิเสธ → ทิ้งล็อกในเครื่องแล้วใช้ไม้ของ server
+async function registerM15LockOnServer(lock){
+  if(!WORKER_AUTH_KEY||!lock||lock.regDone||!lock.historyId)return;
+  if(Date.now()-lock.lockedAt>M15_ENTRY_HIST_TIMEOUT_MS)return;
+  try{
+    const r=await fetch(M15_HISTORY_API,{method:'POST',headers:{'Content-Type':'application/json','X-Auth-Key':WORKER_AUTH_KEY},body:JSON.stringify({registerLock:{dir:lock.dir,entry:lock.entry,sl:lock.origSl!=null?lock.origSl:lock.sl,tp1:lock.tp1,tp2:lock.tp2,score:lock.entryScore!=null?lock.entryScore:lock.score,lockedAt:lock.lockedAt,historyId:lock.historyId}}),signal:AbortSignal.timeout(8000)});
+    if(r.status===400)return; // ข้อมูลไม้ไม่ผ่านการตรวจ (เก่า/รูปทรงผิด) — ไม่ลองซ้ำ ใช้ในเครื่องต่อ
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    const cur=loadM15Lock(M15_ENTRY_LOCK_KEY);
+    if(d.accepted){
+      if(cur&&cur.historyId===lock.historyId){cur.regDone=true;saveM15Lock(M15_ENTRY_LOCK_KEY,cur);}
+      window._m15Srv=null;renderM15EntryHistory();
+    }else if(d.reason==='server-lock'){
+      if(cur&&cur.historyId===lock.historyId)clearM15Lock(M15_ENTRY_LOCK_KEY);
+      saveM15EntryHistory(loadM15EntryHistory().filter(x=>x.id!==lock.historyId));
+      window._m15Srv={t:Date.now(),ok:true,lock:d.lock||null};
+      generateM15EntrySignal();renderM15EntryHistory();
+    }
+  }catch(e){} // ต่อ server ไม่ได้ — ไม้ยังอยู่ในเครื่อง ลองลงทะเบียนใหม่รอบ sync ถัดไป
+}
 async function syncM15ServerLock(){
   if(_m15SrvBusy||!WORKER_AUTH_KEY)return;
   if(window._m15Srv&&Date.now()-window._m15Srv.t<60000)return;
@@ -7430,6 +7451,11 @@ async function syncM15ServerLock(){
     const d=await r.json();
     const prev=window._m15Srv;
     window._m15Srv={t:Date.now(),ok:true,lock:d.lock||null};
+    try{const L=loadM15Lock(M15_ENTRY_LOCK_KEY);
+      if(L&&!L.regDone){
+        if(d.lock&&d.lock.historyId===L.historyId){L.regDone=true;saveM15Lock(M15_ENTRY_LOCK_KEY,L);}
+        else if(!d.lock)registerM15LockOnServer(L);
+      }}catch(e){}
     if(!prev||!prev.ok||JSON.stringify(prev.lock)!==JSON.stringify(window._m15Srv.lock)){try{generateM15EntrySignal();}catch(e){}}
   }catch(e){window._m15Srv={t:Date.now(),ok:false,lock:null};}
   finally{_m15SrvBusy=false;}
@@ -7558,6 +7584,7 @@ function generateM15EntrySignal(){
   saveM15EntryHistory(histArr);
   renderM15EntryHistory();
   renderM15EntryLocked(newLock,cur);
+  registerM15LockOnServer(newLock); // v21.108
 }
 function renderM15EntryLocked(sig,cur){
   const resEl=document.getElementById('m15eRes'),emptyEl=document.getElementById('m15eEmpty');
