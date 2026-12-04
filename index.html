@@ -4172,7 +4172,7 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.114 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.115 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -14794,7 +14794,7 @@ function updateHTFLock(price,chg){
   const lockCol=lockBias==='BULLISH'?'var(--green)':'var(--red)';
   // ═══ เก็บ state ไว้ global ให้ generateQuickSignal() อ่านได้จริง (เดิมการ์ดนี้บอก "LOCKED → BUY ONLY" แต่ Quick Signal ไม่เคยอ่านค่านี้เลย ยังปล่อยสัญญาณสวนทางออกมาได้) ═══
   const _prevHTFState=window.htfLockState; // เก็บ state เดิมไว้เทียบก่อนถูกทับ (ข้อ 3 — แจ้งเตือนตอนเปลี่ยนทิศ)
-  window.htfLockState={locked,bias:lockBias,agreeCount:loadedTfs.filter(t=>t.bias.dir===lockBias).length,totalTfs:loadedTfs.length,winW:lockBias==='BULLISH'?bullW:bearW,totalW};
+  window.htfLockState={locked,bias:lockBias,agreeCount:loadedTfs.filter(t=>t.bias.dir===lockBias).length,totalTfs:loadedTfs.length,winW:lockBias==='BULLISH'?bullW:bearW,totalW,bullW,bearW};
   checkHTFLockChange(_prevHTFState,window.htfLockState);
 
   if(verdictEl){
@@ -14855,6 +14855,20 @@ function trBreakoutInfo(dir,cur,highs,lows){
   return{ok:dir==='BUY'?cur>level:cur<level,level};
 }
 // ตารางสถานะเงื่อนไขเข้าไม้ที่โชว์ในการ์ดตอนยังไม่มีไม้ (แทนข้อความบรรทัดเดียวเดิม) — ทุกค่าเป็นตัวเลข/ข้อความของระบบเอง
+// v21.115 — บรรทัดเตือน "แนวโน้มเริ่มก่อตัว" (ข้อมูลเท่านั้น ไม่ใช่สัญญาณ ไม่แตะกฎเข้าไม้ — Backtest ยืนยันว่าเกณฑ์ ADX≥20 ดีที่สุด)
+function trLeanHTML(hs,adx){
+  try{
+    if(!hs||hs.bullW==null||adx==null)return '';
+    const b=hs.bullW,r=hs.bearW,lead=Math.max(b,r);
+    if(b===r||lead<3)return '';
+    const isBuy=b>r,col=isBuy?'var(--green)':'var(--red)';
+    const hLeft=Math.max(0,4-lead),aLeft=Math.max(0,TR_ADX_MIN-adx);
+    const hOk=lead>=4,aOk=aLeft<=0;
+    const near=(hLeft<=1)&&(aLeft<=3);
+    const parts=[`HTF ${lead}/${hs.totalW||6} ${hOk?'✅ ล็อกแล้ว':'(ล็อกที่ 4)'}`,`ADX H4 ${adx.toFixed(1)} ${aOk?'✅':'(ขาด '+aLeft.toFixed(1)+' ถึง '+TR_ADX_MIN+')'}`];
+    return `<div style="margin-top:8px;padding:8px 10px;border-radius:9px;background:${near?'rgba(245,197,24,.07)':'rgba(255,255,255,.03)'};border:1px dashed ${near?'rgba(245,197,24,.35)':'rgba(255,255,255,.1)'};font-size:10px;color:var(--t2);line-height:1.7;text-align:left;">📡 <b style="color:${col};">แนวโน้มเริ่มก่อตัวฝั่ง ${isBuy?'BUY':'SELL'}</b> ${near?'· <b style="color:var(--amber);">ใกล้ครบเกณฑ์</b>':''}<br>${parts.join(' · ')}<br><span style="color:var(--t3);">ข้อมูลเตือนเท่านั้น ไม่ใช่สัญญาณ — รอเกณฑ์ครบก่อนเข้า</span></div>`;
+  }catch(e){return '';}
+}
 function trDiagHTML(c){
   const ok=v=>v?'<span style="color:var(--green);">✅</span>':'<span style="color:var(--red);">❌</span>';
   const row=(lbl,val,pass,note)=>`<div style="display:flex;align-items:flex-start;gap:6px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04);"><span style="width:16px;flex-shrink:0;">${ok(pass)}</span><span style="flex:1;color:var(--t2);">${lbl}</span><span style="text-align:right;color:var(--t1);font-weight:600;">${val}</span></div>${note?`<div style="font-size:9px;color:var(--t3);padding:0 0 3px 22px;line-height:1.5;">${note}</div>`:''}`;
@@ -15078,6 +15092,7 @@ function _generateTrendRiderCore(cur){
         else if(newsBlocked)headline='ยังไม่มีสัญญาณ — อยู่ในช่วง News Blackout';
       }
       emptyEl.innerHTML=trDiagHTML({locked:!!(htfState&&htfState.locked),bias:htfState?htfState.bias:null,adx:adxH4,distAtr:(distFromEma50!=null&&atr)?distFromEma50/atr:null,rsi:rsiH4,overRsi:overextendedByRsi,overBase,brk,dir,cur,atr,newsBlocked,headline});
+      emptyEl.insertAdjacentHTML('beforeend',trLeanHTML(htfState,adxH4));
       const badge=document.getElementById('trBadge');
       if(badge){badge.textContent='WATCHING';badge.style.color='#7dd3fc';badge.style.background='rgba(56,189,248,.08)';badge.style.border='1px solid rgba(56,189,248,.55)';}
       return;
