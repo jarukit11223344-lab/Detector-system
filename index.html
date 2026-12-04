@@ -4151,7 +4151,7 @@ html body #secDailyPlan .dp-tl i.now{margin-top:-2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.105 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.106 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -6777,12 +6777,19 @@ async function renderM15EntryHistory(){
   // server ไม่สำเร็จ (เช่น cron worker ล่มชั่วคราว) — ค่า local ยังถูกบันทึกคู่ขนานอยู่เสมอจาก
   // generateM15EntrySignal() ไม่ได้ตัดทิ้ง ใช้เป็น safety net เท่านั้น ═══
   const serverArr=await fetchM15ServerHistory();
-  const arr=serverArr!==null?serverArr:loadM15EntryHistory();
+  const arrAll=serverArr!==null?serverArr:loadM15EntryHistory();
+  // v21.106 — ไม้ก่อนระบุฐานราคา spot (px ไม่ใช่ 'spot') วัดผลด้วยราคาคนละฐานกับราคาเข้า → ผลเอนเอียง (SELL ชนะทันที/BUY แพ้ทันที) ซ่อนเป็นค่าเริ่มต้น กดแสดงได้
+  let _showLegacy=false;try{_showLegacy=localStorage.getItem('gtM15ShowLegacy')==='1';}catch(e){}
+  const _legacyN=arrAll.filter(s=>s.px!=='spot').length;
+  const arr=_showLegacy?arrAll:arrAll.filter(s=>s.px==='spot');
   const badgeEl=document.getElementById('m15shSourceBadge');
   if(badgeEl){
     badgeEl.innerHTML=serverArr!==null
       ?'🟢 ข้อมูลจาก server (ตรงกันทุกอุปกรณ์)'
       :'🟡 เชื่อมต่อ server ไม่ได้ตอนนี้ — โชว์ข้อมูลสำรองที่เก็บในเครื่องนี้แทน (อาจไม่ตรงกับอุปกรณ์อื่น)';
+  }
+  if(badgeEl&&_legacyN>0){
+    badgeEl.innerHTML+=`<div style="margin-top:3px;color:var(--amber);">${_showLegacy?`รวมไม้ช่วงเก่า ${_legacyN} ไม้ (ฐานราคาไม่ชัด · ผลเอนเอียง)`:`ซ่อนไม้ช่วงเก่า ${_legacyN} ไม้ (ฐานราคาไม่ชัด · ผลเอนเอียง)`} · <a href="#" onclick="try{localStorage.setItem('gtM15ShowLegacy','${_showLegacy?'0':'1'}');}catch(e){}renderM15EntryHistory();return false;" style="color:var(--indigo);text-decoration:underline;">${_showLegacy?'ซ่อน':'แสดง'}</a></div>`;
   }
   const wins=arr.filter(s=>M15E_WIN_STATUSES.includes(s.status)).length;
   const losses=arr.filter(s=>s.status==='LOSS').length;
