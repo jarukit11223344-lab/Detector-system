@@ -4283,7 +4283,7 @@ body.glass3d:not(.light-mode) #bgCanvas{opacity:.95}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.139 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.141 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -16099,6 +16099,7 @@ function toggleGlass3D(){
   document.querySelectorAll('.section-card,.kpi-card').forEach(el=>{
     let rgb=null;const m=(el.getAttribute('style')||'').match(/border-color:\s*rgba?\((\d+),\s*(\d+),\s*(\d+)/);
     if(m)rgb=m[1]+','+m[2]+','+m[3];else for(const k in map){if(el.classList.contains(k)){rgb=map[k];break;}}
+    if(rgb==='34,211,153'){const _t=((el.querySelector('.sh-title')||{}).textContent||'').trim();if(_t==='Quick Signal'||/^FVG Auto/.test(_t))rgb='104,78,226';} // v21.141 — เฉพาะ Quick Signal + FVG → ม่วงเข้มผสมน้ำเงิน
     el.style.setProperty('--hc','rgb('+(rgb||'120,110,250')+')');
   });
 })();
