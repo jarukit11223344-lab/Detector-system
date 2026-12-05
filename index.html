@@ -4225,7 +4225,7 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.123 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.124 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7026,27 +7026,43 @@ function renderM15EntrySessionStats(arr){
 function renderSignalProgressBar(containerId,sig,cur){
   const el=document.getElementById(containerId);
   if(!el)return;
-  const vals=[sig.sl,sig.entry,sig.tp1,sig.tp2].filter(v=>v!=null&&isFinite(v));
-  if(vals.length<2){el.innerHTML='';return;}
-  const min=Math.min(...vals),max=Math.max(...vals);
-  const range=max-min||1;
-  const pct=(v)=>Math.max(0,Math.min(100,((v-min)/range)*100));
-  const marks=[
-    {v:sig.tp2,label:'TP2',color:'var(--green)'},
-    {v:sig.tp1,label:'TP1',color:'var(--green)'},
-    {v:sig.entry,label:'Entry',color:'var(--indigo)'},
-    {v:sig.sl,label:'SL',color:'var(--red)'},
-  ].filter(m=>m.v!=null&&isFinite(m.v)).sort((a,b)=>a.v-b.v);
-  const leftIsGood=sig.dir==='SELL'; // SELL: เป้ากำไรอยู่ฝั่งราคาต่ำ (ซ้าย)
-  const A=leftIsGood?'var(--green)':'var(--red)',B=leftIsGood?'var(--red)':'var(--green)';
-  const ep=pct(sig.entry);
+  // v21.124 — ล็อกลำดับ SL→Entry→TP1→TP2 (BUY) / TP2→TP1→Entry→SL (SELL) เสมอ วาง 4 ช่องเท่าๆ กัน
+  // ไม่ใช่ตามสเกลราคาจริงอีกต่อไป — ตอน trailing ดัน SL ข้าม Entry จะได้ไม่สลับข้างกัน (SL ขึ้นไอคอน 🔒 สีเหลือง)
+  // ตำแหน่งจุดราคาปัจจุบันคำนวณแบบ piecewise ในแต่ละช่วง (ใต้ Entry อ้างอิง SL เดิม/ระยะสมมติถ้า SL ถูกเลื่อนเข้าเนื้อแล้ว)
+  if(sig.entry==null||sig.tp1==null||sig.tp2==null||sig.sl==null||![sig.entry,sig.tp1,sig.tp2,sig.sl].every(isFinite)){el.innerHTML='';return;}
+  const sg=sig.dir==='SELL'?-1:1;
+  const uE=sg*sig.entry,uT1=sg*sig.tp1,uT2=sg*sig.tp2,uSl=sg*sig.sl;
+  const trailing=uSl>=uE; // SL ถูกเลื่อนเข้าเนื้อ/BE แล้ว (อยู่ฝั่งกำไรของ Entry)
+  const o=sig.origSl!=null?sig.origSl:(sig.sl0!=null?sig.sl0:null);
+  let uLo=trailing?(o!=null&&sg*o<uE?sg*o:uE-(uT1-uE)*0.8):uSl;
+  if(!(uLo<uE))uLo=uE-Math.max(1e-6,(uT1-uE)*0.8);
+  const xs=[uLo,uE,uT1,uT2],slot=[0,100/3,200/3,100];
+  const pos=(price)=>{
+    const u=sg*price;
+    if(u<=xs[0])return 0;
+    if(u>=xs[3])return 100;
+    for(let i=0;i<3;i++){if(u<=xs[i+1]){const t=(u-xs[i])/((xs[i+1]-xs[i])||1);return slot[i]+t*(slot[i+1]-slot[i]);}}
+    return 100;
+  };
+  const view=p=>sg===1?p:100-p; // SELL: ซ้าย=ราคาต่ำ(กำไร)
+  const slC=trailing?'var(--amber)':'var(--red)';
+  let marks=[
+    {label:'SL'+(trailing?' 🔒':''),v:sig.sl,color:slC,p:slot[0]},
+    {label:'Entry',v:sig.entry,color:'var(--indigo)',p:slot[1]},
+    {label:'TP1',v:sig.tp1,color:'var(--green)',p:slot[2]},
+    {label:'TP2',v:sig.tp2,color:'var(--green)',p:slot[3]},
+  ];
+  if(sg===-1)marks=marks.reverse();
+  const A=sg===-1?'var(--green)':'var(--red)',B=sg===-1?'var(--red)':'var(--green)';
+  const ep=view(slot[1]);
   const dist=cur!=null?(sig.dir==='SELL'?(sig.entry-cur):(cur-sig.entry)):null;
   const c=dist==null?'var(--indigo)':(dist>=0?'var(--green)':'var(--red)');
-  const mk=marks.map(m=>`<div class="pg-mk" style="left:${pct(m.v)}%;background:${m.color};"></div>`).join('');
+  const mk=marks.map(m=>`<div class="pg-mk" style="left:${view(m.p)}%;background:${m.color};"></div>`).join('');
   const lb=marks.map(m=>`<div style="color:${m.color};">${m.label}<span>${m.v.toFixed(2)}</span></div>`).join('');
   const top=cur!=null?`<div class="pg-top"><span class="pg-l"><i></i>ราคาปัจจุบัน</span><b class="pg-p">${cur.toFixed(2)}</b><span class="pg-d ${dist>=0?'up':'dn'}">${dist>=0?'+':''}${dist.toFixed(2)} จากจุดเข้า</span></div>`:'<div class="pg-top"><span class="pg-l"><i></i>ราคาปัจจุบัน</span><b class="pg-p">—</b></div>';
-  const curDot=cur!=null?`<div class="pg-cur" style="left:${pct(cur)}%;--c:${c};" title="ราคาปัจจุบัน ${cur.toFixed(2)}"></div>`:'';
-  el.innerHTML=`<div class="hud-pg">${top}<div class="pg-tr" style="background:linear-gradient(90deg,color-mix(in srgb,${A} 55%,transparent) 0%,color-mix(in srgb,var(--indigo) 60%,transparent) ${ep}%,color-mix(in srgb,${B} 55%,transparent) 100%);">${mk}${curDot}</div><div class="pg-lb">${lb}</div></div>`;
+  const curDot=cur!=null?`<div class="pg-cur" style="left:${view(pos(cur))}%;--c:${c};" title="ราคาปัจจุบัน ${cur.toFixed(2)}"></div>`:'';
+  const note=trailing?`<div style="font-size:9px;color:var(--amber);margin-top:5px;text-align:center;">🔒 SL ถูกเลื่อนเข้าเนื้อแล้ว (ล็อกกำไร) · แถบวางลำดับคงที่ ไม่ใช่สเกลราคาจริง</div>`:'';
+  el.innerHTML=`<div class="hud-pg">${top}<div class="pg-tr" style="background:linear-gradient(90deg,color-mix(in srgb,${A} 55%,transparent) 0%,color-mix(in srgb,var(--indigo) 60%,transparent) ${ep}%,color-mix(in srgb,${B} 55%,transparent) 100%);">${mk}${curDot}</div><div class="pg-lb">${lb}</div>${note}</div>`;
 }
 
 // ═══ v20.49 — HUD การ์ดสัญญาณ: ตัวจัดวางหัวการ์ด/วงคะแนน/ป้ายใต้กล่อง Entry-SL-TP (ไม่แตะ logic คำนวณสัญญาณเลย อ่านค่าจาก DOM ที่การ์ดเรนเดอร์แล้วเท่านั้น) ═══
