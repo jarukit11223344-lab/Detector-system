@@ -2658,6 +2658,10 @@ button[onclick^="liveCorrelationTime"]{border-color:rgba(124,108,240,.75)!import
 .trf-r.bad{background:rgba(251,191,36,.08);border-radius:5px;margin:0 -3px;padding:0 3px}
 .trf-t{width:18px;font-family:var(--mono,monospace);font-weight:800;color:var(--t2);font-size:9.5px}
 .trf-r b{margin-left:auto;font-size:10px}
+/* v21.137 — โหมดกระจก: พื้นการ์ดโปร่งขึ้นเล็กน้อย (เดิมทึบ 100% บังเส้นเครือข่ายพื้นหลัง/แสงสแกนที่วิ่งอยู่หลังการ์ดทั้งหมด) */
+body.glass3d:not(.light-mode) .section-card,
+body.glass3d:not(.light-mode) .kpi-card{background:linear-gradient(160deg,rgba(7,8,15,.64) 0%,rgba(10,12,24,.70) 55%,rgba(8,10,20,.66) 100%)!important}
+body.glass3d:not(.light-mode) #bgCanvas{opacity:.95}
 </style>
 <body>
 
@@ -4283,7 +4287,7 @@ button[onclick^="liveCorrelationTime"]{border-color:rgba(124,108,240,.75)!import
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.136 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.137 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
