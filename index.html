@@ -2620,6 +2620,32 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 #dsStats .ds-dn{border:1px solid transparent!important;background:radial-gradient(120% 140% at 30% 0%,rgba(139,92,246,.13) 0%,rgba(139,92,246,0) 70%) padding-box,linear-gradient(#0b0e22,#0b0e22) padding-box,linear-gradient(135deg,#3b82f6,#8b5cf6) border-box!important;box-shadow:inset 0 0 12px rgba(139,92,246,.10),0 0 10px rgba(139,92,246,.10)!important}
 /* v21.133 — แสงเรืองขอบ */
 #fvgCount{box-shadow:0 0 10px color-mix(in srgb,currentColor 38%,transparent),inset 0 0 7px color-mix(in srgb,currentColor 18%,transparent)}
+/* v21.134 — Hero card รูปแบบใหม่ (พื้นหลัง tile = สีเดียวกับการ์ด) */
+#heroCard .hrx-head{align-items:flex-start;gap:8px}
+#heroCard .hrx-head>div:first-child{flex:1 1 auto;white-space:nowrap;min-width:0}
+#heroCard .hrx-st{padding:5px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:transparent;white-space:normal;max-width:46%;line-height:1.4;flex:0 1 auto;margin-top:2px}
+#heroCard #heroPrice.price-hero{font-size:40px}
+#heroCard .hrx-px{display:flex;align-items:center;gap:9px;margin:14px 0 4px}
+#heroCard .hrx-px .price-hero{margin:0;flex:0 0 auto}
+#heroCard .hrx-px .chg-pill{flex:0 0 auto;padding:5px 10px;font-size:12px;border-radius:999px;color:#04251a;background:linear-gradient(135deg,#4ade9b,#22d399);border:0;box-shadow:0 0 12px rgba(34,211,153,.35)}
+#heroCard .hrx-px .chg-pill.cp-dn{color:#2a0610;background:linear-gradient(135deg,#ff7a8e,#f43f5e);box-shadow:0 0 12px rgba(244,63,94,.35)}
+#heroCard .hrx-px .chg-pill.cp-up::before{content:'↗ '}
+#heroCard .hrx-px .chg-pill.cp-dn::before{content:'↘ '}
+#heroCard .hrx-spark{flex:1 1 40px;min-width:36px;height:34px;opacity:.95}
+#heroCard .hrx-spark svg{width:100%;height:100%;display:block}
+#heroCard .ba-row.hrx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+#heroCard .hrx-t{padding:8px 11px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,.13);min-width:0;box-shadow:inset 0 0 10px rgba(255,255,255,.02)}
+#heroCard .hrx-t .ba-val{font-size:15px}
+#heroCard .hrx-t .hrx-y{color:#ffd23a}
+#heroCard .hrx-rng{grid-column:span 2;display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;align-items:center}
+#heroCard .hrx-bar{position:relative;height:5px;border-radius:4px;background:rgba(255,255,255,.18)}
+#heroCard .hrx-bar i{position:absolute;top:50%;left:var(--p,50%);width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;box-shadow:0 0 9px rgba(255,255,255,.85);opacity:0}
+#heroCard .hrx-rng.has .hrx-bar i{opacity:1}
+#heroCard .sess-row .sp::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--b);box-shadow:0 0 6px var(--b);margin-left:3px;flex:0 0 auto}
+#heroCard .sess-row .sp.sp-off::after{opacity:.45}
+/* ขอบเข้มขึ้น: ป้าย FVG zones + ปุ่มรีเฟรช Correlation */
+#fvgCount{border-color:color-mix(in srgb,currentColor 65%,transparent)!important;box-shadow:0 0 12px color-mix(in srgb,currentColor 55%,transparent),inset 0 0 8px color-mix(in srgb,currentColor 26%,transparent)!important}
+button[onclick^="liveCorrelationTime"]{border-color:rgba(124,108,240,.75)!important;box-shadow:0 0 11px rgba(99,102,241,.55),inset 0 0 8px rgba(99,102,241,.3)!important}
 </style>
 <body>
 
@@ -2881,26 +2907,30 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 
 <!-- ── PRICE HERO CARD ── -->
 <div class="section-card sc-gold no-collapse" id="heroCard">
-  <div class="sh">
+  <div class="sh hrx-head">
     <div>
       <div class="sh-title">Good Evening,</div>
       <div style="font-family:var(--display);font-size:26px;font-weight:800;margin-top:1px;">XAUUSD</div>
       <div style="font-size:12px;color:var(--t2);margin-top:4px;">Stay focused and trade it.</div>
     </div>
-    <div class="ls-wrap"><div class="ls-dot ls-loading" id="lsDot2"></div><span id="lsTxt2" style="font-size:10px;">Loading...</span><span id="priceAge" style="font-size:10px;margin-left:4px;opacity:.75;font-family:var(--mono);"></span></div>
+    <div class="ls-wrap hrx-st"><div class="ls-dot ls-loading" id="lsDot2"></div><span id="lsTxt2" style="font-size:10px;">Loading...</span><span id="priceAge" style="font-size:10px;margin-left:4px;opacity:.75;font-family:var(--mono);"></span></div>
   </div>
-  <div style="display:flex;align-items:baseline;gap:12px;">
+  <div class="hrx-px">
     <div class="price-hero" id="heroPrice">—</div>
     <span class="chg-pill cp-up" id="heroChg">—</span>
+    <div class="hrx-spark" id="heroSpark"></div>
   </div>
-  <div class="ba-row">
-    <div class="ba-item"><div class="ba-lbl">Bid</div><div class="ba-val" id="hBid">—</div></div>
-    <div class="ba-item"><div class="ba-lbl">Ask</div><div class="ba-val" id="hAsk">—</div></div>
-    <div class="ba-div"></div>
-    <div class="ba-item"><div class="ba-lbl">High</div><div class="ba-val" style="color:var(--green);" id="hHigh">—</div></div>
-    <div class="ba-item"><div class="ba-lbl">Low</div><div class="ba-val" style="color:var(--red);" id="hLow">—</div></div>
-    <div class="ba-div"></div>
-    <div class="ba-item"><div class="ba-lbl">Prev</div><div class="ba-val" id="hPrev">—</div></div>
+  <div class="ba-row hrx-grid">
+    <div class="ba-item hrx-t"><div class="ba-lbl">Bid</div><div class="ba-val hrx-y" id="hBid">—</div></div>
+    <div class="ba-item hrx-t"><div class="ba-lbl">Ask</div><div class="ba-val hrx-y" id="hAsk">—</div></div>
+    <div class="ba-item hrx-t hr-sp" id="hrSp"><div class="ba-lbl">Spread</div><div class="ba-val hrx-y" id="hrSpV">—</div></div>
+    <div class="ba-item hrx-t"><div class="ba-lbl">Prev</div><div class="ba-val" id="hPrev">—</div></div>
+    <div class="hrx-t hrx-rng" id="hrxRng">
+      <div class="ba-lbl" style="text-align:left;">High</div><div></div><div class="ba-lbl" style="text-align:right;">Low</div>
+      <div class="ba-val" style="color:var(--green);" id="hHigh">—</div>
+      <div class="hrx-bar"><i></i></div>
+      <div class="ba-val" style="color:var(--red);text-align:right;" id="hLow">—</div>
+    </div>
   </div>
   <div class="sess-row" id="sessRow">
     <span class="sp sp-on" id="spLon">🇬🇧 London</span>
@@ -4241,7 +4271,7 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.133 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.134 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -5314,7 +5344,7 @@ function renderSpark(id,vals,color,ref){
 function _goldSparkSeries(){
   return (typeof realTA!=='undefined'&&realTA&&realTA.closes&&realTA.closes.length>=10)?realTA.closes.slice(-48):sparkData;
 }
-function renderGoldSpark(){ try{renderSpark('sparkGold',_goldSparkSeries(),SPARK_COL.gold);}catch(e){} }
+function renderGoldSpark(){ try{renderSpark('sparkGold',_goldSparkSeries(),SPARK_COL.gold);}catch(e){} try{renderSpark('heroSpark',_goldSparkSeries(),'#22d399');}catch(e){} }
 function renderRegimeSpark(){
   try{
     const src=(_regimeHist&&_regimeHist.closes.length>=60)?_regimeHist:((typeof realTA!=='undefined'&&realTA&&realTA.highs&&realTA.closes)?realTA:null);
@@ -13101,7 +13131,9 @@ async function checkSystemStatus(){
             if(!sp){sp=document.createElement('div');sp.id='hrSp';sp.className='ba-item hr-sp';sp.innerHTML='<div class="ba-lbl">Spread</div><div class="ba-val" id="hrSpV"></div>';row.appendChild(sp);}
       const bid=num('hBid'),ask=num('hAsk');
       const st=(isFinite(bid)&&isFinite(ask)&&ask>=bid)?(ask-bid).toFixed(2):'';
-      const sv=document.getElementById('hrSpV');if(sv.textContent!==st)sv.textContent=st;sp.style.display=st?'':'none';
+      const sv=document.getElementById('hrSpV');if(sv.textContent!==st)sv.textContent=st;
+      const hi=num('hHigh'),lo=num('hLow'),cu=num('heroPrice'),rg=document.getElementById('hrxRng');
+      if(rg&&isFinite(hi)&&isFinite(lo)&&hi>lo&&isFinite(cu)){rg.style.setProperty('--p',Math.max(0,Math.min(100,(hi-cu)/(hi-lo)*100)).toFixed(1)+'%');rg.classList.add('has');}else if(rg)rg.classList.remove('has');
     }catch(_){}
   }
   let q=0;function sched(){if(q)return;q=requestAnimationFrame(()=>{q=0;upd();});}
