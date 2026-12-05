@@ -2605,6 +2605,13 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 .mw-bf{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
 .mw-th{position:absolute;top:-3px;bottom:-3px;width:2px;background:rgba(255,255,255,.75);border-radius:1px}
 .mw-bv{width:26px;text-align:right;font-size:10px;font-weight:800;color:var(--t1)}
+/* v21.130 — Daily Summary range bar */
+.ds-rb{margin:0 0 10px;padding:8px 10px 9px;border-radius:12px;background:#0b0e22;border:1px solid rgba(255,255,255,.08)}
+.ds-rb-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:9.5px;font-weight:700;margin-bottom:7px;font-family:var(--mono,monospace)}
+.ds-rb-mid{flex:1;text-align:center;color:var(--t2);font-weight:600;font-family:inherit;font-size:10px;line-height:1.35;white-space:nowrap}
+.ds-rb-mid b{color:var(--t1)}
+.ds-rb-tr{position:relative;height:7px;border-radius:5px;background:linear-gradient(90deg,#22d399,#fbbf24 50%,#f43f5e)}
+.ds-rb-mk{position:absolute;top:-4px;width:6px;height:15px;border-radius:3px;background:#fff;box-shadow:0 0 7px rgba(255,255,255,.8);transform:translateX(-50%)}
 </style>
 <body>
 
@@ -3854,6 +3861,7 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
   </div>
   <div id="dsHeadline" style="font-size:13px;font-weight:700;color:var(--t1);line-height:1.5;margin-bottom:10px;">กำลังประมวลผลสรุปวันนี้...</div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;" id="dsStats"></div>
+  <div id="dsRangeBar"></div>
   <div class="hdiv"></div>
   <div style="font-size:11px;color:var(--t2);line-height:1.6;" id="dsDetail"></div>
 </div>
@@ -4225,7 +4233,7 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.129 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.130 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -14110,6 +14118,15 @@ function updateDailySummary(price,chg,hi,lo){
       <div class="ds-stat ds-lo"><div class="ds-stat-lbl">Day Low</div><div class="ds-stat-val" style="color:var(--green);">${lo?lo.toFixed(2):'—'}</div></div>
       <div class="ds-stat ds-rg"><div class="ds-stat-lbl">Range</div><div class="ds-stat-val" style="color:var(--amber);">${rangePct}%</div></div>
       <div class="ds-stat ${dayChg>=0?'ds-up':'ds-dn'}"><div class="ds-stat-lbl">Chg Today</div><div class="ds-stat-val" style="color:${dayChg>=0?'var(--green)':'var(--red)'};">${dayChg>=0?'▲':'▼'} ${dayChg>=0?'+':''}${dayChg.toFixed(2)}%</div></div>`;
+  }
+  // v21.130 — แถบตำแหน่งราคาในช่วงวัน (Low → High)
+  const rbEl=document.getElementById('dsRangeBar');
+  if(rbEl){
+    if(hi&&lo&&hi>lo&&cur>0){
+      const pct=Math.max(0,Math.min(100,(cur-lo)/(hi-lo)*100));
+      const zone=pct>=80?'ใกล้ยอดวัน':pct<=20?'ใกล้ก้นวัน':'กลางช่วง';
+      rbEl.innerHTML=`<div class="ds-rb"><div class="ds-rb-top"><span style="color:var(--green);">LOW</span><span class="ds-rb-mid"><b>${cur.toFixed(2)}</b> · อยู่ ${pct.toFixed(0)}% · ${zone}</span><span style="color:var(--red);">HIGH</span></div><div class="ds-rb-tr"><i class="ds-rb-mk" style="left:${pct}%"></i></div></div>`;
+    }else rbEl.innerHTML='';
   }
   // Detail line
   const detailEl=document.getElementById('dsDetail');
