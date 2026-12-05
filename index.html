@@ -2618,6 +2618,8 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 #dsStats .ds-rg{border:1px solid transparent!important;background:radial-gradient(120% 140% at 30% 0%,rgba(255,176,46,.13) 0%,rgba(255,176,46,0) 70%) padding-box,linear-gradient(#0b0e22,#0b0e22) padding-box,linear-gradient(135deg,#ffb02e,#ffe27a) border-box!important;box-shadow:inset 0 0 12px rgba(255,176,46,.10),0 0 10px rgba(255,176,46,.10)!important}
 #dsStats .ds-up{border:1px solid transparent!important;background:radial-gradient(120% 140% at 30% 0%,rgba(139,92,246,.13) 0%,rgba(139,92,246,0) 70%) padding-box,linear-gradient(#0b0e22,#0b0e22) padding-box,linear-gradient(135deg,#3b82f6,#8b5cf6) border-box!important;box-shadow:inset 0 0 12px rgba(139,92,246,.10),0 0 10px rgba(139,92,246,.10)!important}
 #dsStats .ds-dn{border:1px solid transparent!important;background:radial-gradient(120% 140% at 30% 0%,rgba(139,92,246,.13) 0%,rgba(139,92,246,0) 70%) padding-box,linear-gradient(#0b0e22,#0b0e22) padding-box,linear-gradient(135deg,#3b82f6,#8b5cf6) border-box!important;box-shadow:inset 0 0 12px rgba(139,92,246,.10),0 0 10px rgba(139,92,246,.10)!important}
+/* v21.133 — แสงเรืองขอบ */
+#fvgCount{box-shadow:0 0 10px color-mix(in srgb,currentColor 38%,transparent),inset 0 0 7px color-mix(in srgb,currentColor 18%,transparent)}
 </style>
 <body>
 
@@ -4171,7 +4173,7 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 <div class="section-card sc-violet">
   <div class="sh">
     <div><div class="sh-title">Correlation & Sentiment</div><div class="sh-sub">XAUUSD vs key assets <span style="color:var(--t3);">(คำนวณจริงจาก daily % change ย้อนหลัง ~30 วัน · ดูป้าย ●LIVE ต่อรายการ ถ้าดึงข้อมูลไม่สำเร็จจะ fallback เป็นค่าประมาณการ)</span></div></div>
-    <button onclick="liveCorrelationTime=0;updateCorrelation();showToast('🔄 กำลังคำนวณ correlation ใหม่...');" style="margin-left:auto;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);color:var(--indigo);font-size:9.5px;font-weight:700;padding:4px 9px;border-radius:7px;cursor:pointer;white-space:nowrap;">🔄 รีเฟรช</button>
+    <button onclick="liveCorrelationTime=0;updateCorrelation();showToast('🔄 กำลังคำนวณ correlation ใหม่...');" style="margin-left:auto;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);color:var(--indigo);font-size:9.5px;font-weight:700;padding:4px 9px;border-radius:7px;cursor:pointer;white-space:nowrap;box-shadow:0 0 9px rgba(99,102,241,.38),inset 0 0 7px rgba(99,102,241,.2);">รีเฟรช</button>
     <span class="sh-badge sb-v news-off" id="newsSentBadge">—</span>
   </div>
   <div id="corrList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;"></div>
@@ -4239,7 +4241,7 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.132 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.133 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
