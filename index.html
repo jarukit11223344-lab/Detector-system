@@ -2606,12 +2606,12 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 .mw-th{position:absolute;top:-3px;bottom:-3px;width:2px;background:rgba(255,255,255,.75);border-radius:1px}
 .mw-bv{width:26px;text-align:right;font-size:10px;font-weight:800;color:var(--t1)}
 /* v21.130 — Daily Summary range bar */
-.ds-rb{margin:0 0 10px;padding:8px 10px 9px;border-radius:12px;background:#0b0e22;border:1px solid rgba(255,255,255,.08)}
+.ds-rb{margin:0 0 10px;padding:8px 10px 9px;border-radius:12px;background:linear-gradient(135deg,rgba(193,60,200,.10),rgba(255,138,42,.05) 60%,#0b0e22 100%);border:1px solid rgba(193,60,200,.35)}
 .ds-rb-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:9.5px;font-weight:700;margin-bottom:7px;font-family:var(--mono,monospace)}
 .ds-rb-mid{flex:1;text-align:center;color:var(--t2);font-weight:600;font-family:inherit;font-size:10px;line-height:1.35;white-space:nowrap}
 .ds-rb-mid b{color:var(--t1)}
-.ds-rb-tr{position:relative;height:7px;border-radius:5px;background:linear-gradient(90deg,#22d399,#fbbf24 50%,#f43f5e)}
-.ds-rb-mk{position:absolute;top:-4px;width:6px;height:15px;border-radius:3px;background:#fff;box-shadow:0 0 7px rgba(255,255,255,.8);transform:translateX(-50%)}
+.ds-rb-tr{position:relative;height:7px;border-radius:5px;background:linear-gradient(90deg,#6a5cf0,#c13cc8 35%,#f0508a 55%,#ff8a2a 80%,#ffc247);box-shadow:0 0 10px rgba(193,60,200,.28)}
+.ds-rb-mk{position:absolute;top:-4px;width:6px;height:15px;border-radius:3px;background:#fff;box-shadow:0 0 8px rgba(255,170,80,.9),0 0 2px #fff;transform:translateX(-50%)}
 </style>
 <body>
 
@@ -4233,7 +4233,7 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.130 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.131 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -14125,7 +14125,7 @@ function updateDailySummary(price,chg,hi,lo){
     if(hi&&lo&&hi>lo&&cur>0){
       const pct=Math.max(0,Math.min(100,(cur-lo)/(hi-lo)*100));
       const zone=pct>=80?'ใกล้ยอดวัน':pct<=20?'ใกล้ก้นวัน':'กลางช่วง';
-      rbEl.innerHTML=`<div class="ds-rb"><div class="ds-rb-top"><span style="color:var(--green);">LOW</span><span class="ds-rb-mid"><b>${cur.toFixed(2)}</b> · อยู่ ${pct.toFixed(0)}% · ${zone}</span><span style="color:var(--red);">HIGH</span></div><div class="ds-rb-tr"><i class="ds-rb-mk" style="left:${pct}%"></i></div></div>`;
+      rbEl.innerHTML=`<div class="ds-rb"><div class="ds-rb-top"><span style="color:#9a8cff;">LOW</span><span class="ds-rb-mid"><b>${cur.toFixed(2)}</b> · อยู่ ${pct.toFixed(0)}% · ${zone}</span><span style="color:#ffa24a;">HIGH</span></div><div class="ds-rb-tr"><i class="ds-rb-mk" style="left:${pct}%"></i></div></div>`;
     }else rbEl.innerHTML='';
   }
   // Detail line
