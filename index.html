@@ -2566,7 +2566,7 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 .tw-v small{font-size:11px;color:var(--t3);font-weight:700;margin-left:1px}
 .tw-pls{display:flex;gap:4px;margin-top:6px}
 .tw-pl{flex:1;height:11px;border-radius:6px;background:rgba(255,255,255,.08)}
-.tw-pl.on.tw-g{background:linear-gradient(90deg,#2de2d0,#22d399)}.tw-pl.on.tw-y,.tw-pl.on.tw-c{background:linear-gradient(90deg,#a855f7,#4f6cf0)}
+.tw-pl.on.tw-g{background:linear-gradient(90deg,#2de2d0,#22d399)}.tw-pl.on.tw-y,.tw-pl.on.tw-c{background:linear-gradient(90deg,#8b5cf6,#4f6cf0)}
 .tw-gb{position:relative;height:9px;border-radius:5px;margin-top:8px;background:linear-gradient(90deg,#4f6cf0,#38bdf8 35%,#2de2d0 55%,#22d399)}
 .tw-th{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:rgba(255,255,255,.7);border-radius:1px}
 .tw-mk{position:absolute;top:-4px;width:5px;height:17px;border-radius:3px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.6);transform:translateX(-50%)}
@@ -2585,6 +2585,26 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 .tw-ch.no{border-color:rgba(244,63,94,.4)}.tw-ch.no b{color:var(--red)}
 .tw-nt{margin-top:6px;font-size:9px;color:var(--t3);line-height:1.5}
 .tw-pv{margin-top:7px;padding:6px 9px;border-radius:9px;background:rgba(255,255,255,.03);font-size:9.5px;color:var(--t2);line-height:1.55}
+/* v21.122 — tile HTF/ADX: เล็กลง + ม่วงเข้มผสมน้ำเงิน */
+.tw-row{gap:6px;margin-bottom:6px}
+.tw-row .tw,.tw-row .tw.ok,.tw-row .tw.no{padding:6px 9px;border-radius:11px;border-color:rgba(124,92,246,.5);background:linear-gradient(135deg,rgba(91,33,182,.42),rgba(37,52,170,.30) 60%,#0b0e22 100%)}
+.tw-row .tw-v{font-size:16px;margin-top:1px}
+.tw-row .tw-v small{font-size:10px}
+.tw-row .tw-pls{margin-top:4px}
+.tw-row .tw-pl{height:8px}
+.tw-row .tw-gb{height:7px;margin-top:6px}
+.tw-row .tw-mk{height:14px;top:-3.5px}
+.tw-row .tw-gs{margin-top:3px}
+.tw-row .tw-l b{font-size:9px}
+/* v21.123 — M15 wait widget */
+.mw{margin-top:10px;padding:10px 10px 9px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);text-align:left}
+.mw-bars{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.mw-br{display:flex;align-items:center;gap:7px}
+.mw-bl{width:30px;font-size:9px;font-weight:800;letter-spacing:.3px}
+.mw-bt{position:relative;flex:1;height:8px;border-radius:5px;background:rgba(255,255,255,.08)}
+.mw-bf{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.mw-th{position:absolute;top:-3px;bottom:-3px;width:2px;background:rgba(255,255,255,.75);border-radius:1px}
+.mw-bv{width:26px;text-align:right;font-size:10px;font-weight:800;color:var(--t1)}
 </style>
 <body>
 
@@ -4205,7 +4225,7 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.121 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.123 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7479,7 +7499,11 @@ function evalM15EntrySignal(cur){
     const closeOnScore=onlyScoreBlocking&&scoreGap>0&&scoreGap<=1.0;
     const biasNearMiss=evalM15NearMissClient();
     const nearMiss=closeOnScore?{type:'score',dir:pickDir,gap:scoreGap}:(biasNearMiss?{type:'bias',dir:biasNearMiss.dir}:null);
-    return{ready:false,text:'ยังไม่มี M15 Entry ตอนนี้ · '+(reasons.length?reasons.join(' · '):'—'),nearMiss};
+    const w={buyScore,sellScore,pick:pickDir,thr:M15_THRESHOLD,adx:adxVal,adxMin:M15_ADX_MIN,
+      gates:[{l:'HTF',ok:!htfBlocked,v:(htfState&&htfState.locked)?(htfBlocked?'สวนทาง':'ตรงทิศ'):'ยังไม่ล็อก',neutral:!(htfState&&htfState.locked)},
+             {l:'Volatility',ok:!volBlocked,v:volBlocked?'Compressing':'ปกติ'},
+             {l:'ข่าว',ok:!newsBlocked,v:newsBlocked?'Blackout':'ปกติ'}].concat(m15ConfirmCandleEnabled?[{l:'แท่งยืนยัน',ok:!confirmBlocked,v:confirmBlocked?'รอ':'ผ่าน'}]:[])};
+    return{ready:false,text:'ยังไม่มี M15 Entry ตอนนี้ · '+(reasons.length?reasons.join(' · '):'—'),nearMiss,w};
   }
 
   const atr=realTA_M15.atr;
@@ -7688,6 +7712,7 @@ function generateM15EntrySignal(){
         : `🟡 ใกล้ออกสัญญาณ ${r.nearMiss.dir} — RSI/MACD/EMA เกือบเอกฉันท์ไปทาง ${r.nearMiss.dir} แล้ว (ขาดโหวตเดียว)`;
       html+=`<div style="margin-top:8px;padding:7px 10px;border-radius:8px;background:${dirColor}15;border:1px solid ${dirColor}44;font-size:10px;color:${dirColor};font-weight:700;">${nmText}</div>`;
     }
+    if(r.w)html+=m15WaitWidgetHTML(r.w);
     emptyEl.innerHTML=html;
     return;
   }
@@ -7703,6 +7728,28 @@ function generateM15EntrySignal(){
   renderM15EntryHistory();
   renderM15EntryLocked(newLock,cur);
   registerM15LockOnServer(newLock); // v21.108
+}
+// v21.123 — Widget ระหว่างรอสัญญาณของ M15 Entry Signal (ข้อมูลเท่านั้น ไม่กระทบเกณฑ์เข้าไม้)
+function m15WaitWidgetHTML(w){
+  try{
+    const thr=w.thr||6.5,adxMin=w.adxMin||18,score=Math.max(w.buyScore,w.sellScore);
+    const pS=Math.max(0,Math.min(1,score/thr)),pA=w.adx==null?0:Math.max(0,Math.min(1,w.adx/adxMin));
+    const gOk=w.gates.filter(g=>g.ok).length,pG=w.gates.length?gOk/w.gates.length:1;
+    const pAll=(pS+pA+pG)/3;
+    const ring=(p,id,main,sub,lbl)=>{
+      const R=26,C=2*Math.PI*R,full=p>=1;
+      const c1=full?'#2de2d0':p>=0.75?'#f5c518':'#4f6cf0',c2=full?'#22d399':p>=0.75?'#fb923c':'#38bdf8';
+      return `<div style="flex:1;min-width:0;text-align:center;"><svg viewBox="0 0 64 64" style="width:58px;height:58px;display:block;margin:0 auto;"><defs><linearGradient id="m15w${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="32" cy="32" r="${R}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="url(#m15w${id})" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.max(.03,p))).toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="${sub?'31':'36'}" text-anchor="middle" font-size="${main.length>4?12:14}" font-weight="800" fill="#fff">${main}</text>${sub?`<text x="32" y="43" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)">${sub}</text>`:''}</svg><div style="font-size:10px;color:var(--t2);margin-top:3px;font-weight:600;">${lbl}</div></div>`;
+    };
+    const bar=(dir,v)=>{
+      const col=dir==='BUY'?'#22d399':'#f43f5e',pick=w.pick===dir;
+      return `<div class="mw-br"><span class="mw-bl" style="color:${col};${pick?'':'opacity:.6;'}">${dir}</span><div class="mw-bt"><i class="mw-bf" style="width:${Math.max(2,Math.min(100,v*10))}%;background:linear-gradient(90deg,${col}99,${col});${pick?'':'opacity:.55;'}"></i><i class="mw-th" style="left:${Math.min(100,thr*10)}%"></i></div><span class="mw-bv">${v.toFixed(1)}</span></div>`;
+    };
+    const chip=g=>`<span class="tw-ch ${g.neutral?'':(g.ok?'ok':'no')}"><b>${g.neutral?'–':(g.ok?'✓':'✕')}</b>${g.l} <em>${g.v}</em></span>`;
+    const dirCol=w.pick==='BUY'?'var(--green)':'var(--red)';
+    const near=pAll>=0.85&&pAll<1;
+    return `<div class="mw"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;"><span style="font-size:10.5px;font-weight:800;color:var(--t1);">📡 ความพร้อมสัญญาณ${near?' <span style="color:#fbbf24;font-weight:700;">· ใกล้ครบ</span>':''}</span><span class="tw-dir" style="color:${dirCol};border-color:${dirCol};">เอนไป ${w.pick}</span></div><div style="display:flex;gap:4px;">${ring(pS,'s',score.toFixed(1),'เกณฑ์ '+thr,'Confluence')}${ring(pA,'a',w.adx!=null?w.adx.toFixed(1):'—','เกณฑ์ '+adxMin,'ADX M15')}${ring(pAll,'t',Math.round(pAll*100)+'%','','ความพร้อมรวม')}</div><div class="mw-bars">${bar('BUY',w.buyScore)}${bar('SELL',w.sellScore)}</div><div class="tw-chs" style="margin-top:7px;">${w.gates.map(chip).join('')}</div></div>`;
+  }catch(e){return '';}
 }
 function renderM15EntryLocked(sig,cur){
   const resEl=document.getElementById('m15eRes'),emptyEl=document.getElementById('m15eEmpty');
