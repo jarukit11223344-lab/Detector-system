@@ -4225,7 +4225,7 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.124 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.125 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7720,7 +7720,7 @@ function generateM15EntrySignal(){
   const r=freshEntry||evalM15EntrySignal(cur);
   if(!r.ready){
     resEl.style.display='none';emptyEl.style.display='block';
-    let html=r.text;
+    let html=r.nearMiss?'':r.text; // v21.125 — ถ้ามี "ใกล้ออกสัญญาณ" ซ่อนข้อความสาเหตุ (ซ้ำกับ widget) ไม่มีค่อยโชว์
     if(r.nearMiss){
       const dirColor=r.nearMiss.dir==='BUY'?'var(--green)':'var(--red)';
       const nmText=r.nearMiss.type==='score'
