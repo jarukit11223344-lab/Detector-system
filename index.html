@@ -2664,6 +2664,18 @@ body.glass3d:not(.light-mode) #bgCanvas{opacity:.95}
 @media(max-width:767px){#plSection .pl-card{margin-left:-14px;margin-right:-14px}}
 /* v21.145 — ลดแสงเรืองรอบกรอบช่อง Bid/Ask/Spread/Prev/High-Low */
 #heroCard .hrx-t,#heroCard .ba-row>.hrx-t:nth-child(-n+4),#heroCard .hrx-rng{--hg:rgba(98,70,230,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 6px rgba(0,0,0,.28),inset 0 0 8px rgba(98,70,230,.12),0 4px 10px rgba(0,0,0,.34),0 0 8px rgba(98,70,230,.12)!important}
+/* v21.146 — ช่อง Bid/Ask/Spread/Prev/High-Low: ขอบไล่เฉดนีออน + ตัวเลขสีตามพาเลตต์ภาพอ้างอิง (โหมดกระจก) */
+body.glass3d:not(.light-mode) #heroCard .ba-row>.hrx-t:nth-child(1){border:1.5px solid transparent!important;background:linear-gradient(#0d0e1c,#0d0e1c) padding-box,linear-gradient(135deg,#ff2fd0,#ff3d6a) border-box!important;box-shadow:inset 0 -2px 6px rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.34),0 0 8px #ff2fd038!important}
+body.glass3d:not(.light-mode) #heroCard .ba-row>.hrx-t:nth-child(1) .ba-val{color:#ff6ad5!important}
+body.glass3d:not(.light-mode) #heroCard .ba-row>.hrx-t:nth-child(2){border:1.5px solid transparent!important;background:linear-gradient(#0d0e1c,#0d0e1c) padding-box,linear-gradient(135deg,#ff8a1a,#ffd21a) border-box!important;box-shadow:inset 0 -2px 6px rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.34),0 0 8px #ff8a1a38!important}
+body.glass3d:not(.light-mode) #heroCard .ba-row>.hrx-t:nth-child(2) .ba-val{color:#ffb02e!important}
+body.glass3d:not(.light-mode) #heroCard .ba-row>.hrx-t:nth-child(3){border:1.5px solid transparent!important;background:linear-gradient(#0d0e1c,#0d0e1c) padding-box,linear-gradient(135deg,#ffd21a,#22d96a) border-box!important;box-shadow:inset 0 -2px 6px rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.34),0 0 8px #ffd21a38!important}
+body.glass3d:not(.light-mode) #heroCard .ba-row>.hrx-t:nth-child(3) .ba-val{color:#ffe14a!important}
+body.glass3d:not(.light-mode) #heroCard .ba-row>.hrx-t:nth-child(4){border:1.5px solid transparent!important;background:linear-gradient(#0d0e1c,#0d0e1c) padding-box,linear-gradient(135deg,#19d9e8,#2f7bff) border-box!important;box-shadow:inset 0 -2px 6px rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.34),0 0 8px #19d9e838!important}
+body.glass3d:not(.light-mode) #heroCard .ba-row>.hrx-t:nth-child(4) .ba-val{color:#4fe6f2!important}
+body.glass3d:not(.light-mode) #heroCard .hrx-rng{border:1.5px solid transparent!important;background:linear-gradient(#0d0e1c,#0d0e1c) padding-box,linear-gradient(135deg,#a64bff,#ff2fd0) border-box!important;box-shadow:inset 0 -2px 6px rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.34),0 0 8px #a64bff38!important}
+body.glass3d:not(.light-mode) #heroCard #hHigh{color:#2fe27a!important}
+body.glass3d:not(.light-mode) #heroCard #hLow{color:#ff4d7a!important}
 </style>
 <body>
 
@@ -4287,7 +4299,7 @@ body.glass3d:not(.light-mode) #bgCanvas{opacity:.95}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.145 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.146 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
