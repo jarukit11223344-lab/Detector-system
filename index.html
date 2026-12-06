@@ -3419,6 +3419,14 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
   <div id="sweepM15SlResult" style="margin-top:10px;">
     <div style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">กดปุ่มด้านบนเพื่อเริ่ม — ใช้เวลาประมาณ 20-60 วินาที</div>
   </div>
+  <div class="hdiv" style="margin:14px 0;"></div>
+  <!-- v21.156 — M15 Realism Check: backtest เดิมมองโลกในแง่ดี (แท่งแตะ SL+TP1 พร้อมกันนับ TP ก่อน · ไม่หัก spread) — รันเกณฑ์ปัจจุบันซ้ำแบบเข้มงวดดูว่า edge หดเท่าไร · แสดงผลอย่างเดียว -->
+  <div style="font-size:11px;color:var(--t2);font-weight:700;margin-bottom:4px;">🧪 M15 Realism Check — backtest มองโลกในแง่ดีแค่ไหน</div>
+  <div style="font-size:9.5px;color:var(--t3);line-height:1.6;margin-bottom:10px;">backtest ชุดบนให้ win rate ~50% แต่ประวัติจริงได้ ~24% — รันนี้ใช้เกณฑ์ปัจจุบันเดิมทุกอย่าง แต่เพิ่มความเข้มงวดทีละขั้น: (1) แท่งที่แตะทั้ง SL และ TP1 พร้อมกันนับเป็นแพ้ (2) หัก spread/slippage ต่อไม้ $0.6 / $1.0 / $1.5 — ถ้าผลหดมากแปลว่า backtest เดิมดูดีเกินจริง ไม่ใช่เกณฑ์ของการ์ดผิด</div>
+  <button id="realM15Btn" onclick="runM15RealismCheck()" class="sig-btn btn-indigo" style="width:100%;">🧪 Run M15 Realism Check</button>
+  <div id="realM15Result" style="margin-top:10px;">
+    <div style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">กดปุ่มด้านบนเพื่อเริ่ม — ใช้เวลาประมาณ 20-60 วินาที</div>
+  </div>
 </div>
 
 <!-- ── AI SIGNAL (Platform Connections style) ── -->
@@ -4315,7 +4323,7 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.155 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.156 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -11832,6 +11840,60 @@ async function runM15SlSweep(){
     if(el)el.innerHTML=`<div style="font-size:11px;color:var(--red);text-align:center;padding:14px 0;">❌ เกิดข้อผิดพลาด: ${_escH(String(e).slice(0,120))}</div>`;
   }
   if(btn){btn.disabled=false;btn.textContent='🔬 Run M15 SL/TP Sweep';}
+}
+// ═══ v21.156 — M15 Realism Check ═══
+// รันเกณฑ์ปัจจุบันซ้ำ (SL/TP/threshold/ADX เดิม) โดยเพิ่ม opts.conservative (แท่งแตะ SL+TP1 พร้อมกัน = แพ้) และ opts.costPts (spread/slippage เป็นจุดราคา หักเป็น R = cost ÷ ระยะ SL)
+const M15_REALISM_CASES=[
+  {label:'เดิม (มองโลกในแง่ดี)',opts:{}},
+  {label:'แท่งกำกวม = แพ้',opts:{conservative:true}},
+  {label:'+ หัก $0.6 ต่อไม้',opts:{conservative:true,costPts:0.6}},
+  {label:'+ หัก $1.0 ต่อไม้',opts:{conservative:true,costPts:1.0}},
+  {label:'+ หัก $1.5 ต่อไม้',opts:{conservative:true,costPts:1.5}}
+];
+function computeM15RealismRows(data,htf){
+  const{c,h,l,o,t:ts,v}=data;
+  const series=computeBacktestSeries(c,h,l);
+  const smc=computeSmcSeriesForBacktest(c,h,l,o);
+  const days=c.length/96;
+  return M15_REALISM_CASES.map(cs=>{
+    const trades=simulateBacktestTrades(c,h,l,ts,series,M15_THRESHOLD,htf,smc,'M15',v,undefined,M15_ADX_MIN,cs.opts);
+    const sum=arr=>{const n=arr.length;if(!n)return{n:0,wr:null,r:0};const w=arr.filter(x=>x.r>0).length;return{n,wr:Math.round(w/n*100),r:arr.reduce((s,x)=>s+x.r,0)};};
+    const all=sum(trades);
+    return{cs,all,perDay:trades.length/days,avgR:all.n?all.r/all.n:0};
+  });
+}
+function renderM15RealismResult(rows){
+  const el=document.getElementById('realM15Result');
+  if(!el)return;
+  const base=rows[0];
+  const fmt=x=>(x>=0?'+':'')+x.toFixed(1);
+  const body=rows.map((r,i)=>{
+    const a=r.all;
+    const shrink=i>0&&base.all.n&&base.all.r>0?Math.round((1-a.r/base.all.r)*100):null;
+    return `<div style="padding:7px 8px;margin-bottom:4px;border-radius:8px;background:${i===0?'rgba(99,102,241,.1)':'rgba(255,255,255,.02)'};border:1px solid ${a.r<0?'rgba(244,63,94,.4)':'var(--border)'};">
+      <div style="display:flex;justify-content:space-between;gap:6px;font-size:10px;font-weight:800;color:var(--t1);margin-bottom:3px;"><span>${r.cs.label}</span>${shrink!=null?`<span style="font-size:8.5px;font-weight:700;color:${shrink>=50?'var(--red)':'var(--amber)'};">${shrink>100?'edge หายหมด (ติดลบ)':'edge หด '+shrink+'%'}</span>`:''}</div>
+      <div style="font-size:9.5px;color:var(--t2);">Win ${a.wr==null?'—':a.wr+'%'} · ${a.n} ไม้ (${r.perDay.toFixed(2)}/วัน) · <b style="color:${a.r>=0?'var(--green)':'var(--red)'};">${fmt(a.r)}R</b> · เฉลี่ย ${(r.avgR>=0?'+':'')+r.avgR.toFixed(2)}R/ไม้</div>
+    </div>`;
+  }).join('');
+  el.innerHTML=`<div style="font-size:9px;color:var(--t3);margin-bottom:6px;line-height:1.5;">เกณฑ์ Confluence ${M15_THRESHOLD.toFixed(1)} / ADX≥${M15_ADX_MIN} / SL ATR×1.2 เดิมทุกแถว · ข้อมูล ~60 วันเต็มช่วง (ไม่แบ่ง train/holdout)</div>${body}
+    <div style="font-size:9px;color:var(--t3);margin-top:8px;line-height:1.5;">⚡ อ่านผล: ถ้าแถว "หัก $1.0" ยังเป็นบวกชัดเจน แปลว่า edge ของการ์ดน่าจะมีจริง ส่วนความต่างจากประวัติจริง (24%) อาจเป็นแค่ตัวอย่างน้อย · ถ้าติดลบ แปลว่า backtest เดิมดูดีเกินจริง และการ์ดอาจไม่มี edge หลังหักต้นทุน · ความถี่ใน backtest ยังสูงกว่าของจริง ~2-3 เท่า แปลว่ากฎใน backtest ไม่ตรงกับที่ระบบจริงกรองทั้งหมด</div>`;
+}
+async function runM15RealismCheck(){
+  const btn=document.getElementById('realM15Btn');
+  const el=document.getElementById('realM15Result');
+  if(btn){btn.disabled=true;btn.textContent='⏳ กำลังดึงข้อมูล M15 ~60 วันย้อนหลัง...';}
+  if(el)el.innerHTML='<div style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">⏳ กำลังทำงาน อาจใช้เวลา 20-60 วินาที...</div>';
+  try{
+    const[data,htf]=await Promise.all([fetchBacktestCandles('M15'),fetchBacktestHTFBundle()]);
+    if(!data){
+      if(el)el.innerHTML='<div style="font-size:11px;color:var(--red);text-align:center;padding:14px 0;">❌ ดึงข้อมูล M15 ย้อนหลังไม่สำเร็จ หรือข้อมูลน้อยเกินไป</div>';
+    }else{
+      renderM15RealismResult(computeM15RealismRows(data,htf));
+    }
+  }catch(e){
+    if(el)el.innerHTML=`<div style="font-size:11px;color:var(--red);text-align:center;padding:14px 0;">❌ เกิดข้อผิดพลาด: ${_escH(String(e).slice(0,120))}</div>`;
+  }
+  if(btn){btn.disabled=false;btn.textContent='🧪 Run M15 Realism Check';}
 }
 function applyM15AdxFromSweep(adxMin){
   M15_ADX_MIN=adxMin;
