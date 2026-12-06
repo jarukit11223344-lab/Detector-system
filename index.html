@@ -3635,7 +3635,7 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 
 <!-- ── SESSIONS (Nova Progress-bar style) ── -->
 <div class="section-card">
-  <div class="sh"><div><div class="sh-title">Trading Sessions</div><div class="sh-sub">UTC · Real-time status</div></div></div>
+  <div class="sh sh-nw"><div><div class="sh-title">Trading Sessions</div><div class="sh-sub">UTC · Real-time status</div></div></div>
   <div id="sessList"></div>
   <div class="hdiv"></div>
   <div style="font-size:10.5px;color:var(--t3);">Next high-vol window</div>
@@ -3799,7 +3799,7 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 
 <!-- ── v20.42 PERFORMANCE MONITOR — ผลวันนี้ (R) · ไม้จริง vs Backtest · Shadow Tracking (สัญญาณ Watchlist ที่ระบบไม่เปิดไม้) · แจ้งเตือนแนวสำคัญ ── -->
 <div class="section-card" id="pmCard" style="border-color:rgba(99,102,241,.25);">
-  <div class="sh">
+  <div class="sh sh-nw">
     <div><div class="sh-title">Performance Monitor</div></div>
     <span class="sh-badge" id="pmBadge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;border:1px solid rgba(139,124,255,.5);">—</span>
   </div>
@@ -4050,7 +4050,7 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 <div class="desk-grid-3">
 <!-- ── ATR GAUGE ── -->
 <div class="section-card sc-gold">
-  <div class="sh">
+  <div class="sh sh-nw">
     <div><div class="sh-title">ATR Gauge</div></div>
     <span class="sh-badge sb-y">Volatility</span>
   </div>
@@ -4305,7 +4305,7 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.151 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.152 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -16123,7 +16123,7 @@ function toggleGlass3D(){
   document.querySelectorAll('.section-card,.kpi-card').forEach(el=>{
     let rgb=null;const m=(el.getAttribute('style')||'').match(/border-color:\s*rgba?\((\d+),\s*(\d+),\s*(\d+)/);
     if(m)rgb=m[1]+','+m[2]+','+m[3];else for(const k in map){if(el.classList.contains(k)){rgb=map[k];break;}}
-    if(rgb==='34,211,153'){const _t=((el.querySelector('.sh-title')||{}).textContent||'').trim();if(_t==='Quick Signal'||/^FVG Auto/.test(_t))rgb='104,78,226';else if(/^TPO Profile/.test(_t))rgb='124,68,222';} // v21.141 — เฉพาะ Quick Signal + FVG → ม่วงเข้มผสมน้ำเงิน
+    if(rgb==='34,211,153'){const _t=((el.querySelector('.sh-title')||{}).textContent||'').trim();if(_t==='Quick Signal')rgb='140,56,200';else if(/^FVG Auto/.test(_t))rgb='104,78,226';else if(/^TPO Profile/.test(_t))rgb='124,68,222';} // v21.141 — เฉพาะ Quick Signal + FVG → ม่วงเข้มผสมน้ำเงิน
     el.style.setProperty('--hc','rgb('+(rgb||'120,110,250')+')');
   });
 })();
