@@ -2664,6 +2664,8 @@ body.glass3d:not(.light-mode) #bgCanvas{opacity:.95}
 @media(max-width:767px){#plSection .pl-card{margin-left:-14px;margin-right:-14px}}
 /* v21.145 — ลดแสงเรืองรอบกรอบช่อง Bid/Ask/Spread/Prev/High-Low */
 #heroCard .hrx-t,#heroCard .ba-row>.hrx-t:nth-child(-n+4),#heroCard .hrx-rng{--hg:rgba(98,70,230,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 6px rgba(0,0,0,.28),inset 0 0 8px rgba(98,70,230,.12),0 4px 10px rgba(0,0,0,.34),0 0 8px rgba(98,70,230,.12)!important}
+/* v21.148 — ช่อง Bid/Ask/Spread/Prev/High-Low: ขอบเทาขาวบางตามภาพอ้างอิง ไม่มีแสงม่วง */
+#heroCard .hrx-t,#heroCard .ba-row>.hrx-t:nth-child(-n+4),#heroCard .hrx-rng{--hg:rgba(255,255,255,0)!important;border-color:rgba(255,255,255,.2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 6px rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.3)!important}
 </style>
 <body>
 
@@ -4287,7 +4289,7 @@ body.glass3d:not(.light-mode) #bgCanvas{opacity:.95}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.147 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.148 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
