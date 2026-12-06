@@ -2682,6 +2682,8 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 #trEmpty .trl-card svg{width:46px!important;height:46px!important}
 #trEmpty .trf-box{min-height:46px;padding:3px 8px;gap:1px}
 #trEmpty .trl-card .tw-dir{font-size:9px;padding:1px 7px}
+/* v21.155 — การ์ด Backtest ยาวเกิน 2000px: .sc-body (max-height:2000px + overflow:hidden) ตัดเนื้อหาท้ายการ์ดทิ้ง ทำให้ผล M15 SL/TP Sweep ไม่โผล่ — ปลดเพดานเฉพาะการ์ดที่ยาวเกิน (ตอนหุบยังใช้ max-height:0 ตามเดิม) */
+.section-card:not(.collapsed) .sc-body:has(#sweepM15SlBtn){max-height:none!important}
 </style>
 <body>
 
@@ -4313,7 +4315,7 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.154 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.155 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
