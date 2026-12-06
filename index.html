@@ -3427,6 +3427,14 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
   <div id="realM15Result" style="margin-top:10px;">
     <div style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">กดปุ่มด้านบนเพื่อเริ่ม — ใช้เวลาประมาณ 20-60 วินาที</div>
   </div>
+  <div class="hdiv" style="margin:14px 0;"></div>
+  <!-- v21.157 — M15 Replay Check: เทียบสัญญาณจริงใน M15 Signal History กับสัญญาณที่ backtest สร้างในช่วงเวลาเดียวกัน — แสดงผลอย่างเดียว -->
+  <div style="font-size:11px;color:var(--t2);font-weight:700;margin-bottom:4px;">🔁 M15 Replay Check — ระบบจริงตรงกับ backtest ไหม</div>
+  <div style="font-size:9.5px;color:var(--t3);line-height:1.6;margin-bottom:10px;">เอาสัญญาณจริงทุกไม้ใน M15 Signal History ไปหาว่า backtest (เกณฑ์ปัจจุบัน) สร้างสัญญาณทิศเดียวกันในเวลาใกล้กัน (±60 นาที) ไหม — ถ้าตรงน้อย แปลว่าระบบจริงกับ backtest ทำงานไม่เหมือนกัน (ราคา spot vs ฟิวเจอร์ส, จังหวะเช็ค, ตัวกรองฝั่งเซิร์ฟเวอร์) ถ้าตรงมากแต่ผลต่างกัน แปลว่าต่างที่ผลลัพธ์/ตัวอย่างน้อย · ใช้ ADX/Confluence ปัจจุบัน ไม่ใช่ค่าที่ใช้ตอนไม้นั้นเกิด</div>
+  <button id="replayM15Btn" onclick="runM15ReplayCheck()" class="sig-btn btn-indigo" style="width:100%;">🔁 Run M15 Replay Check</button>
+  <div id="replayM15Result" style="margin-top:10px;">
+    <div style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">กดปุ่มด้านบนเพื่อเริ่ม — ใช้เวลาประมาณ 20-60 วินาที</div>
+  </div>
 </div>
 
 <!-- ── AI SIGNAL (Platform Connections style) ── -->
@@ -4323,7 +4331,7 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.156 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.157 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -11894,6 +11902,61 @@ async function runM15RealismCheck(){
     if(el)el.innerHTML=`<div style="font-size:11px;color:var(--red);text-align:center;padding:14px 0;">❌ เกิดข้อผิดพลาด: ${_escH(String(e).slice(0,120))}</div>`;
   }
   if(btn){btn.disabled=false;btn.textContent='🧪 Run M15 Realism Check';}
+}
+// ═══ v21.157 — M15 Replay Check ═══
+// เทียบ "ไม้จริง" ใน M15 Signal History กับ "ไม้ที่ backtest สร้าง" (เกณฑ์ปัจจุบัน) ตามเวลา: จับคู่เมื่อทิศเดียวกันและเวลาเข้าห่างกัน ≤60 นาที
+// เวลาเข้าของ backtest = เวลาเปิดแท่ง + 15 นาที (เข้าที่ราคาปิดแท่ง) · ข้อควรระวัง: ประวัติจริงอาจมีช่องว่าง (แอป/เซิร์ฟเวอร์ไม่ได้รัน) จึงนับ backtest-only เป็นขอบบนเท่านั้น
+async function runM15ReplayCheck(){
+  const btn=document.getElementById('replayM15Btn');
+  const el=document.getElementById('replayM15Result');
+  if(btn){btn.disabled=true;btn.textContent='⏳ กำลังดึงข้อมูล...';}
+  if(el)el.innerHTML='<div style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">⏳ กำลังทำงาน อาจใช้เวลา 20-60 วินาที...</div>';
+  try{
+    const[data,htf,server]=await Promise.all([fetchBacktestCandles('M15'),fetchBacktestHTFBundle(),fetchM15ServerHistory()]);
+    const live=(server!==null?server:loadM15EntryHistory()||[]).filter(x=>x&&x.dir&&x.lockedAt).sort((a,b)=>new Date(a.lockedAt)-new Date(b.lockedAt));
+    if(!data){
+      if(el)el.innerHTML='<div style="font-size:11px;color:var(--red);text-align:center;padding:14px 0;">❌ ดึงข้อมูล M15 ย้อนหลังไม่สำเร็จ</div>';
+    }else if(!live.length){
+      if(el)el.innerHTML='<div style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">ยังไม่มีประวัติ M15 ให้เทียบ</div>';
+    }else{
+      const{c,h,l,o,t:ts,v}=data;
+      const series=computeBacktestSeries(c,h,l);
+      const smc=computeSmcSeriesForBacktest(c,h,l,o);
+      const bt=simulateBacktestTrades(c,h,l,ts,series,M15_THRESHOLD,htf,smc,'M15',v,undefined,M15_ADX_MIN).filter(x=>x.t).map(x=>({dir:x.dir,ms:(x.t+900)*1000,r:x.r}));
+      const TOL=60*60000;
+      const used=new Set();
+      const rows=live.map(s=>{
+        const ms=new Date(s.lockedAt).getTime();
+        let best=null,bi=-1;
+        bt.forEach((b,i)=>{if(b.dir!==s.dir||used.has(i))return;const d=Math.abs(b.ms-ms);if(d<=TOL&&(best==null||d<best)){best=d;bi=i;}});
+        if(bi>=0)used.add(bi);
+        // ถ้าไม่ตรงทิศ ดูว่ามีสัญญาณทิศตรงข้ามใกล้ๆ ไหม
+        let opp=false;if(bi<0)opp=bt.some(b=>b.dir!==s.dir&&Math.abs(b.ms-ms)<=TOL);
+        const R=(s.R===''||s.R==null)?null:Number(s.R);
+        return{s,ms,matched:bi>=0,opp,btR:bi>=0?bt[bi].r:null,liveR:(R!=null&&!isNaN(R))?R:null};
+      });
+      const t0=live[0]?new Date(live[0].lockedAt).getTime():0,t1=Date.now();
+      const btInRange=bt.filter(b=>b.ms>=t0&&b.ms<=t1);
+      const matched=rows.filter(r=>r.matched).length;
+      const liveOnly=rows.length-matched;
+      const btOnly=Math.max(0,btInRange.length-matched);
+      const liveClosed=rows.filter(r=>r.liveR!=null),mClosed=liveClosed.filter(r=>r.matched);
+      const sum=a=>a.reduce((x,r)=>x+r,0);
+      const fmtD=ms=>{const d=new Date(ms+7*3600000);return d.toISOString().slice(5,16).replace('T',' ');};
+      const list=rows.map(r=>`<div style="display:flex;justify-content:space-between;gap:6px;font-size:9.5px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05);"><span style="color:var(--t3);">${fmtD(r.ms)}</span><span style="font-weight:700;color:${r.s.dir==='BUY'?'var(--green)':'var(--red)'};">${r.s.dir}</span><span style="color:${r.liveR==null?'var(--t3)':r.liveR>0?'var(--green)':'var(--red)'};">จริง ${r.liveR==null?'—':(r.liveR>0?'+':'')+r.liveR.toFixed(1)+'R'}</span><span style="color:${r.matched?'var(--green)':r.opp?'var(--amber)':'var(--red)'};font-weight:700;">${r.matched?'✓ backtest ตรง ('+(r.btR>0?'+':'')+r.btR.toFixed(1)+'R)':r.opp?'△ backtest ให้ทิศตรงข้าม':'✕ backtest ไม่ออก'}</span></div>`).join('');
+      if(el)el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;">
+          <div class="ds-stat"><div class="ds-stat-lbl">ไม้จริงที่ backtest ก็ออก</div><div class="ds-stat-val" style="color:${matched/rows.length>=0.6?'var(--green)':'var(--red)'};">${matched}/${rows.length}</div></div>
+          <div class="ds-stat"><div class="ds-stat-lbl">จริงมี backtest ไม่มี</div><div class="ds-stat-val" style="color:var(--amber);">${liveOnly}</div></div>
+          <div class="ds-stat"><div class="ds-stat-lbl">backtest มี จริงไม่มี</div><div class="ds-stat-val" style="color:var(--amber);">≤${btOnly}</div></div>
+        </div>
+        <div style="font-size:9.5px;color:var(--t2);line-height:1.6;margin-bottom:8px;">ช่วงที่เทียบ: ${fmtD(t0)} → ตอนนี้ (เวลาไทย) · backtest ออก ${btInRange.length} ไม้ในช่วงนี้ vs จริง ${rows.length} ไม้${mClosed.length?` · เฉพาะไม้ที่ตรงกัน (${mClosed.length} ไม้ที่ปิดแล้ว): จริง ${sum(mClosed.map(r=>r.liveR))>=0?'+':''}${sum(mClosed.map(r=>r.liveR)).toFixed(1)}R vs backtest ${sum(mClosed.map(r=>r.btR))>=0?'+':''}${sum(mClosed.map(r=>r.btR)).toFixed(1)}R`:''}</div>
+        <div style="max-height:260px;overflow:auto;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.02);border:1px solid var(--border);">${list}</div>
+        <div style="font-size:9px;color:var(--t3);margin-top:8px;line-height:1.5;">⚡ อ่านผล: ตรงน้อย (&lt;60%) = ระบบจริงกับ backtest ทำงานต่างกัน ควรสืบหาสาเหตุก่อนเชื่อ backtest · ตรงมากแต่ผลจริงแย่กว่า = ต่างที่ราคา/การเข้าออก หรือตัวอย่างน้อย · "backtest มี จริงไม่มี" เป็นขอบบน เพราะประวัติจริงอาจมีช่วงที่แอป/เซิร์ฟเวอร์ไม่ได้รัน</div>`;
+    }
+  }catch(e){
+    if(el)el.innerHTML=`<div style="font-size:11px;color:var(--red);text-align:center;padding:14px 0;">❌ เกิดข้อผิดพลาด: ${_escH(String(e).slice(0,120))}</div>`;
+  }
+  if(btn){btn.disabled=false;btn.textContent='🔁 Run M15 Replay Check';}
 }
 function applyM15AdxFromSweep(adxMin){
   M15_ADX_MIN=adxMin;
