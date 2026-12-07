@@ -2598,6 +2598,13 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 .tw-row .tw-l b{font-size:9px}
 /* v21.123 — M15 wait widget */
 .mw{margin-top:10px;padding:10px 10px 9px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);text-align:left}
+.mw-lv{margin-top:8px;padding:7px 8px;border-radius:9px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.14)}
+.mw-lvh{font-size:9px;color:var(--t3);margin-bottom:5px;text-align:center}
+.mw-lvr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
+.mw-lvr span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.mw-lvr em{font-style:normal;font-size:8.5px;font-weight:700;color:var(--t3)}
+.mw-lvr b{font-size:11px;font-weight:800;color:var(--t1);font-variant-numeric:tabular-nums}
+.mw-lvr .sl b{color:#f43f5e}.mw-lvr .tp b{color:#22d399}
 .mw-bars{margin-top:8px;display:flex;flex-direction:column;gap:5px}
 .mw-br{display:flex;align-items:center;gap:7px}
 .mw-bl{width:30px;font-size:9px;font-weight:800;letter-spacing:.3px}
@@ -4339,7 +4346,7 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.161 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.162 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7634,6 +7641,12 @@ function evalM15EntrySignal(cur){
       gates:[{l:'HTF',ok:!htfBlocked,v:(htfState&&htfState.locked)?(htfBlocked?'สวนทาง':'ตรงทิศ'):'ยังไม่ล็อก',neutral:!(htfState&&htfState.locked)},
              {l:'Volatility',ok:!volBlocked,v:volBlocked?'Compressing':'ปกติ'},
              {l:'ข่าว',ok:!newsBlocked,v:newsBlocked?'Blackout':'ปกติ'}].concat(m15ConfirmCandleEnabled?[{l:'แท่งยืนยัน',ok:!confirmBlocked,v:confirmBlocked?'รอ':'ผ่าน'}]:[])};
+    try{ // v21.162 — ระดับ SL/TP ตัวอย่าง (สูตรเดียวกับตอนออกสัญญาณจริง) · แสดงอย่างเดียว ไม่ใช่สัญญาณ
+      const a0=realTA_M15.atr;let sd=a0?a0*1.2:Math.max(cur*0.001,1),t1=a0?a0*1.8:sd*1.5,t2=a0?a0*3:sd*2.5;
+      const vm=computeVolAdjustMultiplier();if(vm>1){sd*=vm;t1*=vm;t2*=vm;}
+      const fl=Math.max(cur*0.0006,0.8);if(sd<fl){const k=fl/sd;sd*=k;t1*=k;t2*=k;}
+      const sg=pickDir==='BUY'?1:-1;w.lv={entry:cur,sl:cur-sg*sd,tp1:cur+sg*t1,tp2:cur+sg*t2};
+    }catch(e){}
     return{ready:false,text:'ยังไม่มี M15 Entry ตอนนี้ · '+(reasons.length?reasons.join(' · '):'—'),nearMiss,w};
   }
 
@@ -7879,7 +7892,7 @@ function m15WaitWidgetHTML(w){
     const chip=g=>`<span class="tw-ch ${g.neutral?'':(g.ok?'ok':'no')}"><b>${g.neutral?'–':(g.ok?'✓':'✕')}</b>${g.l} <em>${g.v}</em></span>`;
     const dirCol=w.pick==='BUY'?'var(--green)':'var(--red)';
     const near=pAll>=0.85&&pAll<1;
-    return `<div class="mw"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;"><span style="font-size:10.5px;font-weight:800;color:var(--t1);">📡 ความพร้อมสัญญาณ${near?' <span style="color:#fbbf24;font-weight:700;">· ใกล้ครบ</span>':''}</span><span class="tw-dir" style="color:${dirCol};border-color:${dirCol};">เอนไป ${w.pick}</span></div><div style="display:flex;gap:4px;">${ring(pS,'s',score.toFixed(1),'เกณฑ์ '+thr,'Confluence')}${ring(pA,'a',w.adx!=null?w.adx.toFixed(1):'—','เกณฑ์ '+adxMin,'ADX M15')}${ring(pAll,'t',Math.round(pAll*100)+'%','','ความพร้อมรวม')}</div><div class="mw-bars">${bar('BUY',w.buyScore)}${bar('SELL',w.sellScore)}</div><div class="tw-chs" style="margin-top:7px;">${w.gates.map(chip).join('')}</div></div>`;
+    return `<div class="mw"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;"><span style="font-size:10.5px;font-weight:800;color:var(--t1);">📡 ความพร้อมสัญญาณ${near?' <span style="color:#fbbf24;font-weight:700;">· ใกล้ครบ</span>':''}</span><span class="tw-dir" style="color:${dirCol};border-color:${dirCol};">เอนไป ${w.pick}</span></div><div style="display:flex;gap:4px;">${ring(pS,'s',score.toFixed(1),'เกณฑ์ '+thr,'Confluence')}${ring(pA,'a',w.adx!=null?w.adx.toFixed(1):'—','เกณฑ์ '+adxMin,'ADX M15')}${ring(pAll,'t',Math.round(pAll*100)+'%','','ความพร้อมรวม')}</div><div class="mw-bars">${bar('BUY',w.buyScore)}${bar('SELL',w.sellScore)}</div><div class="tw-chs" style="margin-top:7px;">${w.gates.map(chip).join('')}</div>${w.lv?`<div class="mw-lv"><div class="mw-lvh">ระดับตัวอย่างถ้าเข้า ${w.pick} ตอนนี้ · ยังไม่ใช่สัญญาณ</div><div class="mw-lvr"><span><em>Entry</em><b>${w.lv.entry.toFixed(2)}</b></span><span class="sl"><em>SL</em><b>${w.lv.sl.toFixed(2)}</b></span><span class="tp"><em>TP1</em><b>${w.lv.tp1.toFixed(2)}</b></span><span class="tp"><em>TP2</em><b>${w.lv.tp2.toFixed(2)}</b></span></div></div>`:''}</div>`;
   }catch(e){return '';}
 }
 function renderM15EntryLocked(sig,cur){
