@@ -3450,6 +3450,13 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
   <div id="lagM15Result" style="margin-top:10px;">
     <div style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">กดปุ่มด้านบนเพื่อเริ่ม — ใช้เวลาประมาณ 20-60 วินาที</div>
   </div>
+  <div class="hdiv" style="margin:14px 0;"></div>
+  <div style="font-size:11px;color:var(--t2);font-weight:700;margin-bottom:4px;">📈 Trend-Follow Entry Test — เข้า M15/H1 ตอนกราฟวิ่งยาว</div>
+  <div style="font-size:9.5px;color:var(--t3);line-height:1.6;margin-bottom:10px;">ทดสอบว่าถ้าเทรนด์ H4 แรง (EMA เรียงทิศ + ADX≥20) แล้วเข้าไม้ที่ M15 หรือ H1 ตอนย่อกลับแล้วไปต่อ / ทะลุ high-low 20 แท่ง จะมี edge ไหม เทียบกับไม่กรองเทรนด์ · ทดสอบอย่างเดียว ไม่ส่งสัญญาณจริง ไม่แก้เกณฑ์ใดๆ</div>
+  <button id="tfTestBtn" onclick="runTrendFollowTest()" class="sig-btn btn-indigo" style="width:100%;">📈 Run Trend-Follow Entry Test</button>
+  <div id="tfTestResult" style="margin-top:10px;">
+    <div style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">กดปุ่มด้านบนเพื่อเริ่ม — ใช้เวลาประมาณ 20-60 วินาที</div>
+  </div>
 </div>
 
 <!-- ── AI SIGNAL (Platform Connections style) ── -->
@@ -4346,7 +4353,7 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.163 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.164 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -12030,6 +12037,91 @@ async function runM15EntryLagTest(){
     if(el)el.innerHTML=`<div style="font-size:11px;color:var(--red);text-align:center;padding:14px 0;">❌ เกิดข้อผิดพลาด: ${_escH(String(e).slice(0,120))}</div>`;
   }
   if(btn){btn.disabled=false;btn.textContent='⏱️ Run M15 Entry Lag Test';}
+}
+// v21.164 — Trend-Follow Entry Test: เทรนด์แรงบน H4 (EMA20/50 + ADX≥20) แล้วเข้าไม้ที่ M15/H1 ตอนย่อกลับแล้วไปต่อ หรือ breakout · ทดสอบอย่างเดียว ไม่เกี่ยวกับสัญญาณจริง
+function _tfAgg(t,o,h,l,c,bucket){
+  const T=[],O=[],H=[],L=[],C=[];let key=null;
+  for(let i=0;i<c.length;i++){
+    const k=Math.floor(t[i]/bucket);
+    if(k!==key){key=k;T.push(k*bucket);O.push(o[i]);H.push(h[i]);L.push(l[i]);C.push(c[i]);}
+    else{const j=C.length-1;if(h[i]>H[j])H[j]=h[i];if(l[i]<L[j])L[j]=l[i];C[j]=c[i];}
+  }
+  return{t:T,o:O,h:H,l:L,c:C};
+}
+function _tfSimulate(d,period,mode,useH4,opts){
+  const{c,h,l,o,t}=d,n=c.length,O=Object.assign({sl:1.5,maxBars:48,cost:0.8},opts||{});
+  const ema20=calcEMASeries(c,20),ema50=calcEMASeries(c,50),atr=calcATRSeries(c,h,l,14);
+  const h4=_tfAgg(t,o,h,l,c,14400);
+  const e20=calcEMASeries(h4.c,20),e50=calcEMASeries(h4.c,50),ax=calcADXSeries(h4.c,h4.h,h4.l,14);
+  const h4dir=h4.c.map((x,j)=>{if(e50[j]==null||ax[j]==null||ax[j]<20)return 0;return(x>e50[j]&&e20[j]>e50[j])?1:(x<e50[j]&&e20[j]<e50[j])?-1:0;});
+  let p=-1;const trades=[];let i=60;
+  while(i<n-2){
+    const tc=t[i]+period;
+    while(p+1<h4.t.length&&h4.t[p+1]+14400<=tc)p++;
+    let dir=0;
+    if(useH4)dir=p>=0?h4dir[p]:0;
+    else if(ema20[i]!=null&&ema50[i]!=null)dir=ema20[i]>ema50[i]?1:ema20[i]<ema50[i]?-1:0;
+    if(!dir||!atr[i]||ema20[i]==null){i++;continue;}
+    let ok=false;
+    if(mode==='pb'){
+      let touched=false;for(let k=Math.max(0,i-5);k<=i;k++){if(ema20[k]!=null&&(dir>0?l[k]<=ema20[k]:h[k]>=ema20[k])){touched=true;break;}}
+      ok=touched&&(dir>0?(c[i]>ema20[i]&&c[i]>o[i]):(c[i]<ema20[i]&&c[i]<o[i]))&&Math.abs(c[i]-ema20[i])<=atr[i];
+    }else{
+      let ex=dir>0?-Infinity:Infinity;for(let k=i-20;k<i;k++){ex=dir>0?Math.max(ex,h[k]):Math.min(ex,l[k]);}
+      ok=dir>0?c[i]>ex:c[i]<ex;
+    }
+    if(!ok){i++;continue;}
+    const entry=c[i],risk=Math.max(atr[i]*O.sl,entry*0.0006,0.8);
+    let sl=entry-dir*risk,stage=0,r=null,j=i+1;
+    const tp1=entry+dir*risk,tp2=entry+dir*2*risk;
+    for(;j<n&&j<=i+O.maxBars;j++){
+      const hitSl=dir>0?l[j]<=sl:h[j]>=sl;
+      if(stage===0){
+        if(hitSl){r=-1;break;}
+        if(dir>0?h[j]>=tp1:l[j]<=tp1){stage=1;sl=entry;}
+      }else{
+        if(hitSl){r=0.5;break;}
+        if(dir>0?h[j]>=tp2:l[j]<=tp2){r=1.5;break;}
+      }
+    }
+    if(r===null){const jj=Math.min(j,n-1),fl=dir*(c[jj]-entry)/risk;r=stage===0?fl:0.5+0.5*fl;j=jj;}
+    trades.push({r,net:r-O.cost/risk,i});
+    i=Math.max(j,i+1);
+  }
+  return trades;
+}
+async function runTrendFollowTest(){
+  const btn=document.getElementById('tfTestBtn'),el=document.getElementById('tfTestResult');
+  if(btn){btn.disabled=true;btn.textContent='⏳ กำลังดึงข้อมูล...';}
+  if(el)el.innerHTML='<div style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">⏳ กำลังทำงาน อาจใช้เวลา 20-60 วินาที...</div>';
+  try{
+    const[m15,h1]=await Promise.all([fetchBacktestCandles('M15'),fetchBacktestCandles('H1','2y',300)]);
+    if(!m15&&!h1){if(el)el.innerHTML='<div style="font-size:11px;color:var(--red);text-align:center;padding:14px 0;">❌ ดึงข้อมูลย้อนหลังไม่สำเร็จ</div>';}
+    else{
+      const grp=a=>{const nn=a.length;if(!nn)return null;return{n:nn,wr:Math.round(a.filter(x=>x.r>0).length/nn*100),g:a.reduce((s,x)=>s+x.r,0),net:a.reduce((s,x)=>s+x.net,0)};};
+      const fmt=g=>g?`${g.wr}% · ${g.n} ไม้ · ${g.g>=0?'+':''}${g.g.toFixed(1)}R (หลังต้นทุน ${g.net>=0?'+':''}${g.net.toFixed(1)}R)`:'0 ไม้';
+      const cases=[];
+      [['M15',m15,900],['H1',h1,3600]].forEach(([tf,d,per])=>{
+        if(!d)return;
+        const days=Math.max(1,(d.t[d.t.length-1]-d.t[0])/86400);
+        [['pb','ย่อแล้วไปต่อ'],['bo','Breakout 20 แท่ง']].forEach(([mode,ml])=>{
+          [true,false].forEach(useH4=>{
+            const tr=_tfSimulate(d,per,mode,useH4);const cut=Math.floor(tr.length*0.7);
+            cases.push({tf,ml,useH4,days,all:grp(tr),train:grp(tr.slice(0,cut)),ho:grp(tr.slice(cut))});
+          });
+        });
+      });
+      const body=cases.map(x=>{
+        const net=x.all?x.all.net:0,good=x.all&&x.all.n>=20&&x.all.net>0&&x.ho&&x.ho.net>0;
+        return `<div style="padding:7px 8px;margin-bottom:4px;border-radius:8px;background:${x.useH4?'rgba(99,102,241,.1)':'rgba(255,255,255,.02)'};border:1px solid ${good?'rgba(34,211,153,.5)':net<0?'rgba(244,63,94,.35)':'var(--border)'};">
+          <div style="display:flex;justify-content:space-between;gap:6px;font-size:10px;font-weight:800;color:var(--t1);margin-bottom:3px;"><span>${x.tf} · ${x.ml}</span><span style="font-size:9px;color:${x.useH4?'var(--indigo)':'var(--t3)'};">${x.useH4?'กรองเทรนด์ H4':'ไม่กรอง H4 (เทียบ)'}</span></div>
+          <div style="font-size:9.5px;color:var(--t2);line-height:1.6;">ทั้งช่วง: <b style="color:${net>=0?'var(--green)':'var(--red)'};">${fmt(x.all)}</b>${x.all?` · ${(x.all.n/x.days).toFixed(2)}/วัน`:''}<br>Train 70%: ${fmt(x.train)}<br>Holdout 30%: ${fmt(x.ho)}</div>
+        </div>`;}).join('');
+      if(el)el.innerHTML=`<div style="font-size:9px;color:var(--t3);margin-bottom:6px;line-height:1.5;">ข้อมูล: M15 ${m15?'60 วัน':'—'} · H1 ${h1?(h1.range||'2 ปี'):'—'} (GC=F) · เทรนด์ H4 = EMA20/50 เรียงทิศ + ADX≥20 · SL ATR×1.5 · TP1 1R (ปิดครึ่ง+เลื่อน BE) · TP2 2R · หมดเวลา 48 แท่ง · ต้นทุน $0.8/ไม้ · ถ้าแท่งเดียวโดนทั้ง SL/TP นับ SL ก่อน</div>${body}
+        <div style="font-size:9px;color:var(--t3);margin-top:8px;line-height:1.5;">⚡ อ่านผล: ขอบเขียว = กำไรหลังต้นทุนทั้งช่วงและ Holdout (≥20 ไม้) · ดูว่าแถว "กรอง H4" ดีกว่าแถว "ไม่กรอง" จริงไหม ถ้าไม่ต่างกัน ตัวกรองเทรนด์ไม่ได้ช่วย · ตัวอย่าง M15 มีแค่ 60 วัน ผลสั่นได้มาก อย่าตัดสินจากรอบเดียว · ใช้ทดสอบเท่านั้น ไม่ได้ตั้งเป็นสัญญาณจริง</div>`;
+    }
+  }catch(e){if(el)el.innerHTML=`<div style="font-size:11px;color:var(--red);text-align:center;padding:14px 0;">❌ เกิดข้อผิดพลาด: ${_escH(String(e).slice(0,120))}</div>`;}
+  if(btn){btn.disabled=false;btn.textContent='📈 Run Trend-Follow Entry Test';}
 }
 function applyM15AdxFromSweep(adxMin){
   M15_ADX_MIN=adxMin;
