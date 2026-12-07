@@ -4370,7 +4370,7 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.167 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.168 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7879,7 +7879,7 @@ function generateM15EntrySignal(){
       const nmText=r.nearMiss.type==='score'
         ? `🟡 ใกล้ออกสัญญาณ ${r.nearMiss.dir} — ประตูอื่นผ่านหมดแล้ว เหลือแค่ Confluence ห่างอีก ${r.nearMiss.gap.toFixed(1)} แต้ม`
         : `🟡 ใกล้ออกสัญญาณ ${r.nearMiss.dir} — RSI/MACD/EMA เกือบเอกฉันท์ไปทาง ${r.nearMiss.dir} แล้ว (ขาดโหวตเดียว)`;
-      html+=`<div style="margin-top:8px;padding:7px 10px;border-radius:8px;background:${dirColor}15;border:1px solid ${dirColor}44;font-size:10px;color:${dirColor};font-weight:700;">${nmText}</div>`;
+      // v21.168 — ซ่อนแบนเนอร์ "ใกล้ออกสัญญาณ" (ซ้ำกับ widget ความพร้อมสัญญาณด้านล่าง)
     }
     if(r.w)html+=m15WaitWidgetHTML(r.w);
     emptyEl.innerHTML=html;
