@@ -4331,7 +4331,7 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.158 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.159 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -11947,6 +11947,10 @@ async function runM15ReplayCheck(){
       const mClosed=rows.filter(r=>r.matched&&r.liveR!=null);
       const sum=a=>a.reduce((x,r)=>x+r,0);
       const fmtD=ms=>{const d=new Date(ms+7*3600000);return d.toISOString().slice(5,16).replace('T',' ');};
+      // v21.159 — แยกผล backtest เป็น "ช่วงเดียวกับที่มีไม้จริง" vs "ก่อนหน้านั้น" — ถ้า backtest ก็แพ้ในช่วงเดียวกัน = ผลจริงแย่เพราะช่วงตลาด/ตัวอย่าง ไม่ใช่ระบบจริงต่างจาก backtest
+      const grp=a=>{const n=a.length;if(!n)return'0 ไม้';const w=a.filter(x=>x.r>0).length;const r=a.reduce((x,y)=>x+y.r,0);return n+' ไม้ · Win '+Math.round(w/n*100)+'% · '+(r>=0?'+':'')+r.toFixed(1)+'R';};
+      const btBefore=bt.filter(b=>b.ms<t0);
+      const splitHtml=`<div style="font-size:9.5px;color:var(--t2);line-height:1.7;margin-bottom:8px;padding:6px 8px;border-radius:8px;background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.2);"><b style="color:var(--t1);">backtest แยกช่วง:</b><br>ช่วงเดียวกับไม้จริง (${fmtD(t0)} → ตอนนี้): ${grp(btInRange)}<br>ก่อนหน้านั้น: ${grp(btBefore)}</div>`;
       const list=rows.map(r=>`<div style="display:flex;justify-content:space-between;gap:6px;font-size:9.5px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05);"><span style="color:var(--t3);">${fmtD(r.ms)}</span><span style="font-weight:700;color:${r.s.dir==='BUY'?'var(--green)':'var(--red)'};">${r.s.dir}</span><span style="color:${r.liveR==null?'var(--t3)':r.liveR>0?'var(--green)':'var(--red)'};">จริง ${r.liveR==null?'—':(r.liveR>0?'+':'')+r.liveR.toFixed(1)+'R'}</span><span style="color:${r.gate?'var(--green)':r.opp?'var(--amber)':'var(--red)'};font-weight:700;">${r.gate?'✓ ผ่านเกณฑ์ (คะแนน '+r.btScore+')'+(r.matched?' · ไม้ตรง':''):r.opp?'△ backtest ให้ทิศตรงข้าม':'✕ ไม่ผ่านเกณฑ์'}</span></div>`).join('');
       if(el)el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;">
           <div class="ds-stat"><div class="ds-stat-lbl">เวลานั้น backtest ผ่านเกณฑ์</div><div class="ds-stat-val" style="color:${gateN/rows.length>=0.6?'var(--green)':'var(--red)'};">${gateN}/${rows.length}</div></div>
@@ -11954,6 +11958,7 @@ async function runM15ReplayCheck(){
           <div class="ds-stat"><div class="ds-stat-lbl">backtest มี จริงไม่มี</div><div class="ds-stat-val" style="color:var(--amber);">≤${btOnly}</div></div>
         </div>
         <div style="font-size:9.5px;color:var(--t2);line-height:1.6;margin-bottom:8px;">ช่วงที่เทียบ: ${fmtD(t0)} → ตอนนี้ (เวลาไทย) · backtest ออก ${btInRange.length} ไม้ vs จริง ${rows.length} ไม้ · "ผ่านเกณฑ์" = ณ เวลานั้น (±60 นาที) backtest ผ่านทุกเกณฑ์เข้าไม้ทิศเดียวกัน ไม่สนว่าไม้ก่อนหน้าปิดหรือยัง (ใช้เทียบแบบยุติธรรมกว่า) · "ไม้ตรงตามลำดับ" = backtest เลือกเข้าไม้เดียวกันจริงๆ หลังพักตามกฎ${mClosed.length?` · ไม้ที่ตรง (${mClosed.length} ไม้ที่ปิดแล้ว): จริง ${sum(mClosed.map(r=>r.liveR))>=0?'+':''}${sum(mClosed.map(r=>r.liveR)).toFixed(1)}R vs backtest ${sum(mClosed.map(r=>r.btR))>=0?'+':''}${sum(mClosed.map(r=>r.btR)).toFixed(1)}R`:''}</div>
+        ${splitHtml}
         <div style="max-height:260px;overflow:auto;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.02);border:1px solid var(--border);">${list}</div>
         <div style="font-size:9px;color:var(--t3);margin-top:8px;line-height:1.5;">⚡ อ่านผล: "ผ่านเกณฑ์" ต่ำ (&lt;60%) = ระบบจริงเข้าไม้ในจังหวะที่เกณฑ์ใน backtest ไม่ผ่าน (ราคา spot vs ฟิวเจอร์ส · จังหวะเช็ค · ตัวกรองฝั่งเซิร์ฟเวอร์ · เกณฑ์เปลี่ยนระหว่างทาง) ควรสืบหาสาเหตุก่อนเชื่อ backtest · "backtest มี จริงไม่มี" เป็นขอบบน เพราะประวัติจริงอาจมีช่วงที่แอป/เซิร์ฟเวอร์ไม่ได้รัน</div>`;
     }
