@@ -3842,12 +3842,12 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 
 <!-- ── TREND RIDER M15 (ทดลอง) — เทรนด์ H4 + เข้าที่ M15 ตอนย่อแล้วไปต่อ · Display Only + บันทึกผลเสมือนในเครื่อง · backtest ยังไม่ยืนยัน edge (60 วัน) ── -->
 <div class="section-card" style="border-color:rgba(139,92,246,.28);">
-  <div class="sh">
+  <div class="sh sh-nw">
     <div><div class="sh-title">Trend Rider M15</div><div class="sh-sub tr-sub">ทดลอง · เทรนด์ H4 แรง + M15 ย่อแตะ EMA20 แล้วไปต่อ · SL ATR×1.5 · TP 1R/2R</div></div>
     <span class="sh-badge" id="trm15Badge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;">—</span>
   </div>
   <div id="trm15Body"><div style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">⏳ กำลังโหลดข้อมูล M15...</div></div>
-  <div style="font-size:9px;color:var(--t3);line-height:1.5;margin-top:8px;">⚠️ ทดลองเท่านั้น: backtest 60 วันยังไม่ยืนยันว่ามี edge · ไม่ส่ง Telegram · ไม่นับในสถิติสัญญาณหลัก · ไม้เสมือนบันทึกที่ cron worker ทุก 15 นาที ไม่ต้องเปิดแอป <span id="trm15Src"></span></div>
+  <div id="trm15Src" style="font-size:9px;color:var(--amber);line-height:1.5;margin-top:8px;text-align:center;"></div>
 </div>
 
 <!-- ── TREND RIDER BACKTEST (ใหม่) — พิสูจน์เกณฑ์ ADX≥20/3×ATR/Overextension ด้วยข้อมูลจริง 1 ปีย้อนหลัง แทนที่
@@ -4370,7 +4370,7 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.173 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.174 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -12297,7 +12297,7 @@ function updateTRM15(){
   const stats=sum?`<div style="margin-top:8px;padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--border);font-size:10px;color:var(--t2);line-height:1.6;">ผลเสมือนสะสม: <b>${sum.n} ไม้</b> · ชนะ ${sum.wr}% · ${sum.g>=0?'+':''}${sum.g.toFixed(1)}R (หลังต้นทุน ${sum.net>=0?'+':''}${sum.net.toFixed(1)}R)${sum.n<30?` <span style="color:var(--amber);">· ยังน้อยกว่า 30 ไม้ ห้ามสรุป</span>`:''}${rows?`<div style="margin-top:5px;border-top:1px solid var(--border);padding-top:4px;">${rows}</div>`:''}</div>`:'<div style="margin-top:8px;font-size:9.5px;color:var(--t3);text-align:center;">ยังไม่มีไม้เสมือน</div>';
   body.innerHTML=main+stats;
   if(st.open){const pp=st.open;try{renderSignalProgressBar('trm15Prog',{dir:pp.dir>0?'BUY':'SELL',entry:pp.entry,sl:pp.sl,tp1:pp.tp1,tp2:pp.tp2},cur);}catch(e){}}
-  const srcEl=document.getElementById('trm15Src');if(srcEl)srcEl.textContent=useSrv?'· ข้อมูลจาก server':'· ⚠️ ยังเชื่อม server ไม่ได้ ใช้ผลในเครื่องนี้ชั่วคราว (ตรวจ Worker URL/Auth Key)';
+  const srcEl=document.getElementById('trm15Src');if(srcEl)srcEl.textContent=useSrv?'':'⚠️ ยังเชื่อม server ไม่ได้ ใช้ผลในเครื่องนี้ชั่วคราว (ตรวจ Worker URL/Auth Key)';
 }
 function applyM15AdxFromSweep(adxMin){
   M15_ADX_MIN=adxMin;
