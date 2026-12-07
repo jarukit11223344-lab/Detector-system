@@ -3847,7 +3847,7 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
     <span class="sh-badge" id="trm15Badge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;">—</span>
   </div>
   <div id="trm15Body"><div style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">⏳ กำลังโหลดข้อมูล M15...</div></div>
-  <div style="font-size:9px;color:var(--t3);line-height:1.5;margin-top:8px;">⚠️ ทดลองเท่านั้น: backtest 60 วันยังไม่ยืนยันว่ามี edge · ไม่ส่ง Telegram · ไม่นับในสถิติสัญญาณหลัก · ผลเสมือนอัปเดตเฉพาะตอนเปิดแอป (เก็บในเครื่องนี้) <button onclick="if(confirm('ล้างบันทึกผลเสมือนของ Trend Rider M15?'))clearTRM15Paper()" style="margin-left:6px;padding:1px 7px;border-radius:6px;background:transparent;border:1px solid var(--border);color:var(--t3);font-size:9px;cursor:pointer;">ล้าง</button></div>
+  <div style="font-size:9px;color:var(--t3);line-height:1.5;margin-top:8px;">⚠️ ทดลองเท่านั้น: backtest 60 วันยังไม่ยืนยันว่ามี edge · ไม่ส่ง Telegram · ไม่นับในสถิติสัญญาณหลัก · ไม้เสมือนบันทึกที่ cron worker ทุก 15 นาที ไม่ต้องเปิดแอป <span id="trm15Src"></span></div>
 </div>
 
 <!-- ── TREND RIDER BACKTEST (ใหม่) — พิสูจน์เกณฑ์ ADX≥20/3×ATR/Overextension ด้วยข้อมูลจริง 1 ปีย้อนหลัง แทนที่
@@ -4370,7 +4370,7 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.170 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.171 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -12177,6 +12177,19 @@ async function runLongRunTest(){
 const TRM15_KEY='gtTRM15Paper';
 function _trm15Load(){try{const r=JSON.parse(localStorage.getItem(TRM15_KEY)||'null');if(r&&Array.isArray(r.hist))return r;}catch(e){}return{open:null,hist:[],lastKey:null};}
 function _trm15Save(s){try{localStorage.setItem(TRM15_KEY,JSON.stringify(s));}catch(e){}}
+let _trm15Busy=false;
+async function syncTRM15Server(){
+  if(_trm15Busy||!WORKER_AUTH_KEY)return;
+  if(window._trm15Srv&&Date.now()-window._trm15Srv.t<60000)return;
+  _trm15Busy=true;
+  try{
+    const r=await fetch(`${CRON_WORKER_URL}/trm15-paper`,{headers:{'X-Auth-Key':WORKER_AUTH_KEY},signal:AbortSignal.timeout(10000)});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json();
+    window._trm15Srv={t:Date.now(),ok:true,open:j.open||null,trades:Array.isArray(j.trades)?j.trades:[]};
+  }catch(e){window._trm15Srv={t:Date.now(),ok:false,open:null,trades:[]};}
+  finally{_trm15Busy=false;try{updateTRM15();}catch(e){}}
+}
 function clearTRM15Paper(){try{localStorage.removeItem(TRM15_KEY);}catch(e){}updateTRM15();}
 function updateTRM15(){
   const body=document.getElementById('trm15Body');if(!body)return;
@@ -12185,7 +12198,10 @@ function updateTRM15(){
   if(!ta||!ta.closes||!ta.highs||!ta.lows||!ta.opens||!cur||ta.closes.length<30){
     const why=!ta||!ta.closes?'⏳ กำลังโหลดข้อมูล M15...':!cur?'⏳ รอราคาสด...':'⏳ ข้อมูล M15 ยังน้อย ('+ta.closes.length+'/30 แท่ง) — ตลาดเพิ่งเปิดหรือโหลดไม่ครบ';
     body.innerHTML='<div style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">'+why+'</div>';return;}
-  const st=_trm15Load();const c=ta.closes,h=ta.highs,l=ta.lows,o=ta.opens,n=c.length,i=n-1;
+  syncTRM15Server();
+  const srv=window._trm15Srv,useSrv=!!(srv&&srv.ok);
+  const st=useSrv?{open:srv.open?{dir:srv.open.dir==='BUY'?1:-1,entry:srv.open.entry,risk:srv.open.risk,sl:srv.open.tp1Hit?srv.open.entry:srv.open.entry-(srv.open.dir==='BUY'?1:-1)*srv.open.risk,tp1:srv.open.tp1,tp2:srv.open.tp2,tp1Hit:!!srv.open.tp1Hit,t:srv.open.openedAt}:null,hist:srv.trades.map(x=>({dir:x.dir==='BUY'?1:-1,entry:x.entry,r:x.r,net:x.net,why:x.why||''}))}:_trm15Load();
+  const c=ta.closes,h=ta.highs,l=ta.lows,o=ta.opens,n=c.length,i=n-1;
   const e20=calcEMASeries(c,20),atrS=calcATRSeries(c,h,l,14),atr=atrS[i];
   const barKey=h[i]+'|'+l[i]+'|'+c[i];
   // เทรนด์ H4
@@ -12197,7 +12213,7 @@ function updateTRM15(){
     else h4txt=`H4 EMA ยังไม่เรียงทิศ (ADX ${h4.adx.toFixed(1)})`;
   }
   // ตัดสินไม้เสมือนที่เปิดอยู่
-  if(st.open){
+  if(!useSrv&&st.open){
     const p=st.open,sg=p.dir,risk=p.risk;let r=null,why='';
     const test=(hi,lo)=>{
       const hitSl=sg>0?lo<=p.sl:hi>=p.sl;
@@ -12221,7 +12237,7 @@ function updateTRM15(){
     _trm15Save(st);
   }
   // เปิดไม้เสมือนใหม่
-  if(!st.open&&dir&&atr&&e20[i]!=null&&st.lastKey!==barKey){
+  if(!useSrv&&!st.open&&dir&&atr&&e20[i]!=null&&st.lastKey!==barKey){
     let touched=false;for(let k=Math.max(0,i-5);k<=i;k++){if(e20[k]!=null&&(dir>0?l[k]<=e20[k]:h[k]>=e20[k])){touched=true;break;}}
     const ok=touched&&(dir>0?(c[i]>e20[i]&&c[i]>o[i]):(c[i]<e20[i]&&c[i]<o[i]))&&Math.abs(c[i]-e20[i])<=atr;
     if(ok){
@@ -12262,6 +12278,7 @@ function updateTRM15(){
   const rows=st.hist.slice(-5).reverse().map(x=>`<div style="display:flex;justify-content:space-between;font-size:9.5px;color:var(--t2);padding:2px 0;"><span style="color:${x.dir>0?'var(--green)':'var(--red)'};font-weight:700;">${x.dir>0?'BUY':'SELL'} ${f2(x.entry)}</span><span>${_escH(x.why)}</span><b style="color:${x.r>0?'var(--green)':x.r<0?'var(--red)':'var(--t2)'};">${x.r>=0?'+':''}${x.r.toFixed(2)}R</b></div>`).join('');
   const stats=sum?`<div style="margin-top:8px;padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--border);font-size:10px;color:var(--t2);line-height:1.6;">ผลเสมือนสะสม: <b>${sum.n} ไม้</b> · ชนะ ${sum.wr}% · ${sum.g>=0?'+':''}${sum.g.toFixed(1)}R (หลังต้นทุน ${sum.net>=0?'+':''}${sum.net.toFixed(1)}R)${sum.n<30?` <span style="color:var(--amber);">· ยังน้อยกว่า 30 ไม้ ห้ามสรุป</span>`:''}${rows?`<div style="margin-top:5px;border-top:1px solid var(--border);padding-top:4px;">${rows}</div>`:''}</div>`:'<div style="margin-top:8px;font-size:9.5px;color:var(--t3);text-align:center;">ยังไม่มีไม้เสมือน</div>';
   body.innerHTML=main+stats;
+  const srcEl=document.getElementById('trm15Src');if(srcEl)srcEl.textContent=useSrv?'· ข้อมูลจาก server':'· ⚠️ ยังเชื่อม server ไม่ได้ ใช้ผลในเครื่องนี้ชั่วคราว (ตรวจ Worker URL/Auth Key)';
 }
 function applyM15AdxFromSweep(adxMin){
   M15_ADX_MIN=adxMin;
