@@ -4339,7 +4339,7 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.160 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.161 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7869,8 +7869,8 @@ function m15WaitWidgetHTML(w){
     const pAll=(pS+pA+pG)/3;
     const ring=(p,id,main,sub,lbl)=>{
       const R=26,C=2*Math.PI*R,full=p>=1;
-      const c1=full?'#2de2d0':p>=0.75?'#f5c518':'#4f6cf0',c2=full?'#22d399':p>=0.75?'#fb923c':'#38bdf8';
-      return `<div style="flex:1;min-width:0;text-align:center;"><svg viewBox="0 0 64 64" style="width:58px;height:58px;display:block;margin:0 auto;"><defs><linearGradient id="m15w${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="32" cy="32" r="${R}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="url(#m15w${id})" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.max(.03,p))).toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="${sub?'31':'36'}" text-anchor="middle" font-size="${main.length>4?12:14}" font-weight="800" fill="#fff">${main}</text>${sub?`<text x="32" y="43" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)">${sub}</text>`:''}</svg><div style="font-size:10px;color:var(--t2);margin-top:3px;font-weight:600;">${lbl}</div></div>`;
+      const c1=full?'#f472b6':p>=0.75?'#c04bf0':'#4f46e5',c2=full?'#ff9ad5':p>=0.75?'#ff4fb8':'#a855f7';
+      return `<div style="flex:1;min-width:0;text-align:center;"><svg viewBox="0 0 64 64" style="width:58px;height:58px;display:block;margin:0 auto;"><defs><linearGradient id="m15w${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="32" cy="32" r="${R}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="url(#m15w${id})" stroke-width="5" stroke-linecap="round" style="filter:drop-shadow(0 0 3px ${c2}88)" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.max(.03,p))).toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="${sub?'31':'36'}" text-anchor="middle" font-size="${main.length>4?12:14}" font-weight="800" fill="#fff">${main}</text>${sub?`<text x="32" y="43" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)">${sub}</text>`:''}</svg><div style="font-size:10px;color:var(--t2);margin-top:3px;font-weight:600;">${lbl}</div></div>`;
     };
     const bar=(dir,v)=>{
       const col=dir==='BUY'?'#22d399':'#f43f5e',pick=w.pick===dir;
