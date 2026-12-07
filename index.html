@@ -4370,7 +4370,7 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.166 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.167 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -12238,8 +12238,24 @@ function updateTRM15(){
     main=`<div class="sr-grid"><div class="sr-box"><div class="sr-bl">Entry (${p.dir>0?'BUY':'SELL'})</div><div class="sr-bv" style="color:var(--indigo);">${f2(p.entry)}</div></div><div class="sr-box"><div class="sr-bl">${p.tp1Hit?'SL (BE)':'Stop Loss'}</div><div class="sr-bv" style="color:var(--red);">${f2(p.sl)}</div></div><div class="sr-box"><div class="sr-bl">TP1 (1R)${p.tp1Hit?' ✓':''}</div><div class="sr-bv" style="color:var(--green);">${f2(p.tp1)}</div></div><div class="sr-box"><div class="sr-bl">TP2 (2R)</div><div class="sr-bv" style="color:var(--green);">${f2(p.tp2)}</div></div></div><div style="margin:8px 0 2px;font-size:11px;color:var(--t2);text-align:center;">กำไร/ขาดทุนตอนนี้ <b style="color:${fl>=0?'var(--green)':'var(--red)'};">${fl>=0?'+':''}${fl.toFixed(2)}R</b> · เปิดมา ${Math.max(1,Math.round((Date.now()-p.t)/60000))} นาที</div>`;
   }else{
     if(badge){badge.textContent='รอจังหวะ';badge.style.color='var(--t3)';}
-    const need=dir?`รอราคาย่อแตะ EMA20 (M15) แล้วปิดแท่งกลับทาง ${dir>0?'ขึ้น':'ลง'}`:'ยังไม่เข้าเงื่อนไขเทรนด์ H4';
-    main=`<div style="text-align:center;padding:8px 0 4px;font-size:11px;color:var(--t2);line-height:1.7;">${h4txt}<br><span style="color:var(--t3);">${need}</span></div>`;
+    // v21.167 — widget ตอนรอจังหวะ (วงแหวน 3 วง + แถบ + ชิปเงื่อนไข + ระดับตัวอย่าง) · แสดงอย่างเดียว
+    const lean=dir||((h4&&h4.lastClose!=null&&h4.ema50!=null)?(h4.lastClose>h4.ema50?1:-1):1);
+    const adxV=(h4&&h4.adx!=null)?h4.adx:null,adxP=adxV==null?0:Math.max(0,Math.min(1,adxV/20));
+    let touched=false;for(let k=Math.max(0,i-5);k<=i;k++){if(e20[k]!=null&&(lean>0?l[k]<=e20[k]:h[k]>=e20[k])){touched=true;break;}}
+    const confirmed=e20[i]!=null&&(lean>0?(c[i]>e20[i]&&c[i]>o[i]):(c[i]<e20[i]&&c[i]<o[i]));
+    const distA=(atr&&e20[i]!=null)?Math.abs(cur-e20[i])/atr:null,nearP=distA==null?0:Math.max(0,Math.min(1,1-(distA-1)));
+    const pAll=((dir?1:adxP*0.5)+(touched?1:nearP)+(confirmed?1:0))/3;
+    const ring=(pp,id,mn,sb,lb)=>{const R=26,C=2*Math.PI*R,full=pp>=1;const c1=full?'#f472b6':pp>=0.75?'#c04bf0':'#4f46e5',c2=full?'#ff9ad5':pp>=0.75?'#ff4fb8':'#a855f7';
+      return `<div style="flex:1;min-width:0;text-align:center;"><svg viewBox="0 0 64 64" style="width:58px;height:58px;display:block;margin:0 auto;"><defs><linearGradient id="trm${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="32" cy="32" r="${R}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="url(#trm${id})" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.max(.03,pp))).toFixed(1)}" transform="rotate(-90 32 32)" style="filter:drop-shadow(0 0 3px ${c2}88)"/><text x="32" y="${sb?'31':'36'}" text-anchor="middle" font-size="${mn.length>4?12:14}" font-weight="800" fill="#fff">${mn}</text>${sb?`<text x="32" y="43" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)">${sb}</text>`:''}</svg><div style="font-size:10.5px;color:var(--t2);margin-top:2px;">${lb}</div></div>`;};
+    const bar=(lbl,v,w,thp,txt,col)=>`<div class="mw-br"><span class="mw-bl" style="width:64px;color:var(--t2);">${lbl}</span><div class="mw-bt"><i class="mw-bf" style="width:${Math.max(2,Math.min(100,w))}%;background:linear-gradient(90deg,${col}99,${col});"></i><i class="mw-th" style="left:${thp}%"></i></div><span class="mw-bv" style="width:48px;">${txt}</span></div>`;
+    const chip=(ok,lbl,vv)=>`<span class="tw-ch" style="${ok?'border-color:rgba(45,226,208,.4);':''}"><b style="color:${ok?'var(--green)':'var(--t3)'};">${ok?'✓':'–'}</b>${lbl} <em>${vv}</em></span>`;
+    const near=pAll>=0.85&&pAll<1,pc=dir>0?'var(--green)':dir<0?'var(--red)':'var(--t3)';
+    const sd=Math.max(atr*1.5,cur*0.0006,0.8);
+    main=`<div class="mw"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;"><span style="font-size:10.5px;font-weight:800;color:var(--t1);">ความพร้อมเข้าไม้${near?' <span style="color:#fbbf24;font-weight:700;">· ใกล้ครบ</span>':''}</span><span class="tw-dir" style="color:${pc};border-color:${pc};">${dir>0?'เทรนด์ขาขึ้น':dir<0?'เทรนด์ขาลง':'ยังไม่มีเทรนด์'}</span></div>
+      <div style="display:flex;gap:4px;">${ring(adxV==null?0:adxP,'a',adxV!=null?adxV.toFixed(1):'—','เกณฑ์ 20','เทรนด์ H4')}${ring(touched?1:nearP,'b',distA!=null?distA.toFixed(1):'—','เกณฑ์ ≤1','ใกล้ EMA20')}${ring(pAll,'t',Math.round(pAll*100)+'%','','ความพร้อมรวม')}</div>
+      <div class="mw-bars">${bar('H4 ADX',adxV,adxV==null?0:adxV/30*100,66.7,adxV!=null?adxV.toFixed(1):'—','#a855f7')}${bar('ห่าง EMA20',distA,distA==null?0:distA/3*100,33.3,distA!=null?distA.toFixed(1)+' ATR':'—','#ff4fb8')}</div>
+      <div class="tw-chs" style="margin-top:9px;">${chip(!!dir,'H4 EMA เรียงทิศ',dir?'ผ่าน':'ยังไม่')}${chip(touched,'แตะ EMA20 ใน 6 แท่ง',touched?'แล้ว':'ยัง')}${chip(confirmed,'แท่งปิดกลับ',confirmed?'ผ่าน':'รอ')}</div>
+      ${atr?`<div class="mw-lv"><div class="mw-lvh">ระดับตัวอย่างถ้าเข้า ${lean>0?'BUY':'SELL'} ตอนนี้ · ยังไม่ใช่สัญญาณ</div><div class="mw-lvr"><span><em>Entry</em><b>${f2(cur)}</b></span><span class="sl"><em>SL</em><b>${f2(cur-lean*sd)}</b></span><span class="tp"><em>TP1</em><b>${f2(cur+lean*sd)}</b></span><span class="tp"><em>TP2</em><b>${f2(cur+lean*2*sd)}</b></span></div></div>`:''}</div>`;
   }
   const rows=st.hist.slice(-5).reverse().map(x=>`<div style="display:flex;justify-content:space-between;font-size:9.5px;color:var(--t2);padding:2px 0;"><span style="color:${x.dir>0?'var(--green)':'var(--red)'};font-weight:700;">${x.dir>0?'BUY':'SELL'} ${f2(x.entry)}</span><span>${_escH(x.why)}</span><b style="color:${x.r>0?'var(--green)':x.r<0?'var(--red)':'var(--t2)'};">${x.r>=0?'+':''}${x.r.toFixed(2)}R</b></div>`).join('');
   const stats=sum?`<div style="margin-top:8px;padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--border);font-size:10px;color:var(--t2);line-height:1.6;">ผลเสมือนสะสม: <b>${sum.n} ไม้</b> · ชนะ ${sum.wr}% · ${sum.g>=0?'+':''}${sum.g.toFixed(1)}R (หลังต้นทุน ${sum.net>=0?'+':''}${sum.net.toFixed(1)}R)${sum.n<30?` <span style="color:var(--amber);">· ยังน้อยกว่า 30 ไม้ ห้ามสรุป</span>`:''}${rows?`<div style="margin-top:5px;border-top:1px solid var(--border);padding-top:4px;">${rows}</div>`:''}</div>`:'<div style="margin-top:8px;font-size:9.5px;color:var(--t3);text-align:center;">ยังไม่มีไม้เสมือน</div>';
@@ -12506,6 +12522,7 @@ async function refreshRealTA_M15(){
     closes,highs,lows,opens,
   };
   try{renderVolRegime();}catch(e){} // v20.32
+  try{updateTRM15();}catch(e){}
   return realTA_M15;
 }
 // สรุปทิศทาง M15 แบบง่าย (เบากว่า Confluence Score เต็มรูปแบบของ H1 เพราะ M15 ใช้แค่ "ยืนยันจังหวะ" ไม่ใช่ตัวตัดสินหลัก)
@@ -12576,6 +12593,7 @@ async function refreshRealTA_H4(){
     lastClose:closes[closes.length-1],
     closes,highs,lows,opens,
   };
+  try{updateTRM15();}catch(e){}
   return realTA_H4;
 }
 let realTA_D1=null;
