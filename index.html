@@ -4370,7 +4370,7 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.168 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.169 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -12182,7 +12182,9 @@ function updateTRM15(){
   const body=document.getElementById('trm15Body');if(!body)return;
   const ta=realTA_M15,h4=realTA_H4,cur=(typeof livePrice!=='undefined')?livePrice:null;
   const badge=document.getElementById('trm15Badge');
-  if(!ta||!ta.closes||ta.closes.length<60||!cur||!ta.highs||!ta.lows||!ta.opens){body.innerHTML='<div style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">⏳ กำลังโหลดข้อมูล M15...</div>';return;}
+  if(!ta||!ta.closes||!ta.highs||!ta.lows||!ta.opens||!cur||ta.closes.length<30){
+    const why=!ta||!ta.closes?'⏳ กำลังโหลดข้อมูล M15...':!cur?'⏳ รอราคาสด...':'⏳ ข้อมูล M15 ยังน้อย ('+ta.closes.length+'/30 แท่ง) — ตลาดเพิ่งเปิดหรือโหลดไม่ครบ';
+    body.innerHTML='<div style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">'+why+'</div>';return;}
   const st=_trm15Load();const c=ta.closes,h=ta.highs,l=ta.lows,o=ta.opens,n=c.length,i=n-1;
   const e20=calcEMASeries(c,20),atrS=calcATRSeries(c,h,l,14),atr=atrS[i];
   const barKey=h[i]+'|'+l[i]+'|'+c[i];
