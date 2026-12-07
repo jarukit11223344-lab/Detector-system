@@ -4331,7 +4331,7 @@ html body .section-card .sh-badge+.sc-toggle{margin-left:8px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.157 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.158 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -11102,6 +11102,7 @@ function simulateBacktestTrades(c,h,l,t,series,threshold,htf,smc,tf,v,weights,ad
     const tp2Dist=slDist*O.tp2R; // ค่าเดิม ATR×1.2×2.5 = ATR×3 ตรงกับการ์ดสด (RR 1:2.5)
     const tp1=dir==='BUY'?entry+tp1Dist:entry-tp1Dist;
     const tp2=dir==='BUY'?entry+tp2Dist:entry-tp2Dist;
+    if(O.probe){trades.push({dir,entry,r:0,outcome:'PROBE',score,idx:i,t:barTime});i++;continue;} // v21.158 — โหมดตรวจ: คืน "ทุกแท่งที่ผ่านเกณฑ์เข้าไม้" โดยไม่จำลองผล/ไม่พักหลังเข้า (ใช้กับ M15 Replay Check เท่านั้น)
 
     let outcome=null,exitR=0,partialHit=false,beSl=entry,ambiguous=false;
     // v20.28 — Trailing หลัง TP1 ให้เหมือน live (checkSignalOutcomes): SL ของครึ่งที่เหลือ = entry+(currentR−0.5)×risk ขยับตามราคาทางเดียว (ขั้นต่ำ 0.1R)
@@ -11923,35 +11924,38 @@ async function runM15ReplayCheck(){
       const series=computeBacktestSeries(c,h,l);
       const smc=computeSmcSeriesForBacktest(c,h,l,o);
       const bt=simulateBacktestTrades(c,h,l,ts,series,M15_THRESHOLD,htf,smc,'M15',v,undefined,M15_ADX_MIN).filter(x=>x.t).map(x=>({dir:x.dir,ms:(x.t+900)*1000,r:x.r}));
+      // v21.158 — probe: ทุกแท่งที่ "ผ่านเกณฑ์เข้าไม้" (ไม่ขึ้นกับว่าไม้ก่อนหน้าปิดหรือยัง) — ใช้เช็คว่า ณ เวลาที่ไม้จริงเกิด เกณฑ์ใน backtest ผ่านไหม
+      const pr=simulateBacktestTrades(c,h,l,ts,series,M15_THRESHOLD,htf,smc,'M15',v,undefined,M15_ADX_MIN,{probe:true}).filter(x=>x.t).map(x=>({dir:x.dir,ms:(x.t+900)*1000,score:x.score}));
       const TOL=60*60000;
       const used=new Set();
       const rows=live.map(s=>{
-        const ms=new Date(s.lockedAt).getTime();
+        const ms=(typeof s.lockedAt==='number')?s.lockedAt:new Date(s.lockedAt).getTime();
         let best=null,bi=-1;
         bt.forEach((b,i)=>{if(b.dir!==s.dir||used.has(i))return;const d=Math.abs(b.ms-ms);if(d<=TOL&&(best==null||d<best)){best=d;bi=i;}});
         if(bi>=0)used.add(bi);
-        // ถ้าไม่ตรงทิศ ดูว่ามีสัญญาณทิศตรงข้ามใกล้ๆ ไหม
-        let opp=false;if(bi<0)opp=bt.some(b=>b.dir!==s.dir&&Math.abs(b.ms-ms)<=TOL);
-        const R=(s.R===''||s.R==null)?null:Number(s.R);
-        return{s,ms,matched:bi>=0,opp,btR:bi>=0?bt[bi].r:null,liveR:(R!=null&&!isNaN(R))?R:null};
+        let pb=null;pr.forEach(p=>{if(p.dir!==s.dir)return;const d=Math.abs(p.ms-ms);if(d<=TOL&&(pb==null||d<pb.d))pb={d,score:p.score};});
+        const opp=!pb&&pr.some(p=>p.dir!==s.dir&&Math.abs(p.ms-ms)<=TOL);
+        const closed=(typeof M15E_CLOSED_STATUSES!=='undefined')&&M15E_CLOSED_STATUSES.includes(s.status);
+        let R=null;if(closed){try{const x=computeM15EntryRMultiple(s);if(isFinite(x))R=x;}catch(e){}}
+        return{s,ms,matched:bi>=0,gate:!!pb,opp,btR:bi>=0?bt[bi].r:null,btScore:pb?pb.score:null,liveR:R};
       });
-      const t0=live[0]?new Date(live[0].lockedAt).getTime():0,t1=Date.now();
+      const t0=rows[0].ms,t1=Date.now();
       const btInRange=bt.filter(b=>b.ms>=t0&&b.ms<=t1);
       const matched=rows.filter(r=>r.matched).length;
-      const liveOnly=rows.length-matched;
+      const gateN=rows.filter(r=>r.gate).length;
       const btOnly=Math.max(0,btInRange.length-matched);
-      const liveClosed=rows.filter(r=>r.liveR!=null),mClosed=liveClosed.filter(r=>r.matched);
+      const mClosed=rows.filter(r=>r.matched&&r.liveR!=null);
       const sum=a=>a.reduce((x,r)=>x+r,0);
       const fmtD=ms=>{const d=new Date(ms+7*3600000);return d.toISOString().slice(5,16).replace('T',' ');};
-      const list=rows.map(r=>`<div style="display:flex;justify-content:space-between;gap:6px;font-size:9.5px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05);"><span style="color:var(--t3);">${fmtD(r.ms)}</span><span style="font-weight:700;color:${r.s.dir==='BUY'?'var(--green)':'var(--red)'};">${r.s.dir}</span><span style="color:${r.liveR==null?'var(--t3)':r.liveR>0?'var(--green)':'var(--red)'};">จริง ${r.liveR==null?'—':(r.liveR>0?'+':'')+r.liveR.toFixed(1)+'R'}</span><span style="color:${r.matched?'var(--green)':r.opp?'var(--amber)':'var(--red)'};font-weight:700;">${r.matched?'✓ backtest ตรง ('+(r.btR>0?'+':'')+r.btR.toFixed(1)+'R)':r.opp?'△ backtest ให้ทิศตรงข้าม':'✕ backtest ไม่ออก'}</span></div>`).join('');
+      const list=rows.map(r=>`<div style="display:flex;justify-content:space-between;gap:6px;font-size:9.5px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05);"><span style="color:var(--t3);">${fmtD(r.ms)}</span><span style="font-weight:700;color:${r.s.dir==='BUY'?'var(--green)':'var(--red)'};">${r.s.dir}</span><span style="color:${r.liveR==null?'var(--t3)':r.liveR>0?'var(--green)':'var(--red)'};">จริง ${r.liveR==null?'—':(r.liveR>0?'+':'')+r.liveR.toFixed(1)+'R'}</span><span style="color:${r.gate?'var(--green)':r.opp?'var(--amber)':'var(--red)'};font-weight:700;">${r.gate?'✓ ผ่านเกณฑ์ (คะแนน '+r.btScore+')'+(r.matched?' · ไม้ตรง':''):r.opp?'△ backtest ให้ทิศตรงข้าม':'✕ ไม่ผ่านเกณฑ์'}</span></div>`).join('');
       if(el)el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;">
-          <div class="ds-stat"><div class="ds-stat-lbl">ไม้จริงที่ backtest ก็ออก</div><div class="ds-stat-val" style="color:${matched/rows.length>=0.6?'var(--green)':'var(--red)'};">${matched}/${rows.length}</div></div>
-          <div class="ds-stat"><div class="ds-stat-lbl">จริงมี backtest ไม่มี</div><div class="ds-stat-val" style="color:var(--amber);">${liveOnly}</div></div>
+          <div class="ds-stat"><div class="ds-stat-lbl">เวลานั้น backtest ผ่านเกณฑ์</div><div class="ds-stat-val" style="color:${gateN/rows.length>=0.6?'var(--green)':'var(--red)'};">${gateN}/${rows.length}</div></div>
+          <div class="ds-stat"><div class="ds-stat-lbl">ไม้ตรงตามลำดับ</div><div class="ds-stat-val" style="color:${matched/rows.length>=0.6?'var(--green)':'var(--amber)'};">${matched}/${rows.length}</div></div>
           <div class="ds-stat"><div class="ds-stat-lbl">backtest มี จริงไม่มี</div><div class="ds-stat-val" style="color:var(--amber);">≤${btOnly}</div></div>
         </div>
-        <div style="font-size:9.5px;color:var(--t2);line-height:1.6;margin-bottom:8px;">ช่วงที่เทียบ: ${fmtD(t0)} → ตอนนี้ (เวลาไทย) · backtest ออก ${btInRange.length} ไม้ในช่วงนี้ vs จริง ${rows.length} ไม้${mClosed.length?` · เฉพาะไม้ที่ตรงกัน (${mClosed.length} ไม้ที่ปิดแล้ว): จริง ${sum(mClosed.map(r=>r.liveR))>=0?'+':''}${sum(mClosed.map(r=>r.liveR)).toFixed(1)}R vs backtest ${sum(mClosed.map(r=>r.btR))>=0?'+':''}${sum(mClosed.map(r=>r.btR)).toFixed(1)}R`:''}</div>
+        <div style="font-size:9.5px;color:var(--t2);line-height:1.6;margin-bottom:8px;">ช่วงที่เทียบ: ${fmtD(t0)} → ตอนนี้ (เวลาไทย) · backtest ออก ${btInRange.length} ไม้ vs จริง ${rows.length} ไม้ · "ผ่านเกณฑ์" = ณ เวลานั้น (±60 นาที) backtest ผ่านทุกเกณฑ์เข้าไม้ทิศเดียวกัน ไม่สนว่าไม้ก่อนหน้าปิดหรือยัง (ใช้เทียบแบบยุติธรรมกว่า) · "ไม้ตรงตามลำดับ" = backtest เลือกเข้าไม้เดียวกันจริงๆ หลังพักตามกฎ${mClosed.length?` · ไม้ที่ตรง (${mClosed.length} ไม้ที่ปิดแล้ว): จริง ${sum(mClosed.map(r=>r.liveR))>=0?'+':''}${sum(mClosed.map(r=>r.liveR)).toFixed(1)}R vs backtest ${sum(mClosed.map(r=>r.btR))>=0?'+':''}${sum(mClosed.map(r=>r.btR)).toFixed(1)}R`:''}</div>
         <div style="max-height:260px;overflow:auto;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.02);border:1px solid var(--border);">${list}</div>
-        <div style="font-size:9px;color:var(--t3);margin-top:8px;line-height:1.5;">⚡ อ่านผล: ตรงน้อย (&lt;60%) = ระบบจริงกับ backtest ทำงานต่างกัน ควรสืบหาสาเหตุก่อนเชื่อ backtest · ตรงมากแต่ผลจริงแย่กว่า = ต่างที่ราคา/การเข้าออก หรือตัวอย่างน้อย · "backtest มี จริงไม่มี" เป็นขอบบน เพราะประวัติจริงอาจมีช่วงที่แอป/เซิร์ฟเวอร์ไม่ได้รัน</div>`;
+        <div style="font-size:9px;color:var(--t3);margin-top:8px;line-height:1.5;">⚡ อ่านผล: "ผ่านเกณฑ์" ต่ำ (&lt;60%) = ระบบจริงเข้าไม้ในจังหวะที่เกณฑ์ใน backtest ไม่ผ่าน (ราคา spot vs ฟิวเจอร์ส · จังหวะเช็ค · ตัวกรองฝั่งเซิร์ฟเวอร์ · เกณฑ์เปลี่ยนระหว่างทาง) ควรสืบหาสาเหตุก่อนเชื่อ backtest · "backtest มี จริงไม่มี" เป็นขอบบน เพราะประวัติจริงอาจมีช่วงที่แอป/เซิร์ฟเวอร์ไม่ได้รัน</div>`;
     }
   }catch(e){
     if(el)el.innerHTML=`<div style="font-size:11px;color:var(--red);text-align:center;padding:14px 0;">❌ เกิดข้อผิดพลาด: ${_escH(String(e).slice(0,120))}</div>`;
