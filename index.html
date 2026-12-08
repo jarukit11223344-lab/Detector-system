@@ -2752,6 +2752,9 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 .mw-ls-v em{font-style:normal;font-weight:800;color:var(--t3);font-size:8.5px}
 .mw-ls-v b{font-size:11px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
 .mw-ls-v .sl b{color:#ff7fb8}.mw-ls-v .tp b{color:#a9b4ff}
+.kpi-foot .delta{flex-shrink:0;white-space:nowrap;flex-wrap:nowrap}
+.kpi-foot .kpi-sub{min-width:0}
+#dpVerdict{border-radius:999px!important;padding:4px 11px!important}
 </style>
 <body>
 
@@ -3855,14 +3858,14 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 
 <!-- ── HTF BIAS LOCK ── -->
 <div class="section-card" style="border-color:rgba(99,102,241,.18);">
-  <div class="sh">
+  <div class="sh" style="margin-bottom:20px;">
     <div><div class="sh-title">HTF Bias Lock</div><div class="sh-sub">D1×3 + H4×2 + H1×1 (candle จริงทุก TF) · Entry gate</div></div>
     <span class="sh-badge" id="htfLockBadge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;">—</span>
   </div>
   <!-- HTF rows: D1/H4/H1 ข้อมูลจริงจาก candle ทุก timeframe -->
   <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;" id="htfRows"></div>
   <!-- Lock verdict -->
-  <div id="htfVerdict" style="padding:12px 14px;border-radius:12px;text-align:center;margin-bottom:10px;"></div>
+  <div id="htfVerdict" style="padding:14px 16px;border-radius:12px;text-align:center;margin-bottom:12px;line-height:1.7;"></div>
   <div class="hdiv"></div>
   <!-- Granular MTF (M5-D1) -->
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
@@ -4432,7 +4435,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.184 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.185 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7999,10 +8002,10 @@ function mwConcHTML(items){
 function mwTickRing(p,id,main,sub,lbl){
   const N=36,cx=50,cy=50,r1=36,r2=46,pp=Math.max(0,Math.min(1,p)),on=Math.round(N*pp);
   let tk='';for(let i=0;i<N;i++){const ang=(i/N)*2*Math.PI-Math.PI/2,c=Math.cos(ang),sn=Math.sin(ang),f=i<on,k=on>1?i/(on-1):0;
-    const col=f?(pp>=1?`hsl(${315-k*20},85%,68%)`:`hsl(${268+k*40},85%,${62+k*6}%)`):'rgba(255,255,255,.1)';
+    const q=i/N,col=f?`hsl(${262+q*62},85%,${60+q*10}%)`:'rgba(255,255,255,.1)';
     tk+=`<line x1="${(cx+r1*c).toFixed(1)}" y1="${(cy+r1*sn).toFixed(1)}" x2="${(cx+r2*c).toFixed(1)}" y2="${(cy+r2*sn).toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;}
   let dot='';if(pp>0&&pp<1){const ang=pp*2*Math.PI-Math.PI/2;dot=`<circle cx="${(cx+31*Math.cos(ang)).toFixed(1)}" cy="${(cy+31*Math.sin(ang)).toFixed(1)}" r="2.6" fill="#fbbf24"/>`;}
-  return `<div style="flex:1;min-width:0;text-align:center;"><svg viewBox="0 0 100 100" style="width:76px;height:76px;display:block;margin:0 auto;">${tk}${dot}<text x="50" y="${sub?'49':'56'}" text-anchor="middle" font-size="${String(main).length>4?19:21}" font-weight="800" fill="#fff">${main}</text>${sub?`<text x="50" y="64" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.55)">${sub}</text>`:''}</svg><div style="font-size:10.5px;color:var(--t2);margin-top:1px;">${lbl}</div></div>`;
+  return `<div style="flex:1;min-width:0;text-align:center;"><svg viewBox="0 0 100 100" style="width:96px;height:96px;display:block;margin:0 auto;">${tk}${dot}<text x="50" y="${sub?'49':'56'}" text-anchor="middle" font-size="${String(main).length>4?19:21}" font-weight="800" fill="#fff">${main}</text>${sub?`<text x="50" y="64" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.55)">${sub}</text>`:''}</svg><div style="font-size:10.5px;color:var(--t2);margin-top:1px;">${lbl}</div></div>`;
 }
 function mwTilesHTML(lv){
   const f=x=>Number(x).toFixed(2);
