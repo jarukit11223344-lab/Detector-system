@@ -2719,6 +2719,14 @@ body.light-mode .sess-next{background:rgba(120,100,230,.08)}
 .sd-lg span{display:block}.sd-lg em{display:block;font-style:normal;font-family:var(--mono);font-size:10px;color:var(--t3);margin-top:1px}
 .sd-lg:not(.on){opacity:.7}
 body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
+.mw.mw-up{margin-top:0}
+.sess-next{padding:4px 10px 5px;border-radius:10px}
+.sess-next-k{font-size:9px}
+.sess-next-v{margin-top:1px;font-size:12px}
+.mw-lv{border-color:rgba(124,92,246,.5);background:linear-gradient(135deg,rgba(91,33,182,.42),rgba(37,52,170,.30) 60%,#0b0e22 100%);box-shadow:none}
+.ag-htf b{font-size:9px;padding:1px 7px}
+.ag-verdict{font-size:10px;padding:8px 10px}
+.ag-verdict.mid{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:9.5px}
 </style>
 <body>
 
@@ -4399,7 +4407,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.181 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.183 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7642,7 +7650,7 @@ function updateAgreementSummary(){
 
   let verdict,verdictColor;
   if(!agree){verdict='❌ H1/M15 ขัดกันเอง — รอให้สอดคล้องกันก่อนตัดสินใจ';verdictColor='var(--red)';}
-  else if(!htfLocked){verdict=`🟡 H1/M15 ตรงกัน (${h1Dir}) แต่ HTF Lock ยังไม่ล็อก — ยังไม่มีเทรนด์ใหญ่ยืนยัน ระวังเป็นแค่จังหวะสั้น`;verdictColor='var(--amber)';}
+  else if(!htfLocked){verdict=`🟡 H1/M15 ตรงกัน (${h1Dir}) แต่ HTF Lock ยังไม่ล็อก — ระวังเป็นแค่จังหวะสั้น`;verdictColor='var(--amber)';}
   else if(htfAgreesH1){verdict='✅ ทุกอย่างตรงกัน — H1/M15/HTF Lock ไปทางเดียวกันหมด';verdictColor='var(--green)';}
   else{verdict='⚠️ H1/M15 ตรงกัน แต่สวนทาง HTF Lock — ระวังเทรนด์ใหญ่ยังไม่เปลี่ยน';verdictColor='var(--orange)';}
 
@@ -7971,7 +7979,7 @@ function m15WaitWidgetHTML(w){
     const chip=g=>`<span class="tw-ch ${g.neutral?'':(g.ok?'ok':'no')}"><b>${g.neutral?'–':(g.ok?'✓':'✕')}</b>${g.l} <em>${g.v}</em></span>`;
     const dirCol=w.pick==='BUY'?'var(--green)':'var(--red)';
     const near=pAll>=0.85&&pAll<1;
-    return `<div class="mw"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;"><span style="font-size:10.5px;font-weight:800;color:var(--t1);">📡 ความพร้อมสัญญาณ${near?' <span style="color:#fbbf24;font-weight:700;">· ใกล้ครบ</span>':''}</span><span class="tw-dir" style="color:${dirCol};border-color:${dirCol};">เอนไป ${w.pick}</span></div><div style="display:flex;gap:4px;">${ring(pS,'s',score.toFixed(1),'เกณฑ์ '+thr,'Confluence')}${ring(pA,'a',w.adx!=null?w.adx.toFixed(1):'—','เกณฑ์ '+adxMin,'ADX M15')}${ring(pAll,'t',Math.round(pAll*100)+'%','','ความพร้อมรวม')}</div><div class="mw-bars">${bar('BUY',w.buyScore)}${bar('SELL',w.sellScore)}</div><div class="tw-chs" style="margin-top:7px;">${w.gates.map(chip).join('')}</div>${w.lv?`<div class="mw-lv"><div class="mw-lvh">ระดับตัวอย่างถ้าเข้า ${w.pick} ตอนนี้ · ยังไม่ใช่สัญญาณ</div><div class="mw-lvr"><span><em>Entry</em><b>${w.lv.entry.toFixed(2)}</b></span><span class="sl"><em>SL</em><b>${w.lv.sl.toFixed(2)}</b></span><span class="tp"><em>TP1</em><b>${w.lv.tp1.toFixed(2)}</b></span><span class="tp"><em>TP2</em><b>${w.lv.tp2.toFixed(2)}</b></span></div></div>`:''}</div>`;
+    return `<div class="mw mw-up"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;"><span style="font-size:10.5px;font-weight:800;color:var(--t1);">ความพร้อมสัญญาณ${near?' <span style="color:#fbbf24;font-weight:700;">· ใกล้ครบ</span>':''}</span><span class="tw-dir" style="color:${dirCol};border-color:${dirCol};">เอนไป ${w.pick}</span></div><div style="display:flex;gap:4px;">${ring(pS,'s',score.toFixed(1),'เกณฑ์ '+thr,'Confluence')}${ring(pA,'a',w.adx!=null?w.adx.toFixed(1):'—','เกณฑ์ '+adxMin,'ADX M15')}${ring(pAll,'t',Math.round(pAll*100)+'%','','ความพร้อมรวม')}</div><div class="mw-bars">${bar('BUY',w.buyScore)}${bar('SELL',w.sellScore)}</div><div class="tw-chs" style="margin-top:7px;">${w.gates.map(chip).join('')}</div>${w.lv?`<div class="mw-lv"><div class="mw-lvh">ระดับตัวอย่างถ้าเข้า ${w.pick} ตอนนี้ · ยังไม่ใช่สัญญาณ</div><div class="mw-lvr"><span><em>Entry</em><b>${w.lv.entry.toFixed(2)}</b></span><span class="sl"><em>SL</em><b>${w.lv.sl.toFixed(2)}</b></span><span class="tp"><em>TP1</em><b>${w.lv.tp1.toFixed(2)}</b></span><span class="tp"><em>TP2</em><b>${w.lv.tp2.toFixed(2)}</b></span></div></div>`:''}</div>`;
   }catch(e){return '';}
 }
 function renderM15EntryLocked(sig,cur){
