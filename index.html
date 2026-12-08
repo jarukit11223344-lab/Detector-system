@@ -2608,7 +2608,8 @@ html body #secDailyPlan .dp-rl{margin-top:1px}
 .mw-lvr span{display:flex;flex-direction:column;gap:1px;min-width:0}
 .mw-lvr em{font-style:normal;font-size:8px;font-weight:700;color:var(--t3);line-height:1.2}
 .mw-lvr b{font-size:10.5px;font-weight:800;color:var(--t1);font-variant-numeric:tabular-nums;line-height:1.25}
-.mw-lvr .sl b{color:#f43f5e}.mw-lvr .tp b{color:#22d399}
+.mw-lvr .sl b{color:#ff7fb8}.mw-lvr .tp b{color:#a9b4ff}
+.mw .tw-ch.ok{border-color:rgba(150,120,250,.55);background:rgba(110,80,230,.1)}.mw .tw-ch.ok b{color:#b9a7ff}
 .mw-bars{margin-top:8px;display:flex;flex-direction:column;gap:5px}
 .mw-br{display:flex;align-items:center;gap:7px}
 .mw-bl{width:30px;font-size:9px;font-weight:800;letter-spacing:.3px}
@@ -4383,7 +4384,7 @@ html body .section-card .sh:has(>.sh-badge)>.sh-badge{flex-shrink:0;white-space:
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.178 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.179 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7895,7 +7896,7 @@ function generateM15EntrySignal(){
   const r=freshEntry||evalM15EntrySignal(cur);
   if(!r.ready){
     resEl.style.display='none';emptyEl.style.display='block';
-    let html=r.nearMiss?'':r.text; // v21.125 — ถ้ามี "ใกล้ออกสัญญาณ" ซ่อนข้อความสาเหตุ (ซ้ำกับ widget) ไม่มีค่อยโชว์
+    let html=(r.nearMiss||r.w)?'':r.text; // v21.179 — มี widget แล้วไม่ต้องโชว์ข้อความสาเหตุซ้ำ · // v21.125 — ถ้ามี "ใกล้ออกสัญญาณ" ซ่อนข้อความสาเหตุ (ซ้ำกับ widget) ไม่มีค่อยโชว์
     if(r.nearMiss){
       const dirColor=r.nearMiss.dir==='BUY'?'var(--green)':'var(--red)';
       const nmText=r.nearMiss.type==='score'
@@ -7933,8 +7934,8 @@ function m15WaitWidgetHTML(w){
       return `<div style="flex:1;min-width:0;text-align:center;"><svg viewBox="0 0 64 64" style="width:58px;height:58px;display:block;margin:0 auto;"><defs><linearGradient id="m15w${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="32" cy="32" r="${R}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="url(#m15w${id})" stroke-width="5" stroke-linecap="round" style="filter:drop-shadow(0 0 3px ${c2}88)" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.max(.03,p))).toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="${sub?'31':'36'}" text-anchor="middle" font-size="${main.length>4?12:14}" font-weight="800" fill="#fff">${main}</text>${sub?`<text x="32" y="43" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)">${sub}</text>`:''}</svg><div style="font-size:10px;color:var(--t2);margin-top:3px;font-weight:600;">${lbl}</div></div>`;
     };
     const bar=(dir,v)=>{
-      const col=dir==='BUY'?'#22d399':'#f43f5e',pick=w.pick===dir;
-      return `<div class="mw-br"><span class="mw-bl" style="color:${col};${pick?'':'opacity:.6;'}">${dir}</span><div class="mw-bt"><i class="mw-bf" style="width:${Math.max(2,Math.min(100,v*10))}%;background:linear-gradient(90deg,${col}99,${col});${pick?'':'opacity:.55;'}"></i><i class="mw-th" style="left:${Math.min(100,thr*10)}%"></i></div><span class="mw-bv">${v.toFixed(1)}</span></div>`;
+      const col=dir==='BUY'?'#9aa8ff':'#ff7fb8',g1=dir==='BUY'?'#4f6cf0':'#c13bd8',g2=dir==='BUY'?'#a45cf6':'#ff3d7a',pick=w.pick===dir;
+      return `<div class="mw-br"><span class="mw-bl" style="color:${col};${pick?'':'opacity:.6;'}">${dir}</span><div class="mw-bt"><i class="mw-bf" style="width:${Math.max(2,Math.min(100,v*10))}%;background:linear-gradient(90deg,${g1},${g2});box-shadow:0 0 6px ${g2}55;${pick?'':'opacity:.55;'}"></i><i class="mw-th" style="left:${Math.min(100,thr*10)}%"></i></div><span class="mw-bv">${v.toFixed(1)}</span></div>`;
     };
     const chip=g=>`<span class="tw-ch ${g.neutral?'':(g.ok?'ok':'no')}"><b>${g.neutral?'–':(g.ok?'✓':'✕')}</b>${g.l} <em>${g.v}</em></span>`;
     const dirCol=w.pick==='BUY'?'var(--green)':'var(--red)';
@@ -12307,7 +12308,7 @@ function updateTRM15(){
     const ring=(pp,id,mn,sb,lb)=>{const R=26,C=2*Math.PI*R,full=pp>=1;const c1=full?'#f472b6':pp>=0.75?'#c04bf0':'#4f46e5',c2=full?'#ff9ad5':pp>=0.75?'#ff4fb8':'#a855f7';
       return `<div style="flex:1;min-width:0;text-align:center;"><svg viewBox="0 0 64 64" style="width:58px;height:58px;display:block;margin:0 auto;"><defs><linearGradient id="trm${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="32" cy="32" r="${R}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="url(#trm${id})" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.max(.03,pp))).toFixed(1)}" transform="rotate(-90 32 32)" style="filter:drop-shadow(0 0 3px ${c2}88)"/><text x="32" y="${sb?'31':'36'}" text-anchor="middle" font-size="${mn.length>4?12:14}" font-weight="800" fill="#fff">${mn}</text>${sb?`<text x="32" y="43" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)">${sb}</text>`:''}</svg><div style="font-size:10.5px;color:var(--t2);margin-top:2px;">${lb}</div></div>`;};
     const bar=(lbl,v,w,thp,txt,col)=>`<div class="mw-br"><span class="mw-bl" style="width:64px;color:var(--t2);">${lbl}</span><div class="mw-bt"><i class="mw-bf" style="width:${Math.max(2,Math.min(100,w))}%;background:linear-gradient(90deg,${col}99,${col});"></i><i class="mw-th" style="left:${thp}%"></i></div><span class="mw-bv" style="width:48px;">${txt}</span></div>`;
-    const chip=(ok,lbl,vv)=>`<span class="tw-ch" style="${ok?'border-color:rgba(45,226,208,.4);':''}"><b style="color:${ok?'var(--green)':'var(--t3)'};">${ok?'✓':'–'}</b>${lbl} <em>${vv}</em></span>`;
+    const chip=(ok,lbl,vv)=>`<span class="tw-ch" style="${ok?'border-color:rgba(150,120,250,.55);background:rgba(110,80,230,.1);':''}"><b style="color:${ok?'#b9a7ff':'var(--t3)'};">${ok?'✓':'–'}</b>${lbl} <em>${vv}</em></span>`;
     const near=pAll>=0.85&&pAll<1,pc=dir>0?'var(--green)':dir<0?'var(--red)':'var(--t3)';
     const sd=Math.max(atr*1.5,cur*0.0006,0.8);
     main=`<div class="mw"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;"><span style="font-size:10.5px;font-weight:800;color:var(--t1);">ความพร้อมเข้าไม้${near?' <span style="color:#fbbf24;font-weight:700;">· ใกล้ครบ</span>':''}</span><span class="tw-dir" style="color:${pc};border-color:${pc};">${dir>0?'เทรนด์ขาขึ้น':dir<0?'เทรนด์ขาลง':'ยังไม่มีเทรนด์'}</span></div>
