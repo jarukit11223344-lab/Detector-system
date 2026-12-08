@@ -2775,6 +2775,37 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 .tr-sub{font-size:10.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #secTRM15 .tw-chs,.mw .tw-chs{flex-wrap:nowrap;gap:4px}
 .mw .tw-chs .tw-ch{padding:3px 6px;font-size:9px;white-space:nowrap;gap:3px;min-width:0}
+/* v21.192 — Trend Rider neon widget */
+.trn-hd{display:flex;align-items:flex-start;gap:7px;margin:2px 0 10px;font-size:11.5px;color:var(--t2);line-height:1.5}
+.trn-hd i{flex:0 0 16px;height:16px;border-radius:50%;border:1.5px solid #fbbf24;color:#fbbf24;font:800 10px/13px var(--mono,monospace);text-align:center;font-style:normal;margin-top:1px}
+.trn-card{padding:12px 10px 10px;border-radius:16px;border:1.5px solid transparent;background:linear-gradient(#0a0d1f,#0a0d1f) padding-box,linear-gradient(135deg,#ff2fb4,#7c5cff 45%,#19d6c8 75%,#ffb020) border-box;box-shadow:0 0 14px rgba(255,47,180,.15)}
+.trn-rings{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.07)}
+.trn-rg{text-align:center;min-width:0}
+.trn-rg svg{width:100%;max-width:74px;display:block;margin:0 auto}
+.trn-rl{font-size:9.5px;color:var(--t2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trn-cr{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:9px;flex-wrap:wrap}
+.trn-tfs,.trn-oks{display:flex;gap:4px;flex-wrap:nowrap}
+.trn-tf,.trn-ck{font-size:9px;padding:3px 6px;border-radius:8px;border:1px solid rgba(255,255,255,.14);color:var(--t2);white-space:nowrap;background:rgba(255,255,255,.04)}
+.trn-tf b,.trn-ck b{color:#fff}
+.trn-tf.up{color:#4ade80;border-color:#22e08a;box-shadow:0 0 8px rgba(34,224,138,.3)}.trn-tf.up b{color:#4ade80}
+.trn-tf.dn{color:#ff6b81;border-color:#ff4d6d}.trn-tf.dn b{color:#ff6b81}
+.trn-ck.ok{border-color:rgba(74,222,128,.4);color:#86efac}.trn-ck.no{border-color:rgba(244,63,94,.5);color:#fda4af}
+.trn-lv{margin-top:10px;padding:10px;border-radius:16px;border:1.5px solid transparent;background:linear-gradient(#0a0d1f,#0a0d1f) padding-box,linear-gradient(135deg,#7c5cff,#3b82f6 45%,#19e6a0) border-box}
+.trn-lt{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;text-align:center}
+.trn-lt em{display:block;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.3px}
+.trn-lt b{display:block;font-size:12.5px;color:#fff;margin-top:1px;font-variant-numeric:tabular-nums}
+.trn-lt small{display:block;font-size:7.5px;color:var(--t3);margin-top:1px;white-space:nowrap}
+.trn-lt .sl em,.trn-lt .sl b{color:#ff4d6d}.trn-lt .en em{color:#5b9bff}.trn-lt .t1 em,.trn-lt .t1 b{color:#34e39a}.trn-lt .t2 em,.trn-lt .t2 b{color:#19e6ff}
+.trn-bar{position:relative;height:6px;border-radius:3px;margin:12px 4px 12px;background:linear-gradient(90deg,#ff3d5a,#ff2fb4 25%,#5b8cff 40%,#22e08a 66%,#19e6ff)}
+.trn-bar i{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;transform:translate(-50%,-50%);background:#0a0d1f;border:2px solid #fff}
+.trn-bar .d1{left:4%;border-color:#ff4d6d;box-shadow:0 0 8px #ff4d6d}.trn-bar .d2{left:38%;width:14px;height:14px;border-color:#9db8ff;box-shadow:0 0 10px #5b9bff}.trn-bar .d3{left:66%;border-color:#34e39a;box-shadow:0 0 8px #34e39a}.trn-bar .d4{left:96%;border-color:#19e6ff;box-shadow:0 0 8px #19e6ff}
+.trn-bd{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;font-size:9.5px;color:var(--t3)}
+.trn-bd span{display:flex;align-items:center;gap:4px;white-space:nowrap;min-width:0}
+.trn-bd b{color:#fff;font-size:10.5px}
+.trn-bd u{text-decoration:none;font-weight:800;padding:1px 7px;border-radius:999px;color:#fff;font-size:9px}
+.trn-bd u.en{background:#3b6bff}.trn-bd u.sl{background:#e0405a}.trn-bd u.t1{background:#16a672}.trn-bd u.t2{background:#0fa6c4}
+.trn-bd s{text-decoration:none;font-size:8.5px;padding:1px 5px;border-radius:5px;border:1px solid}
+.trn-bd s.en{color:#8fb0ff;border-color:rgba(91,155,255,.5)}.trn-bd s.sl{color:#ff7a90;border-color:rgba(255,77,109,.5)}.trn-bd s.t1{color:#4ade80;border-color:rgba(52,227,154,.5)}.trn-bd s.t2{color:#5eead4;border-color:rgba(25,230,255,.5)}
 </style>
 <body>
 
@@ -4455,7 +4486,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.191 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.192 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -15825,6 +15856,35 @@ function trLeanHTML(hs,adx,x){
     return `<div class="trl-card" style="margin-top:6px;padding:8px 10px 8px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid ${near?'rgba(245,197,24,.4)':'rgba(255,255,255,.08)'};"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:6px;"><span style="font-size:10.5px;font-weight:800;color:var(--t1);">ความพร้อมสัญญาณ${near?' <b style="color:#fbbf24;font-weight:700;">· ใกล้ครบเกณฑ์</b>':''}</span><span class="tw-dir" style="color:${dirCol};border-color:${dirCol};">${dirTxt==='ยังไม่ชัด'?'ทิศยังไม่ชัด':'เอนไป '+dirTxt}</span></div><div style="display:flex;gap:6px;align-items:flex-start;">${tfBlock}${eRing}${tRing}</div>${chips}</div>`;
   }catch(e){return '';}
 }
+// v21.192 — Trend Rider: widget แบบนีออน (วงแหวน 4 วง + ชิปทิศ TF + แถบ SL/Entry/TP1/TP2) ตามแบบที่ผู้ใช้ส่งมา · ข้อมูลเท่านั้น ไม่ใช่สัญญาณ
+function trNeoHTML(c){
+  const f=(v,d)=>v==null?'—':Number(v).toFixed(d==null?1:d);
+  const hs=window.htfLockState||{};
+  const bw=hs.bullW,rw=hs.bearW;
+  const lead=(bw!=null&&rw!=null)?Math.max(bw,rw):(c.locked?4:0);
+  const adx=c.adx,lim=(typeof TR_MAX_EXT_ATR!=='undefined')?TR_MAX_EXT_ATR:4,d=c.distAtr;
+  const pH=Math.min(1,lead/4),pA=adx==null?0:Math.max(0,Math.min(1,adx/TR_ADX_MIN)),pE=d==null?0:Math.max(0,Math.min(1,d/lim)),pAll=(pH+pA)/2;
+  const ring=(id,p,main,lbl,c1,c2)=>{
+    const R=40,C=2*Math.PI*R,pp=Math.max(.03,Math.min(1,p));
+    return `<div class="trn-rg"><svg viewBox="0 0 100 100"><defs><linearGradient id="trn${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="50" cy="50" r="${R}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="8"/><circle cx="50" cy="50" r="31" fill="none" stroke="${c2}" stroke-opacity=".28" stroke-width="1" stroke-dasharray="2 4"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="url(#trn${id})" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pp)).toFixed(1)}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 4px ${c2})"/><text x="50" y="57" text-anchor="middle" font-size="${String(main).length>4?21:25}" font-weight="800" fill="#fff">${main}</text></svg><div class="trn-rl">${lbl}</div></div>`;
+  };
+  const rings=ring('h',pH,lead+'/4','HTF Lock','#ff2fb4','#a855f7')+ring('a',pA,adx==null?'—':f(adx),'ADX /'+TR_ADX_MIN,'#3b82f6','#19e6ff')+ring('e',pE,d==null?'—':f(d)+'×','EMA50 /'+lim+'×','#19d6a0','#7dff9a')+ring('t',pAll,Math.round(pAll*100)+'%','ความพร้อม','#ff8a00','#ffd21f');
+  const leadDir=(bw==null||rw==null||bw===rw)?null:(bw>rw?'BULLISH':'BEARISH');
+  const tfs=Array.isArray(hs.tfs)?hs.tfs.map(t=>{const up=t.dir==='BULLISH',dn=t.dir==='BEARISH';
+    return `<span class="trn-tf${up?' up':dn?' dn':''}">${t.tf} ${up?'▲ <b>BUY</b>':dn?'▼ <b>SELL</b>':'— <b>กลาง</b>'}</span>`;}).join(''):'';
+  const rsiOk=c.rsi!=null&&!c.overRsi,newsOk=!c.newsBlocked;
+  const okc=(l,v,ok)=>`<span class="trn-ck ${ok?'ok':'no'}">${ok?'✓':'✕'} ${l} <b>${v}</b></span>`;
+  const chipRow=`<div class="trn-cr"><div class="trn-tfs">${tfs}</div><div class="trn-oks">${okc('RSI H4',c.rsi!=null?f(c.rsi):'—',rsiOk)}${okc('ข่าว',newsOk?'ปกติ':'Blackout',newsOk)}</div></div>`;
+  let lv='';
+  const dir=c.dir||(leadDir==='BEARISH'?'SELL':'BUY');
+  if(c.cur!=null&&c.atr){
+    const t=trTargets(dir,c.cur,c.atr),pc=x=>'+'+(Math.abs(x-c.cur)/c.cur*100).toFixed(1)+'%',e=c.cur;
+    lv=`<div class="trn-lv"><div class="trn-lt"><div class="sl"><em>SL</em><b>${f(t.sl0,0)}</b></div><div class="en"><em>ENTRY</em><b>${f(e,2)}</b><small>Entry • ตัวอย่าง ${dir}</small></div><div class="t1"><em>TP1 • 1R</em><b>${f(t.tp1,0)}</b><small>+1R (Target 1)</small></div><div class="t2"><em>TP2 • 2R</em><b>${f(t.tp2,0)}</b><small>+2R (Target 2)</small></div></div>
+    <div class="trn-bar"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i></div>
+    <div class="trn-bd"><span><u class="en">Entry</u> • <b>${f(e,2)}</b> <s class="en">ตัวอย่าง ${dir}</s></span><span><u class="sl">SL</u> • <b>${f(t.sl0,0)}</b> <s class="sl">Stop Loss</s></span><span><u class="t1">TP1 • 1R</u> • <b>${f(t.tp1,0)}</b> <s class="t1">${pc(t.tp1)}</s></span><span><u class="t2">TP2 • 2R</u> • <b>${f(t.tp2,0)}</b> <s class="t2">${pc(t.tp2)}</s></span></div></div>`;
+  }
+  return `<div class="trn-card"><div class="trn-rings">${rings}</div>${chipRow}</div>${lv}`;
+}
 function trDiagHTML(c){
   const f=(v,d)=>v==null?'—':Number(v).toFixed(d==null?1:d);
   // v21.118 — layout widget แบบ compact: HTF (pills) + ADX (gauge) + ความพร้อมรวม (tick bar) + chips เงื่อนไขอื่น
@@ -15858,13 +15918,9 @@ function trDiagHTML(c){
     const t=trTargets(c.dir,c.cur,c.atr);
     preview=`<div class="tw-pv" title="ตัวอย่างถ้าเข้าตอนนี้ ไม่ใช่สัญญาณ · TP2 ${f(t.tp2,2)}">📍 ตัวอย่าง <b style="color:${c.dir==='BUY'?'var(--green)':'var(--red)'};">${c.dir}</b> ${f(c.cur,2)} · SL ${f(t.sl0,0)} · TP1 ${f(t.tp1,0)} · TP2 ${f(t.tp2,0)}</div>`;
   }
-  const head=c.headline?`<div class="tw-hd">${c.headline}</div>`:'';
-  return `<div style="text-align:left;font-size:10.5px;">${head}
-  <div class="tw-row">
-    <div class="tw ${hOk?'ok':'no'}"><div class="tw-l">HTF LOCK <b>${hOk?'✓':'✕'}</b></div><div class="tw-v">${lead}<small>/4</small></div><div class="tw-pls">${pills}</div></div>
-    <div class="tw ${aOk?'ok':'no'}"><div class="tw-l">ADX H4 <b>${aOk?'✓':'✕'}</b></div><div class="tw-v">${f(adx)}</div>${adxBar}</div>
-  </div>
-  ${chips.length?`<div class="tw-chs">${chips.join('')}</div>`:''}${notes.length?`<div class="tw-nt">${notes.join(' · ')}</div>`:''}${preview}</div>`;
+  const head=c.headline?`<div class="trn-hd"><i>!</i><span>${c.headline}</span></div>`:'';
+  const extra=chips.slice(c.noBaseChips?0:3);
+  return `<div style="text-align:left;font-size:10.5px;">${head}${trNeoHTML(c)}${extra.length?`<div class="tw-chs">${extra.join('')}</div>`:''}${notes.length?`<div class="tw-nt">${notes.join(' · ')}</div>`:''}</div>`;
 }
 // ═══ FIX (v10) — Entry confirm + cooldown กันเข้าไม้ตรงจุดที่ HTF Lock เพิ่งพลิกทิศพอดี (มักเป็นจุดกลับตัว/
 // whipsaw ชั่วคราว ไม่ใช่ trend จริงเสมอไป) เดิม entry เข้าทันทีบาร์เดียวที่เงื่อนไขผ่าน ไม่มี confirm เลย ต่างจาก
@@ -16064,7 +16120,6 @@ function _generateTrendRiderCore(cur){
         else if(newsBlocked)headline='ยังไม่มีสัญญาณ — อยู่ในช่วง News Blackout';
       }
       emptyEl.innerHTML=trDiagHTML({noBaseChips:true,locked:!!(htfState&&htfState.locked),bias:htfState?htfState.bias:null,adx:adxH4,distAtr:(distFromEma50!=null&&atr)?distFromEma50/atr:null,rsi:rsiH4,overRsi:overextendedByRsi,overBase,brk,dir,cur,atr,newsBlocked,headline});
-      emptyEl.insertAdjacentHTML('beforeend',trLeanHTML(htfState,adxH4,{distAtr:(distFromEma50!=null&&atr)?distFromEma50/atr:null,rsi:rsiH4,overRsi:overextendedByRsi,newsBlocked}));
       const badge=document.getElementById('trBadge');
       if(badge){badge.textContent='WATCHING';badge.style.color='#7dd3fc';badge.style.background='rgba(56,189,248,.08)';badge.style.border='1px solid rgba(56,189,248,.55)';}
       return;
