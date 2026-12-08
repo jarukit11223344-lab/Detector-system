@@ -2772,6 +2772,9 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 #heroCard .sess-row .sp{color:var(--t3)}
 #heroCard .sess-row .sp:nth-child(1):not(.sp-off){color:#8fa0ff}
 #m15cStatsLine{display:none!important}
+.tr-sub{font-size:10.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#secTRM15 .tw-chs,.mw .tw-chs{flex-wrap:nowrap;gap:4px}
+.mw .tw-chs .tw-ch{padding:3px 6px;font-size:9px;white-space:nowrap;gap:3px;min-width:0}
 </style>
 <body>
 
@@ -3900,7 +3903,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
      Lock พลิกทิศไปเลย — เข้าเมื่อ HTF Lock (D1×3+H4×2+H1×1) ล็อกทิศชัดเจน + ADX H4 แข็งแรงพอ (ไม่ sideways) ── -->
 <div class="section-card" style="border-color:rgba(244,180,0,.2);">
   <div class="sh">
-    <div><div class="sh-title">Trend Rider</div><div class="sh-sub tr-sub">Chandelier ATR Trailing (3×ATR H4) + เป้า TP1/TP2 (1R/2R) · ทยอยปิดที่เป้า ที่เหลือปล่อยวิ่งจนกว่า trend จะหัก · จับ trend ยาวหลายวัน</div></div>
+    <div><div class="sh-title">Trend Rider</div><div class="sh-sub tr-sub">Chandelier 3×ATR H4 + TP1/TP2 (1R/2R) · ทยอยปิด ที่เหลือปล่อยวิ่งตาม trend</div></div>
     <span class="sh-badge" id="trBadge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;">—</span>
   </div>
   <div id="trStrip" style="display:none;margin:0 0 10px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--border);font-size:10.5px;line-height:1.65;color:var(--t2);"></div>
@@ -4452,7 +4455,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.189 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.190 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -8022,7 +8025,7 @@ function mwTickRing(p,id,main,sub,lbl){
     const q=i/N,col=f?`hsl(${262+q*62},85%,${60+q*10}%)`:'rgba(255,255,255,.1)';
     tk+=`<line x1="${(cx+r1*c).toFixed(1)}" y1="${(cy+r1*sn).toFixed(1)}" x2="${(cx+r2*c).toFixed(1)}" y2="${(cy+r2*sn).toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;}
   let dot='';if(pp>0&&pp<1){const ang=pp*2*Math.PI-Math.PI/2;dot=`<circle cx="${(cx+31*Math.cos(ang)).toFixed(1)}" cy="${(cy+31*Math.sin(ang)).toFixed(1)}" r="2.6" fill="#fbbf24"/>`;}
-  return `<div style="flex:1;min-width:0;text-align:center;"><svg viewBox="0 0 100 100" style="width:96px;height:96px;display:block;margin:0 auto;">${tk}${dot}<text x="50" y="${sub?'49':'56'}" text-anchor="middle" font-size="${String(main).length>4?19:21}" font-weight="800" fill="#fff">${main}</text>${sub?`<text x="50" y="64" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.55)">${sub}</text>`:''}</svg><div style="font-size:10.5px;color:var(--t2);margin-top:1px;">${lbl}</div></div>`;
+  return `<div style="flex:1;min-width:0;text-align:center;"><svg viewBox="0 0 100 100" style="width:88px;height:88px;display:block;margin:0 auto;">${tk}${dot}<text x="50" y="${sub?'49':'56'}" text-anchor="middle" font-size="${String(main).length>4?19:21}" font-weight="800" fill="#fff">${main}</text>${sub?`<text x="50" y="64" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.55)">${sub}</text>`:''}</svg><div style="font-size:10.5px;color:var(--t2);margin-top:1px;">${lbl}</div></div>`;
 }
 function mwTilesHTML(lv){
   const f=x=>Number(x).toFixed(2);
@@ -15774,7 +15777,7 @@ function trLeanHTML(hs,adx,x){
     const rsiOk=x.rsi!=null&&!x.overRsi,newsOk=!x.newsBlocked;
     const chip=(l,v,ok)=>`<span class="tw-ch ${ok?'ok':'no'}"><b>${ok?'✓':'✕'}</b>${l} <em>${v}</em></span>`;
     const chips=`<div class="tw-chs" style="margin-top:5px;">${chip('RSI H4',x.rsi!=null?x.rsi.toFixed(1):'—',rsiOk)}${chip('ข่าว',newsOk?'ปกติ':'Blackout',newsOk)}</div>`;
-    return `<div class="trl-card" style="margin-top:6px;padding:8px 10px 8px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid ${near?'rgba(245,197,24,.4)':'rgba(255,255,255,.08)'};"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:6px;"><span style="font-size:10.5px;font-weight:800;color:var(--t1);">📡 ความพร้อมสัญญาณ${near?' <b style="color:#fbbf24;font-weight:700;">· ใกล้ครบเกณฑ์</b>':''}</span><span class="tw-dir" style="color:${dirCol};border-color:${dirCol};">${dirTxt==='ยังไม่ชัด'?'ทิศยังไม่ชัด':'เอนไป '+dirTxt}</span></div><div style="display:flex;gap:6px;align-items:flex-start;">${tfBlock}${eRing}${tRing}</div>${chips}</div>`;
+    return `<div class="trl-card" style="margin-top:6px;padding:8px 10px 8px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid ${near?'rgba(245,197,24,.4)':'rgba(255,255,255,.08)'};"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:6px;"><span style="font-size:10.5px;font-weight:800;color:var(--t1);">ความพร้อมสัญญาณ${near?' <b style="color:#fbbf24;font-weight:700;">· ใกล้ครบเกณฑ์</b>':''}</span><span class="tw-dir" style="color:${dirCol};border-color:${dirCol};">${dirTxt==='ยังไม่ชัด'?'ทิศยังไม่ชัด':'เอนไป '+dirTxt}</span></div><div style="display:flex;gap:6px;align-items:flex-start;">${tfBlock}${eRing}${tRing}</div>${chips}</div>`;
   }catch(e){return '';}
 }
 function trDiagHTML(c){
