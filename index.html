@@ -2710,6 +2710,15 @@ html body .section-card .sh:has(>.sh-badge)>.sh-badge{flex-shrink:0;white-space:
 .sess-next-k{font-size:10px;color:var(--t3);letter-spacing:.2px}
 .sess-next-v{margin-top:3px;font-family:var(--sans);font-size:14px;font-weight:800;letter-spacing:.2px;background:linear-gradient(90deg,#6f86ff,#b56bff 55%,#ff6fb5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#b9a7ff}
 body.light-mode .sess-next{background:rgba(120,100,230,.08)}
+
+/* v21.181 — นาฬิกา 24 ชม. ในการ์ด Trading Sessions */
+.sess-dial{margin-top:10px}
+.sd-wrap{display:flex;align-items:center;gap:6px;padding:10px 12px;border-radius:16px;background:rgba(28,30,72,.55);border:1px solid rgba(255,255,255,.05)}
+.sd-svg{flex:1 1 0;min-width:0;max-width:230px;height:auto}
+.sd-legend{display:flex;flex-direction:column;gap:11px;font-size:11.5px;min-width:96px}
+.sd-lg span{display:block}.sd-lg em{display:block;font-style:normal;font-family:var(--mono);font-size:10px;color:var(--t3);margin-top:1px}
+.sd-lg:not(.on){opacity:.7}
+body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 </style>
 <body>
 
@@ -3714,6 +3723,7 @@ body.light-mode .sess-next{background:rgba(120,100,230,.08)}
   <div id="sessList"></div>
   <div class="hdiv"></div>
   <div class="sess-next"><div class="sess-next-k">Next high-vol window</div><div class="sess-next-v" id="nextWin">—</div></div>
+  <div id="sessDial" class="sess-dial"></div>
 </div>
 
 <!-- ── RISK CALCULATOR (Nova card) ── -->
@@ -4389,7 +4399,7 @@ body.light-mode .sess-next{background:rgba(120,100,230,.08)}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.180 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.181 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -4473,6 +4483,21 @@ function _applySessBounds(){ // v20.29 — London/NY ตามเวลาท้
   SESS[2].o=b.lonOpen;SESS[2].c=b.lonClose;SESS[3].o=b.nyOpen;SESS[3].c=b.nyClose;
   return b;
 }
+function renderSessDial(){ // v21.181 — นาฬิกา 24 ชม. (เวลาไทย): 4 วงเรียงตามเซสชัน + เข็มเวลาปัจจุบัน + ช่วงเวลาไทยของแต่ละเซสชัน
+  const el=document.getElementById('sessDial');if(!el)return;
+  const nowT=new Date(Date.now()+7*3600000),th=nowT.getUTCHours(),tm=nowT.getUTCMinutes(),tf=th+tm/60,uh=new Date().getUTCHours();
+  const p2=x=>String(x).padStart(2,'0'),cx=100,cy=100;
+  const key=th+':'+tm+':'+uh+':'+SESS.map(x=>x.o+'-'+x.c).join();if(el.dataset.k===key)return;el.dataset.k=key;
+  const pt=(r,hr)=>{const a=hr/24*2*Math.PI-Math.PI/2;return[cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+  const arc=(r,h1,h2)=>{const sp=((h2-h1)%24+24)%24||24;const[x1,y1]=pt(r,h1),[x2,y2]=pt(r,h1+sp);return `M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${sp>12?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;};
+  const radii=[88,76,64,52];
+  const rings=SESS.map((se,i)=>{const r=radii[i],op=isOpen(se,uh),h1=(se.o+7)%24,h2=(se.c+7)%24;
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="8"/><path d="${arc(r,h1,h2)}" fill="none" stroke="${se.col}" stroke-width="8" stroke-linecap="round" opacity="${op?1:.55}"${op?` style="filter:drop-shadow(0 0 4px ${se.col}88)"`:''}/>`;}).join('');
+  const[hx1,hy1]=pt(36,tf),[hx2,hy2]=pt(94,tf);
+  const lab=[['00',0],['06',6],['12',12],['18',18]].map(([t,h])=>{const[x,y]=pt(106,h);return `<text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)" font-family="monospace">${t}</text>`;}).join('');
+  const lg=SESS.map(se=>{const op=isOpen(se,uh);return `<div class="sd-lg${op?' on':''}"><span style="color:${se.col};font-weight:700;">● ${se.n}</span><em>${p2((se.o+7)%24)}:00–${p2((se.c+7)%24)}:00</em></div>`;}).join('');
+  el.innerHTML=`<div class="sd-wrap"><svg viewBox="-14 -14 228 228" class="sd-svg">${rings}<line x1="${hx1.toFixed(1)}" y1="${hy1.toFixed(1)}" x2="${hx2.toFixed(1)}" y2="${hy2.toFixed(1)}" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>${lab}<text x="${cx}" y="${cy+3}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff" font-family="var(--sans)">${p2(th)}:${p2(tm)}</text><text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,.55)">เวลาไทย</text></svg><div class="sd-legend">${lg}</div></div>`;
+}
 function tickClock(){
   const n=new Date(),h=n.getUTCHours();
   const _b=_applySessBounds();
@@ -4487,6 +4512,7 @@ function tickClock(){
     const op=isOpen(se,h),pr=op?prog(se,h):0;
     return `<div class="sess-bar-row"><span class="sbn" style="color:${op?se.col:'var(--t3)'};">${se.n}</span><div class="sbb"><div class="sbf" style="width:${pr}%;background:${se.col};${op?'box-shadow:0 0 5px '+se.col+'55':''};"></div></div><span class="sbst ${op?'son':'sof'}">${op?'OPEN':'CLOSED'}</span><span style="font-family:var(--mono);font-size:9px;color:var(--t3);width:24px;text-align:right;">${Math.round(pr)}%</span></div>`;
   }).join('');
+  try{renderSessDial();}catch(e){}
   const _p2=x=>String(x).padStart(2,'0');
   try{renderSessTL();}catch(e){}
   document.getElementById('nextWin').textContent=h<_b.lonOpen?`London Open — ${_p2(_b.lonOpen)}:00 UTC`:h<_b.nyOpen?`NY Open — ${_p2(_b.nyOpen)}:00 UTC`:h<_b.lonClose?'London+NY Overlap — ACTIVE 🔥':'Tokyo Open — 00:00 UTC';
