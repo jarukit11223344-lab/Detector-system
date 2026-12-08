@@ -2771,6 +2771,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 #heroCard .hrx-bar i{width:11px;height:11px;margin:-3px 0 0 -5.5px;top:0;box-shadow:0 0 6px rgba(255,255,255,.7)}
 #heroCard .sess-row .sp{color:var(--t3)}
 #heroCard .sess-row .sp:nth-child(1):not(.sp-off){color:#8fa0ff}
+#m15cStatsLine{display:none!important}
 </style>
 <body>
 
@@ -3156,8 +3157,8 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
     <div><div class="sh-title">Early Signal / Watchlist</div><div class="sh-sub sub-collapsed-only">เกณฑ์หลวมกว่า Quick Signal หลัก · ไม่บังคับ ADX/M15 confirm · ไม่มีผลต่อ Quick Signal เลย</div></div>
     <span class="sh-badge sb-y">Watchlist Only</span>
   </div>
-  <div style="font-size:10px;color:var(--amber);line-height:1.6;padding:6px 9px;border-radius:9px;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.2);margin-bottom:6px;">
-    ⚠️ <strong>เฝ้าดูเท่านั้น ไม่ใช่คำสั่งเข้าเทรด</strong> · โชว์เมื่อ Confluence <span id="wlRangeTxt">4.0–6.4</span>/10 (สัญญาณหลักต้อง ≥<span class="qsThresholdRef">6.5</span>) · ไม่บันทึก History
+  <div style="font-size:9.5px;color:var(--amber);line-height:1.6;padding:6px 9px;border-radius:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.2);margin-bottom:6px;">
+    ⚠️ <strong>เฝ้าดูเท่านั้น ไม่ใช่คำสั่งเข้าเทรด</strong> · Confluence <span id="wlRangeTxt">4.0–6.4</span>/10<span class="qsThresholdRef" style="display:none">6.5</span>
   </div>
   <div class="wl-set-off" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;cursor:pointer;" onclick="const el=document.getElementById('wlSettingsBox');el.style.display=el.style.display==='none'?'flex':'none';">
     <span style="font-size:9.5px;color:var(--t3);">⚙️ ตั้งค่าเกณฑ์ Watchlist เอง</span>
@@ -4002,7 +4003,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 <!-- ── MULTI-TIMEFRAME SMC CONFLUENCE (H4) ── -->
 <div class="section-card" style="border-color:rgba(56,189,248,.2);">
   <div class="sh">
-    <div><div class="sh-title">Multi-TF SMC Confluence</div><div class="sh-sub">Order Block/FVG จาก H4 candle จริง — โซนระดับนี้มีน้ำหนักสูงกว่า H1 ตามหลัก SMC</div></div>
+    <div><div class="sh-title">Multi-TF SMC Confluence</div><div class="sh-sub sub-collapsed-only">Order Block/FVG จาก H4 candle จริง — โซนระดับนี้มีน้ำหนักสูงกว่า H1 ตามหลัก SMC</div></div>
     <span class="sh-badge sb-i" id="mtfSmcBadge" style="font-size:9px;">กำลังโหลด</span>
   </div>
   <div id="mtfSmcList" style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px;"></div>
@@ -4451,7 +4452,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.188 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.189 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
