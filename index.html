@@ -2727,6 +2727,31 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 .ag-htf b{font-size:9px;padding:1px 7px}
 .ag-verdict{font-size:10px;padding:8px 10px}
 .ag-verdict.mid{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:9.5px}
+.mw-cc{display:flex;align-items:center;gap:12px;margin:2px 0 4px}
+.mw-csvg{width:112px;height:112px;flex:0 0 auto}
+.mw-cl{flex:1;min-width:0}
+.mw-cr{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.mw-cr:last-child{border-bottom:0}
+.mw-cn{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;white-space:nowrap}
+.mw-cn i{width:6px;height:6px;border-radius:50%;display:inline-block}
+.mw-cv{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.mw-cv b{font-size:17px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.mw-cv small{font-size:9.5px;color:var(--t3)}
+.mw-lt{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:16px}
+.mw-lt span{display:flex;flex-direction:column;gap:2px;align-items:center;padding:8px 2px 6px;border-radius:9px;background:rgba(255,255,255,.05);border-bottom:2px solid #fff;min-width:0}
+.mw-lt .t1{border-bottom-color:#ff6fb5}.mw-lt .t2{border-bottom-color:#8fa0ff}.mw-lt .t3{border-bottom-color:#b9b4ff}
+.mw-lt em{font-style:normal;font-size:9px;color:var(--t3)}
+.mw-lt b{font-size:11px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.mw-lt .t1 b{color:#ff7fb8}.mw-lt .t2 b,.mw-lt .t3 b{color:#a9b4ff}
+.mw-lt .mw-lt-b,.mw-ls .mw-ls-b{position:absolute;left:50%;top:-8px;transform:translateX(-50%);padding:1px 9px;border-radius:999px;font-size:8.5px;color:var(--t2);background:#0d1030;border:1px solid rgba(150,120,250,.5);flex-direction:initial;border-bottom:1px solid rgba(150,120,250,.5);z-index:1}
+.mw-ls{position:relative;margin-top:16px;padding:9px 10px 7px;border-radius:11px;border:1px solid rgba(124,92,246,.55);background:linear-gradient(135deg,rgba(91,33,182,.32),rgba(37,52,170,.22) 60%,#0b0e22 100%)}
+.mw-ls-bar{display:flex;gap:2px;height:5px;margin-bottom:6px}
+.mw-ls-bar i{display:block;height:100%;border-radius:3px}
+.mw-ls-bar .a{flex:3;background:#ff6fb5}.mw-ls-bar .b{flex:0 0 5px;background:#fff}.mw-ls-bar .c{flex:4;background:#8b5cf6}.mw-ls-bar .d{flex:4;background:#b9b4ff}
+.mw-ls-v{display:flex;justify-content:space-between;gap:4px;font-size:9px;white-space:nowrap}
+.mw-ls-v em{font-style:normal;font-weight:800;color:var(--t3);font-size:8.5px}
+.mw-ls-v b{font-size:11px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.mw-ls-v .sl b{color:#ff7fb8}.mw-ls-v .tp b{color:#a9b4ff}
 </style>
 <body>
 
@@ -4407,7 +4432,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.183 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.184 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7960,6 +7985,33 @@ function generateM15EntrySignal(){
   renderM15EntryLocked(newLock,cur);
   registerM15LockOnServer(newLock); // v21.108
 }
+// v21.184 — ชิ้นส่วน widget: วงแหวนซ้อน (M15 Entry) · วงแหวนขีด + แถบระดับ (Trend Rider M15)
+function mwConcHTML(items){
+  const R=[50,38,26],cols=[['#6a7dff','#a78bfa'],['#b25cf5','#e04df0'],['#ff4fb8','#ff8fd0']];
+  let g='',t='',a='';
+  items.slice(0,3).forEach((it,i)=>{const r=R[i],C=2*Math.PI*r,p=Math.max(.03,Math.min(1,it.p)),id='mwc'+i+(it.id||'');
+    g+=`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${cols[i][0]}"/><stop offset="1" stop-color="${cols[i][1]}"/></linearGradient>`;
+    t+=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="9"/>`;
+    a+=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="url(#${id})" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-p)).toFixed(1)}" transform="rotate(-90 60 60)" style="filter:drop-shadow(0 0 3px ${cols[i][1]}77)"/>`;});
+  const lg=items.slice(0,3).map((it,i)=>`<div class="mw-cr"><span class="mw-cn" style="color:${cols[i][1]};"><i style="background:${cols[i][1]};"></i>${it.n}</span><span class="mw-cv"><b>${it.v}</b>${it.s?`<small>${it.s}</small>`:''}</span></div>`).join('');
+  return `<div class="mw-cc"><svg viewBox="0 0 120 120" class="mw-csvg"><defs>${g}</defs>${t}${a}</svg><div class="mw-cl">${lg}</div></div>`;
+}
+function mwTickRing(p,id,main,sub,lbl){
+  const N=36,cx=50,cy=50,r1=36,r2=46,pp=Math.max(0,Math.min(1,p)),on=Math.round(N*pp);
+  let tk='';for(let i=0;i<N;i++){const ang=(i/N)*2*Math.PI-Math.PI/2,c=Math.cos(ang),sn=Math.sin(ang),f=i<on,k=on>1?i/(on-1):0;
+    const col=f?(pp>=1?`hsl(${315-k*20},85%,68%)`:`hsl(${268+k*40},85%,${62+k*6}%)`):'rgba(255,255,255,.1)';
+    tk+=`<line x1="${(cx+r1*c).toFixed(1)}" y1="${(cy+r1*sn).toFixed(1)}" x2="${(cx+r2*c).toFixed(1)}" y2="${(cy+r2*sn).toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;}
+  let dot='';if(pp>0&&pp<1){const ang=pp*2*Math.PI-Math.PI/2;dot=`<circle cx="${(cx+31*Math.cos(ang)).toFixed(1)}" cy="${(cy+31*Math.sin(ang)).toFixed(1)}" r="2.6" fill="#fbbf24"/>`;}
+  return `<div style="flex:1;min-width:0;text-align:center;"><svg viewBox="0 0 100 100" style="width:76px;height:76px;display:block;margin:0 auto;">${tk}${dot}<text x="50" y="${sub?'49':'56'}" text-anchor="middle" font-size="${String(main).length>4?19:21}" font-weight="800" fill="#fff">${main}</text>${sub?`<text x="50" y="64" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.55)">${sub}</text>`:''}</svg><div style="font-size:10.5px;color:var(--t2);margin-top:1px;">${lbl}</div></div>`;
+}
+function mwTilesHTML(lv){
+  const f=x=>Number(x).toFixed(2);
+  return `<div class="mw-lt"><span class="mw-lt-b">ตัวอย่าง</span><span class="t0"><em>Entry</em><b>${f(lv.entry)}</b></span><span class="t1"><em>SL</em><b>${f(lv.sl)}</b></span><span class="t2"><em>TP1</em><b>${f(lv.tp1)}</b></span><span class="t3"><em>TP2</em><b>${f(lv.tp2)}</b></span></div>`;
+}
+function mwStripHTML(lv){
+  const f=x=>Number(x).toFixed(2);
+  return `<div class="mw-ls"><span class="mw-ls-b">ตัวอย่าง</span><div class="mw-ls-bar"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div><div class="mw-ls-v"><span class="sl"><em>SL</em> <b>${f(lv.sl)}</b></span><span><em>IN</em> <b>${f(lv.entry)}</b></span><span class="tp"><em>TP1</em> <b>${f(lv.tp1)}</b></span><span class="tp"><em>TP2</em> <b>${f(lv.tp2)}</b></span></div></div>`;
+}
 // v21.123 — Widget ระหว่างรอสัญญาณของ M15 Entry Signal (ข้อมูลเท่านั้น ไม่กระทบเกณฑ์เข้าไม้)
 function m15WaitWidgetHTML(w){
   try{
@@ -7979,7 +8031,7 @@ function m15WaitWidgetHTML(w){
     const chip=g=>`<span class="tw-ch ${g.neutral?'':(g.ok?'ok':'no')}"><b>${g.neutral?'–':(g.ok?'✓':'✕')}</b>${g.l} <em>${g.v}</em></span>`;
     const dirCol=w.pick==='BUY'?'var(--green)':'var(--red)';
     const near=pAll>=0.85&&pAll<1;
-    return `<div class="mw mw-up"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;"><span style="font-size:10.5px;font-weight:800;color:var(--t1);">ความพร้อมสัญญาณ${near?' <span style="color:#fbbf24;font-weight:700;">· ใกล้ครบ</span>':''}</span><span class="tw-dir" style="color:${dirCol};border-color:${dirCol};">เอนไป ${w.pick}</span></div><div style="display:flex;gap:4px;">${ring(pS,'s',score.toFixed(1),'เกณฑ์ '+thr,'Confluence')}${ring(pA,'a',w.adx!=null?w.adx.toFixed(1):'—','เกณฑ์ '+adxMin,'ADX M15')}${ring(pAll,'t',Math.round(pAll*100)+'%','','ความพร้อมรวม')}</div><div class="mw-bars">${bar('BUY',w.buyScore)}${bar('SELL',w.sellScore)}</div><div class="tw-chs" style="margin-top:7px;">${w.gates.map(chip).join('')}</div>${w.lv?`<div class="mw-lv"><div class="mw-lvh">ระดับตัวอย่างถ้าเข้า ${w.pick} ตอนนี้ · ยังไม่ใช่สัญญาณ</div><div class="mw-lvr"><span><em>Entry</em><b>${w.lv.entry.toFixed(2)}</b></span><span class="sl"><em>SL</em><b>${w.lv.sl.toFixed(2)}</b></span><span class="tp"><em>TP1</em><b>${w.lv.tp1.toFixed(2)}</b></span><span class="tp"><em>TP2</em><b>${w.lv.tp2.toFixed(2)}</b></span></div></div>`:''}</div>`;
+    return `<div class="mw mw-up"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;"><span style="font-size:10.5px;font-weight:800;color:var(--t1);">ความพร้อมสัญญาณ${near?' <span style="color:#fbbf24;font-weight:700;">· ใกล้ครบ</span>':''}</span><span class="tw-dir" style="color:${dirCol};border-color:${dirCol};">เอนไป ${w.pick}</span></div>${mwConcHTML([{p:pS,n:'Confluence',v:score.toFixed(1),s:'เกณฑ์ '+thr,id:'e'},{p:pA,n:'ADX M15',v:w.adx!=null?w.adx.toFixed(1):'—',s:'เกณฑ์ '+adxMin,id:'e'},{p:pAll,n:'ความพร้อมรวม',v:Math.round(pAll*100)+'%',s:'',id:'e'}])}<div class="mw-bars">${bar('BUY',w.buyScore)}${bar('SELL',w.sellScore)}</div><div class="tw-chs" style="margin-top:7px;">${w.gates.map(chip).join('')}</div>${w.lv?mwTilesHTML(w.lv):''}</div>`;
   }catch(e){return '';}
 }
 function renderM15EntryLocked(sig,cur){
@@ -12344,8 +12396,7 @@ function updateTRM15(){
     const confirmed=e20[i]!=null&&(lean>0?(c[i]>e20[i]&&c[i]>o[i]):(c[i]<e20[i]&&c[i]<o[i]));
     const distA=(atr&&e20[i]!=null)?Math.abs(cur-e20[i])/atr:null,nearP=distA==null?0:Math.max(0,Math.min(1,1-(distA-1)));
     const pAll=((dir?1:adxP*0.5)+(touched?1:nearP)+(confirmed?1:0))/3;
-    const ring=(pp,id,mn,sb,lb)=>{const R=26,C=2*Math.PI*R,full=pp>=1;const c1=full?'#f472b6':pp>=0.75?'#c04bf0':'#4f46e5',c2=full?'#ff9ad5':pp>=0.75?'#ff4fb8':'#a855f7';
-      return `<div style="flex:1;min-width:0;text-align:center;"><svg viewBox="0 0 64 64" style="width:58px;height:58px;display:block;margin:0 auto;"><defs><linearGradient id="trm${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="32" cy="32" r="${R}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="url(#trm${id})" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.max(.03,pp))).toFixed(1)}" transform="rotate(-90 32 32)" style="filter:drop-shadow(0 0 3px ${c2}88)"/><text x="32" y="${sb?'31':'36'}" text-anchor="middle" font-size="${mn.length>4?12:14}" font-weight="800" fill="#fff">${mn}</text>${sb?`<text x="32" y="43" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)">${sb}</text>`:''}</svg><div style="font-size:10.5px;color:var(--t2);margin-top:2px;">${lb}</div></div>`;};
+    const ring=mwTickRing;
     const bar=(lbl,v,w,thp,txt,col)=>`<div class="mw-br"><span class="mw-bl" style="width:64px;color:var(--t2);">${lbl}</span><div class="mw-bt"><i class="mw-bf" style="width:${Math.max(2,Math.min(100,w))}%;background:linear-gradient(90deg,${col}99,${col});"></i><i class="mw-th" style="left:${thp}%"></i></div><span class="mw-bv" style="width:48px;">${txt}</span></div>`;
     const chip=(ok,lbl,vv)=>`<span class="tw-ch" style="${ok?'border-color:rgba(150,120,250,.55);background:rgba(110,80,230,.1);':''}"><b style="color:${ok?'#b9a7ff':'var(--t3)'};">${ok?'✓':'–'}</b>${lbl} <em>${vv}</em></span>`;
     const near=pAll>=0.85&&pAll<1,pc=dir>0?'var(--green)':dir<0?'var(--red)':'var(--t3)';
@@ -12354,7 +12405,7 @@ function updateTRM15(){
       <div style="display:flex;gap:4px;">${ring(adxV==null?0:adxP,'a',adxV!=null?adxV.toFixed(1):'—','เกณฑ์ 20','เทรนด์ H4')}${ring(touched?1:nearP,'b',distA!=null?distA.toFixed(1):'—','เกณฑ์ ≤1','ใกล้ EMA20')}${ring(pAll,'t',Math.round(pAll*100)+'%','','ความพร้อมรวม')}</div>
       <div class="mw-bars">${bar('H4 ADX',adxV,adxV==null?0:adxV/30*100,66.7,adxV!=null?adxV.toFixed(1):'—','#a855f7')}${bar('ห่าง EMA20',distA,distA==null?0:distA/3*100,33.3,distA!=null?distA.toFixed(1)+' ATR':'—','#ff4fb8')}</div>
       <div class="tw-chs" style="margin-top:9px;">${chip(!!dir,'H4 EMA เรียงทิศ',dir?'ผ่าน':'ยังไม่')}${chip(touched,'แตะ EMA20 ใน 6 แท่ง',touched?'แล้ว':'ยัง')}${chip(confirmed,'แท่งปิดกลับ',confirmed?'ผ่าน':'รอ')}</div>
-      ${atr?`<div class="mw-lv"><div class="mw-lvh">ระดับตัวอย่างถ้าเข้า ${lean>0?'BUY':'SELL'} ตอนนี้ · ยังไม่ใช่สัญญาณ</div><div class="mw-lvr"><span><em>Entry</em><b>${f2(cur)}</b></span><span class="sl"><em>SL</em><b>${f2(cur-lean*sd)}</b></span><span class="tp"><em>TP1</em><b>${f2(cur+lean*sd)}</b></span><span class="tp"><em>TP2</em><b>${f2(cur+lean*2*sd)}</b></span></div></div>`:''}</div>`;
+      ${atr?mwStripHTML({entry:cur,sl:cur-lean*sd,tp1:cur+lean*sd,tp2:cur+lean*2*sd}):''}</div>`;
   }
   const rows=st.hist.slice(-5).reverse().map(x=>`<div style="display:flex;justify-content:space-between;font-size:9.5px;color:var(--t2);padding:2px 0;"><span style="color:${x.dir>0?'var(--green)':'var(--red)'};font-weight:700;">${x.dir>0?'BUY':'SELL'} ${f2(x.entry)}</span><span>${_escH(x.why)}</span><b style="color:${x.r>0?'var(--green)':x.r<0?'var(--red)':'var(--t2)'};">${x.r>=0?'+':''}${x.r.toFixed(2)}R</b></div>`).join('');
   const stOpen=!!window._trm15StatsOpen;
