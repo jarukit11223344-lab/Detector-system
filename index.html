@@ -2704,6 +2704,12 @@ html body .section-card .sh.sh-nw:has(>.sh-badge) .sh-title{overflow:hidden;text
 html body .section-card .sh:has(>.sh-badge) .sh-sub{overflow-wrap:anywhere}
 html body .section-card .sh.sh-nw:has(>.sh-badge) .sh-sub{overflow:hidden;text-overflow:ellipsis}
 html body .section-card .sh:has(>.sh-badge)>.sh-badge{flex-shrink:0;white-space:nowrap}
+
+/* v21.180 — กล่อง Next high-vol window (Trading Sessions): มีขอบ + แสงเรืองบาง + ตัวอักษร sans ไล่สีน้ำเงิน→ม่วง→ชมพู */
+.sess-next{margin-top:2px;padding:8px 12px 9px;border-radius:12px;background:rgba(40,36,110,.18);border:1px solid rgba(86,72,214,.7);box-shadow:0 0 7px rgba(92,70,220,.3),inset 0 0 5px rgba(120,70,220,.12)}
+.sess-next-k{font-size:10px;color:var(--t3);letter-spacing:.2px}
+.sess-next-v{margin-top:3px;font-family:var(--sans);font-size:14px;font-weight:800;letter-spacing:.2px;background:linear-gradient(90deg,#6f86ff,#b56bff 55%,#ff6fb5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#b9a7ff}
+body.light-mode .sess-next{background:rgba(120,100,230,.08)}
 </style>
 <body>
 
@@ -3707,8 +3713,7 @@ html body .section-card .sh:has(>.sh-badge)>.sh-badge{flex-shrink:0;white-space:
   <div class="sh sh-nw"><div><div class="sh-title">Trading Sessions</div><div class="sh-sub">UTC · Real-time status</div></div></div>
   <div id="sessList"></div>
   <div class="hdiv"></div>
-  <div style="font-size:10.5px;color:var(--t3);">Next high-vol window</div>
-  <div style="font-family:var(--mono);font-size:12px;color:var(--green);margin-top:3px;" id="nextWin">—</div>
+  <div class="sess-next"><div class="sess-next-k">Next high-vol window</div><div class="sess-next-v" id="nextWin">—</div></div>
 </div>
 
 <!-- ── RISK CALCULATOR (Nova card) ── -->
@@ -4384,7 +4389,7 @@ html body .section-card .sh:has(>.sh-badge)>.sh-badge{flex-shrink:0;white-space:
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.179 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.180 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
