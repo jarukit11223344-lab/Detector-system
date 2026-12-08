@@ -4455,7 +4455,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.190 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.191 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -8574,6 +8574,51 @@ function checkSignalOutcomes(price){
     }
   }
 }
+// v21.191 — Catch-up: ไม้ Quick Signal ที่ค้าง PENDING ตอนปิดแอป — เดิม checkSignalOutcomes() เช็คแค่ "ราคา ณ ตอนนี้" ถ้า TP/SL ถูกแตะ
+// ระหว่างที่แอปปิด แล้วราคากลับมาอยู่ระหว่าง SL–TP ไม้จะค้าง PENDING ตลอด · ตอนนี้ย้อนดู high/low ของแท่ง M15 ตั้งแต่เวลาเข้าไม้ จำลองลำดับ
+// การแตะเป็นรายแท่ง (แท่งเดียวกันแตะทั้ง SL และ TP → ถือว่า SL ก่อน เพื่อไม่ให้ผลดีเกินจริง)
+let _catchUpBusy=false,_catchUpLast=0;
+async function catchUpSignalOutcomes(force){
+  if(_catchUpBusy)return;
+  if(!force&&Date.now()-_catchUpLast<5*60000)return;
+  try{
+    const arr0=loadSignalHistory();
+    if(!arr0.some(x=>SIG_OPEN_STATUSES.includes(x.status)))return;
+    _catchUpBusy=true;_catchUpLast=Date.now();
+    const d=await fetchBacktestCandles('M15','5d',20);
+    if(!d||!d.t||!d.t.length)return;
+    const arr=loadSignalHistory(),spread=loadSpreadPref();let changed=false;
+    arr.forEach(sg=>{
+      if(!SIG_OPEN_STATUSES.includes(sg.status))return;
+      const t0=new Date(sg.time).getTime();if(!isFinite(t0))return;
+      const buy=sg.dir==='BUY';let partial=sg.status==='PARTIAL_TP1',beSl=sg.beSl!=null?sg.beSl:sg.entry;
+      for(let i=0;i<d.t.length;i++){
+        const tb=(d.t[i]||0)*1000;if(!tb||tb+900000<=t0)continue; // ข้ามแท่งที่จบก่อนเข้าไม้
+        const hi=d.h[i],lo=d.l[i],effSl=partial?beSl:sg.sl,tIso=new Date(Math.min(tb+900000,Date.now())).toISOString();
+        const hitSl=buy?lo<=effSl+spread:hi>=effSl-spread;
+        const hitTp1=!partial&&(buy?hi>=sg.tp1+spread:lo<=sg.tp1-spread);
+        const hitTp2=buy?hi>=sg.tp2+spread:lo<=sg.tp2-spread;
+        if(hitSl){ // SL มาก่อนเสมอเมื่อแท่งเดียวกันแตะทั้งสองฝั่ง
+          sg.status=partial?'BE_STOP':'LOSS';sg.closedAt=tIso;sg.closedPrice=effSl;sg.catchUp=true;delete sg.pendingOutcome;changed=true;break;
+        }
+        if(hitTp2&&(partial||hitTp1)){
+          if(!partial){sg.partialAt=tIso;sg.partialPrice=sg.tp1;sg.beSl=sg.entry;}
+          sg.status='WIN_TP2';sg.closedAt=tIso;sg.closedPrice=sg.tp2;sg.catchUp=true;delete sg.pendingOutcome;changed=true;break;
+        }
+        if(hitTp1){partial=true;beSl=sg.entry;sg.status='PARTIAL_TP1';sg.partialAt=tIso;sg.partialPrice=sg.tp1;sg.beSl=sg.entry;sg.catchUp=true;delete sg.pendingOutcome;changed=true;}
+      }
+    });
+    if(changed){
+      saveSignalHistory(arr);renderSignalHistory();
+      const aq=loadActiveQS();
+      if(aq&&arr.find(x=>x.id===aq.historyId&&SIG_CLOSED_STATUSES.includes(x.status)))clearActiveQS();
+      try{showToast('🔄 อัปเดตผลไม้ที่ค้างจากช่วงที่ปิดแอปแล้ว',3500);}catch(e){}
+    }
+  }catch(e){}finally{_catchUpBusy=false;}
+}
+setTimeout(()=>{try{catchUpSignalOutcomes(true);}catch(e){}},6000);
+setInterval(()=>{try{catchUpSignalOutcomes();}catch(e){}},10*60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{try{catchUpSignalOutcomes(true);}catch(e){}},2500);});
 // ═══ v20.18 — Export Signal History / M15 Signal History เป็น CSV ═══
 // UTF-8 + BOM (Excel อ่านภาษาไทยถูก) · escape ครบ (", , ขึ้นบรรทัดใหม่) · กัน formula injection (ข้อความที่ขึ้นต้นด้วย = + - @ ใส่ ' นำหน้า)
 // คอลัมน์หลักเรียงตามที่กำหนด แล้วต่อด้วย field อื่นๆ ที่พบในข้อมูลทั้งหมด (ไม่ทิ้งข้อมูลที่ schema เพิ่มภายหลัง) · object/array → JSON ในช่องเดียว
