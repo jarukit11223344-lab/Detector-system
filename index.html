@@ -2886,6 +2886,32 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 .tr2-sum .sl{border-color:rgba(248,113,113,.35);color:#fecaca}.tr2-sum .sl em{background:rgba(239,68,68,.25);color:#fca5a5}
 .tr2-sum .t1{border-color:rgba(52,211,153,.35);color:#a7f3d0}.tr2-sum .t1 em{background:rgba(16,185,129,.22);color:#6ee7b7}
 .tr2-sum .t2{border-color:rgba(34,211,238,.35);color:#a5f3fc}.tr2-sum .t2 em{background:rgba(6,182,212,.22);color:#67e8f9}
+/* v21.197 — ปรับให้ใกล้ภาพอ้างอิงมากขึ้น: แสงเรืองแรงขึ้น · วงแหวน SVG · ป้ายตามจุดบนแถบ · ชิปสรุปแบบ pill */
+.tr2-frame{background:rgba(255,255,255,.02);box-shadow:0 0 18px rgba(168,85,247,.16),inset 0 0 24px rgba(255,255,255,.02)}
+.tr2-frame::before{filter:drop-shadow(0 0 5px rgba(255,120,200,.4))}
+.tr2-lvb{box-shadow:0 0 18px rgba(59,130,246,.16),inset 0 0 24px rgba(255,255,255,.02)}
+.tr2-lvb::before{background:linear-gradient(135deg,#8b5cf6,#ff2a85 20%,#22d3ee 55%,#22c55e 85%);filter:drop-shadow(0 0 5px rgba(34,211,238,.35))}
+.tr2-svg{width:min(70px,100%);aspect-ratio:1;display:block;overflow:visible}
+.tr2-gi{gap:3px}
+.tr2-rl{font-size:10px;color:#b6c2d6}
+.tr2-lw{position:relative;padding:0 6px}
+.tr2-cols{display:block;position:relative;height:46px}
+.tr2-cols>div{position:absolute;top:0;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.tr2-cols b{font-size:13.5px}
+.tr2-track{margin:6px 6px 10px}
+.tr2-track .nd-sl{left:6%}.tr2-track .nd-en{left:36%}.tr2-track .nd-t1{left:66%}.tr2-track .nd-t2{left:90%}
+.tr2-track .nd-en::after{content:'';position:absolute;left:50%;top:-8px;bottom:-8px;width:1px;background:rgba(147,197,253,.75);transform:translateX(-50%)}
+.tr2-track .nd{box-shadow:0 0 8px currentColor}
+.tr2-sum{gap:6px 10px}
+.tr2-sum>div{padding:0;border:0;background:none;gap:4px;justify-content:flex-start;font-size:9.5px}
+.tr2-sum u{text-decoration:none;font-weight:800;color:#fff;padding:2px 8px;border-radius:999px;font-size:9px}
+.tr2-sum s{text-decoration:none;color:var(--t3)}
+.tr2-sum b{color:#fff;font-size:11px}
+.tr2-sum em{border:1px solid;background:rgba(255,255,255,.04)!important}
+.tr2-sum .en u{background:#2f5fd0}.tr2-sum .sl u{background:#d6405a}.tr2-sum .t1 u{background:#14956a}.tr2-sum .t2 u{background:#0e9bb5}
+.tr2-sum .en em{color:#8fb0ff;border-color:rgba(96,165,250,.45)}.tr2-sum .sl em{color:#ff8a9c;border-color:rgba(248,113,113,.45)}.tr2-sum .t1 em{color:#6ee7b7;border-color:rgba(52,211,153,.45)}.tr2-sum .t2 em{color:#67e8f9;border-color:rgba(34,211,238,.45)}
+.tr2-live{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:9px;font-weight:700;color:#4ade80;background:rgba(34,197,94,.12);border:1px solid rgba(74,222,128,.45);box-shadow:0 0 10px rgba(34,197,94,.25);vertical-align:middle}
+.tr2-live i{width:5px;height:5px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80}
 </style>
 <body>
 
@@ -4014,7 +4040,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
      Lock พลิกทิศไปเลย — เข้าเมื่อ HTF Lock (D1×3+H4×2+H1×1) ล็อกทิศชัดเจน + ADX H4 แข็งแรงพอ (ไม่ sideways) ── -->
 <div class="section-card" style="border-color:rgba(244,180,0,.2);">
   <div class="sh">
-    <div><div class="sh-title">Trend Rider</div><div class="sh-sub tr-sub">Chandelier 3×ATR H4 + TP1/TP2 (1R/2R) · ทยอยปิด ที่เหลือปล่อยวิ่งตาม trend</div></div>
+    <div><div class="sh-title">Trend Rider<span class="tr2-live"><i></i>LIVE</span></div><div class="sh-sub tr-sub">Chandelier 3×ATR H4 + TP1/TP2 (1R/2R) · ทยอยปิด ที่เหลือปล่อยวิ่งตาม trend</div></div>
     <span class="sh-badge" id="trBadge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;">—</span>
   </div>
   <div id="trStrip" style="display:none;margin:0 0 10px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--border);font-size:10.5px;line-height:1.65;color:var(--t2);"></div>
@@ -4566,7 +4592,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.196 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.197 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -15939,6 +15965,10 @@ function trLeanHTML(hs,adx,x){
     return `<div class="trl-card" style="margin-top:6px;padding:8px 10px 8px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid ${near?'rgba(245,197,24,.4)':'rgba(255,255,255,.08)'};"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:6px;"><span style="font-size:10.5px;font-weight:800;color:var(--t1);">ความพร้อมสัญญาณ${near?' <b style="color:#fbbf24;font-weight:700;">· ใกล้ครบเกณฑ์</b>':''}</span><span class="tw-dir" style="color:${dirCol};border-color:${dirCol};">${dirTxt==='ยังไม่ชัด'?'ทิศยังไม่ชัด':'เอนไป '+dirTxt}</span></div><div style="display:flex;gap:6px;align-items:flex-start;">${tfBlock}${eRing}${tRing}</div>${chips}</div>`;
   }catch(e){return '';}
 }
+function trRing2(p,val,lbl,c1,c2,id){
+  const R=43,C=2*Math.PI*R,pp=Math.max(.04,Math.min(1,p)),R2=31,C2=2*Math.PI*R2,n=14,seg=C2/n;
+  return `<div class="tr2-gi"><svg viewBox="0 0 100 100" class="tr2-svg"><defs><linearGradient id="tr2g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="50" cy="50" r="${R}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="10"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="url(#tr2g${id})" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pp)).toFixed(1)}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 3px ${c2}) drop-shadow(0 0 9px ${c1}cc)"/><circle cx="50" cy="50" r="${R2}" fill="none" stroke="${c2}" stroke-opacity=".8" stroke-width="2.6" stroke-dasharray="${(seg*.62).toFixed(2)} ${(seg*.38).toFixed(2)}" style="filter:drop-shadow(0 0 3px ${c2})"/><text x="50" y="58" text-anchor="middle" font-size="${String(val).length>3?19:24}" font-weight="800" fill="#fff">${val}</text></svg><div class="tr2-rl">${lbl}</div></div>`;
+}
 // v21.196 — Trend Rider: widget นีออนตามโค้ด/ภาพอ้างอิงของผู้ใช้ (วงแหวน 4 วง + ชิป TF/RSI/ข่าว + คอลัมน์ SL/Entry/TP + แถบ + ชิปสรุป) · ข้อมูลเท่านั้น ไม่ใช่สัญญาณ
 function trNeoHTML(c){
   const f=(v,d)=>v==null?'—':Number(v).toFixed(d==null?1:d);
@@ -15947,8 +15977,7 @@ function trNeoHTML(c){
   const lead=(bw!=null&&rw!=null)?Math.max(bw,rw):(c.locked?4:0);
   const adx=c.adx,lim=(typeof TR_MAX_EXT_ATR!=='undefined')?TR_MAX_EXT_ATR:4,d=c.distAtr;
   const pH=Math.min(1,lead/4),pA=adx==null?0:Math.max(0,Math.min(1,adx/TR_ADX_MIN)),pE=d==null?0:Math.max(0,Math.min(1,d/lim)),pAll=(pH+pA)/2;
-  const ring=(p,val,lbl,ra,rc)=>`<div class="tr2-gi"><div class="tr2-ring" style="--pct:${Math.round(Math.max(3,Math.min(100,p*100)))};--ra:${ra};--rc:${rc}"><span>${val}</span></div><div class="tr2-rl">${lbl}</div></div>`;
-  const rings=ring(pH,lead+'/4','HTF Lock','#ff2a85','#8b5cf6')+ring(pA,adx==null?'—':f(adx),'ADX /'+TR_ADX_MIN,'#3b82f6','#22d3ee')+ring(pE,d==null?'—':f(d)+'×','EMA50 /'+lim+'×','#10b981','#22c55e')+ring(pAll,Math.round(pAll*100)+'%','ความพร้อม','#f97316','#f59e0b');
+  const rings=trRing2(pH,lead+'/4','HTF Lock','#ff2a85','#a855f7','h')+trRing2(pA,adx==null?'—':f(adx),'ADX /'+TR_ADX_MIN,'#3b82f6','#22d3ee','a')+trRing2(pE,d==null?'—':f(d)+'×','EMA50 /'+lim+'×','#10b981','#4ade80','e')+trRing2(pAll,Math.round(pAll*100)+'%','ความพร้อม','#f97316','#fbbf24','t');
   const leadDir=(bw==null||rw==null||bw===rw)?null:(bw>rw?'BULLISH':'BEARISH');
   const tfs=Array.isArray(hs.tfs)?hs.tfs.map(t=>{const up=t.dir==='BULLISH',dn=t.dir==='BEARISH';
     return `<span class="tr2-pill${up?' up':dn?' dn':''}">${t.tf} ${up?'▲ BUY':dn?'▼ SELL':'— <b>กลาง</b>'}</span>`;}).join(''):'';
@@ -15959,9 +15988,9 @@ function trNeoHTML(c){
   const dir=c.dir||(leadDir==='BEARISH'?'SELL':'BUY');
   if(c.cur!=null&&c.atr){
     const t=trTargets(dir,c.cur,c.atr),pc=x=>'+'+(Math.abs(x-c.cur)/c.cur*100).toFixed(1)+'%',e=c.cur;
-    lv=`<div class="tr2-frame tr2-lvb"><div class="tr2-cols"><div class="sl"><i>SL</i><b>${f(t.sl0,0)}</b></div><div class="en"><i>ENTRY</i><b>${f(e,2)}</b><small>Entry • ตัวอย่าง ${dir}</small></div><div class="t1"><i>TP1 • 1R</i><b>${f(t.tp1,0)}</b><small>+1R (Target 1)</small></div><div class="t2"><i>TP2 • 2R</i><b>${f(t.tp2,0)}</b><small>+2R (Target 2)</small></div></div>
-    <div class="tr2-track"><div class="ln"></div><span class="nd nd-sl"></span><span class="nd nd-en"></span><span class="nd nd-t1"></span><span class="nd nd-t2"></span></div>
-    <div class="tr2-sum"><div class="en"><span><b>Entry</b> • ${f(e,2)}</span><em>ตัวอย่าง ${dir}</em></div><div class="sl"><span><b>SL</b> • ${f(t.sl0,0)}</span><em>Stop Loss</em></div><div class="t1"><span><b>TP1 • 1R</b> • ${f(t.tp1,0)}</span><em>${pc(t.tp1)}</em></div><div class="t2"><span><b>TP2 • 2R</b> • ${f(t.tp2,0)}</span><em>${pc(t.tp2)}</em></div></div></div>`;
+    lv=`<div class="tr2-frame tr2-lvb"><div class="tr2-lw"><div class="tr2-cols"><div class="sl" style="left:6%"><i>SL</i><b>${f(t.sl0,0)}</b></div><div class="en" style="left:36%"><i>ENTRY</i><b>${f(e,2)}</b><small>Entry • ตัวอย่าง ${dir}</small></div><div class="t1" style="left:66%"><i>TP1 • 1R</i><b>${f(t.tp1,0)}</b><small>+1R (Target 1)</small></div><div class="t2" style="left:90%"><i>TP2 • 2R</i><b>${f(t.tp2,0)}</b><small>+2R (Target 2)</small></div></div>
+    <div class="tr2-track"><div class="ln"></div><span class="nd nd-sl"></span><span class="nd nd-en"></span><span class="nd nd-t1"></span><span class="nd nd-t2"></span></div></div>
+    <div class="tr2-sum"><div class="en"><u>Entry</u><s>•</s><b>${f(e,2)}</b><em>ตัวอย่าง ${dir}</em></div><div class="sl"><u>SL</u><s>•</s><b>${f(t.sl0,0)}</b><em>Stop Loss</em></div><div class="t1"><u>TP1 • 1R</u><s>•</s><b>${f(t.tp1,0)}</b><em>${pc(t.tp1)}</em></div><div class="t2"><u>TP2 • 2R</u><s>•</s><b>${f(t.tp2,0)}</b><em>${pc(t.tp2)}</em></div></div></div>`;
   }
   return `<div class="tr2-frame"><div class="tr2-gauges">${rings}</div>${meta}</div>${lv}`;
 }
