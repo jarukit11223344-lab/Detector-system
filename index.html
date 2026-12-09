@@ -2912,6 +2912,15 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 .tr2-sum .en em{color:#8fb0ff;border-color:rgba(96,165,250,.45)}.tr2-sum .sl em{color:#ff8a9c;border-color:rgba(248,113,113,.45)}.tr2-sum .t1 em{color:#6ee7b7;border-color:rgba(52,211,153,.45)}.tr2-sum .t2 em{color:#67e8f9;border-color:rgba(34,211,238,.45)}
 .tr2-live{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:9px;font-weight:700;color:#4ade80;background:rgba(34,197,94,.12);border:1px solid rgba(74,222,128,.45);box-shadow:0 0 10px rgba(34,197,94,.25);vertical-align:middle}
 .tr2-live i{width:5px;height:5px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80}
+/* v21.198 — กล่องระดับราคาแบบสั้น */
+.tr2-cols small{display:none}
+.tr2-cols{height:36px}
+.tr2-lvb{padding:9px 10px 8px}
+.tr2-track{margin:2px 6px 8px;height:18px}
+.tr2-sum{grid-template-columns:repeat(4,1fr);gap:4px}
+.tr2-sum>div{gap:3px;justify-content:center}
+.tr2-sum u{padding:2px 6px;font-size:8.5px}
+.tr2-sum em{font-size:8px;padding:1px 4px}
 </style>
 <body>
 
@@ -4592,7 +4601,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.197 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.198 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -15990,7 +15999,7 @@ function trNeoHTML(c){
     const t=trTargets(dir,c.cur,c.atr),pc=x=>'+'+(Math.abs(x-c.cur)/c.cur*100).toFixed(1)+'%',e=c.cur;
     lv=`<div class="tr2-frame tr2-lvb"><div class="tr2-lw"><div class="tr2-cols"><div class="sl" style="left:6%"><i>SL</i><b>${f(t.sl0,0)}</b></div><div class="en" style="left:36%"><i>ENTRY</i><b>${f(e,2)}</b><small>Entry • ตัวอย่าง ${dir}</small></div><div class="t1" style="left:66%"><i>TP1 • 1R</i><b>${f(t.tp1,0)}</b><small>+1R (Target 1)</small></div><div class="t2" style="left:90%"><i>TP2 • 2R</i><b>${f(t.tp2,0)}</b><small>+2R (Target 2)</small></div></div>
     <div class="tr2-track"><div class="ln"></div><span class="nd nd-sl"></span><span class="nd nd-en"></span><span class="nd nd-t1"></span><span class="nd nd-t2"></span></div></div>
-    <div class="tr2-sum"><div class="en"><u>Entry</u><s>•</s><b>${f(e,2)}</b><em>ตัวอย่าง ${dir}</em></div><div class="sl"><u>SL</u><s>•</s><b>${f(t.sl0,0)}</b><em>Stop Loss</em></div><div class="t1"><u>TP1 • 1R</u><s>•</s><b>${f(t.tp1,0)}</b><em>${pc(t.tp1)}</em></div><div class="t2"><u>TP2 • 2R</u><s>•</s><b>${f(t.tp2,0)}</b><em>${pc(t.tp2)}</em></div></div></div>`;
+    <div class="tr2-sum"><div class="en"><u>Entry</u><em>${dir}</em></div><div class="sl"><u>SL</u><em>-${(Math.abs(t.sl0-c.cur)/c.cur*100).toFixed(1)}%</em></div><div class="t1"><u>TP1</u><em>${pc(t.tp1)}</em></div><div class="t2"><u>TP2</u><em>${pc(t.tp2)}</em></div></div></div>`;
   }
   return `<div class="tr2-frame"><div class="tr2-gauges">${rings}</div>${meta}</div>${lv}`;
 }
