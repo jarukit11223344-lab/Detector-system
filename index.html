@@ -2806,6 +2806,40 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 .trn-bd u.en{background:#3b6bff}.trn-bd u.sl{background:#e0405a}.trn-bd u.t1{background:#16a672}.trn-bd u.t2{background:#0fa6c4}
 .trn-bd s{text-decoration:none;font-size:8.5px;padding:1px 5px;border-radius:5px;border:1px solid}
 .trn-bd s.en{color:#8fb0ff;border-color:rgba(91,155,255,.5)}.trn-bd s.sl{color:#ff7a90;border-color:rgba(255,77,109,.5)}.trn-bd s.t1{color:#4ade80;border-color:rgba(52,227,154,.5)}.trn-bd s.t2{color:#5eead4;border-color:rgba(25,230,255,.5)}
+.mw-nr{border-bottom:0!important;padding-bottom:2px!important;margin:2px 0 4px}
+.mw-nr .trn-rg svg{max-width:64px}
+/* v21.194 — Trend Rider ตามแบบภาพอ้างอิง: พื้นโปร่ง (สีเดียวกับการ์ด) + ขอบไล่สีด้วย mask */
+.trn-card,.trn-lv{position:relative;background:transparent!important;border:0!important;box-shadow:none!important}
+.trn-card::before,.trn-lv::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(135deg,#ff2fb4,#7c5cff 42%,#19d6c8 72%,#ffb020);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 4px rgba(255,120,200,.35))}
+.trn-lv::before{background:linear-gradient(135deg,#7c5cff,#3b82f6 45%,#19e6a0);filter:drop-shadow(0 0 4px rgba(90,160,255,.35))}
+.trn-card,.trn-lv{border-radius:16px}
+.trn-hd{border-top:1px solid rgba(255,255,255,.08);padding-top:11px;margin-top:6px}
+.trn-rings{gap:2px}
+.trn-rg svg{max-width:80px}
+.trn-rl{font-size:10px}
+.trn-cr{flex-wrap:nowrap;gap:5px}
+.trn-tfs,.trn-oks{gap:3px;min-width:0}
+.trn-tf,.trn-ck{font-size:8.5px;padding:3px 5px;border-radius:7px}
+.trn-ck{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
+.trn-lt{position:relative;display:block;height:60px;text-align:center}
+.trn-lt>div{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.trn-lt .sl{left:0;transform:none;text-align:left}
+.trn-lt .en{left:34%}.trn-lt .t1{left:67%}
+.trn-lt .t2{right:0;left:auto;transform:none;text-align:right}
+.trn-lt b{font-size:14px}.trn-lt em{font-size:11px}.trn-lt small{font-size:8.5px}
+.trn-bar{height:5px;margin:8px 6px 14px;background:linear-gradient(90deg,#ff3d5a,#ff2fb4 22%,#a066ff 34%,#35b8ff 50%,#22e08a 68%,#19e6ff)}
+.trn-bar .d1{left:3%}.trn-bar .d2{left:34%;width:15px;height:15px}.trn-bar .d3{left:67%}.trn-bar .d4{left:97%}
+.trn-bar .d2::after{content:'';position:absolute;left:50%;top:-8px;bottom:-8px;width:1px;background:rgba(157,184,255,.7);transform:translateX(-50%)}
+.trn-bd{gap:7px 6px;font-size:9.5px}
+.trn-bd u{padding:2px 8px;font-size:9.5px}
+.trn-bd b{font-size:11.5px}
+.trn-bd s{background:rgba(255,255,255,.04)}
+.trn-rg svg{overflow:visible}
+.trn-bd{grid-template-columns:1.2fr 1fr;gap:7px 8px}
+.trn-bd span{gap:3px}
+.trn-bd u{padding:2px 6px;font-size:9px}
+.trn-bd s{padding:1px 4px;font-size:8px}
+.trn-bd b{font-size:10.5px}
 </style>
 <body>
 
@@ -4486,7 +4520,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.192 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.194 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -8057,6 +8091,10 @@ function mwTickRing(p,id,main,sub,lbl){
     tk+=`<line x1="${(cx+r1*c).toFixed(1)}" y1="${(cy+r1*sn).toFixed(1)}" x2="${(cx+r2*c).toFixed(1)}" y2="${(cy+r2*sn).toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>`;}
   let dot='';if(pp>0&&pp<1){const ang=pp*2*Math.PI-Math.PI/2;dot=`<circle cx="${(cx+31*Math.cos(ang)).toFixed(1)}" cy="${(cy+31*Math.sin(ang)).toFixed(1)}" r="2.6" fill="#fbbf24"/>`;}
   return `<div style="flex:1;min-width:0;text-align:center;"><svg viewBox="0 0 100 100" style="width:88px;height:88px;display:block;margin:0 auto;">${tk}${dot}<text x="50" y="${sub?'49':'56'}" text-anchor="middle" font-size="${String(main).length>4?19:21}" font-weight="800" fill="#fff">${main}</text>${sub?`<text x="50" y="64" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.55)">${sub}</text>`:''}</svg><div style="font-size:10.5px;color:var(--t2);margin-top:1px;">${lbl}</div></div>`;
+}
+function mwNeoRing(id,p,main,sub,lbl,c1,c2){
+  const R=42,C=2*Math.PI*R,pp=Math.max(.03,Math.min(1,p)),R2=32,C2=2*Math.PI*R2,n=16,seg=C2/n;
+  return `<div class="trn-rg"><svg viewBox="0 0 100 100"><defs><linearGradient id="mwn${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="50" cy="50" r="${R}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="url(#mwn${id})" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pp)).toFixed(1)}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 3px ${c2}) drop-shadow(0 0 8px ${c1}aa)"/><circle cx="50" cy="50" r="${R2}" fill="none" stroke="${c2}" stroke-opacity=".75" stroke-width="2.2" stroke-dasharray="${(seg*.6).toFixed(2)} ${(seg*.4).toFixed(2)}" style="filter:drop-shadow(0 0 2px ${c2})"/><text x="50" y="${sub?'51':'57'}" text-anchor="middle" font-size="${String(main).length>3?19:23}" font-weight="800" fill="#fff">${main}</text>${sub?`<text x="50" y="66" text-anchor="middle" font-size="9" fill="rgba(255,255,255,.6)">${sub}</text>`:''}</svg><div class="trn-rl">${lbl}</div></div>`;
 }
 function mwTilesHTML(lv){
   const f=x=>Number(x).toFixed(2);
@@ -12495,13 +12533,12 @@ function updateTRM15(){
     const confirmed=e20[i]!=null&&(lean>0?(c[i]>e20[i]&&c[i]>o[i]):(c[i]<e20[i]&&c[i]<o[i]));
     const distA=(atr&&e20[i]!=null)?Math.abs(cur-e20[i])/atr:null,nearP=distA==null?0:Math.max(0,Math.min(1,1-(distA-1)));
     const pAll=((dir?1:adxP*0.5)+(touched?1:nearP)+(confirmed?1:0))/3;
-    const ring=mwTickRing;
     const bar=(lbl,v,w,thp,txt,col)=>`<div class="mw-br"><span class="mw-bl" style="width:64px;color:var(--t2);">${lbl}</span><div class="mw-bt"><i class="mw-bf" style="width:${Math.max(2,Math.min(100,w))}%;background:linear-gradient(90deg,${col}99,${col});"></i><i class="mw-th" style="left:${thp}%"></i></div><span class="mw-bv" style="width:48px;">${txt}</span></div>`;
     const chip=(ok,lbl,vv)=>`<span class="tw-ch" style="${ok?'border-color:rgba(150,120,250,.55);background:rgba(110,80,230,.1);':''}"><b style="color:${ok?'#b9a7ff':'var(--t3)'};">${ok?'✓':'–'}</b>${lbl} <em>${vv}</em></span>`;
     const near=pAll>=0.85&&pAll<1,pc=dir>0?'var(--green)':dir<0?'var(--red)':'var(--t3)';
     const sd=Math.max(atr*1.5,cur*0.0006,0.8);
     main=`<div class="mw"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;"><span style="font-size:10.5px;font-weight:800;color:var(--t1);">ความพร้อมเข้าไม้${near?' <span style="color:#fbbf24;font-weight:700;">· ใกล้ครบ</span>':''}</span><span class="tw-dir" style="color:${pc};border-color:${pc};">${dir>0?'เทรนด์ขาขึ้น':dir<0?'เทรนด์ขาลง':'ยังไม่มีเทรนด์'}</span></div>
-      <div style="display:flex;gap:4px;">${ring(adxV==null?0:adxP,'a',adxV!=null?adxV.toFixed(1):'—','เกณฑ์ 20','เทรนด์ H4')}${ring(touched?1:nearP,'b',distA!=null?distA.toFixed(1):'—','เกณฑ์ ≤1','ใกล้ EMA20')}${ring(pAll,'t',Math.round(pAll*100)+'%','','ความพร้อมรวม')}</div>
+      <div class="trn-rings mw-nr">${mwNeoRing('a',adxV==null?0:adxP,adxV!=null?adxV.toFixed(1):'—','เกณฑ์ 20','เทรนด์ H4','#a855f7','#d98bff')}${mwNeoRing('b',touched?1:nearP,distA!=null?distA.toFixed(1):'—','เกณฑ์ ≤1','ใกล้ EMA20','#3b82f6','#19e6ff')}${mwNeoRing('c',(((dir?1:0)+(touched?1:0)+(confirmed?1:0))/3),((dir?1:0)+(touched?1:0)+(confirmed?1:0))+'/3','','เงื่อนไขเข้า','#19d6a0','#7dff9a')}${mwNeoRing('t',pAll,Math.round(pAll*100)+'%','','ความพร้อมรวม','#ff8a00','#ffd21f')}</div>
       <div class="mw-bars">${bar('H4 ADX',adxV,adxV==null?0:adxV/30*100,66.7,adxV!=null?adxV.toFixed(1):'—','#a855f7')}${bar('ห่าง EMA20',distA,distA==null?0:distA/3*100,33.3,distA!=null?distA.toFixed(1)+' ATR':'—','#ff4fb8')}</div>
       <div class="tw-chs" style="margin-top:9px;">${chip(!!dir,'H4 EMA เรียงทิศ',dir?'ผ่าน':'ยังไม่')}${chip(touched,'แตะ EMA20 ใน 6 แท่ง',touched?'แล้ว':'ยัง')}${chip(confirmed,'แท่งปิดกลับ',confirmed?'ผ่าน':'รอ')}</div>
       ${atr?mwStripHTML({entry:cur,sl:cur-lean*sd,tp1:cur+lean*sd,tp2:cur+lean*2*sd}):''}</div>`;
@@ -15864,10 +15901,7 @@ function trNeoHTML(c){
   const lead=(bw!=null&&rw!=null)?Math.max(bw,rw):(c.locked?4:0);
   const adx=c.adx,lim=(typeof TR_MAX_EXT_ATR!=='undefined')?TR_MAX_EXT_ATR:4,d=c.distAtr;
   const pH=Math.min(1,lead/4),pA=adx==null?0:Math.max(0,Math.min(1,adx/TR_ADX_MIN)),pE=d==null?0:Math.max(0,Math.min(1,d/lim)),pAll=(pH+pA)/2;
-  const ring=(id,p,main,lbl,c1,c2)=>{
-    const R=40,C=2*Math.PI*R,pp=Math.max(.03,Math.min(1,p));
-    return `<div class="trn-rg"><svg viewBox="0 0 100 100"><defs><linearGradient id="trn${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="50" cy="50" r="${R}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="8"/><circle cx="50" cy="50" r="31" fill="none" stroke="${c2}" stroke-opacity=".28" stroke-width="1" stroke-dasharray="2 4"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="url(#trn${id})" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pp)).toFixed(1)}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 4px ${c2})"/><text x="50" y="57" text-anchor="middle" font-size="${String(main).length>4?21:25}" font-weight="800" fill="#fff">${main}</text></svg><div class="trn-rl">${lbl}</div></div>`;
-  };
+  const ring=(id,p,main,lbl,c1,c2)=>mwNeoRing('T'+id,p,main,'',lbl,c1,c2);
   const rings=ring('h',pH,lead+'/4','HTF Lock','#ff2fb4','#a855f7')+ring('a',pA,adx==null?'—':f(adx),'ADX /'+TR_ADX_MIN,'#3b82f6','#19e6ff')+ring('e',pE,d==null?'—':f(d)+'×','EMA50 /'+lim+'×','#19d6a0','#7dff9a')+ring('t',pAll,Math.round(pAll*100)+'%','ความพร้อม','#ff8a00','#ffd21f');
   const leadDir=(bw==null||rw==null||bw===rw)?null:(bw>rw?'BULLISH':'BEARISH');
   const tfs=Array.isArray(hs.tfs)?hs.tfs.map(t=>{const up=t.dir==='BULLISH',dn=t.dir==='BEARISH';
