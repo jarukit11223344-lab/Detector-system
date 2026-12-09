@@ -2952,6 +2952,19 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 #dsStats .ds-up .ds2-sp,#dsStats .ds-dn .ds2-sp{display:none}
 #dsStats .ds2{padding-bottom:15px!important}
 #dsStats .ds2 .ds2-sp{bottom:3px;right:6px;height:8px;width:20px}
+/* v21.202 — Markets & Events: สีค่า/ป้าย % จากภาพ stacked-glass (ม่วง-ชมพู-ส้ม-เหลือง-ฟ้า) */
+.dr .dt{border:1px solid transparent;font-weight:700}
+.dr .dt.du{color:#5ed4ff;background:linear-gradient(rgba(14,20,48,.92),rgba(14,20,48,.92)) padding-box,linear-gradient(135deg,#3b82f6,#38d5ff) border-box;box-shadow:0 0 8px rgba(56,189,248,.18)}
+.dr .dt.dd{color:#ff6b9a;background:linear-gradient(rgba(30,12,36,.92),rgba(30,12,36,.92)) padding-box,linear-gradient(135deg,#ff4d7a,#ff9a3c) border-box;box-shadow:0 0 8px rgba(255,77,122,.18)}
+.dr .dt.df{color:#ffc247;background:linear-gradient(rgba(34,22,14,.92),rgba(34,22,14,.92)) padding-box,linear-gradient(135deg,#ff8a2a,#ffc247) border-box;box-shadow:0 0 8px rgba(255,170,60,.18)}
+.dr .dv{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important;width:fit-content;margin-left:auto}
+#mdDXY{background-image:linear-gradient(90deg,#ff4d7a,#ff9a3c)}
+#mdUS10Y{background-image:linear-gradient(90deg,#ff8a2a,#ffc247)}
+#mdRealYield{background-image:linear-gradient(90deg,#a855f7,#ff6bd6)}
+#mdSilver{background-image:linear-gradient(90deg,#38d5ff,#6a8cff)}
+#mdBTC{background-image:linear-gradient(90deg,#8b5cf6,#3b82f6)}
+#mdSPX{background-image:linear-gradient(90deg,#ff6bd6,#ff4d7a)}
+#mdWTI{background-image:linear-gradient(90deg,#ffc247,#ff8a2a)}
 </style>
 <body>
 
@@ -4056,7 +4069,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 <!-- ── HTF BIAS LOCK ── -->
 <div class="section-card" style="border-color:rgba(99,102,241,.18);">
   <div class="sh" style="margin-bottom:20px;">
-    <div><div class="sh-title">HTF Bias Lock</div><div class="sh-sub">D1×3 + H4×2 + H1×1 (candle จริงทุก TF) · Entry gate</div></div>
+    <div><div class="sh-title">HTF Bias Lock</div><div class="sh-sub sub-collapsed-only">D1×3 + H4×2 + H1×1 (candle จริงทุก TF) · Entry gate</div></div>
     <span class="sh-badge" id="htfLockBadge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;">—</span>
   </div>
   <!-- HTF rows: D1/H4/H1 ข้อมูลจริงจาก candle ทุก timeframe -->
@@ -4632,7 +4645,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.201 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.202 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -15915,7 +15928,7 @@ function updateHTFLock(price,chg){
       if(badge){badge.textContent=`🔐 ${lockBias==='BULLISH'?'BUY LOCKED':'SELL LOCKED'}`;badge.style.color=lockCol;badge.style.background=lockCol.replace('var(--green)','rgba(34,211,153,.1)').replace('var(--red)','rgba(244,63,94,.1)');badge.style.borderColor=lockCol.replace('var(--green)','rgba(34,211,153,.25)').replace('var(--red)','rgba(244,63,94,.25)');}
     }else{
       verdictEl.style.cssText='padding:12px 14px;border-radius:12px;text-align:center;background:rgba(245,197,24,.06);border:1px solid rgba(245,197,24,.2);';
-      verdictEl.innerHTML=`<div style="font-size:13px;font-weight:800;color:var(--amber);margin-bottom:3px;">⏳ HTF ยังไม่ Lock</div><div style="font-size:10.5px;color:var(--t2);">รอให้น้ำหนักฝั่งใดฝั่งหนึ่งถึง ≥4/${totalW} (เช่น D1+H4 เห็นตรงกัน) — อย่าเร่ง entry</div>`;
+      verdictEl.innerHTML=`<div style="font-size:13px;font-weight:800;color:var(--amber);margin-bottom:3px;">HTF ยังไม่ Lock</div><div style="font-size:10px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">รอน้ำหนักฝั่งใดฝั่งหนึ่งถึง ≥4/${totalW} — อย่าเร่ง entry</div>`;
       if(badge){badge.textContent='⏳ NOT LOCKED';badge.style.color='var(--amber)';badge.style.background='rgba(245,197,24,.08)';badge.style.borderColor='rgba(245,197,24,.2)';}
     }
   }
