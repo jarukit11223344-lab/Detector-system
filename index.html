@@ -4632,7 +4632,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.200 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.201 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -16006,8 +16006,11 @@ function trLeanHTML(hs,adx,x){
   }catch(e){return '';}
 }
 function trRing2(p,val,lbl,c1,c2,id){
-  const R=43,C=2*Math.PI*R,pp=Math.max(.04,Math.min(1,p)),R2=31,C2=2*Math.PI*R2,n=14,seg=C2/n;
-  return `<div class="tr2-gi"><svg viewBox="0 0 100 100" class="tr2-svg"><defs><linearGradient id="tr2g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="50" cy="50" r="${R}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="10"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="url(#tr2g${id})" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pp)).toFixed(1)}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 3px ${c2}) drop-shadow(0 0 9px ${c1}cc)"/><circle cx="50" cy="50" r="${R2}" fill="none" stroke="${c2}" stroke-opacity=".8" stroke-width="2.6" stroke-dasharray="${(seg*.62).toFixed(2)} ${(seg*.38).toFixed(2)}" style="filter:drop-shadow(0 0 3px ${c2})"/><text x="50" y="58" text-anchor="middle" font-size="${String(val).length>3?19:24}" font-weight="800" fill="#fff">${val}</text></svg><div class="tr2-rl">${lbl}</div></div>`;
+  // v21.201 — วงแบบหน้าปัด: ขอบบางด้านนอก + เส้นโค้งสี + วงขีดละเอียดด้านใน + พื้นกลางเข้ม
+  const R=39,C=2*Math.PI*R,pp=Math.max(.04,Math.min(1,p)),N=36;let tk='';
+  for(let i=0;i<N;i++){const ang=i/N*2*Math.PI-Math.PI/2,on=(i/N)<=pp,ca=Math.cos(ang),sa=Math.sin(ang);
+    tk+=`<line x1="${(50+27*ca).toFixed(1)}" y1="${(50+27*sa).toFixed(1)}" x2="${(50+31*ca).toFixed(1)}" y2="${(50+31*sa).toFixed(1)}" stroke="${on?c2:'rgba(255,255,255,.3)'}" stroke-opacity="${on?.85:1}" stroke-width="${on?1.1:.7}" stroke-linecap="round"/>`;}
+  return `<div class="tr2-gi"><svg viewBox="0 0 100 100" class="tr2-svg"><defs><linearGradient id="tr2g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="tr2d${id}"><stop offset="0" stop-color="rgba(0,0,0,.15)"/><stop offset="1" stop-color="rgba(0,0,0,.4)"/></radialGradient></defs><circle cx="50" cy="50" r="47.5" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/><circle cx="50" cy="50" r="36" fill="url(#tr2d${id})"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="5.5"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="url(#tr2g${id})" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pp)).toFixed(1)}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 3px ${c2}aa)"/>${tk}<text x="50" y="57" text-anchor="middle" font-size="${String(val).length>3?19:23}" font-weight="800" fill="#fff">${val}</text></svg><div class="tr2-rl">${lbl}</div></div>`;
 }
 // v21.196 — Trend Rider: widget นีออนตามโค้ด/ภาพอ้างอิงของผู้ใช้ (วงแหวน 4 วง + ชิป TF/RSI/ข่าว + คอลัมน์ SL/Entry/TP + แถบ + ชิปสรุป) · ข้อมูลเท่านั้น ไม่ใช่สัญญาณ
 function trNeoHTML(c){
