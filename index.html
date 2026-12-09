@@ -2965,6 +2965,23 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 #mdBTC{background-image:linear-gradient(90deg,#8b5cf6,#3b82f6)}
 #mdSPX{background-image:linear-gradient(90deg,#ff6bd6,#ff4d7a)}
 #mdWTI{background-image:linear-gradient(90deg,#ffc247,#ff8a2a)}
+
+/* v21.203 — Markets badges no border · COT redesign */
+.dr .dt,.dr .dt.du,.dr .dt.dd,.dr .dt.df{border:0;box-shadow:none}
+.dr .dt.du{background:rgba(56,189,248,.11)}
+.dr .dt.dd{background:rgba(255,77,122,.11)}
+.dr .dt.df{background:rgba(255,170,60,.11)}
+.cot3-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:10px}
+#cotMini{flex:none;padding-bottom:2px}
+.cot3-g{display:block;width:100%;max-width:300px;margin:2px auto 0}
+.cot3-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.cot3-t{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 32%,transparent);background:color-mix(in srgb,var(--c) 6%,transparent);min-width:0;position:relative}
+.cot3-ring{width:40px;height:40px;flex:none;overflow:visible}
+.cot3-tb{display:flex;flex-direction:column;min-width:0;gap:1px}
+.cot3-tb small{font-size:8.5px;font-weight:800;letter-spacing:.9px}
+.cot3-tb b{font-family:var(--mono);font-size:13px;font-weight:800;color:var(--t1);white-space:nowrap}
+.cot3-tb u{text-decoration:none;font-size:9px;font-weight:800;align-self:flex-start;padding:1px 6px;border-radius:6px;background:color-mix(in srgb,currentColor 14%,transparent)}
+.cot3-sp{position:absolute;right:8px;bottom:8px;width:34px;height:16px;opacity:.9}
 </style>
 <body>
 
@@ -4158,11 +4175,14 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
     <div><div class="sh-title">COT Report · Gold Futures</div><div class="sh-sub">CFTC Legacy Report (Non-Commercial) <span style="color:var(--amber);">· รายสัปดาห์ ไม่ใช่ real-time</span></div></div>
     <span class="sh-badge sb-v" id="cotBadge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;">กำลังโหลด...</span>
   </div>
-  <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px;">
-    <div style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;">Net Position (Managed Money)</div>
+  <div class="cot3-top">
+    <div>
+      <div style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;">Net Position (Managed Money)</div>
+      <div style="font-family:var(--mono);font-size:20px;font-weight:800;margin-bottom:2px;" id="cotNet">—</div>
+      <div style="font-size:10px;color:var(--t3);" id="cotChg"></div>
+    </div>
+    <div id="cotMini"></div>
   </div>
-  <div style="font-family:var(--mono);font-size:20px;font-weight:800;margin-bottom:2px;" id="cotNet">—</div>
-  <div style="font-size:10px;color:var(--t3);margin-bottom:8px;" id="cotChg"></div>
   <div id="cotBar" style="margin-bottom:8px;"></div>
   <div style="font-size:9px;color:var(--t3);margin-bottom:8px;" id="cotDate"></div>
   <div class="hdiv"></div>
@@ -4645,7 +4665,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.202 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.203 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -5433,6 +5453,7 @@ async function fetchCOTGold(){
       cotData={
         date:latest.date,netNow,netPrev,change:netNow-netPrev,
         longNC:latest.longNC,shortNC:latest.shortNC,openInterest:latest.openInterest,
+        hist:rows.map(parseRow).reverse().map(r=>({n:r.longNC-r.shortNC,l:r.longNC,s:r.shortNC})),
       };
       saveCOTCache(cotData);
       return cotData;
@@ -5469,11 +5490,22 @@ function renderCOT(){
     const longPct=(cotData.longNC/total*100).toFixed(0);
     const lc=longPct>=65?'var(--green)':longPct<=35?'var(--red)':'var(--amber)';
     const shortPct=100-longPct,C=150.8;
-    const ring=(pct,col,lbl,val,al)=>`<div class="cw-r"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="none" stroke-width="7" style="stroke:color-mix(in srgb,var(--t1) 9%,transparent)"/><circle cx="30" cy="30" r="24" fill="none" stroke-width="7" stroke-linecap="round" transform="rotate(-90 30 30)" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C}" style="stroke:${col}"/><text x="30" y="34" text-anchor="middle" font-size="13" font-weight="800" font-family="JetBrains Mono,monospace" style="fill:${col}">${pct}%</text></svg><div><small style="color:${col}">${lbl}</small><b>${val}</b></div></div>`;
-    barEl.innerHTML=`<div class="ct-top"><span>แนวโน้มนักเก็งกำไร</span><b style="color:${lc}">${longPct>=65?'เอียง LONG':longPct<=35?'เอียง SHORT':'สมดุล'} · ${longPct}% Long</b></div>
-    <div class="cw-wedge"><b></b><i style="left:${Math.min(97,Math.max(3,longPct))}%"></i></div>
-    <div class="cw-ends"><span>↓ SHORT</span><span>50%</span><span>LONG ↑</span></div>
-    <div class="cw-rings">${ring(+longPct,'var(--green)','LONG',cotData.longNC.toLocaleString('en-US'))}${ring(shortPct,'var(--red)','SHORT',cotData.shortNC.toLocaleString('en-US'))}</div>`;
+    const H=(cotData.hist&&cotData.hist.length>=2)?cotData.hist:[{n:cotData.netPrev,l:cotData.longNC,s:cotData.shortNC},{n:cotData.netNow,l:cotData.longNC,s:cotData.shortNC}];
+    const mini=document.getElementById('cotMini');
+    if(mini){const ns=H.map(h=>h.n),mn=Math.min(...ns),mx=Math.max(...ns),rg=(mx-mn)||1,bw=9,gp=4;
+      mini.innerHTML='<svg width="'+(H.length*(bw+gp))+'" height="40" viewBox="0 0 '+(H.length*(bw+gp))+' 40"><defs><linearGradient id="cotMg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d399"/></linearGradient></defs>'+H.map((h,k)=>{const hh=8+(h.n-mn)/rg*30;return '<rect x="'+(k*(bw+gp))+'" y="'+(40-hh)+'" width="'+bw+'" height="'+hh+'" rx="2.5" fill="url(#cotMg)" opacity="'+(k===H.length-1?1:.55)+'"/>';}).join('')+'</svg>';}
+    const lerp=(a,b,t)=>a.map((v,k)=>Math.round(v+(b[k]-v)*t)),RD=[255,77,109],CY=[56,213,255],GR=[34,211,153];
+    const N=33,cx=100,cy=92,R=76,pos=Math.min(1,Math.max(0,longPct/100));
+    let dots='';for(let k=0;k<N;k++){const t=k/(N-1),a=Math.PI*(1-t),x=cx+R*Math.cos(a),y=cy-R*Math.sin(a);
+      const c=t<.5?lerp(RD,CY,t*2):lerp(CY,GR,(t-.5)*2);
+      dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(t<=pos?3.3:2.6)+'" fill="rgb('+c+')" opacity="'+(t<=pos?1:.32)+'"/>';}
+    const pa=Math.PI*(1-pos),px=cx+R*Math.cos(pa),py=cy-R*Math.sin(pa),pc=pos<.5?lerp(RD,CY,pos*2):lerp(CY,GR,(pos-.5)*2);
+    const gauge='<svg class="cot3-g" viewBox="0 0 200 104" style="overflow:visible">'+dots+'<rect x="'+(px-9).toFixed(1)+'" y="'+(py-5).toFixed(1)+'" width="18" height="10" rx="5" fill="rgb('+pc+')" stroke="var(--card)" stroke-width="2" style="filter:drop-shadow(0 0 5px rgb('+pc+'))"/><text x="100" y="80" text-anchor="middle" font-family="var(--mono)" font-size="24" font-weight="800" fill="rgb('+pc+')">'+(longPct>=50?'+':'')+longPct+'%</text></svg>';
+    const spark=(key,col)=>{const v=H.map(h=>h[key]),mn=Math.min(...v),mx=Math.max(...v),rg=(mx-mn)||1,W=64,Hh=26;
+      const pts=v.map((y,k)=>[(k/(v.length-1))*W,Hh-3-((y-mn)/rg)*(Hh-8)]);
+      return '<svg class="cot3-sp" viewBox="0 0 '+W+' '+Hh+'" preserveAspectRatio="none"><polyline points="'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 3px '+col+')"/></svg>';};
+    const tile=(pct,col,lbl,val,key)=>'<div class="cot3-t" style="--c:'+col+'"><svg viewBox="0 0 60 60" class="cot3-ring"><circle cx="30" cy="30" r="24" fill="none" stroke-width="5" style="stroke:color-mix(in srgb,var(--t1) 9%,transparent)"/><circle cx="30" cy="30" r="24" fill="none" stroke="'+col+'" stroke-width="5" stroke-linecap="round" transform="rotate(-90 30 30)" stroke-dasharray="'+(C*pct/100).toFixed(1)+' '+C+'" style="filter:drop-shadow(0 0 4px '+col+')"/><text x="30" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="'+col+'">'+(lbl==='LONG'?'↑':'↓')+'</text></svg><div class="cot3-tb"><small style="color:'+col+'">'+lbl+'</small><b>'+val+'</b><u style="color:'+col+'">'+pct+'%</u></div>'+spark(key,col)+'</div>';
+    barEl.innerHTML='<div class="ct-top"><span>แนวโน้มนักเก็งกำไร</span><b style="color:'+lc+'">'+(longPct>=65?'เอียง LONG':longPct<=35?'เอียง SHORT':'สมดุล')+' · '+longPct+'% Long</b></div>'+gauge+'<div class="cw-ends"><span style="color:var(--red)">↓ SHORT</span><span>50%</span><span style="color:var(--green)">LONG ↑</span></div><div class="cot3-tiles">'+tile(+shortPct===100-longPct?+longPct:+longPct,'#22d399','LONG',cotData.longNC.toLocaleString('en-US'),'l')+tile(shortPct,'#ff4d6d','SHORT',cotData.shortNC.toLocaleString('en-US'),'s')+'</div>';
   }
   if(adviceEl){
     const trendTxt=cotData.change>=0?'เพิ่มขึ้น (นักเก็งกำไรเอียง Long มากขึ้น)':'ลดลง (นักเก็งกำไรเอียง Short มากขึ้น หรือ Long ลดลง)';
