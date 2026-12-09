@@ -2851,6 +2851,41 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 .trn-rl{font-size:9.5px;margin-top:0}
 .trn-cr{margin-top:7px}
 .trn-hd{margin-bottom:8px}
+/* v21.196 — Trend Rider neon (ตามโค้ดผู้ใช้) · พื้นโปร่งสีเดียวกับการ์ด */
+.tr2-frame{position:relative;border-radius:18px;padding:12px 10px;margin-bottom:10px;background:transparent}
+.tr2-frame::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:.9;background:linear-gradient(90deg,#ff2a85,#8b5cf6,#22d3ee,#22c55e,#f59e0b);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.tr2-gauges{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.tr2-gi{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.tr2-ring{position:relative;width:min(70px,100%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;--pct:50;--ra:#ff2a85;--rc:#8b5cf6}
+.tr2-ring::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,var(--ra) 0deg,var(--rc) calc(var(--pct)*3.2deg),rgba(148,163,184,.14) calc(var(--pct)*3.2deg) 360deg);-webkit-mask:radial-gradient(closest-side,transparent 83%,#000 84%);mask:radial-gradient(closest-side,transparent 83%,#000 84%);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--rc) 55%,transparent))}
+.tr2-ring::after{content:'';position:absolute;inset:10px;border-radius:50%;border:1.5px dashed rgba(148,163,184,.28);pointer-events:none}
+.tr2-ring span{position:relative;z-index:2;font-size:14px;font-weight:800;color:#fff}
+.tr2-rl{font-size:9.5px;color:#cbd5e1;text-align:center;white-space:nowrap}
+.tr2-meta{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.tr2-pg{display:flex;gap:3px;min-width:0}
+.tr2-pill{padding:3px 6px;border-radius:8px;font-size:8.5px;font-weight:500;white-space:nowrap;background:rgba(24,38,56,.6);border:1px solid rgba(148,163,184,.2);color:#e2e8f0}
+.tr2-pill b{color:#fff;font-weight:700}
+.tr2-pill.up{color:#4ade80;border-color:rgba(74,222,128,.65);background:rgba(20,83,45,.4);box-shadow:0 0 12px rgba(34,197,94,.25)}
+.tr2-pill.dn{color:#ff6b81;border-color:rgba(255,77,109,.6);background:rgba(127,29,29,.3)}
+.tr2-pill.ck{color:#6ee7b7}.tr2-pill.bad{color:#fda4af;border-color:rgba(244,63,94,.5)}
+.tr2-lvb{margin-bottom:0}
+.tr2-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
+.tr2-cols i{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.3px}
+.tr2-cols b{display:block;font-size:14px;font-weight:700;margin:1px 0}
+.tr2-cols small{display:block;font-size:8px;color:var(--t3);white-space:nowrap}
+.tr2-cols .sl,.tr2-cols .sl b{color:#f87171}.tr2-cols .en i,.tr2-cols .en b{color:#93c5fd}.tr2-cols .t1 i,.tr2-cols .t1 b{color:#34d399}.tr2-cols .t2 i,.tr2-cols .t2 b{color:#2dd4bf}
+.tr2-cols .en b{color:#fff}
+.tr2-track{position:relative;height:22px;display:flex;align-items:center;margin:6px 8px 10px}
+.tr2-track .ln{width:100%;height:5px;border-radius:999px;background:linear-gradient(90deg,#ef4444 0%,#ff2a85 24%,#22d3ee 42%,#22c55e 72%,#14b8a6 100%);box-shadow:0 0 12px rgba(34,211,238,.25)}
+.tr2-track .nd{position:absolute;top:50%;transform:translate(-50%,-50%);width:13px;height:13px;border-radius:50%;background:#0b1320;border:2.5px solid #fff}
+.tr2-track .nd-sl{left:4%;border-color:#f87171}.tr2-track .nd-en{left:36%;width:19px;height:19px;border-color:#60a5fa;box-shadow:0 0 0 4px rgba(96,165,250,.22)}.tr2-track .nd-t1{left:64%;border-color:#34d399}.tr2-track .nd-t2{left:92%;border-color:#22d3ee}
+.tr2-sum{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tr2-sum>div{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:5px 7px;border-radius:9px;font-size:9.5px;white-space:nowrap;background:rgba(15,25,40,.5);border:1px solid rgba(148,163,184,.14)}
+.tr2-sum em{font-style:normal;font-size:8.5px;font-weight:600;padding:1px 5px;border-radius:6px}
+.tr2-sum .en{border-color:rgba(96,165,250,.35);color:#bfdbfe}.tr2-sum .en em{background:rgba(59,130,246,.25);color:#93c5fd}
+.tr2-sum .sl{border-color:rgba(248,113,113,.35);color:#fecaca}.tr2-sum .sl em{background:rgba(239,68,68,.25);color:#fca5a5}
+.tr2-sum .t1{border-color:rgba(52,211,153,.35);color:#a7f3d0}.tr2-sum .t1 em{background:rgba(16,185,129,.22);color:#6ee7b7}
+.tr2-sum .t2{border-color:rgba(34,211,238,.35);color:#a5f3fc}.tr2-sum .t2 em{background:rgba(6,182,212,.22);color:#67e8f9}
 </style>
 <body>
 
@@ -4531,7 +4566,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.195 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.196 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -15904,7 +15939,7 @@ function trLeanHTML(hs,adx,x){
     return `<div class="trl-card" style="margin-top:6px;padding:8px 10px 8px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid ${near?'rgba(245,197,24,.4)':'rgba(255,255,255,.08)'};"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:6px;"><span style="font-size:10.5px;font-weight:800;color:var(--t1);">ความพร้อมสัญญาณ${near?' <b style="color:#fbbf24;font-weight:700;">· ใกล้ครบเกณฑ์</b>':''}</span><span class="tw-dir" style="color:${dirCol};border-color:${dirCol};">${dirTxt==='ยังไม่ชัด'?'ทิศยังไม่ชัด':'เอนไป '+dirTxt}</span></div><div style="display:flex;gap:6px;align-items:flex-start;">${tfBlock}${eRing}${tRing}</div>${chips}</div>`;
   }catch(e){return '';}
 }
-// v21.192 — Trend Rider: widget แบบนีออน (วงแหวน 4 วง + ชิปทิศ TF + แถบ SL/Entry/TP1/TP2) ตามแบบที่ผู้ใช้ส่งมา · ข้อมูลเท่านั้น ไม่ใช่สัญญาณ
+// v21.196 — Trend Rider: widget นีออนตามโค้ด/ภาพอ้างอิงของผู้ใช้ (วงแหวน 4 วง + ชิป TF/RSI/ข่าว + คอลัมน์ SL/Entry/TP + แถบ + ชิปสรุป) · ข้อมูลเท่านั้น ไม่ใช่สัญญาณ
 function trNeoHTML(c){
   const f=(v,d)=>v==null?'—':Number(v).toFixed(d==null?1:d);
   const hs=window.htfLockState||{};
@@ -15912,23 +15947,23 @@ function trNeoHTML(c){
   const lead=(bw!=null&&rw!=null)?Math.max(bw,rw):(c.locked?4:0);
   const adx=c.adx,lim=(typeof TR_MAX_EXT_ATR!=='undefined')?TR_MAX_EXT_ATR:4,d=c.distAtr;
   const pH=Math.min(1,lead/4),pA=adx==null?0:Math.max(0,Math.min(1,adx/TR_ADX_MIN)),pE=d==null?0:Math.max(0,Math.min(1,d/lim)),pAll=(pH+pA)/2;
-  const ring=(id,p,main,lbl,c1,c2)=>mwNeoRing('T'+id,p,main,'',lbl,c1,c2);
-  const rings=ring('h',pH,lead+'/4','HTF Lock','#ff2fb4','#a855f7')+ring('a',pA,adx==null?'—':f(adx),'ADX /'+TR_ADX_MIN,'#3b82f6','#19e6ff')+ring('e',pE,d==null?'—':f(d)+'×','EMA50 /'+lim+'×','#19d6a0','#7dff9a')+ring('t',pAll,Math.round(pAll*100)+'%','ความพร้อม','#ff8a00','#ffd21f');
+  const ring=(p,val,lbl,ra,rc)=>`<div class="tr2-gi"><div class="tr2-ring" style="--pct:${Math.round(Math.max(3,Math.min(100,p*100)))};--ra:${ra};--rc:${rc}"><span>${val}</span></div><div class="tr2-rl">${lbl}</div></div>`;
+  const rings=ring(pH,lead+'/4','HTF Lock','#ff2a85','#8b5cf6')+ring(pA,adx==null?'—':f(adx),'ADX /'+TR_ADX_MIN,'#3b82f6','#22d3ee')+ring(pE,d==null?'—':f(d)+'×','EMA50 /'+lim+'×','#10b981','#22c55e')+ring(pAll,Math.round(pAll*100)+'%','ความพร้อม','#f97316','#f59e0b');
   const leadDir=(bw==null||rw==null||bw===rw)?null:(bw>rw?'BULLISH':'BEARISH');
   const tfs=Array.isArray(hs.tfs)?hs.tfs.map(t=>{const up=t.dir==='BULLISH',dn=t.dir==='BEARISH';
-    return `<span class="trn-tf${up?' up':dn?' dn':''}">${t.tf} ${up?'▲ <b>BUY</b>':dn?'▼ <b>SELL</b>':'— <b>กลาง</b>'}</span>`;}).join(''):'';
+    return `<span class="tr2-pill${up?' up':dn?' dn':''}">${t.tf} ${up?'▲ BUY':dn?'▼ SELL':'— <b>กลาง</b>'}</span>`;}).join(''):'';
   const rsiOk=c.rsi!=null&&!c.overRsi,newsOk=!c.newsBlocked;
-  const okc=(l,v,ok)=>`<span class="trn-ck ${ok?'ok':'no'}">${ok?'✓':'✕'} ${l} <b>${v}</b></span>`;
-  const chipRow=`<div class="trn-cr"><div class="trn-tfs">${tfs}</div><div class="trn-oks">${okc('RSI H4',c.rsi!=null?f(c.rsi):'—',rsiOk)}${okc('ข่าว',newsOk?'ปกติ':'Blackout',newsOk)}</div></div>`;
+  const ck=(l,v,ok)=>`<span class="tr2-pill ${ok?'ck':'bad'}">${ok?'✓':'✕'} ${l} <b>${v}</b></span>`;
+  const meta=`<div class="tr2-meta"><div class="tr2-pg">${tfs}</div><div class="tr2-pg">${ck('RSI H4',c.rsi!=null?f(c.rsi):'—',rsiOk)}${ck('ข่าว',newsOk?'ปกติ':'Blackout',newsOk)}</div></div>`;
   let lv='';
   const dir=c.dir||(leadDir==='BEARISH'?'SELL':'BUY');
   if(c.cur!=null&&c.atr){
     const t=trTargets(dir,c.cur,c.atr),pc=x=>'+'+(Math.abs(x-c.cur)/c.cur*100).toFixed(1)+'%',e=c.cur;
-    lv=`<div class="trn-lv"><div class="trn-lt"><div class="sl"><em>SL</em><b>${f(t.sl0,0)}</b><small>Stop Loss</small></div><div class="en"><em>ENTRY</em><b>${f(e,2)}</b><small>ตัวอย่าง ${dir}</small></div><div class="t1"><em>TP1 • 1R</em><b>${f(t.tp1,0)}</b><small>${pc(t.tp1)}</small></div><div class="t2"><em>TP2 • 2R</em><b>${f(t.tp2,0)}</b><small>${pc(t.tp2)}</small></div></div>
-    <div class="trn-bar"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i></div>
-    </div>`;
+    lv=`<div class="tr2-frame tr2-lvb"><div class="tr2-cols"><div class="sl"><i>SL</i><b>${f(t.sl0,0)}</b></div><div class="en"><i>ENTRY</i><b>${f(e,2)}</b><small>Entry • ตัวอย่าง ${dir}</small></div><div class="t1"><i>TP1 • 1R</i><b>${f(t.tp1,0)}</b><small>+1R (Target 1)</small></div><div class="t2"><i>TP2 • 2R</i><b>${f(t.tp2,0)}</b><small>+2R (Target 2)</small></div></div>
+    <div class="tr2-track"><div class="ln"></div><span class="nd nd-sl"></span><span class="nd nd-en"></span><span class="nd nd-t1"></span><span class="nd nd-t2"></span></div>
+    <div class="tr2-sum"><div class="en"><span><b>Entry</b> • ${f(e,2)}</span><em>ตัวอย่าง ${dir}</em></div><div class="sl"><span><b>SL</b> • ${f(t.sl0,0)}</span><em>Stop Loss</em></div><div class="t1"><span><b>TP1 • 1R</b> • ${f(t.tp1,0)}</span><em>${pc(t.tp1)}</em></div><div class="t2"><span><b>TP2 • 2R</b> • ${f(t.tp2,0)}</span><em>${pc(t.tp2)}</em></div></div></div>`;
   }
-  return `<div class="trn-card"><div class="trn-rings">${rings}</div>${chipRow}</div>${lv}`;
+  return `<div class="tr2-frame"><div class="tr2-gauges">${rings}</div>${meta}</div>${lv}`;
 }
 function trDiagHTML(c){
   const f=(v,d)=>v==null?'—':Number(v).toFixed(d==null?1:d);
