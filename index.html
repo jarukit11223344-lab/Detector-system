@@ -2934,6 +2934,24 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 .tr2-track .nd-en{width:14px;height:14px}
 .tr2-sum u{padding:1px 5px;font-size:7.5px}
 .tr2-sum em{font-size:7px;padding:1px 3px}
+/* v21.200 — Daily Summary ตามแบบภาพอ้างอิง: กรอบเทคนิคสองชั้น + ไอคอน + กราฟจิ๋ว · แถบ Low–High แบบแคปซูล */
+#dsStats .ds2{position:relative;padding:7px 8px 6px!important;border-radius:10px!important;border:1.5px solid var(--dc)!important;background:linear-gradient(160deg,color-mix(in srgb,var(--dc) 9%,transparent),transparent 65%),#0b0e22!important;box-shadow:0 0 12px color-mix(in srgb,var(--dc) 35%,transparent),0 0 0 3px #0b0e22,0 0 0 4px color-mix(in srgb,var(--dc) 35%,transparent)!important;margin:3px;overflow:hidden}
+#dsStats .ds-hi{--dc:#ff4d6d}#dsStats .ds-lo{--dc:#4cc9ff}#dsStats .ds-rg{--dc:#ffb02e}#dsStats .ds-up{--dc:#34d399}#dsStats .ds-dn{--dc:#ff4d6d}
+#dsStats .ds2 .ds-stat-lbl{display:flex;align-items:center;gap:3px;font-size:8px;letter-spacing:.2px;white-space:nowrap;color:#aeb9d0}
+#dsStats .ds2 .ds-stat-lbl em{display:inline-flex;font-style:normal;color:var(--dc)}
+#dsStats .ds2 .ds-stat-lbl em svg{width:10px;height:10px}
+#dsStats .ds2 .ds-stat-lbl u{text-decoration:none;margin-left:auto;color:var(--dc);font-size:10px}
+#dsStats .ds2 .ds-stat-val{font-size:12.5px;margin-top:2px;text-shadow:0 0 8px color-mix(in srgb,currentColor 45%,transparent)}
+#dsStats .ds2 .ds2-sp{position:absolute;right:5px;bottom:4px;opacity:.55;color:var(--dc);width:22px;height:10px}
+.ds-rb{padding:9px 12px 11px;border-radius:16px;border:1.5px solid rgba(150,170,255,.38);background:rgba(255,255,255,.02);box-shadow:0 0 0 3px #0b0e22,0 0 0 4px rgba(150,170,255,.18);margin:8px 3px 10px}
+.ds-rb-tr{height:8px;border-radius:6px;background:linear-gradient(90deg,#8b5cf6,#7e7fb0 35%,#8a9a78 55%,#d98a3a 82%,#ffa24a);box-shadow:0 0 8px rgba(139,92,246,.25);margin:0 2px}
+.ds-rb-mk{top:-5px;width:9px;height:18px;border-radius:6px;background:#e6f6ff;border:1.5px solid #7dd3fc;box-shadow:0 0 8px rgba(125,211,252,.8)}
+.ds-rb-top{font-size:10px}
+#dsStats .ds2 .ds-stat-val{white-space:nowrap;text-align:left;font-size:12px}
+#dsStats .ds2 .ds-stat-lbl{justify-content:flex-start}
+#dsStats .ds-up .ds2-sp,#dsStats .ds-dn .ds2-sp{display:none}
+#dsStats .ds2{padding-bottom:15px!important}
+#dsStats .ds2 .ds2-sp{bottom:3px;right:6px;height:8px;width:20px}
 </style>
 <body>
 
@@ -4614,7 +4632,7 @@ body.light-mode .sd-wrap{background:rgba(120,100,230,.08)}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.199 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.200 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -15089,10 +15107,10 @@ function updateDailySummary(price,chg,hi,lo){
   if(statsEl){
     const rangePct=hi&&lo?(((hi-lo)/lo)*100).toFixed(2):'—';
     statsEl.innerHTML=`
-      <div class="ds-stat ds-hi"><div class="ds-stat-lbl">Day High</div><div class="ds-stat-val" style="color:var(--red);">${hi?hi.toFixed(2):'—'}</div></div>
-      <div class="ds-stat ds-lo"><div class="ds-stat-lbl">Day Low</div><div class="ds-stat-val" style="color:var(--green);">${lo?lo.toFixed(2):'—'}</div></div>
-      <div class="ds-stat ds-rg"><div class="ds-stat-lbl">Range</div><div class="ds-stat-val" style="color:var(--amber);">${rangePct}%</div></div>
-      <div class="ds-stat ${dayChg>=0?'ds-up':'ds-dn'}"><div class="ds-stat-lbl">Chg Today</div><div class="ds-stat-val" style="color:${dayChg>=0?'var(--green)':'var(--red)'};">${dayChg>=0?'▲':'▼'} ${dayChg>=0?'+':''}${dayChg.toFixed(2)}%</div></div>`;
+      <div class="ds-stat ds2 ds-hi"><div class="ds-stat-lbl"><em><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg></em>Day High<u>↑</u></div><div class="ds-stat-val" style="color:var(--red);">${hi?hi.toFixed(2):'—'}</div><svg class="ds2-sp" viewBox="0 0 30 14" width="30" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 12 7 8 12 10 18 4 24 6 29 1"/></svg></div>
+      <div class="ds-stat ds2 ds-lo"><div class="ds-stat-lbl"><em><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 7 9 13 13 9 21 17"/><polyline points="15 17 21 17 21 11"/></svg></em>Day Low<u>↓</u></div><div class="ds-stat-val" style="color:#4cc9ff;">${lo?lo.toFixed(2):'—'}</div><svg class="ds2-sp" viewBox="0 0 30 14" width="30" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 2 7 6 12 4 18 10 24 8 29 13"/></svg></div>
+      <div class="ds-stat ds2 ds-rg"><div class="ds-stat-lbl"><em><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="3" x2="7" y2="21"/><rect x="4.5" y="8" width="5" height="8" rx="1"/><line x1="16" y1="5" x2="16" y2="19"/><rect x="13.5" y="9" width="5" height="6" rx="1"/></svg></em>Range</div><div class="ds-stat-val" style="color:var(--amber);">${rangePct}%</div><svg class="ds2-sp" viewBox="0 0 30 14" width="30" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 12 7 8 12 10 18 4 24 6 29 1"/></svg></div>
+      <div class="ds-stat ds2 ${dayChg>=0?'ds-up':'ds-dn'}"><div class="ds-stat-lbl"><em><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 4 21 19 3 19"/></svg></em>Chg Today</div><div class="ds-stat-val" style="color:${dayChg>=0?'var(--green)':'var(--red)'};">${dayChg>=0?'▲':'▼'} ${dayChg>=0?'+':''}${dayChg.toFixed(2)}%</div><svg class="ds2-sp" viewBox="0 0 30 14" width="30" height="14" fill="currentColor"><rect x="2" y="8" width="4" height="6" rx="1"/><rect x="9" y="5" width="4" height="9" rx="1"/><rect x="16" y="7" width="4" height="7" rx="1"/><rect x="23" y="2" width="4" height="12" rx="1"/></svg></div>`;
   }
   // v21.130 — แถบตำแหน่งราคาในช่วงวัน (Low → High)
   const rbEl=document.getElementById('dsRangeBar');
