@@ -3030,6 +3030,13 @@ html body .tr2-frame::before{background:linear-gradient(135deg,#a24df0,#d44fd0 2
 html body .tr2-frame{box-shadow:0 0 20px rgba(200,80,220,.2),inset 0 0 24px rgba(255,255,255,.02)!important}
 html body .tr2-lvb::before{background:linear-gradient(135deg,#4a5bf0,#8a4df0 30%,#d44fd0 58%,#ff7a5a 82%,#ffa83a)!important;filter:drop-shadow(0 0 6px rgba(160,90,240,.45))!important}
 html body .tr2-lvb{box-shadow:0 0 20px rgba(140,90,240,.2),inset 0 0 24px rgba(255,255,255,.02)!important}
+
+/* v21.210 — Daily Summary ขอบ+วงนอกไล่สี · XAUUSD badge ชิดปุ่มยุบ · subtitle 2 บรรทัด */
+#dsStats .ds2{border:1.5px solid transparent!important;overflow:visible!important;background:linear-gradient(160deg,color-mix(in srgb,var(--dc) 9%,transparent),transparent 65%) padding-box,linear-gradient(#0b0e22,#0b0e22) padding-box,linear-gradient(135deg,var(--g1),var(--g2)) border-box!important;box-shadow:0 0 12px color-mix(in srgb,var(--g2) 32%,transparent),0 0 0 3px #0b0e22!important}
+#dsStats .ds2::after{content:'';position:absolute;inset:-4.5px;border-radius:14px;padding:1px;pointer-events:none;opacity:.42;background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#dsStats .ds-hi{--g1:#ff9a1f;--g2:#ff3d6a}#dsStats .ds-lo{--g1:#19d3e0;--g2:#2f4dff}#dsStats .ds-rg{--g1:#6a3cff;--g2:#ff3d9a}#dsStats .ds-up{--g1:#2fd06a;--g2:#19d3d0}
+.sh.sh-nw .sh-sub.sub2{white-space:normal;overflow:visible;text-overflow:clip;font-size:10.5px;line-height:1.45}
+html body .section-card .sh .sh-sub.sub2{font-size:10.5px;line-height:1.45}
 </style>
 <body>
 
@@ -3326,7 +3333,7 @@ html body .tr2-lvb{box-shadow:0 0 20px rgba(140,90,240,.2),inset 0 0 24px rgba(2
 
 <!-- ── TRADINGVIEW CHART ── -->
 <div class="section-card sc-indigo" style="padding:16px;">
-  <div class="sh" style="margin-bottom:10px;">
+  <div class="sh sh-nw" style="margin-bottom:10px;">
     <div><div class="sh-title">XAUUSD Live Chart</div><div class="sh-sub">TradingView · Real-time</div></div>
     <div style="display:flex;align-items:center;gap:5px;"><div class="ldot"></div><span class="sh-badge sb-g" style="font-size:9px;">Real-time</span></div>
   </div>
@@ -4021,7 +4028,7 @@ html body .tr2-lvb{box-shadow:0 0 20px rgba(140,90,240,.2),inset 0 0 24px rgba(2
 <!-- ── ECONOMIC CALENDAR (วันที่จริงจาก Fed/BLS) ── -->
 <div class="section-card" style="border-color:rgba(244,63,94,.18);">
   <div class="sh">
-    <div><div class="sh-title">Economic Calendar</div><div class="sh-sub">FOMC/NFP/CPI · วันที่จริงจาก Fed & BLS <span style="color:var(--green);">(+ actual/forecast จาก ForexFactory ถ้าดึงได้)</span></div></div>
+    <div><div class="sh-title">Economic Calendar</div><div class="sh-sub sub2">FOMC/NFP/CPI · วันที่จริงจาก Fed & BLS<span style="color:var(--green);display:block;">(+ actual/forecast จาก ForexFactory ถ้าดึงได้)</span></div></div>
     <span class="sh-badge sb-r">USD High-Impact</span>
   </div>
   <div id="econCalList" style="display:flex;flex-direction:column;gap:8px;"></div>
@@ -4273,7 +4280,7 @@ html body .tr2-lvb{box-shadow:0 0 20px rgba(140,90,240,.2),inset 0 0 24px rgba(2
 <!-- ── VOLATILITY REGIME FILTER ── -->
 <div class="section-card" style="border-color:rgba(245,197,24,.2);">
   <div class="sh">
-    <div><div class="sh-title">Volatility Regime Filter</div><div class="sh-sub">ATR ปัจจุบันเทียบ ATR เฉลี่ย 20 แท่งย้อนหลัง (H1) · ✅ ใช้บล็อก Quick Signal จริงตอน COMPRESSING</div></div>
+    <div><div class="sh-title">Volatility Regime Filter</div><div class="sh-sub sub2">ATR ปัจจุบันเทียบ ATR เฉลี่ย 20 แท่งย้อนหลัง (H1)<span style="display:block;">✅ ใช้บล็อก Quick Signal จริงตอน COMPRESSING</span></div></div>
     <span class="sh-badge" id="volRegimeBadge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;">—</span>
   </div>
   <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;">
@@ -4711,7 +4718,7 @@ html body .tr2-lvb{box-shadow:0 0 20px rgba(140,90,240,.2),inset 0 0 24px rgba(2
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.209 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.210 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
