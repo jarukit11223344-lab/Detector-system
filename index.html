@@ -3302,6 +3302,11 @@ html body #overlapAdvice{padding:4px 10px!important;border-radius:10px!important
 html body #kzAdvice{padding:4px 10px!important;border-radius:10px!important;font-size:9.5px!important;line-height:1.4!important;margin-top:5px}
 #overlapAdvice+.hdiv{display:none}
 .hz-tip{padding:6px 10px!important;font-size:9.5px!important}
+
+.sess-next{border:1.5px solid transparent!important;background:linear-gradient(rgba(14,10,26,.92),rgba(14,10,26,.92)) padding-box,linear-gradient(100deg,#b04cf0,#ff5a78 45%,#ff9a2a 75%,#ffc23a) border-box!important;box-shadow:0 0 10px rgba(176,76,240,.22)!important}
+.sess-next-v{background:linear-gradient(90deg,#c46cff,#ff5a78 50%,#ffa028)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.sd-wrap{background:linear-gradient(160deg,rgba(28,14,40,.7),rgba(10,10,20,.7))!important;border:1px solid rgba(255,255,255,.08)!important}
+#sessList+.sess-tl .tl-blk{opacity:1!important}
 </style>
 <body>
 
@@ -4982,7 +4987,7 @@ html body #kzAdvice{padding:4px 10px!important;border-radius:10px!important;font
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.225 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.226 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -5056,6 +5061,7 @@ const SESS=[
   {n:'London',  o:7, c:16, col:'#6366f1'},
   {n:'New York',o:13,c:22, col:'#22d3a0'},
 ];
+const SESS_UI={Sydney:'#b24df0',Tokyo:'#ffa028',London:'#ff5a78','New York':'#4a6cff'};const sessUiCol=se=>SESS_UI[se.n]||se.col;
 const MOS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function isOpen(s,h){return s.o<s.c?(h>=s.o&&h<s.c):(h>=s.o||h<s.c);}
@@ -5075,10 +5081,10 @@ function renderSessDial(){ // v21.181 — นาฬิกา 24 ชม. (เว�
   const arc=(r,h1,h2)=>{const sp=((h2-h1)%24+24)%24||24;const[x1,y1]=pt(r,h1),[x2,y2]=pt(r,h1+sp);return `M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${sp>12?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;};
   const radii=[88,76,64,52];
   const rings=SESS.map((se,i)=>{const r=radii[i],op=isOpen(se,uh),h1=(se.o+7)%24,h2=(se.c+7)%24;
-    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="8"/><path d="${arc(r,h1,h2)}" fill="none" stroke="${se.col}" stroke-width="8" stroke-linecap="round" opacity="${op?1:.55}"${op?` style="filter:drop-shadow(0 0 4px ${se.col}88)"`:''}/>`;}).join('');
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="8"/><path d="${arc(r,h1,h2)}" fill="none" stroke="${sessUiCol(se)}" stroke-width="8" stroke-linecap="round" opacity="${op?1:.55}"${op?` style="filter:drop-shadow(0 0 4px ${sessUiCol(se)}88)"`:''}/>`;}).join('');
   const[hx1,hy1]=pt(36,tf),[hx2,hy2]=pt(94,tf);
   const lab=[['00',0],['06',6],['12',12],['18',18]].map(([t,h])=>{const[x,y]=pt(106,h);return `<text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)" font-family="monospace">${t}</text>`;}).join('');
-  const lg=SESS.map(se=>{const op=isOpen(se,uh);return `<div class="sd-lg${op?' on':''}"><span style="color:${se.col};font-weight:700;">● ${se.n}</span><em>${p2((se.o+7)%24)}:00–${p2((se.c+7)%24)}:00</em></div>`;}).join('');
+  const lg=SESS.map(se=>{const op=isOpen(se,uh);return `<div class="sd-lg${op?' on':''}"><span style="color:${sessUiCol(se)};font-weight:700;">● ${se.n}</span><em>${p2((se.o+7)%24)}:00–${p2((se.c+7)%24)}:00</em></div>`;}).join('');
   el.innerHTML=`<div class="sd-wrap"><svg viewBox="-14 -14 228 228" class="sd-svg">${rings}<line x1="${hx1.toFixed(1)}" y1="${hy1.toFixed(1)}" x2="${hx2.toFixed(1)}" y2="${hy2.toFixed(1)}" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>${lab}<text x="${cx}" y="${cy+3}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff" font-family="var(--sans)">${p2(th)}:${p2(tm)}</text><text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,.55)">เวลาไทย</text></svg><div class="sd-legend">${lg}</div></div>`;
 }
 function tickClock(){
@@ -5093,7 +5099,7 @@ function tickClock(){
   document.getElementById('aiSessRef').textContent=active.length?active.join('+'):'Off-hours';
   document.getElementById('sessList').innerHTML=SESS.map(se=>{
     const op=isOpen(se,h),pr=op?prog(se,h):0;
-    return `<div class="sess-bar-row"><span class="sbn" style="color:${op?se.col:'var(--t3)'};">${se.n}</span><div class="sbb"><div class="sbf" style="width:${pr}%;background:${se.col};${op?'box-shadow:0 0 5px '+se.col+'55':''};"></div></div><span class="sbst ${op?'son':'sof'}">${op?'OPEN':'CLOSED'}</span><span style="font-family:var(--mono);font-size:9px;color:var(--t3);width:24px;text-align:right;">${Math.round(pr)}%</span></div>`;
+    return `<div class="sess-bar-row"><span class="sbn" style="color:${op?sessUiCol(se):'var(--t3)'};">${se.n}</span><div class="sbb"><div class="sbf" style="width:${pr}%;background:${sessUiCol(se)};${op?'box-shadow:0 0 5px '+sessUiCol(se)+'55':''};"></div></div><span class="sbst ${op?'son':'sof'}">${op?'OPEN':'CLOSED'}</span><span style="font-family:var(--mono);font-size:9px;color:var(--t3);width:24px;text-align:right;">${Math.round(pr)}%</span></div>`;
   }).join('');
   try{renderSessDial();}catch(e){}
   const _p2=x=>String(x).padStart(2,'0');
@@ -7999,7 +8005,7 @@ function renderSessTL(){
   const blk=[];
   SESS.forEach((s,i)=>{
     const o=s.o,c=s.c;
-    const seg=(a,b)=>blk.push(`<div class="tl-blk" style="top:${4+i*10}px;height:7px;bottom:auto;left:${a/24*100}%;width:${(b-a)/24*100}%;background:${s.col};"></div>`);
+    const seg=(a,b)=>blk.push(`<div class="tl-blk" style="top:${4+i*10}px;height:7px;bottom:auto;left:${a/24*100}%;width:${(b-a)/24*100}%;background:${sessUiCol(s)};"></div>`);
     if(c>o)seg(o,c);else{seg(o,24);if(c>0)seg(0,c);}
   });
   el.innerHTML=`<div class="tl-track">${blk.join('')}<div class="tl-now" style="left:${hf/24*100}%"></div></div><div class="tl-ax"><span>00</span><span>06</span><span>12</span><span>18</span><span>24 UTC</span></div>`;
