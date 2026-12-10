@@ -3259,6 +3259,10 @@ html body #kpiPrice,html body #kpiDXY,html body #kpiUS10Y,html body #kpiVIX,html
 .m2-kz{margin-top:3px;padding:3px 8px;font-size:8px}
 
 .ag-htf{justify-content:flex-end!important}
+
+html body #kpiPrice{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;filter:none!important;text-shadow:0 0 18px rgba(140,120,255,.38)!important}
+#kpiDXY,#kpiUS10Y{--va:#ff2d2d;--vb:#ff5c9e}
+html body #kpiDXY,html body #kpiUS10Y{background:linear-gradient(90deg,#ff2d2d 0%,#ff3b3b 50%,#ff5c9e 100%);-webkit-background-clip:text;background-clip:text}
 </style>
 <body>
 
@@ -4940,7 +4944,7 @@ html body #kpiPrice,html body #kpiDXY,html body #kpiUS10Y,html body #kpiVIX,html
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.219 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.220 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -6014,7 +6018,7 @@ function updateDOM(cur,chg,prev,hi,lo){
 // ═══ v20.39 — SPARKLINES จริง (แทนชุดเดิมที่ไม่เคยถูกเรียกใช้ และเคยมีข้อมูลตัวอย่างปลอมฝังไว้) ═══
 // ทอง = ราคาปิด H1 ล่าสุด · DXY/US10Y/VIX/เงิน = Yahoo รายชั่วโมง 5 วัน (แคช ~25 นาที) · Regime = ATR(H1) · แนวใกล้สุด = ราคาทอง + เส้นประที่ระดับแนว
 // AI Confidence = บันทึกค่าจริงสะสมในเครื่องนี้ทุก ~3 นาที (เริ่มว่างแล้วค่อยๆ มีเส้น) · ไม่มีข้อมูลพอ = แสดงข้อความ ไม่วาดเส้นปลอม
-const SPARK_COL={gold:'#ffd60a|#ff8a00',dxy:'#ff2bd6|#ff3b30',bond:'#ff3b30|#ff8a00',vix:'#a23bff|#3b6bff',conf:'#19e65a|#00e0ff',ag:'#00e0ff|#3b6bff',reg:'#ff2bd6|#a23bff',near:'#3b6bff|#a23bff'};
+const SPARK_COL={gold:'#ffd60a|#ff8a00',dxy:'#ff5c9e|#ff2d2d',bond:'#ff5c9e|#ff2d2d',vix:'#a23bff|#3b6bff',conf:'#19e65a|#00e0ff',ag:'#00e0ff|#3b6bff',reg:'#ff2bd6|#a23bff',near:'#3b6bff|#a23bff'};
 let _sparkHist={},_sparkHistT=0,_sparkHistBusy=false;
 function renderSpark(id,vals,color,ref){
   const el=document.getElementById(id);if(!el)return;
