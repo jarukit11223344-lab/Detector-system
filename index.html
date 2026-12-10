@@ -3160,6 +3160,9 @@ html body .tr2-lvb{padding:8px 10px 6px}
 .tr2-sum>div{gap:1px}
 .tr2-sum em{font-size:8.5px;padding:1px 7px;border-radius:6px}
 .tr2-sum .en u{font-size:8px}
+
+html body #kpiPrice,html body #kpiDXY,html body #kpiUS10Y,html body #kpiVIX,html body #kpiConf,html body #kpiXAG,html body #kpiRegime,html body #kpiNearLv{color:transparent!important;-webkit-text-fill-color:transparent;background:linear-gradient(90deg,var(--va),var(--vb));-webkit-background-clip:text;background-clip:text;text-shadow:none!important;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--va) 45%,transparent));display:inline-block}
+#kpiPrice{--va:#ffd60a;--vb:#ff8a00}#kpiDXY{--va:#ff2bd6;--vb:#ff3b30}#kpiUS10Y{--va:#ff3b30;--vb:#ff8a00}#kpiVIX{--va:#a23bff;--vb:#3b6bff}#kpiConf{--va:#19e65a;--vb:#00e0ff}#kpiXAG{--va:#00e0ff;--vb:#3b6bff}#kpiRegime{--va:#ff2bd6;--vb:#a23bff}#kpiNearLv{--va:#3b6bff;--vb:#a23bff}
 </style>
 <body>
 
@@ -4841,7 +4844,7 @@ html body .tr2-lvb{padding:8px 10px 6px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.216 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.217 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -5915,7 +5918,7 @@ function updateDOM(cur,chg,prev,hi,lo){
 // ═══ v20.39 — SPARKLINES จริง (แทนชุดเดิมที่ไม่เคยถูกเรียกใช้ และเคยมีข้อมูลตัวอย่างปลอมฝังไว้) ═══
 // ทอง = ราคาปิด H1 ล่าสุด · DXY/US10Y/VIX/เงิน = Yahoo รายชั่วโมง 5 วัน (แคช ~25 นาที) · Regime = ATR(H1) · แนวใกล้สุด = ราคาทอง + เส้นประที่ระดับแนว
 // AI Confidence = บันทึกค่าจริงสะสมในเครื่องนี้ทุก ~3 นาที (เริ่มว่างแล้วค่อยๆ มีเส้น) · ไม่มีข้อมูลพอ = แสดงข้อความ ไม่วาดเส้นปลอม
-const SPARK_COL={gold:'#f5c518',dxy:'#ff4d7a',bond:'#ffd23a|#ff8a1a',vix:'#9a8bff',conf:'#22e0a0',ag:'#38e1ff',reg:'#b79cff',near:'#6aa8ff'};
+const SPARK_COL={gold:'#ffd60a|#ff8a00',dxy:'#ff2bd6|#ff3b30',bond:'#ff3b30|#ff8a00',vix:'#a23bff|#3b6bff',conf:'#19e65a|#00e0ff',ag:'#00e0ff|#3b6bff',reg:'#ff2bd6|#a23bff',near:'#3b6bff|#a23bff'};
 let _sparkHist={},_sparkHistT=0,_sparkHistBusy=false;
 function renderSpark(id,vals,color,ref){
   const el=document.getElementById(id);if(!el)return;
