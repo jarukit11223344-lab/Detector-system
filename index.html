@@ -3257,6 +3257,8 @@ html body #kpiPrice,html body #kpiDXY,html body #kpiUS10Y,html body #kpiVIX,html
 .m2-tl .nd.en{width:9px;height:9px;margin-left:-4.5px;top:.5px}
 .m2-lvp{font-size:7px;line-height:1.1}
 .m2-kz{margin-top:3px;padding:3px 8px;font-size:8px}
+
+.ag-htf{justify-content:flex-end!important}
 </style>
 <body>
 
@@ -4186,7 +4188,7 @@ html body #kpiPrice,html body #kpiDXY,html body #kpiUS10Y,html body #kpiVIX,html
 <!-- ── AI TREND (Platform style) ── -->
 <div class="section-card sc-gold">
   <div class="sh">
-    <div><div class="sh-title">Trend Analysis</div><div class="sh-sub">H1 Frame · อิงจาก Confluence Score จริง <span style="color:var(--amber);">(rule-based ไม่ใช่ LLM)</span></div></div>
+    <div><div class="sh-title">Trend Analysis</div><div class="sh-sub sub-collapsed-only">H1 Frame · อิงจาก Confluence Score จริง <span style="color:var(--amber);">(rule-based ไม่ใช่ LLM)</span></div></div>
     <span class="sh-badge sb-y ta-b">H1 Frame</span>
   </div>
   <!-- Big % like Nova big number -->
@@ -4327,7 +4329,7 @@ html body #kpiPrice,html body #kpiDXY,html body #kpiUS10Y,html body #kpiVIX,html
 <!-- ── KILL ZONE TIMER ── -->
 <div class="section-card" style="border-color:rgba(245,197,24,.18);">
   <div class="sh">
-    <div><div class="sh-title">Kill Zone & Sessions</div><div class="sh-sub">London · New York · Asia · 24H Timeline</div></div>
+    <div><div class="sh-title">Kill Zone & Sessions</div><div class="sh-sub sub-collapsed-only">London · New York · Asia · 24H Timeline</div></div>
     <span class="sh-badge sb-y" id="kzActiveBadge">—</span>
   </div>
   <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;" id="kzList"></div>
@@ -4500,7 +4502,7 @@ html body #kpiPrice,html body #kpiDXY,html body #kpiUS10Y,html body #kpiVIX,html
 <!-- ── VOLATILITY REGIME FILTER ── -->
 <div class="section-card" style="border-color:rgba(245,197,24,.2);">
   <div class="sh">
-    <div><div class="sh-title">Volatility Regime Filter</div><div class="sh-sub sub2">ATR ปัจจุบันเทียบ ATR เฉลี่ย 20 แท่งย้อนหลัง (H1)<span style="display:block;">✅ ใช้บล็อก Quick Signal จริงตอน COMPRESSING</span></div></div>
+    <div><div class="sh-title">Volatility Regime Filter</div><div class="sh-sub sub2 sub-collapsed-only">ATR ปัจจุบันเทียบ ATR เฉลี่ย 20 แท่งย้อนหลัง (H1)<span style="display:block;">✅ ใช้บล็อก Quick Signal จริงตอน COMPRESSING</span></div></div>
     <span class="sh-badge" id="volRegimeBadge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;">—</span>
   </div>
   <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;">
@@ -4938,7 +4940,7 @@ html body #kpiPrice,html body #kpiDXY,html body #kpiUS10Y,html body #kpiVIX,html
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.218 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.219 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -8203,7 +8205,7 @@ function updateAgreementSummary(){
   const vk=!agree?'bad':!htfLocked?'mid':htfAgreesH1?'ok':'warn';
   el.innerHTML=`
     <div class="ag-grid">${tile('H1 (Quick Signal)',h1Dir,h1Score)}${tile('M15 (Entry Signal)',m15Dir,m15Score)}</div>
-    <div class="ag-htf ${htfLocked?'lk':'ul'}"><span>HTF Lock (D1×3+H4×2+H1×1)</span><b>${htfTxt}</b></div>
+    <div class="ag-htf ${htfLocked?'lk':'ul'}"><b>${htfTxt}</b></div>
     <div class="ag-verdict ${vk}">${verdict}</div>
   `;
 }
