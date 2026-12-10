@@ -3262,7 +3262,7 @@ html body #kpiPrice,html body #kpiDXY,html body #kpiUS10Y,html body #kpiVIX,html
 
 html body #kpiPrice{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;filter:none!important;text-shadow:0 0 18px rgba(140,120,255,.38)!important}
 #kpiDXY,#kpiUS10Y{--va:#ff2d2d;--vb:#ff5c9e}
-html body #kpiDXY,html body #kpiUS10Y{background:linear-gradient(90deg,#ff2d2d 0%,#ff3b3b 50%,#ff5c9e 100%);-webkit-background-clip:text;background-clip:text}
+html body #kpiDXY{background:linear-gradient(90deg,#ff2d2d 0%,#ff3b3b 50%,#ff5c9e 100%);-webkit-background-clip:text;background-clip:text}
 
 .hz{position:relative;margin-bottom:6px;padding:8px 12px 7px 14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden}
 .hz::before{content:'';position:absolute;left:0;top:10%;bottom:10%;width:4px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,var(--c1),var(--c2));box-shadow:0 0 10px var(--cg)}
@@ -3288,6 +3288,11 @@ html body #kpiDXY,html body #kpiUS10Y{background:linear-gradient(90deg,#ff2d2d 0
 .hz.u{--c1:#5dffa8;--c2:#2fe08a;--cg:rgba(40,230,140,.5)}
 .hz.d{--c1:#ff7a45;--c2:#ff4a1a;--cg:rgba(255,74,26,.5)}
 .hz-tip{margin-top:8px;padding:8px 11px;border-radius:12px;font-size:10px;line-height:1.5;color:#e8d9b4;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.4);box-shadow:0 0 12px rgba(251,191,36,.15),inset 0 0 12px rgba(251,191,36,.05)}
+
+html body #kpiUS10Y{--va:#ffd60a;--vb:#ff8a00;background:linear-gradient(90deg,#ffd60a,#ff8a00);-webkit-background-clip:text;background-clip:text}
+
+.m2-gc b{background:linear-gradient(180deg,#d9c0ff,#a374ee 50%,#7a44d8);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 4px rgba(170,110,255,.35))}
+.m2-gc small{color:#a07ae0}
 </style>
 <body>
 
@@ -4968,7 +4973,7 @@ html body #kpiDXY,html body #kpiUS10Y{background:linear-gradient(90deg,#ff2d2d 0
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.221 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.223 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -6042,7 +6047,7 @@ function updateDOM(cur,chg,prev,hi,lo){
 // ═══ v20.39 — SPARKLINES จริง (แทนชุดเดิมที่ไม่เคยถูกเรียกใช้ และเคยมีข้อมูลตัวอย่างปลอมฝังไว้) ═══
 // ทอง = ราคาปิด H1 ล่าสุด · DXY/US10Y/VIX/เงิน = Yahoo รายชั่วโมง 5 วัน (แคช ~25 นาที) · Regime = ATR(H1) · แนวใกล้สุด = ราคาทอง + เส้นประที่ระดับแนว
 // AI Confidence = บันทึกค่าจริงสะสมในเครื่องนี้ทุก ~3 นาที (เริ่มว่างแล้วค่อยๆ มีเส้น) · ไม่มีข้อมูลพอ = แสดงข้อความ ไม่วาดเส้นปลอม
-const SPARK_COL={gold:'#ffd60a|#ff8a00',dxy:'#ff5c9e|#ff2d2d',bond:'#ff5c9e|#ff2d2d',vix:'#a23bff|#3b6bff',conf:'#19e65a|#00e0ff',ag:'#00e0ff|#3b6bff',reg:'#ff2bd6|#a23bff',near:'#3b6bff|#a23bff'};
+const SPARK_COL={gold:'#ffd60a|#ff8a00',dxy:'#ff5c9e|#ff2d2d',bond:'#ffd60a|#ff8a00',vix:'#a23bff|#3b6bff',conf:'#19e65a|#00e0ff',ag:'#00e0ff|#3b6bff',reg:'#ff2bd6|#a23bff',near:'#3b6bff|#a23bff'};
 let _sparkHist={},_sparkHistT=0,_sparkHistBusy=false;
 function renderSpark(id,vals,color,ref){
   const el=document.getElementById(id);if(!el)return;
@@ -8569,11 +8574,11 @@ function mwStripHTML(lv){
 // v21.123 — Widget ระหว่างรอสัญญาณของ M15 Entry Signal (ข้อมูลเท่านั้น ไม่กระทบเกณฑ์เข้าไม้)
 function m2Arc(cx,cy,r,p){const a0=Math.PI,a1=Math.PI+Math.PI*Math.max(.02,Math.min(1,p));const x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`}
 function m2Gauge(pS,pA,pAll,sc,adx,thr,adxMin){
-  const rs=[[96,'#37d6ff','#4a8cff','Confluence: '+sc+' / เกณฑ์ '+thr,pS],[78,'#a24bf0','#d27cff','ADX M15: '+adx+' / เกณฑ์ '+adxMin,pA],[60,'#ff3fa0','#ff6fb5','ความพร้อมรวม: '+Math.round(pAll*100)+'%',pAll]];
+  const rs=[[96,'#4a1fb0','#8a56ee','Confluence: '+sc+' / เกณฑ์ '+thr,pS],[78,'#b8400e','#e87a2e','ADX M15: '+adx+' / เกณฑ์ '+adxMin,pA],[60,'#7a2590','#c04fb0','ความพร้อมรวม: '+Math.round(pAll*100)+'%',pAll]];
   let d='',t='',a='',x='';
   rs.forEach((r,i)=>{d+=`<linearGradient id="m2g${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${r[2]}"/><stop offset="1" stop-color="${r[1]}"/></linearGradient>`;
     t+=`<path d="${m2Arc(110,112,r[0],1)}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="14" stroke-linecap="round"/>`;
-    a+=`<path id="m2p${i}" d="${m2Arc(110,112,r[0],r[4])}" fill="none" stroke="url(#m2g${i})" stroke-width="14" stroke-linecap="round" style="filter:drop-shadow(0 0 5px ${r[1]}aa)"/>`;
+    a+=`<path id="m2p${i}" d="${m2Arc(110,112,r[0],r[4])}" fill="none" stroke="url(#m2g${i})" stroke-width="14" stroke-linecap="round" style="filter:drop-shadow(0 0 2px ${r[1]}33)"/>`;
     x+=`<text font-size="6.6" font-weight="700" fill="#fff" fill-opacity=".85" letter-spacing=".2"><textPath href="#m2p${i}" startOffset="3%">${r[3]}</textPath></text>`;});
   return `<svg viewBox="0 0 220 124"><defs>${d}</defs>${t}${a}${x}<line x1="8" y1="116" x2="16" y2="116" stroke="rgba(255,255,255,.3)"/><line x1="204" y1="116" x2="212" y2="116" stroke="rgba(255,255,255,.3)"/></svg>`;
 }
@@ -8594,7 +8599,7 @@ function m2HTML(w){
   const dt=x=>{const d=pk==='BUY'?x-lv.entry:lv.entry-x;return (d>=0?'+':'')+d.toFixed(1)};
   let kz='';try{const t=((document.getElementById('kzAdvice')||{}).textContent||'').trim();if(t)kz=`<div class="m2-kz">${t.replace(/[<>&]/g,'')}</div>`;}catch(e){}
   const lvH=lv?`<div class="m2-lv"><div class="m2-lvc"><div style="--c:#ff6f8f"><em>SL</em><b>${f(lv.sl)}</b></div><div style="--c:#cfd6ff"><em>ENTRY</em><b>${f(lv.entry)}</b></div><div style="--c:#19e65a"><em>TP1</em><b>${f(lv.tp1)}</b></div><div style="--c:#4aa0ff"><em>TP2</em><b>${f(lv.tp2)}</b></div></div><div class="m2-tl"><div class="ln"></div><div class="tk"></div><div class="nd" style="left:12.5%;--c:#ff3b5c"></div><div class="nd en" style="left:37.5%;--c:#cfd6ff"></div><div class="nd" style="left:62.5%;--c:#19e65a"></div><div class="nd" style="left:87.5%;--c:#3b8bff"></div></div><div class="m2-lvp"><span style="--c:#ff6f8f">${dt(lv.sl)}</span><span style="--c:#cfd6ff">${pk}</span><span style="--c:#19e65a">${dt(lv.tp1)}</span><span style="--c:#4aa0ff">${dt(lv.tp2)}</span></div></div>`:'';
-  return `<div class="m2"><div class="m2-h"><b>ความพร้อมสัญญาณ</b><span class="m2-pill ${pk==='BUY'?'buy':''}">↗ เอนไป ${pk}</span></div><div class="m2-top"><div class="m2-gw">${m2Gauge(pS,pA,pAll,score.toFixed(1),adxT,thr,adxMin)}<div class="m2-gc"><b>${Math.round(pAll*100)}%</b><small>${pAll>=1?'READY':'WAITING'}</small></div></div><div class="m2-bx">${m2Box('Confluence',score.toFixed(1),'เกณฑ์ '+thr,pS,'#37d6ff','#4a8cff')}${m2Box('ADX M15',adxT,'เกณฑ์ '+adxMin,pA,'#a24bf0','#d27cff')}${m2Box('ความพร้อมรวม',Math.round(pAll*100)+'%',null,pAll,'#ff6fb5','#ff3fa0',1)}</div></div><div class="m2-gr"><div class="m2-g">${m2g1(pG,gOk+'/'+w.gates.length,'ประตูผ่าน')}</div><div class="m2-g">${m2g2(pA,adxT,'ADX <small>/'+adxMin+'</small>')}</div><div class="m2-g">${m2g3(pS,score.toFixed(1),'Conf <small>/'+thr+'</small>')}</div><div class="m2-g">${m2g4(pAll,Math.round(pAll*100)+'%','ความพร้อม')}</div></div><div class="m2-row"><div class="m2-p"><h6>BUY vs SELL</h6><div class="m2-sg" style="--c:#6aa8ff"><label style="color:#6aa8ff">BUY</label>${seg(w.buyScore,'#6aa8ff','#3a7bff')}<span>${w.buyScore.toFixed(1)}</span></div><div class="m2-sg" style="--c:#ff7fa0"><label style="color:#ff6f95">SELL</label>${seg(w.sellScore,'#ff7fa0','#ff3f6f')}<span>${w.sellScore.toFixed(1)}</span></div></div><div class="m2-p"><div class="m2-chs">${w.gates.map(chip).join('')}</div></div></div>${lvH}${kz}</div>`;
+  return `<div class="m2"><div class="m2-h"><b>ความพร้อมสัญญาณ</b><span class="m2-pill ${pk==='BUY'?'buy':''}">↗ เอนไป ${pk}</span></div><div class="m2-top"><div class="m2-gw">${m2Gauge(pS,pA,pAll,score.toFixed(1),adxT,thr,adxMin)}<div class="m2-gc"><b>${Math.round(pAll*100)}%</b><small>${pAll>=1?'READY':'WAITING'}</small></div></div><div class="m2-bx">${m2Box('Confluence',score.toFixed(1),'เกณฑ์ '+thr,pS,'#a574f5','#4a1fb0')}${m2Box('ADX M15',adxT,'เกณฑ์ '+adxMin,pA,'#ff9a50','#b8400e')}${m2Box('ความพร้อมรวม',Math.round(pAll*100)+'%',null,pAll,'#e070d0','#7a2590',1)}</div></div><div class="m2-gr"><div class="m2-g">${m2g1(pG,gOk+'/'+w.gates.length,'ประตูผ่าน')}</div><div class="m2-g">${m2g2(pA,adxT,'ADX <small>/'+adxMin+'</small>')}</div><div class="m2-g">${m2g3(pS,score.toFixed(1),'Conf <small>/'+thr+'</small>')}</div><div class="m2-g">${m2g4(pAll,Math.round(pAll*100)+'%','ความพร้อม')}</div></div><div class="m2-row"><div class="m2-p"><h6>BUY vs SELL</h6><div class="m2-sg" style="--c:#6aa8ff"><label style="color:#6aa8ff">BUY</label>${seg(w.buyScore,'#6aa8ff','#3a7bff')}<span>${w.buyScore.toFixed(1)}</span></div><div class="m2-sg" style="--c:#ff7fa0"><label style="color:#ff6f95">SELL</label>${seg(w.sellScore,'#ff7fa0','#ff3f6f')}<span>${w.sellScore.toFixed(1)}</span></div></div><div class="m2-p"><div class="m2-chs">${w.gates.map(chip).join('')}</div></div></div>${lvH}${kz}</div>`;
 }
 function m15WaitWidgetHTML(w){try{return m2HTML(w);}catch(e){return '';}}
 function renderM15EntryLocked(sig,cur){
