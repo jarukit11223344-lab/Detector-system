@@ -3263,6 +3263,31 @@ html body #kpiPrice,html body #kpiDXY,html body #kpiUS10Y,html body #kpiVIX,html
 html body #kpiPrice{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;filter:none!important;text-shadow:0 0 18px rgba(140,120,255,.38)!important}
 #kpiDXY,#kpiUS10Y{--va:#ff2d2d;--vb:#ff5c9e}
 html body #kpiDXY,html body #kpiUS10Y{background:linear-gradient(90deg,#ff2d2d 0%,#ff3b3b 50%,#ff5c9e 100%);-webkit-background-clip:text;background-clip:text}
+
+.hz{position:relative;margin-bottom:6px;padding:8px 12px 7px 14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden}
+.hz::before{content:'';position:absolute;left:0;top:10%;bottom:10%;width:4px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,var(--c1),var(--c2));box-shadow:0 0 10px var(--cg)}
+.hz i.cn{position:absolute;width:9px;height:9px;border:1.5px solid rgba(160,190,255,.45);pointer-events:none}
+.hz i.cn.a{left:3px;top:3px;border-right:0;border-bottom:0;border-top-left-radius:5px}.hz i.cn.b{right:3px;top:3px;border-left:0;border-bottom:0;border-top-right-radius:5px}.hz i.cn.c{left:3px;bottom:3px;border-right:0;border-top:0;border-bottom-left-radius:5px}.hz i.cn.d{right:3px;bottom:3px;border-left:0;border-top:0;border-bottom-right-radius:5px}
+.hz-h{display:flex;align-items:center;gap:7px}
+.hz-k{font-size:11.5px;font-weight:800;color:var(--c1)}
+.hz-ov{font-size:8.5px;font-weight:700;color:#d8e4ff;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25)}
+.hz-near{font-size:9px;font-weight:800;color:#fbbf24}
+.hz-age{margin-left:auto;font-size:8.5px;font-family:var(--mono);color:#8a93b8}
+.hz-m{display:flex;align-items:center;gap:8px;margin-top:3px}
+.hz-r{flex:0 0 34px;position:relative}.hz-r svg{width:34px;height:34px;display:block}
+.hz-r b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:var(--c1)}
+.hz-c{flex:1;min-width:0}
+.hz-bar{position:relative;height:9px;margin:4px 0 2px}
+.hz-bar .sg{position:absolute;inset:0;display:flex;gap:1.5px}
+.hz-bar .sg i{flex:1;border-radius:1.5px;background:rgba(255,255,255,.07)}
+.hz-bar .kn{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;border:2px solid var(--c2);box-shadow:0 0 9px var(--c2),0 0 3px #fff}
+.hz-bar .pt{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#fff;border-radius:1px;box-shadow:0 0 6px #fff}
+.hz-f{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:9.5px;color:#8a93b8}
+.hz-f b{font-size:12px;font-weight:900;color:var(--c1);text-shadow:0 0 10px var(--cg)}
+.hz-d{text-align:center;font-size:8.5px;color:#8a93b8;margin-top:2px}
+.hz.u{--c1:#5dffa8;--c2:#2fe08a;--cg:rgba(40,230,140,.5)}
+.hz.d{--c1:#ff7a45;--c2:#ff4a1a;--cg:rgba(255,74,26,.5)}
+.hz-tip{margin-top:8px;padding:8px 11px;border-radius:12px;font-size:10px;line-height:1.5;color:#e8d9b4;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.4);box-shadow:0 0 12px rgba(251,191,36,.15),inset 0 0 12px rgba(251,191,36,.05)}
 </style>
 <body>
 
@@ -4499,8 +4524,7 @@ html body #kpiDXY,html body #kpiUS10Y{background:linear-gradient(90deg,#ff2d2d 0
     <span class="sh-badge sb-i" id="mtfSmcBadge" style="font-size:9px;">กำลังโหลด</span>
   </div>
   <div id="mtfSmcList" style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px;"></div>
-  <div class="hdiv"></div>
-  <div style="font-size:9.5px;color:var(--t3);line-height:1.6;margin-top:6px;">💡 ถ้าโซน H4 ตรงนี้ทับซ้อนกับโซน H1 ในการ์ดด้านบน (⚡ FVG Auto-Detect) แถวราคาเดียวกัน — นั่นคือจุดที่ confluence สูงสุด เพราะทั้งสอง timeframe ยืนยันตรงกัน</div>
+  <div class="hz-tip">💡 ถ้าโซน H4 ตรงนี้ทับซ้อนกับโซน H1 ในการ์ดด้านบน (⚡ FVG Auto-Detect) แถวราคาเดียวกัน — นั่นคือจุดที่ confluence สูงสุด เพราะทั้งสอง timeframe ยืนยันตรงกัน</div>
 </div>
 
 <!-- ── VOLATILITY REGIME FILTER ── -->
@@ -4944,7 +4968,7 @@ html body #kpiDXY,html body #kpiUS10Y{background:linear-gradient(90deg,#ff2d2d 0
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.220 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.221 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -17046,21 +17070,24 @@ function computeFVGFor(closes,price){
 // ═══ MULTI-TIMEFRAME SMC CONFLUENCE ═══ H1 OB/FVG มีการ์ดของตัวเองอยู่แล้วด้านบน (⚡ FVG Auto-Detect)
 // การ์ดนี้เสริม H4 zones เข้ามาเทียบคู่ — โซนระดับ H4 มีน้ำหนัก/ความน่าเชื่อถือสูงกว่า H1 ตามหลัก SMC (timeframe สูงกว่า = structure สำคัญกว่า)
 // v20.80 — แถวโซน H4 แบบกะทัดรัด (แถบสีซ้าย · ไม่มีกรอบเหลือง)
-function mtfZoneHtml(z,price){
-  const top=+z.top,bot=+z.bot,mid=+z.mid,p=+price,isBull=z.type==='Bullish',col=isBull?'var(--green)':'var(--red)';
+function hzHtml(z,price){
+  const top=+z.top,bot=+z.bot,mid=+z.mid,p=+price,bull=z.type==='Bullish';
   const inside=p>=bot&&p<=top,near=z.proximity<30||inside;
   const lo=Math.min(bot,p),hi=Math.max(top,p),pad=Math.max(0.5,(hi-lo)*0.12),a=lo-pad,sp=(hi+pad)-a||1;
-  const pos=v=>Math.max(0,Math.min(100,(v-a)/sp*100)).toFixed(1);
-  const dist=inside?0:(p>top?p-top:bot-p);
-  const kind=z.kind==='Order Block'?'OB':z.kind;
-  const dTxt=inside?'ในโซน':`${p>top?'เหนือ':'ใต้'} ${dist.toFixed(1)}`;
-  return `<div class="mz ${isBull?'mz-u':'mz-d2'}" style="--zc:${col}">
-    <div class="mz-h"><span class="mz-k">${isBull?'▲':'▼'} H4 ${kind}</span>${z.overlap?'<span class="mz-ov">ซ้อน H1</span>':''}${near?'<span class="mz-near">⚡ NEAR</span>':''}<span class="mz-age">${z.age} bars ago</span></div>
-    <div class="zc-bar" style="margin:9px 4px 8px"><i class="zb" style="left:${pos(bot)}%;width:${(pos(top)-pos(bot)).toFixed(1)}%"></i><i class="zm" style="left:${pos(mid)}%"></i><i class="zp" style="left:${pos(p)}%"></i></div>
-    <div class="mz-f"><span>${bot.toFixed(2)}</span><b>Mid ${mid.toFixed(2)}</b><span>${top.toFixed(2)}</span></div>
-    <div class="mz-d">${dTxt} · กว้าง ${(top-bot).toFixed(1)}</div>
-  </div>`;
+  const pos=v=>Math.max(0,Math.min(100,(v-a)/sp*100));
+  const N=40,b0=pos(bot),b1=pos(top);let sg='';
+  for(let i=0;i<N;i++){const c=(i+.5)/N*100,on=c>=b0&&c<=b1,t=on?(c-b0)/Math.max(1,b1-b0):0;
+    const col=bull?`hsl(${215-t*95},90%,${58+t*6}%)`:`hsl(${8+t*30},95%,${34+t*26}%)`;
+    sg+=`<i style="${on?`background:${col};box-shadow:0 0 5px ${col}88`:''}"></i>`;}
+  const dist=inside?0:(p>top?p-top:bot-p),dTxt=inside?'ในโซน':`${p>top?'เหนือ':'ใต้'} ${dist.toFixed(1)}`;
+  const C=2*Math.PI*14,pr=Math.max(.06,Math.min(1,z.age/48));
+  return `<div class="hz ${bull?'u':'d'}"><i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i>
+  <div class="hz-h"><span class="hz-k">${bull?'▲':'▼'} H4 ${z.kind}</span>${z.overlap?'<span class="hz-ov">ซ้อน H1</span>':''}${near?'<span class="hz-near">⚡ NEAR</span>':''}<span class="hz-age">${z.age} bars ago</span></div>
+  <div class="hz-m"><div class="hz-r"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="rgba(0,0,0,.25)" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle cx="17" cy="17" r="14" fill="none" stroke="var(--c2)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pr)).toFixed(1)}" transform="rotate(-90 17 17)" style="filter:drop-shadow(0 0 3px var(--cg))"/></svg><b>${z.age}</b></div>
+  <div class="hz-c"><div class="hz-bar"><div class="sg">${sg}</div><span class="kn" style="left:${pos(mid).toFixed(1)}%"></span><span class="pt" style="left:${pos(p).toFixed(1)}%"></span></div>
+  <div class="hz-f"><span>${bot.toFixed(2)}</span><b>Mid ${mid.toFixed(2)}</b><span>${top.toFixed(2)}</span></div><div class="hz-d">${dTxt} · กว้าง ${(top-bot).toFixed(1)}</div></div></div></div>`;
 }
+function mtfZoneHtml(z,price){try{return hzHtml(z,price);}catch(e){return '';}}
 function renderMultiTFSMC(price){
   const el=document.getElementById('mtfSmcList');
   const badge=document.getElementById('mtfSmcBadge');
