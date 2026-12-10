@@ -3037,6 +3037,37 @@ html body .tr2-lvb{box-shadow:0 0 20px rgba(140,90,240,.2),inset 0 0 24px rgba(2
 #dsStats .ds-hi{--g1:#ff9a1f;--g2:#ff3d6a}#dsStats .ds-lo{--g1:#19d3e0;--g2:#2f4dff}#dsStats .ds-rg{--g1:#6a3cff;--g2:#ff3d9a}#dsStats .ds-up{--g1:#2fd06a;--g2:#19d3d0}
 .sh.sh-nw .sh-sub.sub2{white-space:normal;overflow:visible;text-overflow:clip;font-size:10.5px;line-height:1.45}
 html body .section-card .sh .sh-sub.sub2{font-size:10.5px;line-height:1.45}
+
+/* v21.211 — M15 Entry: เอาป้าย "ตัวอย่าง" ออก · 4 กล่อง Entry/SL/TP สั้นลง */
+.mw-lt{margin-top:8px;gap:5px}
+.mw-lt span{gap:0;padding:4px 2px 3px;border-radius:8px;border-bottom-width:2px}
+.mw-lt em{font-size:8.5px;line-height:1.15}
+.mw-lt b{font-size:11px;line-height:1.2}
+
+/* v21.211 — Kill Zone & Sessions ตามภาพอ้างอิง */
+.kz-cal{border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));border:1px solid color-mix(in srgb,var(--t1) 14%,transparent)}
+.kz-cal .kc-h b{font-size:13px;letter-spacing:.5px}
+.kz-cal .kc-g{position:absolute;inset:-4px 0 0;pointer-events:none}
+.kz-cal .kc-g i{position:absolute;top:0;bottom:0;width:1px;background:color-mix(in srgb,var(--t1) 7%,transparent)}
+.kz-cal .kc-l::before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:color-mix(in srgb,var(--t1) 8%,transparent)}
+html body .kz-cal .kc-k{overflow:visible;border-radius:999px;padding:0 9px;color:#081022;background:linear-gradient(90deg,var(--k1),var(--k2));box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 0 10px color-mix(in srgb,var(--k2) 45%,transparent)}
+html body .kz-cal .kc-k span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.kz-cal .kc-k::before,.kz-cal .kc-k::after{content:'';position:absolute;top:50%;height:6px;margin-top:-3px;width:26px;border-radius:99px;pointer-events:none}
+.kz-cal .kc-k::before{right:calc(100% + 4px);background:linear-gradient(90deg,transparent,var(--k1))}
+.kz-cal .kc-k::after{left:calc(100% + 4px);background:linear-gradient(90deg,var(--k2),transparent)}
+.kz-cal .kc-now{width:2px;background:#4fd8ff;box-shadow:0 0 8px #4fd8ff,0 0 14px rgba(79,216,255,.6);z-index:3}
+.kzw{border-radius:16px;border-color:color-mix(in srgb,var(--t1) 13%,transparent)}
+html body .kzr-h b{color:var(--t1)}
+html body .kzr-h em{color:var(--t3)}
+html body .kzr.on .kzr-h em{color:#5ef0b0}
+.kzr-d i{border-radius:4px}
+.kzr-d i.on{background:var(--dc,var(--zc));box-shadow:0 0 6px color-mix(in srgb,var(--dc,var(--zc)) 55%,transparent)}
+.ss-c svg{width:56px;height:56px;overflow:visible}
+.ss-c b{color:var(--t2);font-size:11px;margin-top:4px}
+html body #overlapAdvice{border:1.5px solid transparent!important;border-radius:13px!important;padding:9px 12px!important;background:linear-gradient(rgba(14,18,46,.94),rgba(14,18,46,.94)) padding-box,linear-gradient(115deg,#3ad8ff,#8b6cff 60%,#c07bff) border-box!important;box-shadow:0 0 14px rgba(110,120,255,.22)!important;color:#c3ccff!important}
+html body #overlapAdvice.ov-neon{background:linear-gradient(rgba(10,26,40,.94),rgba(10,26,40,.94)) padding-box,linear-gradient(115deg,#4ade80,#22d3ee) border-box!important;color:#6ef0cf!important;box-shadow:0 0 14px rgba(40,220,200,.2)!important}
+#overlapAdvice.ov-neon::before{display:none}
+html body #kzAdvice{padding:9px 12px;border-radius:13px;border:1.5px solid transparent;background:linear-gradient(rgba(26,18,18,.9),rgba(26,18,18,.9)) padding-box,linear-gradient(115deg,#ffb02e,#ff8a3a 60%,#ff5a6a) border-box;box-shadow:0 0 14px rgba(255,150,50,.18)}
 </style>
 <body>
 
@@ -4718,7 +4749,7 @@ html body .section-card .sh .sh-sub.sub2{font-size:10.5px;line-height:1.45}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.210 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.211 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7764,6 +7795,7 @@ function renderSessTL(){
 })();
 
 // ── Kill Zone: ปฏิทินบล็อก 12 ชม.ข้างหน้า (UTC) ──
+const KC_G={'Sydney':['#8b6cff','#c7a2ff'],'Tokyo':['#ffa63a','#ffd47a'],'London':['#5b7bff','#a98bff'],'NY Open':['#4fd8ff','#5ef0b0'],'NY Close':['#ff4d5e','#ff9a5a']}; // v21.211
 function renderKZCal(nowMins){
   const host=document.getElementById('kzList');if(!host)return;
   let el=document.getElementById('kzCal');
@@ -7776,13 +7808,14 @@ function renderKZCal(nowMins){
       const s=z.open*60+k*1440,e=(z.close<=z.open?z.close+24:z.close)*60+k*1440;
       const a=Math.max(s,ws),b=Math.min(e,ws+W);if(b<=a)continue;
       const act=nowMins>=s&&nowMins<e;
-      blk+=`<div class="kc-k" style="left:${(a-ws)/W*100}%;width:${(b-a)/W*100}%;background:${z.col};opacity:${act?1:.55};">${z.n}${z.isKZ?' KZ':''} · ${p2(z.open)}–${p2(z.close)}</div>`;
+      const gc=KC_G[z.n]||[z.col,z.col];
+      blk+=`<div class="kc-k" style="--k1:${gc[0]};--k2:${gc[1]};left:${(a-ws)/W*100}%;width:${(b-a)/W*100}%;opacity:${act?1:.8};"><span>${z.n}${z.isKZ?' KZ':''} · ${p2(z.open)}–${p2(z.close)}</span></div>`;
     }
     return `<div class="kc-l">${blk}</div>`;
   }).join('');
   let ax='';for(let i=0;i<=6;i++){ax+=`<span>${p2(Math.round((ws+i*120)/60))}</span>`;}
   const n=new Date(),d=n.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'});
-  const html=`<div class="kc-h"><b>${d}</b><span>UTC ${p2(n.getUTCHours())}:${p2(n.getUTCMinutes())} · 12 ชม.ข้างหน้า</span></div><div class="kc-b">${lanes}<div class="kc-now" style="left:${60/W*100}%"></div></div><div class="kc-ax">${ax}</div>`;
+  const html=`<div class="kc-h"><b>${d}</b><span>UTC ${p2(n.getUTCHours())}:${p2(n.getUTCMinutes())} · 12 ชม.ข้างหน้า</span></div><div class="kc-b"><div class="kc-g">${[0,1,2,3,4,5,6].map(i=>`<i style="left:${i/6*100}%"></i>`).join('')}</div>${lanes}<div class="kc-now" style="left:${60/W*100}%"></div></div><div class="kc-ax">${ax}</div>`;
   if(el.innerHTML!==html)el.innerHTML=html;
 }
 
@@ -8308,7 +8341,7 @@ function mwNeoRing(id,p,main,sub,lbl,c1,c2){
 }
 function mwTilesHTML(lv){
   const f=x=>Number(x).toFixed(2);
-  return `<div class="mw-lt"><span class="mw-lt-b">ตัวอย่าง</span><span class="t0"><em>Entry</em><b>${f(lv.entry)}</b></span><span class="t1"><em>SL</em><b>${f(lv.sl)}</b></span><span class="t2"><em>TP1</em><b>${f(lv.tp1)}</b></span><span class="t3"><em>TP2</em><b>${f(lv.tp2)}</b></span></div>`;
+  return `<div class="mw-lt"><span class="t0"><em>Entry</em><b>${f(lv.entry)}</b></span><span class="t1"><em>SL</em><b>${f(lv.sl)}</b></span><span class="t2"><em>TP1</em><b>${f(lv.tp1)}</b></span><span class="t3"><em>TP2</em><b>${f(lv.tp2)}</b></span></div>`;
 }
 function mwStripHTML(lv){
   const f=x=>Number(x).toFixed(2);
@@ -10497,7 +10530,8 @@ function updateSessionOverlap(){
       const frac=op?Math.min(1,el2/dur):0,C=119.4;
       const closeIn=op?Math.max(0,dur-el2):null;
       const until=closeIn!==null?`ปิดใน ${Math.floor(closeIn/60)}h ${closeIn%60}m`:'Closed';
-      return `<div class="ss-c${op?' on':''}"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke-width="6" style="stroke:color-mix(in srgb,${s.col} ${op?22:12}%,transparent)"/>${op?`<circle cx="24" cy="24" r="19" fill="none" stroke-width="6" stroke-linecap="round" transform="rotate(-90 24 24)" stroke-dasharray="${(C*frac).toFixed(1)} ${C}" stroke="${s.col}"/>`:''}<text x="24" y="28" text-anchor="middle" font-size="11" font-weight="800" font-family="JetBrains Mono,monospace" style="fill:${op?s.col:'var(--t3)'}">${op?Math.floor(closeIn/60)+'h':'—'}</text></svg><b>${s.n}</b><em style="color:${op?s.col:'var(--t3)'}">${until}</em></div>`;
+      const AR=89.5,g2=({London:['#5b7bff','#c07bff'],'New York':['#22d3ee','#5ef0a0']})[s.n]||[s.col,s.col],gid='ssg'+s.n.replace(/\W/g,'');
+      return `<div class="ss-c${op?' on':''}"><svg viewBox="0 0 48 48"><defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="5" y1="43" x2="43" y2="5"><stop offset="0" stop-color="${g2[0]}"/><stop offset="1" stop-color="${g2[1]}"/></linearGradient></defs>${op?`<circle cx="24" cy="24" r="19" fill="none" stroke-width="4.5" stroke-linecap="round" transform="rotate(135 24 24)" stroke-dasharray="${AR} ${C}" style="stroke:color-mix(in srgb,${g2[0]} 20%,transparent)"/><circle cx="24" cy="24" r="19" fill="none" stroke-width="4.5" stroke-linecap="round" transform="rotate(135 24 24)" stroke-dasharray="${(AR*Math.max(.04,frac)).toFixed(1)} ${C}" stroke="url(#${gid})" style="filter:drop-shadow(0 0 3px ${g2[1]}aa)"/><circle cx="24" cy="24" r="12.5" fill="none" stroke-width="1" stroke-dasharray="2 2.4" style="stroke:color-mix(in srgb,${g2[1]} 45%,transparent)"/>`:`<circle cx="24" cy="24" r="19" fill="none" stroke-width="3.5" style="stroke:color-mix(in srgb,var(--t1) 9%,transparent)"/><circle cx="24" cy="5.2" r="1.6" style="fill:${s.col};opacity:.7"/>`}<text x="24" y="28" text-anchor="middle" font-size="11" font-weight="800" font-family="JetBrains Mono,monospace" style="fill:${op?g2[1]:'var(--t3)'}">${op?Math.floor(closeIn/60)+'h':'—'}</text></svg><b>${s.n}</b><em style="color:${op?g2[1]:'var(--t3)'}">${until}</em></div>`;
     }).join('');
   }
   const ov=document.getElementById('overlapAdvice');
@@ -15850,7 +15884,8 @@ function updateKillZones(){
     const timeStr=active?`Closes in ${hh}h ${mm}m`:`Opens in ${hh}h ${mm}m`;
     const dur=((cM-oM+1440)%1440)||1440,pct=active?Math.max(3,Math.min(100,((nowMins-oM+1440)%1440)/dur*100)):0;
     const ND=24,fill=Math.round(pct/100*ND);
-    let dots='';for(let i=0;i<ND;i++)dots+=`<i class="${i<fill?'on':''}${i===fill-1?' cur':''}"></i>`;
+    const _g=KC_G[z.n]||[z.col,z.col],_h=x=>[1,3,5].map(k=>parseInt(x.slice(k,k+2),16)),_a=_h(_g[0]),_b=_h(_g[1]);
+    let dots='';for(let i=0;i<ND;i++){const t=i/(ND-1),c=_a.map((v,k)=>Math.round(v+(_b[k]-v)*t));dots+=`<i class="${i<fill?'on':''}${i===fill-1?' cur':''}"${i<fill?` style="--dc:rgb(${c})"`:''}></i>`;}
     return `<div class="kzr${active?' on':''}" style="--zc:${z.col}">
       <div class="kzr-h"><span class="f">${z.flag}</span><b>${z.n}</b>${z.isKZ?`<span class="kzr-k">KILL ZONE</span>`:''}<em>${timeStr}</em></div>
       <div class="kzr-d">${dots}</div>
