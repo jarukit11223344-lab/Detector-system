@@ -3068,6 +3068,98 @@ html body #overlapAdvice{border:1.5px solid transparent!important;border-radius:
 html body #overlapAdvice.ov-neon{background:linear-gradient(rgba(10,26,40,.94),rgba(10,26,40,.94)) padding-box,linear-gradient(115deg,#4ade80,#22d3ee) border-box!important;color:#6ef0cf!important;box-shadow:0 0 14px rgba(40,220,200,.2)!important}
 #overlapAdvice.ov-neon::before{display:none}
 html body #kzAdvice{padding:9px 12px;border-radius:13px;border:1.5px solid transparent;background:linear-gradient(rgba(26,18,18,.9),rgba(26,18,18,.9)) padding-box,linear-gradient(115deg,#ffb02e,#ff8a3a 60%,#ff5a6a) border-box;box-shadow:0 0 14px rgba(255,150,50,.18)}
+
+/* v21.213 — M15 Entry Signal: สีจากภาพกระจกซ้อน (ไม่มีขอบรุ้ง) */
+.mw .tw-ch.ok{border-color:rgba(162,77,240,.6);background:rgba(162,77,240,.12)}.mw .tw-ch.ok b{color:#d9a8ff}
+.mw-lt .t0{border-bottom-color:#ffc23a}.mw-lt .t1{border-bottom-color:#ff5a7a}.mw-lt .t2{border-bottom-color:#d44fd0}.mw-lt .t3{border-bottom-color:#7a6bff}
+.mw-lt .t1 b{color:#ff8aa0}.mw-lt .t2 b{color:#e08aff}.mw-lt .t3 b{color:#9aa4ff}
+
+/* v21.214 — Trend Rider ตามภาพอ้างอิง: วงกลมในการ์ดย่อย · ชิปใหญ่ 2 แถว · แถบ SL/Entry/TP พร้อมขีดและชิป % ใต้โหนด · กรอบเรียบ ไม่มีขอบรุ้ง */
+html body .tr2-frame::before,html body .tr2-lvb::before{display:none!important}
+html body .tr2-frame{padding:10px 10px 12px;border-radius:18px;border:1px solid rgba(148,163,184,.16);background:rgba(255,255,255,.02)!important;box-shadow:none!important}
+html body .tr2-lvb{padding:12px 10px 10px}
+.tr2-gauges{gap:7px;padding-bottom:12px;margin-bottom:12px;border-bottom:0}
+.tr2-gi{padding:10px 2px 8px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid rgba(148,163,184,.16);gap:4px}
+.tr2-svg{width:min(64px,86%)}
+.tr2-rl{font-size:9.5px;color:#8b98ad;font-weight:500}
+.tr2-rl b{font-size:11px;font-weight:700;color:#fff}
+.tr2-meta{flex-wrap:wrap;justify-content:flex-start;gap:8px 6px}
+.tr2-pg{flex-wrap:wrap;gap:6px}
+.tr2-pill{padding:5px 11px;border-radius:14px;font-size:11px;background:rgba(255,255,255,.05);border:1px solid rgba(148,163,184,.25)}
+.tr2-pill.up{box-shadow:none;background:rgba(34,197,94,.14);border-color:rgba(74,222,128,.5)}
+.tr2-pill.ck,.tr2-pill.bad{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px 4px 5px}
+.tr2-pill .ic{font-style:normal;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;font-size:10px;font-weight:800;color:#06210f;background:#4ade80}
+.tr2-pill.bad .ic{background:#fb7185;color:#2a0610}
+.tr2-pill.ck{background:rgba(34,197,94,.1);border-color:rgba(74,222,128,.4)}
+.tr2-pill.ck.bl{background:rgba(59,130,246,.12);border-color:rgba(96,165,250,.45);color:#cfe6ff}
+.tr2-pill.ck.bl .ic{background:#60a5fa;color:#06182e}.tr2-pill.ck.bl b{color:#7cc4ff}
+.tr2-pill.ck:not(.bl) b{color:#4ade80}
+.tr2-cols{height:40px}
+.tr2-cols i{color:#9aa7bd!important;font-weight:500;font-size:10px;letter-spacing:.2px}
+.tr2-cols b{color:#fff!important;font-size:16px;font-weight:800;margin-top:2px}
+.tr2-track{height:20px;margin:2px 6px 4px}
+.tr2-track .ln{height:3px;background:linear-gradient(90deg,#ef4444 0%,#ef4444 8%,#60a5fa 38%,#34d399 68%,#2dd4bf 100%);box-shadow:0 0 8px rgba(96,165,250,.3)}
+.tr2-track .nd{width:15px;height:15px;border-width:3px;background:#0b1320}
+.tr2-track .nd-en{width:20px;height:20px;box-shadow:0 0 0 3px rgba(96,165,250,.18),0 0 10px rgba(96,165,250,.5)}
+.tr2-track .nd-en::after{top:-6px;bottom:-6px;opacity:.6}
+.tr2-lw::after{content:'';display:block;height:6px;margin:0 6px;background:repeating-linear-gradient(90deg,rgba(148,163,184,.28) 0 1px,transparent 1px 7px)}
+.tr2-sum{display:block;position:relative;height:38px;margin-top:6px;padding:0 6px}
+.tr2-sum>div{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px}
+.tr2-sum .sl{left:6%}.tr2-sum .en{left:36%}.tr2-sum .t1{left:66%}.tr2-sum .t2{left:90%}
+.tr2-sum .sl u,.tr2-sum .t1 u,.tr2-sum .t2 u{display:none}
+.tr2-sum .en u{background:none;padding:0;font-size:10px;font-weight:500;color:#9aa7bd}
+.tr2-sum em{font-size:11px;font-weight:700;padding:3px 9px;border-radius:7px;border:1px solid;background:rgba(255,255,255,.03)!important}
+.tr2-sum .en em{color:#7cc4ff;border-color:rgba(96,165,250,.5);background:rgba(59,130,246,.12)!important}
+.tr2-sum .sl em{color:#ff7f8f;border-color:rgba(248,113,113,.5);background:rgba(239,68,68,.12)!important}
+.tr2-sum .t1 em{color:#6ee7b7;border-color:rgba(52,211,153,.5);background:rgba(16,185,129,.12)!important}
+.tr2-sum .t2 em{color:#5eead4;border-color:rgba(45,212,191,.5);background:rgba(20,184,166,.12)!important}
+
+/* v21.215 — Trend Rider ตามภาพอ้างอิง (รอบ 2): วงต่อเนื่องใหญ่ขึ้น · มินิไทม์ไลน์เซสชัน · แถบระดับเส้นหนา · บรรทัด Kill Zone ท้ายการ์ด */
+html body .tr2-frame:not(.tr2-lvb){border:0;padding:0;background:none!important;margin-bottom:12px}
+.tr2-gauges{gap:8px;padding-bottom:0;margin-bottom:12px}
+.tr2-gi{padding:12px 2px 10px;border-radius:18px;gap:6px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(148,163,184,.18)}
+.tr2-svg{width:min(78px,92%)}
+.tr2-rl b{font-size:12px}.tr2-rl{font-size:11px;color:#8b98ad}
+.tr2-meta{display:grid;grid-template-columns:minmax(0,1fr) 98px;grid-template-areas:'a t' 'b t';gap:8px 8px;align-items:center}
+.tr2-meta>.tr2-pg:first-child{grid-area:a}
+.tr2-meta>.tr2-pg:last-child{grid-area:b}
+.tr2-pg{gap:5px}
+.tr2-pill{padding:5px 6px;font-size:10px;border-radius:12px}
+.tr2-meta>.tr2-pg{flex-wrap:nowrap;gap:4px}
+.tr2-pill.ck,.tr2-pill.bad{padding:4px 9px 4px 4px;font-size:10.5px;gap:5px}
+.tr2-pill .ic{width:15px;height:15px;font-size:9px}
+.tr2-tl{grid-area:t;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:8px 9px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(148,163,184,.2);min-width:0}
+.tr2-tl .h{display:flex;justify-content:space-between;gap:4px;font-size:8.5px;color:#8b98ad;white-space:nowrap}
+.tr2-tl .h b{color:#fff;font-weight:700;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tr2-tl .bar{position:relative;height:14px;margin:7px 0 5px;background:repeating-linear-gradient(90deg,rgba(148,163,184,.3) 0 1px,transparent 1px 5px) 0 3px/100% 8px no-repeat}
+.tr2-tl .sg{position:absolute;top:5px;height:4px;border-radius:3px;box-shadow:0 0 5px currentColor}
+.tr2-tl .now{position:absolute;top:2px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#fff;border:2px solid #a855f7;box-shadow:0 0 6px #a855f7}
+.tr2-tl .ax{display:flex;justify-content:space-between;font-size:7.5px;color:#7b8799;font-family:var(--mono)}
+html body .tr2-lvb{padding:14px 10px 10px;border-radius:18px;border:1px solid rgba(148,163,184,.18)}
+.tr2-track{height:24px;margin:4px 6px 6px}
+.tr2-track .ln{height:5px;background:linear-gradient(90deg,#ef4444 0%,#f0556a 12%,#5aa0ff 36%,#4cc9a0 62%,#2dd4bf 100%);box-shadow:0 0 10px rgba(96,165,250,.35)}
+.tr2-track .nd{width:18px;height:18px;border-width:3.5px;background:#0b1320}
+.tr2-track .nd-sl{border-color:#f87171;box-shadow:0 0 10px #f87171}
+.tr2-track .nd-en{width:24px;height:24px;border-color:#60a5fa;box-shadow:0 0 0 3px rgba(96,165,250,.2),0 0 12px #60a5fa}
+.tr2-track .nd-t1{border-color:#34d399;box-shadow:0 0 10px #34d399}
+.tr2-track .nd-t2{border-color:#22d3ee;box-shadow:0 0 10px #22d3ee}
+.tr2-sum em{font-size:10px;padding:3px 10px;border-radius:7px;font-weight:600}
+.tr2-kz{margin-top:11px;font-size:10px;line-height:1.5;color:#8b98ad;text-align:center}
+
+/* v21.216 — Trend Rider: แถบ SL/Entry/TP เล็กลง สั้นลง */
+html body .tr2-lvb{padding:8px 10px 6px}
+.tr2-cols{height:28px}
+.tr2-cols i{font-size:8px;letter-spacing:.1px}
+.tr2-cols b{font-size:12.5px;margin-top:0}
+.tr2-track{height:16px;margin:0 6px 2px}
+.tr2-track .ln{height:3.5px}
+.tr2-track .nd{width:12px;height:12px;border-width:2.5px}
+.tr2-track .nd-en{width:16px;height:16px}
+.tr2-lw::after{height:3px;margin:0 6px}
+.tr2-sum{height:26px;margin-top:3px}
+.tr2-sum>div{gap:1px}
+.tr2-sum em{font-size:8.5px;padding:1px 7px;border-radius:6px}
+.tr2-sum .en u{font-size:8px}
 </style>
 <body>
 
@@ -4059,7 +4151,7 @@ html body #kzAdvice{padding:9px 12px;border-radius:13px;border:1.5px solid trans
 <!-- ── ECONOMIC CALENDAR (วันที่จริงจาก Fed/BLS) ── -->
 <div class="section-card" style="border-color:rgba(244,63,94,.18);">
   <div class="sh">
-    <div><div class="sh-title">Economic Calendar</div><div class="sh-sub sub2">FOMC/NFP/CPI · วันที่จริงจาก Fed & BLS<span style="color:var(--green);display:block;">(+ actual/forecast จาก ForexFactory ถ้าดึงได้)</span></div></div>
+    <div><div class="sh-title">Economic Calendar</div><div class="sh-sub sub-collapsed-only sub2">FOMC/NFP/CPI · วันที่จริงจาก Fed & BLS<span style="color:var(--green);display:block;">(+ actual/forecast จาก ForexFactory ถ้าดึงได้)</span></div></div>
     <span class="sh-badge sb-r">USD High-Impact</span>
   </div>
   <div id="econCalList" style="display:flex;flex-direction:column;gap:8px;"></div>
@@ -4120,7 +4212,7 @@ html body #kzAdvice{padding:9px 12px;border-radius:13px;border:1.5px solid trans
 <!-- ── MARKET STRUCTURE ── -->
 <div class="section-card sc-orange">
   <div class="sh">
-    <div><div class="sh-title">Market Structure</div><div class="sh-sub">CHoCH/BOS จาก swing high/low จริง (H1 candle) <span style="color:var(--amber);">· BSL/SSL = day high/low จริง</span></div></div>
+    <div><div class="sh-title">Market Structure</div><div class="sh-sub sub-collapsed-only">CHoCH/BOS จาก swing high/low จริง (H1 candle) <span style="color:var(--amber);">· BSL/SSL = day high/low จริง</span></div></div>
     <span class="sh-badge" style="background:rgba(34,211,153,.08);color:var(--green);border:1px solid rgba(34,211,153,.2);">● LIVE CALC</span>
   </div>
   <div id="structList" style="margin-bottom:10px;"></div>
@@ -4258,7 +4350,7 @@ html body #kzAdvice{padding:9px 12px;border-radius:13px;border:1.5px solid trans
 <!-- ── COT REPORT (Commitment of Traders) ── -->
 <div class="section-card" style="border-color:rgba(167,139,250,.18);">
   <div class="sh sh-hist sh-nw">
-    <div><div class="sh-title">COT Report · Gold Futures</div><div class="sh-sub">CFTC Legacy Report (Non-Commercial) <span style="color:var(--amber);">· รายสัปดาห์ ไม่ใช่ real-time</span></div></div>
+    <div><div class="sh-title">COT Report · Gold Futures</div><div class="sh-sub sub-collapsed-only">CFTC Legacy Report (Non-Commercial) <span style="color:var(--amber);">· รายสัปดาห์ ไม่ใช่ real-time</span></div></div>
     <span class="sh-badge sb-v" id="cotBadge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;">กำลังโหลด...</span>
   </div>
   <div class="cot3-top">
@@ -4483,7 +4575,7 @@ html body #kzAdvice{padding:9px 12px;border-radius:13px;border:1.5px solid trans
 <!-- ── SMART SUMMARY (Rule-based reasoning — ไม่ใช่ LLM, ไม่ต้องใช้ API/key) ── -->
 <div class="section-card" style="border-color:rgba(167,139,250,.2);">
   <div class="sh">
-    <div><div class="sh-title">Smart Summary</div><div class="sh-sub">สรุปเหตุผลอัตโนมัติจากข้อมูลจริง <span style="color:var(--amber);">(Rule-based ไม่ใช่ LLM — ทุกประโยค trace กลับตัวเลขจริงได้)</span></div></div>
+    <div><div class="sh-title">Smart Summary</div><div class="sh-sub sub-collapsed-only">สรุปเหตุผลอัตโนมัติจากข้อมูลจริง <span style="color:var(--amber);">(Rule-based ไม่ใช่ LLM — ทุกประโยค trace กลับตัวเลขจริงได้)</span></div></div>
   </div>
   <div id="smartSummaryBody" style="font-size:11px;">
     <div style="font-size:11px;color:var(--t3);">กำลังรอข้อมูล Confluence Score...</div>
@@ -4749,7 +4841,7 @@ html body #kzAdvice{padding:9px 12px;border-radius:13px;border:1.5px solid trans
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.211 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.216 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -8318,7 +8410,7 @@ function generateM15EntrySignal(){
 }
 // v21.184 — ชิ้นส่วน widget: วงแหวนซ้อน (M15 Entry) · วงแหวนขีด + แถบระดับ (Trend Rider M15)
 function mwConcHTML(items){
-  const R=[50,38,26],cols=[['#6a7dff','#a78bfa'],['#b25cf5','#e04df0'],['#ff4fb8','#ff8fd0']];
+  const R=[50,38,26],cols=[['#6a4df0','#d44fd0'],['#ff4f7a','#ff8a5a'],['#ff9a2a','#ffc23a']];
   let g='',t='',a='';
   items.slice(0,3).forEach((it,i)=>{const r=R[i],C=2*Math.PI*r,p=Math.max(.03,Math.min(1,it.p)),id='mwc'+i+(it.id||'');
     g+=`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${cols[i][0]}"/><stop offset="1" stop-color="${cols[i][1]}"/></linearGradient>`;
@@ -8360,7 +8452,7 @@ function m15WaitWidgetHTML(w){
       return `<div style="flex:1;min-width:0;text-align:center;"><svg viewBox="0 0 64 64" style="width:58px;height:58px;display:block;margin:0 auto;"><defs><linearGradient id="m15w${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="32" cy="32" r="${R}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="url(#m15w${id})" stroke-width="5" stroke-linecap="round" style="filter:drop-shadow(0 0 3px ${c2}88)" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.max(.03,p))).toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="${sub?'31':'36'}" text-anchor="middle" font-size="${main.length>4?12:14}" font-weight="800" fill="#fff">${main}</text>${sub?`<text x="32" y="43" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)">${sub}</text>`:''}</svg><div style="font-size:10px;color:var(--t2);margin-top:3px;font-weight:600;">${lbl}</div></div>`;
     };
     const bar=(dir,v)=>{
-      const col=dir==='BUY'?'#9aa8ff':'#ff7fb8',g1=dir==='BUY'?'#4f6cf0':'#c13bd8',g2=dir==='BUY'?'#a45cf6':'#ff3d7a',pick=w.pick===dir;
+      const col=dir==='BUY'?'#7fb4ff':'#ff8aa0',g1=dir==='BUY'?'#4a5bf0':'#d44fd0',g2=dir==='BUY'?'#3aa0ff':'#ff5a7a',pick=w.pick===dir;
       return `<div class="mw-br"><span class="mw-bl" style="color:${col};${pick?'':'opacity:.6;'}">${dir}</span><div class="mw-bt"><i class="mw-bf" style="width:${Math.max(2,Math.min(100,v*10))}%;background:linear-gradient(90deg,${g1},${g2});box-shadow:0 0 6px ${g2}55;${pick?'':'opacity:.55;'}"></i><i class="mw-th" style="left:${Math.min(100,thr*10)}%"></i></div><span class="mw-bv">${v.toFixed(1)}</span></div>`;
     };
     const chip=g=>`<span class="tw-ch ${g.neutral?'':(g.ok?'ok':'no')}"><b>${g.neutral?'–':(g.ok?'✓':'✕')}</b>${g.l} <em>${g.v}</em></span>`;
@@ -16140,11 +16232,21 @@ function trLeanHTML(hs,adx,x){
   }catch(e){return '';}
 }
 function trRing2(p,val,lbl,c1,c2,id){
-  // v21.205 — วงแบบภาพอ้างอิง: วงหนาไล่สีเรืองแสง แยก 2 ซีก (เว้นบน/ล่าง) + วงขีดบางด้านใน + ตัวเลขขาวกลางวง
-  const R=41,C=2*Math.PI*R,g=C*0.05,a=(C-2*g)/2,tot=2*a,pp=Math.max(.03,Math.min(1,p)),f=pp*tot;
-  const fillDash=f<=a?`${f.toFixed(1)} ${C.toFixed(1)}`:`${a.toFixed(1)} ${g.toFixed(1)} ${(f-a).toFixed(1)} ${C.toFixed(1)}`;
-  const rot=`rotate(${(-90+(g/C*360)/2).toFixed(1)} 50 50)`;
-  return `<div class="tr2-gi"><svg viewBox="0 0 100 100" class="tr2-svg"><defs><linearGradient id="tr2g${id}" gradientUnits="userSpaceOnUse" x1="9" y1="50" x2="91" y2="50" gradientTransform="rotate(${(90-(g/C*360)/2).toFixed(1)} 50 50)"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="tr2d${id}"><stop offset="0" stop-color="rgba(0,0,0,.2)"/><stop offset="1" stop-color="rgba(0,0,0,.5)"/></radialGradient></defs><circle cx="50" cy="50" r="35" fill="url(#tr2d${id})"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="url(#tr2g${id})" stroke-opacity=".22" stroke-width="9" stroke-linecap="round" stroke-dasharray="${a.toFixed(1)} ${g.toFixed(1)} ${a.toFixed(1)} ${g.toFixed(1)}" transform="${rot}"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="url(#tr2g${id})" stroke-width="9" stroke-linecap="round" stroke-dasharray="${fillDash}" transform="${rot}" style="filter:drop-shadow(0 0 3px ${c1}) drop-shadow(0 0 6px ${c2})"/><circle cx="50" cy="50" r="29" fill="none" stroke="url(#tr2g${id})" stroke-width="1.6" stroke-dasharray="3.4 3" stroke-opacity=".75"/><text x="50" y="57" text-anchor="middle" font-size="${String(val).length>3?19:String(val).length===3?21:24}" font-weight="800" fill="#fff" style="filter:drop-shadow(0 0 3px rgba(255,255,255,.35))">${val}</text></svg><div class="tr2-rl">${lbl}</div></div>`;
+  // v21.215 — วงตามภาพอ้างอิง: วงต่อเนื่อง + วงขีดด้านใน + ตัวเลขสีเดียวกับวง
+  const R=40,C=2*Math.PI*R,pp=Math.max(.03,Math.min(1,p));
+  return `<div class="tr2-gi"><svg viewBox="0 0 100 100" class="tr2-svg"><defs><linearGradient id="tr2g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="tr2d${id}"><stop offset="0" stop-color="rgba(0,0,0,.15)"/><stop offset="1" stop-color="rgba(0,0,0,.5)"/></radialGradient></defs><circle cx="50" cy="50" r="33" fill="url(#tr2d${id})"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="${c1}" stroke-opacity=".16" stroke-width="8"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="url(#tr2g${id})" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C*pp).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 3px ${c1}) drop-shadow(0 0 7px ${c1}99)"/><circle cx="50" cy="50" r="29" fill="none" stroke="${c2}" stroke-width="1.2" stroke-dasharray="2.6 2.8" stroke-opacity=".55"/><text x="50" y="58" text-anchor="middle" font-size="${String(val).length>3?21:25}" font-weight="600" fill="${c2}" style="filter:drop-shadow(0 0 4px ${c1}88)">${val}</text></svg><div class="tr2-rl">${(()=>{const L=String(lbl).split(' /');return `<b>${L[0]}</b>`+(L[1]!=null?`<span> /${L[1]}</span>`:'');})()}</div></div>`;
+}
+function trSessMini(){ // v21.215 — มินิไทม์ไลน์ 24 ชม. (เวลาไทย) ของเซสชันที่เปิดอยู่
+  try{
+    const n=new Date(),uh=n.getUTCHours()+n.getUTCMinutes()/60,th=(uh+7)%24,p2=x=>String(x).padStart(2,'0');
+    const open=SESS.filter(se=>isOpen(se,n.getUTCHours())).map(se=>se.n);
+    const dp=th<5||th>=21?'Night Time':th<12?'Morning':th<17?'Afternoon':'Evening';
+    let segs='';
+    SESS.forEach(se=>{const a=(se.o+7)%24,b=(se.c+7)%24,on=isOpen(se,n.getUTCHours());
+      const add=(x,y)=>{segs+=`<i class="sg" style="left:${x/24*100}%;width:${(y-x)/24*100}%;background:${se.col};opacity:${on?1:.35}"></i>`;};
+      if(b>a)add(a,b);else{add(a,24);add(0,b);}});
+    return `<div class="tr2-tl"><div class="h"><b>${open.length?open.join(' + '):'Off-hours'}</b><span>${dp}</span></div><div class="bar">${segs}<i class="now" style="left:${th/24*100}%"></i></div><div class="ax"><span>00:00</span><span>${p2(Math.floor(th))}:${p2(Math.floor(th%1*60))}</span><span>24:00</span></div></div>`;
+  }catch(e){return '';}
 }
 // v21.196 — Trend Rider: widget นีออนตามโค้ด/ภาพอ้างอิงของผู้ใช้ (วงแหวน 4 วง + ชิป TF/RSI/ข่าว + คอลัมน์ SL/Entry/TP + แถบ + ชิปสรุป) · ข้อมูลเท่านั้น ไม่ใช่สัญญาณ
 function trNeoHTML(c){
@@ -16154,13 +16256,13 @@ function trNeoHTML(c){
   const lead=(bw!=null&&rw!=null)?Math.max(bw,rw):(c.locked?4:0);
   const adx=c.adx,lim=(typeof TR_MAX_EXT_ATR!=='undefined')?TR_MAX_EXT_ATR:4,d=c.distAtr;
   const pH=Math.min(1,lead/4),pA=adx==null?0:Math.max(0,Math.min(1,adx/TR_ADX_MIN)),pE=d==null?0:Math.max(0,Math.min(1,d/lim)),pAll=(pH+pA)/2;
-  const rings=trRing2(pH,lead+'/4','HTF Lock','#ff2a85','#a855f7','h')+trRing2(pA,adx==null?'—':f(adx),'ADX /'+TR_ADX_MIN,'#3b82f6','#22d3ee','a')+trRing2(pE,d==null?'—':f(d)+'×','EMA50 /'+lim+'×','#10b981','#4ade80','e')+trRing2(pAll,Math.round(pAll*100)+'%','ความพร้อม','#f97316','#fbbf24','t');
+  const rings=trRing2(pH,lead+'/4','HTF Lock','#a94cf0','#cf86ff','h')+trRing2(pA,adx==null?'—':f(adx),'ADX /'+TR_ADX_MIN,'#3b82f6','#7cc4ff','a')+trRing2(pE,d==null?'—':f(d)+'×','EMA50 /'+lim+'×','#22c55e','#79e6a0','e')+trRing2(pAll,Math.round(pAll*100)+'%','ความพร้อม','#f2742a','#ffa860','t');
   const leadDir=(bw==null||rw==null||bw===rw)?null:(bw>rw?'BULLISH':'BEARISH');
   const tfs=Array.isArray(hs.tfs)?hs.tfs.map(t=>{const up=t.dir==='BULLISH',dn=t.dir==='BEARISH';
     return `<span class="tr2-pill${up?' up':dn?' dn':''}">${t.tf} ${up?'▲ BUY':dn?'▼ SELL':'— <b>กลาง</b>'}</span>`;}).join(''):'';
   const rsiOk=c.rsi!=null&&!c.overRsi,newsOk=!c.newsBlocked;
-  const ck=(l,v,ok)=>`<span class="tr2-pill ${ok?'ck':'bad'}">${ok?'✓':'✕'} ${l} <b>${v}</b></span>`;
-  const meta=`<div class="tr2-meta"><div class="tr2-pg">${tfs}</div><div class="tr2-pg">${ck('RSI H4',c.rsi!=null?f(c.rsi):'—',rsiOk)}${ck('ข่าว',newsOk?'ปกติ':'Blackout',newsOk)}</div></div>`;
+  const ck=(l,v,ok,bl)=>`<span class="tr2-pill ${ok?'ck':'bad'}${bl?' bl':''}"><i class="ic">${ok?'✓':'✕'}</i>${l} <b>${v}</b></span>`;
+  const meta=`<div class="tr2-meta"><div class="tr2-pg">${tfs}</div>${trSessMini()}<div class="tr2-pg">${ck('RSI H4',c.rsi!=null?f(c.rsi):'—',rsiOk,true)}${ck('ข่าว',newsOk?'ปกติ':'Blackout',newsOk)}</div></div>`;
   let lv='';
   const dir=c.dir||(leadDir==='BEARISH'?'SELL':'BUY');
   if(c.cur!=null&&c.atr){
@@ -16169,7 +16271,8 @@ function trNeoHTML(c){
     <div class="tr2-track"><div class="ln"></div><span class="nd nd-sl"></span><span class="nd nd-en"></span><span class="nd nd-t1"></span><span class="nd nd-t2"></span></div></div>
     <div class="tr2-sum"><div class="en"><u>Entry</u><em>${dir}</em></div><div class="sl"><u>SL</u><em>-${(Math.abs(t.sl0-c.cur)/c.cur*100).toFixed(1)}%</em></div><div class="t1"><u>TP1</u><em>${pc(t.tp1)}</em></div><div class="t2"><u>TP2</u><em>${pc(t.tp2)}</em></div></div></div>`;
   }
-  return `<div class="tr2-frame"><div class="tr2-gauges">${rings}</div>${meta}</div>${lv}`;
+  let kz='';try{const t=((document.getElementById('kzAdvice')||{}).textContent||'').trim();if(t)kz=`<div class="tr2-kz">${t.replace(/[<>&]/g,'')}</div>`;}catch(e){}
+  return `<div class="tr2-frame"><div class="tr2-gauges">${rings}</div>${meta}</div>${lv}${kz}`;
 }
 function trDiagHTML(c){
   const f=(v,d)=>v==null?'—':Number(v).toFixed(d==null?1:d);
