@@ -3435,6 +3435,23 @@ html body .mw-ls-v em{font-size:7.5px}
 .cr3-z{position:absolute;left:50%;top:-2px;bottom:-2px;width:1.5px;margin-left:-.75px;background:rgba(255,255,255,.35)}
 .cr3-m{position:absolute;top:-3px;width:4px;height:14px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 6px #fff}
 .cr3-ax{display:flex;justify-content:space-between;font-size:8px;color:#6f7a90;font-family:var(--mono);padding:2px 2px 0}
+
+/* v21.236 Volatility Regime: วงแหวน + รายการระดับ · ไอคอน SVG แทนอิโมจิ */
+html body #volRegimeRatio{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;filter:none!important;font-family:var(--display);font-size:24px;font-weight:900;line-height:1}
+.vr{display:flex;align-items:center;gap:12px;margin:2px 0 4px}
+.vr-ring{position:relative;flex:0 0 108px;width:108px;height:108px}.vr-ring svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 6px rgba(120,110,255,.35))}
+.vr-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.vr-c small{font-size:9px;color:#9aa4c4;margin-top:3px}
+.vr-l{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.vr-l>div{display:flex;align-items:center;gap:8px;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid transparent;opacity:.75}
+.vr-l i{width:8px;height:8px;border-radius:50%;background:var(--d);flex:0 0 8px}
+.vr-l b{font-size:11.5px;font-weight:800;color:#aab3cc}
+.vr-l span{margin-left:auto;font-size:10px;color:#8b94b0;font-family:var(--mono);white-space:nowrap}
+.vr-l>div.on{opacity:1;border-color:var(--d);background:color-mix(in srgb,var(--d) 13%,transparent);box-shadow:0 0 10px -2px var(--d)}
+.vr-l>div.on i{box-shadow:0 0 6px var(--d)}.vr-l>div.on{--d2:1}
+.vr-l>div.on b{color:#fff}.vr-l>div.on span{color:#fff}
+.vr-f{text-align:center;font-size:10px;color:#8b94b0;margin-top:4px}
+.zc-near svg,.zc-ov svg{vertical-align:-2px}
 </style>
 <body>
 
@@ -4413,15 +4430,15 @@ html body .mw-ls-v em{font-size:7.5px}
   <div class="dr"><div><div class="dl">XAGUSD Silver</div></div><div><div class="dv" id="mdSilver">กำลังโหลด...</div><div class="dt" id="mdSilverChg">—</div></div></div>
   <div style="margin:8px 0;padding:10px 12px;border-radius:10px;background:rgba(99,102,241,.06);border:1px solid rgba(99,102,241,.2);">
     <div style="display:flex;align-items:center;justify-content:space-between;">
-      <span style="font-size:10px;color:var(--t2);font-weight:700;">🧭 External Risk Score <span style="font-weight:400;color:var(--t3);">(DXY+Real Yield+Silver รวม)</span></span>
+      <span style="font-size:10px;color:var(--t2);font-weight:700;display:inline-flex;align-items:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>External Risk Score <span style="font-weight:400;color:var(--t3);">(DXY+Real Yield+Silver รวม)</span></span>
       <span id="extRiskBadge" style="font-size:11px;font-weight:800;">—</span>
     </div>
     <div class="mk-gauge" id="extRiskGauge"><i></i><b id="extRiskMark"></b></div>
     <div class="mk-gl"><span>กดดันทอง</span><span>กลาง</span><span>หนุนทอง</span></div>
     <div id="extRiskDetail" style="font-size:9.5px;color:var(--t3);margin-top:4px;">กำลังรอข้อมูลครบ 3 ตัว...</div>
     <div class="hdiv" style="margin:8px 0;"></div>
-    <div style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;">🔀 Correlation Divergence (DXY vs Real Yield)</div>
-    <div id="corrDivergenceAlert" style="font-size:9.5px;line-height:1.6;">⏳ กำลังโหลด...</div>
+    <div style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;display:flex;align-items:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px"><path d="M3 7h3.5c3.5 0 4.5 10 8 10H21M3 17h3.5c1.4 0 2.3-1.6 3.1-3.4M21 7h-6.5c-1.6 0-2.7 1.4-3.6 3.2"/><path d="m18 4 3 3-3 3M18 14l3 3-3 3"/></svg>Correlation Divergence (DXY vs Real Yield)</div>
+    <div id="corrDivergenceAlert" style="font-size:9.5px;line-height:1.6;">กำลังโหลด...</div>
   </div>
   <div class="dr"><div><div class="dl">BTC Bitcoin</div><div class="ds">Digital gold · sentiment ประกอบ</div></div><div><div class="dv" id="mdBTC">กำลังโหลด...</div><div class="dt" id="mdBTCChg">—</div></div></div>
   <div class="dr"><div><div class="dl">S&P 500</div></div><div><div class="dv" id="mdSPX">5,281</div><div class="dt du" id="mdSPXChg">▲ +0.14%</div></div></div>
@@ -4663,7 +4680,7 @@ html body .mw-ls-v em{font-size:7.5px}
   <div style="font-size:10.5px;line-height:1.6;margin-bottom:10px;" id="fvgProximity"></div>
   <div class="hdiv"></div>
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;margin-top:8px;">
-    <span style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;">🧱 Order Block Zones <span style="text-transform:none;letter-spacing:0;">(candle จริง H1, ประมาณจาก close-vs-open + impulsive move ตามหลัง)</span></span>
+    <span style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;display:inline-flex;align-items:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 9.3v5.4M9 14.7V20"/></svg>Order Block Zones</span>
     <span class="sh-badge sb-i" id="obCount" style="font-size:8.5px;">0 zones</span>
   </div>
   <div id="obList" style="display:flex;flex-direction:column;gap:5px;margin-bottom:6px;"></div>
@@ -4686,12 +4703,11 @@ html body .mw-ls-v em{font-size:7.5px}
     <div><div class="sh-title">Volatility Regime Filter</div><div class="sh-sub sub2 sub-collapsed-only">ATR ปัจจุบันเทียบ ATR เฉลี่ย 20 แท่งย้อนหลัง (H1)<span style="display:block;">✅ ใช้บล็อก Quick Signal จริงตอน COMPRESSING</span></div></div>
     <span class="sh-badge" id="volRegimeBadge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;">—</span>
   </div>
-  <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;">
-    <div style="font-family:var(--display);font-size:22px;font-weight:900;" id="volRegimeRatio">—</div>
-    <div style="font-size:10px;color:var(--t3);">เท่าของค่าเฉลี่ย 20 แท่ง</div>
+  <div class="vr">
+    <div class="vr-ring"><svg viewBox="0 0 100 100"><defs><linearGradient id="vrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b79cff"/><stop offset="1" stop-color="#5b8def"/></linearGradient></defs><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="12"/><circle id="vrArc" cx="50" cy="50" r="40" fill="none" stroke="url(#vrg)" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 50 50)"/></svg><div class="vr-c"><b id="volRegimeRatio">—</b><small>vs AVG 20</small></div></div>
+    <div class="vr-l" id="vrList"><div data-r="EXT" style="--d:#f43f5e"><i></i><b>รุนแรง</b><span>2x+</span></div><div data-r="EXP" style="--d:#fb923c"><i></i><b>Expand</b><span>1.4–2x</span></div><div data-r="NOR" style="--d:#22d399"><i></i><b>Normal</b><span>0.75–1.4x</span></div><div data-r="CMP" style="--d:#f5c518"><i></i><b>Compress</b><span>&lt; 0.75x</span></div></div>
   </div>
-  <div class="vol-grad"><div id="volRegimeMarker" style="position:absolute;top:-4px;bottom:-4px;width:4px;border-radius:2px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8);left:50%;transform:translateX(-50%);"></div></div>
-  <div class="vol-tk"><span style="left:0">0x<br>นิ่งมาก</span><span style="left:37.5%">0.75x<br>Compress</span><span style="left:50%">1.0x</span><span style="left:70%">1.4x<br>Expand</span><span style="left:100%">2x+<br>รุนแรง</span></div>
+  <div class="vr-f">เท่าของค่าเฉลี่ย 20 แท่ง</div>
   <div class="hdiv"></div>
   <div style="font-size:10.5px;color:var(--t2);line-height:1.6;margin-top:8px;" id="volRegimeAdvice"></div>
 </div>
@@ -5119,7 +5135,7 @@ html body .mw-ls-v em{font-size:7.5px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.235 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.236 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -10656,7 +10672,6 @@ function toggleConfirmM15Candle(el){
 function renderVolatilityRegime(){
   const badge=document.getElementById('volRegimeBadge');
   const ratioEl=document.getElementById('volRegimeRatio');
-  const marker=document.getElementById('volRegimeMarker');
   const adviceEl=document.getElementById('volRegimeAdvice');
   if(!badge)return;
   const r=computeVolatilityRegime();
@@ -10668,12 +10683,12 @@ function renderVolatilityRegime(){
   }
   badge.textContent=r.regime;
   badge.style.background=r.col+'22';badge.style.color=r.col;badge.style.border=`1px solid ${r.col}44`;
-  if(ratioEl){ratioEl.textContent=r.ratio.toFixed(2)+'x';ratioEl.style.color=r.col;}
-  if(marker){
-    // map ratio 0.4x-2.2x → 0%-100% ของแถบ (คร่าวๆ พอให้เห็นตำแหน่งเทียบ zone) แล้ว clamp กันหลุดขอบ
-    const pct=Math.max(2,Math.min(98,((r.ratio-0.4)/(2.2-0.4))*100));
-    marker.style.left=pct+'%';
-  }
+  if(ratioEl){ratioEl.textContent=r.ratio.toFixed(2)+'x';}
+  try{
+    const arc=document.getElementById('vrArc');if(arc)arc.setAttribute('stroke-dasharray',(Math.max(3,Math.min(100,r.ratio/2*100))).toFixed(1)+' 100');
+    const k=r.ratio>=2?'EXT':r.ratio>=1.4?'EXP':r.ratio>=0.75?'NOR':'CMP';
+    document.querySelectorAll('#vrList>div').forEach(d=>d.classList.toggle('on',d.dataset.r===k));
+  }catch(e){}
   if(adviceEl)adviceEl.textContent=`${r.regime==='COMPRESSING'?'🟡':r.regime==='EXPANDING'?'🔴':'🟢'} ${r.desc} (ATR ปัจจุบัน ${r.current.toFixed(2)} vs ค่าเฉลี่ย 20 แท่ง ${r.avg20.toFixed(2)})`;
 }
 
@@ -14625,10 +14640,10 @@ function renderExternalRiskScore(){
   }
   const clamped=Math.max(-100,Math.min(100,score));
   let label,col;
-  if(clamped>15){label='🟢 หนุนทองขึ้น';col='var(--green)';}
-  else if(clamped<-15){label='🔴 กดดันทองลง';col='var(--red)';}
-  else{label='⚪ กลางๆ';col='var(--t2);';}
-  badgeEl.textContent=`${label} (${clamped>=0?'+':''}${clamped.toFixed(0)})`;
+  if(clamped>15){label='หนุนทองขึ้น';col='var(--green)';}
+  else if(clamped<-15){label='กดดันทองลง';col='var(--red)';}
+  else{label='กลางๆ';col='var(--t2);';}
+  badgeEl.innerHTML=`${_ico('dot')}${label} (${clamped>=0?'+':''}${clamped.toFixed(0)})`;
   badgeEl.style.color=col;
   try{const mk=document.getElementById('extRiskMark');if(mk){mk.style.left=((clamped+100)/2).toFixed(1)+'%';mk.style.opacity='1';}}catch(e){}
   detailEl.textContent=`คำนวณจาก: ${parts.join(' · ')}${parts.length<3?' (ยังไม่ครบ 3 ตัว คะแนนอาจไม่แม่นเต็มที่)':''}`;
@@ -14660,19 +14675,19 @@ function renderCorrelationDivergence(){
   if(!el)return;
   const st=getCorrelationDivergenceState();
   if(!st.ready){
-    el.innerHTML='<span style="color:var(--t3);">⏳ รอข้อมูล DXY + Real Yield ให้ครบก่อนเช็ค divergence</span>';
+    el.innerHTML='<span style="color:var(--t3);">'+_ico('clock')+'รอข้อมูล DXY + Real Yield ให้ครบก่อนเช็ค divergence</span>';
     return;
   }
   const{dxyChg,yChg,dxyDir,yDir}=st;
   if(dxyDir===0||yDir===0){
-    el.innerHTML=`<span style="color:var(--t3);">⚪ ${dxyDir===0?'DXY':'Real Yield'}เกือบนิ่ง (เปลี่ยนน้อยกว่าเกณฑ์) — ยังสรุป divergence ไม่ได้ชัดเจนตอนนี้</span>`;
+    el.innerHTML=`<span style="color:var(--t3);">${_ico('ring')}${dxyDir===0?'DXY':'Real Yield'}เกือบนิ่ง (เปลี่ยนน้อยกว่าเกณฑ์) — ยังสรุป divergence ไม่ได้ชัดเจนตอนนี้</span>`;
     return;
   }
   if(dxyDir===yDir){
     const pushingDown=dxyDir>0;
-    el.innerHTML=`<span style="color:${pushingDown?'var(--red)':'var(--green)'};">✅ Aligned:</span> <span style="color:var(--t2);">DXY กับ Real Yield ไปทิศทางเดียวกัน (${pushingDown?'ทั้งคู่กดทองลง':'ทั้งคู่หนุนทองขึ้น'}) — สัญญาณ macro ยืนยันกันเอง ความมั่นใจสูงกว่าปกติ</span>`;
+    el.innerHTML=`<span style="color:${pushingDown?'var(--red)':'var(--green)'};">${_ico('check')}Aligned:</span> <span style="color:var(--t2);">DXY กับ Real Yield ไปทิศทางเดียวกัน (${pushingDown?'ทั้งคู่กดทองลง':'ทั้งคู่หนุนทองขึ้น'}) — สัญญาณ macro ยืนยันกันเอง ความมั่นใจสูงกว่าปกติ</span>`;
   }else{
-    el.innerHTML=`<span style="color:var(--amber);">⚠️ Diverged:</span> <span style="color:var(--t2);">DXY (${dxyChg>=0?'+':''}${dxyChg.toFixed(2)}%) กับ Real Yield (${yChg>=0?'+':''}${yChg.toFixed(3)}pt) กำลังขัดแย้งกันเอง — ปกติสองตัวนี้ควรไปทิศทางเดียวกัน (inverse กับทองทั้งคู่) การขัดแย้งแบบนี้แปลว่า macro ยังไม่ confirm ทิศทางเดียวกันชัดเจน ลดความมั่นใจของสัญญาณ technical ลงเล็กน้อย</span>`;
+    el.innerHTML=`<span style="color:var(--amber);">${_ico('warn')}Diverged:</span> <span style="color:var(--t2);">DXY (${dxyChg>=0?'+':''}${dxyChg.toFixed(2)}%) กับ Real Yield (${yChg>=0?'+':''}${yChg.toFixed(3)}pt) กำลังขัดแย้งกันเอง — ปกติสองตัวนี้ควรไปทิศทางเดียวกัน (inverse กับทองทั้งคู่) การขัดแย้งแบบนี้แปลว่า macro ยังไม่ confirm ทิศทางเดียวกันชัดเจน ลดความมั่นใจของสัญญาณ technical ลงเล็กน้อย</span>`;
   }
 }
 
@@ -17276,14 +17291,26 @@ function zoneCardHtml(z,label,price,tf){
   const gapPts=top-bot;
   return `<div class="zc ${isBull?'bull':'bear'}${near||inside?' near':''}${z.filled?' filled':''}${tf?' tf':''}${z.overlap?' ov':''}" style="--zc:${col}">
     <div class="zc-top">
-      <span class="zc-type">${isBull?'▲':'▼'} ${tfp}${z.type} ${label}</span>${z.overlap?'<span class="zc-ov">⭐ ซ้อน H1</span>':''}
-      ${near||inside?'<span class="zc-near">⚡ NEAR</span>':''}${z.filled?'<span class="zc-fill">✓ Filled</span>':''}
+      <span class="zc-type">${isBull?'▲':'▼'} ${tfp}${z.type} ${label}</span>${z.overlap?'<span class="zc-ov">'+_ico('star')+'ซ้อน H1</span>':''}
+      ${near||inside?'<span class="zc-near">'+_ico('bolt')+'NEAR</span>':''}${z.filled?'<span class="zc-fill">✓ Filled</span>':''}
       <span class="zc-age">${z.age} ${tfp}bars · ${dTxt} · กว้าง ${gapPts.toFixed(1)}</span>
     </div>
     <div class="zc-bar"><i class="zb" style="left:${pos(bot)}%;width:${(pos(top)-pos(bot)).toFixed(1)}%"></i><i class="zm" style="left:${pos(mid)}%"></i><i class="zp" style="left:${pos(p)}%"></i></div>
     <div class="zc-px"><span><small>Bot</small><b>${bot.toFixed(2)}</b></span><span><small>Mid</small><b style="color:var(--zc)">${mid.toFixed(2)}</b></span><span><small>Top</small><b>${top.toFixed(2)}</b></span></div>
   </div>`;
 }
+function _ico(n,c){c=c||'currentColor';const P={
+bolt:'<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H13L13 2Z"/>',
+brick:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 9.3v5.4M9 14.7V20"/>',
+star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16 9.5"/>',
+warn:'<path d="M12 3.5 2.8 19.5h18.4L12 3.5Z"/><path d="M12 10v4.2M12 17v.1"/>',
+dot:'<circle cx="12" cy="12" r="6" fill="currentColor"/>',
+ring:'<circle cx="12" cy="12" r="7"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
+shuffle:'<path d="M3 7h3.5c3.5 0 4.5 10 8 10H21M3 17h3.5c1.4 0 2.3-1.6 3.1-3.4M21 7h-6.5c-1.6 0-2.7 1.4-3.6 3.2"/><path d="m18 4 3 3-3 3M18 14l3 3-3 3"/>'};
+return `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px;margin-right:4px;flex:0 0 auto">${P[n]||''}</svg>`;}
 function detectOrderBlocks(price){
   if(!price)return;
   const sorted=computeOrderBlocksFor(realTA,price).slice(0,4);
@@ -17298,7 +17325,7 @@ function detectOrderBlocks(price){
     const nearest=sorted[0];
     if(nearest&&nearest.proximity<50){
       const col=nearest.type==='Bullish'?'#a58bff':'#ff7a45';
-      proxEl.innerHTML=`🧱 ราคาใกล้ <strong style="color:${col};">${nearest.type} Order Block</strong> ที่ ${nearest.mid.toFixed(2)} — ${nearest.type==='Bullish'?'โซนที่ smart money อาจเคยเข้าซื้อ ถ้าราคากลับมาเทสต์อาจเป็นจุด BUY':'โซนที่ smart money อาจเคยเข้าขาย ถ้าราคากลับมาเทสต์อาจเป็นจุด SELL'}`;
+      proxEl.innerHTML=`${_ico('brick')}ราคาใกล้ <strong style="color:${col};">${nearest.type} Order Block</strong> ที่ ${nearest.mid.toFixed(2)} — ${nearest.type==='Bullish'?'โซนที่ smart money อาจเคยเข้าซื้อ ถ้าราคากลับมาเทสต์อาจเป็นจุด BUY':'โซนที่ smart money อาจเคยเข้าขาย ถ้าราคากลับมาเทสต์อาจเป็นจุด SELL'}`;
     }else proxEl.textContent='ราคายังห่าง Order Block zones ทุกตัว — รอราคาเข้าใกล้ก่อน entry';
   }
 }
@@ -17327,7 +17354,7 @@ function detectFVG(price,chg){
     const nearest=sorted[0];
     if(nearest&&!nearest.filled&&nearest.proximity<50){
       const col=nearest.type==='Bullish'?'#a58bff':'#ff7a45';
-      proxEl.innerHTML=`⚡ ราคาใกล้ <strong style="color:${col};">${nearest.type} FVG</strong> ที่ ${nearest.mid} — ${nearest.type==='Bullish'?'อาจเป็นจุด BUY ถ้าราคา pullback เข้า zone':'อาจเป็นจุด SELL ถ้าราคา rally เข้า zone'}`;
+      proxEl.innerHTML=`${_ico('bolt')}ราคาใกล้ <strong style="color:${col};">${nearest.type} FVG</strong> ที่ ${nearest.mid} — ${nearest.type==='Bullish'?'อาจเป็นจุด BUY ถ้าราคา pullback เข้า zone':'อาจเป็นจุด SELL ถ้าราคา rally เข้า zone'}`;
     }else proxEl.textContent='ราคายังห่าง FVG zones ทุกตัว — รอราคาเข้าใกล้ก่อน entry';
   }
 }
