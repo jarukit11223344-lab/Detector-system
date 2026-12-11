@@ -3325,6 +3325,33 @@ html body .m2-kz{margin:4px 0 0!important;padding:4px 2px!important;border-top:1
 html body .m2-gw{flex:0 0 55%}
 html body .m2-g svg{max-width:60px}
 html body .m2-lvc b{font-size:11px}
+
+/* v21.229 — ส่วน meta + levels เล็กลง/สั้นลง */
+.tr2-gauges{margin-bottom:8px}
+.tr2-meta{grid-template-columns:minmax(0,1fr) 88px;gap:5px 6px}
+.tr2-pg{gap:3px}
+.tr2-pill{padding:3px 5px;font-size:8.5px;border-radius:10px}
+.tr2-pill.ck,.tr2-pill.bad{padding:2px 7px 2px 3px;font-size:9px;gap:4px}
+.tr2-pill .ic{width:12px;height:12px;font-size:7.5px}
+.tr2-tl{padding:5px 7px;border-radius:10px}
+.tr2-tl .h{font-size:7.5px}
+.tr2-tl .bar{height:10px;margin:4px 0 3px;background-size:100% 6px;background-position:0 2px}
+.tr2-tl .sg{top:3px;height:3px}
+.tr2-tl .now{top:0;width:7px;height:7px;margin-left:-3.5px;border-width:1.5px}
+.tr2-tl .ax{font-size:6.5px}
+html body .tr2-lvb{padding:5px 8px 4px;border-radius:14px}
+.tr2-cols{height:22px}
+.tr2-cols i{font-size:7px}
+.tr2-cols b{font-size:10.5px}
+.tr2-track{height:12px;margin:0 6px 1px}
+.tr2-track .ln{height:3px}
+.tr2-track .nd{width:9px;height:9px;border-width:2px}
+.tr2-track .nd-en{width:12px;height:12px}
+.tr2-lw::after{height:2px}
+.tr2-sum{height:19px;margin-top:2px}
+.tr2-sum em{font-size:7.5px;padding:1px 5px;border-radius:5px}
+.tr2-sum .en u{font-size:7px}
+.tr2-kz{margin-top:7px}
 </style>
 <body>
 
@@ -5011,7 +5038,7 @@ html body .m2-lvc b{font-size:11px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.228 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.229 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -16437,7 +16464,7 @@ function trNeoHTML(c){
   const lead=(bw!=null&&rw!=null)?Math.max(bw,rw):(c.locked?4:0);
   const adx=c.adx,lim=(typeof TR_MAX_EXT_ATR!=='undefined')?TR_MAX_EXT_ATR:4,d=c.distAtr;
   const pH=Math.min(1,lead/4),pA=adx==null?0:Math.max(0,Math.min(1,adx/TR_ADX_MIN)),pE=d==null?0:Math.max(0,Math.min(1,d/lim)),pAll=(pH+pA)/2;
-  const rings=trRing2(pH,lead+'/4','HTF Lock','#a94cf0','#cf86ff','h')+trRing2(pA,adx==null?'—':f(adx),'ADX /'+TR_ADX_MIN,'#3b82f6','#7cc4ff','a')+trRing2(pE,d==null?'—':f(d)+'×','EMA50 /'+lim+'×','#22c55e','#79e6a0','e')+trRing2(pAll,Math.round(pAll*100)+'%','ความพร้อม','#f2742a','#ffa860','t');
+  const rings=trRing2(pH,lead+'/4','HTF Lock','#b02cff','#e47cff','h')+trRing2(pA,adx==null?'—':f(adx),'ADX /'+TR_ADX_MIN,'#1f78ff','#4cc4ff','a')+trRing2(pE,d==null?'—':f(d)+'×','EMA50 /'+lim+'×','#0fe060','#6bffa4','e')+trRing2(pAll,Math.round(pAll*100)+'%','ความพร้อม','#ff6200','#ffaa30','t');
   const leadDir=(bw==null||rw==null||bw===rw)?null:(bw>rw?'BULLISH':'BEARISH');
   const tfs=Array.isArray(hs.tfs)?hs.tfs.map(t=>{const up=t.dir==='BULLISH',dn=t.dir==='BEARISH';
     return `<span class="tr2-pill${up?' up':dn?' dn':''}">${t.tf} ${up?'▲ BUY':dn?'▼ SELL':'— <b>กลาง</b>'}</span>`;}).join(''):'';
