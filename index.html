@@ -3403,8 +3403,8 @@ html body .mw-ls-v em{font-size:7.5px}
 #mtfSmcList{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #mtfSmcList>div:not(.hg){grid-column:1/-1}
 .hg{position:relative;padding:9px 9px 8px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);min-width:0;text-align:center}
-.hg.u{--c1:#3de58f;--c2:#2fe08a;--cg:rgba(40,230,140,.45)}
-.hg.d{--c1:#ff5a2a;--c2:#ff4a1a;--cg:rgba(255,100,30,.45)}
+.hg.u{--c1:#19e6ff;--c2:#00f0ff;--cg:rgba(0,230,255,.45)}
+.hg.d{--c1:#ff6a3d;--c2:#ff2dd0;--cg:rgba(255,45,150,.45)}
 .hg-h{display:flex;justify-content:space-between;align-items:flex-start;text-align:left}
 .hg-t b{display:block;font-size:12.5px;font-weight:900;color:var(--c1);line-height:1.15}
 .hg-t small{display:block;font-size:8px;font-weight:700;letter-spacing:.5px;color:#8a93b8;margin-top:1px}
@@ -3417,7 +3417,7 @@ html body .mw-ls-v em{font-size:7.5px}
 .hg-mid span{display:block;font-size:9px;color:#9aa4c4;margin-top:2px;white-space:nowrap}
 .hg-c{display:flex;justify-content:center;gap:5px;margin-top:6px;min-height:16px}
 .hg-c u{text-decoration:none;font-size:8.5px;font-weight:800;padding:2px 8px;border-radius:99px;color:#d8e4ff;background:rgba(255,255,255,.08)}
-.hg-c u.nr{color:#fbbf24;background:rgba(251,191,36,.12)}
+.hg-c u.nr{color:#ff9a2a;background:rgba(255,138,42,.14)}
 
 /* v21.234 Correlation แบบแถบเกจเรียบ · โทนสีวอลเปเปอร์ (ฟ้าไซยาน/แมเจนตา/ส้ม/แดง) */
 .cr3{padding:5px 2px 6px;border-bottom:1px solid rgba(255,255,255,.06)}
@@ -5119,7 +5119,7 @@ html body .mw-ls-v em{font-size:7.5px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.234 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.235 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -17219,7 +17219,7 @@ function hzHtml(z,price){
   const arc=(f0,f1)=>{const p0=pt(f0,R),p1=pt(f1,R),lg=(f1-f0)*SW>180?1:0;return `M${p0[0].toFixed(1)} ${p0[1].toFixed(1)}A${R} ${R} 0 ${lg} 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`;};
   const f0=fr(bot),f1=Math.max(fr(top),f0+.03),fm=fr(mid),fp=fr(p);
   const id='hg'+Math.random().toString(36).slice(2,7);
-  const stops=bull?'<stop offset="0" stop-color="#4cc4ff"/><stop offset=".55" stop-color="#27d98a"/><stop offset="1" stop-color="#2fe08a"/>':'<stop offset="0" stop-color="#ff3b2a"/><stop offset=".55" stop-color="#ff8a1a"/><stop offset="1" stop-color="#ffd000"/>';
+  const stops=bull?'<stop offset="0" stop-color="#00f0ff"/><stop offset=".55" stop-color="#22b8ff"/><stop offset="1" stop-color="#4a7bff"/>':'<stop offset="0" stop-color="#ff2dd0"/><stop offset=".5" stop-color="#ff3b4a"/><stop offset="1" stop-color="#ff9a2a"/>';
   const m=pt(fm,R),t0=pt(fp,R-9),t1=pt(fp,R+9);
   const dist=inside?0:(p>top?p-top:bot-p),dTxt=inside?'ในโซน':`${p>top?'เหนือ':'ใต้'} ${dist.toFixed(1)}`;
   const C=2*Math.PI*11,pr=Math.max(.06,Math.min(1,z.age/48));
