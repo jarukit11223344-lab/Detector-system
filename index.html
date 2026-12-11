@@ -3352,6 +3352,27 @@ html body .tr2-lvb{padding:5px 8px 4px;border-radius:14px}
 .tr2-sum em{font-size:7.5px;padding:1px 5px;border-radius:5px}
 .tr2-sum .en u{font-size:7px}
 .tr2-kz{margin-top:7px}
+
+.cr2{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 11px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(148,163,184,.18)}
+.cr2-n{flex:0 0 74px;min-width:0;line-height:1.2}
+.cr2-n b{display:block;font-size:12.5px;font-weight:800;color:#fff}
+.cr2-n small{display:block;font-size:8.5px;color:#8b98ad;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr2-n small i{font-style:normal;font-size:6.5px;font-weight:800;margin-left:2px}
+.cr2-t{flex:1;min-width:0;display:flex;align-items:center;gap:2px;padding:7px 8px;border-radius:10px;background:rgba(0,0,0,.38);box-shadow:inset 0 1px 4px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.04)}
+.cr2-h{flex:1;display:flex;gap:2px;height:16px}
+.cr2-h i{flex:1;border-radius:2.5px;background:rgba(255,255,255,.07)}
+.cr2-h i.on{background:var(--cc);box-shadow:0 0 6px -1px var(--cc),inset 0 1px 0 rgba(255,255,255,.3)}
+.cr2-m{width:1.5px;height:20px;background:rgba(255,255,255,.28);border-radius:1px;flex:0 0 auto}
+.cr2-v{flex:0 0 58px;text-align:center;padding:5px 2px 4px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.2)}
+.cr2-v b{display:block;font-family:var(--mono);font-size:14.5px;font-weight:800;line-height:1.1;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.cr2-v b.pos{background-image:linear-gradient(90deg,#6ee7a0,#7aa8ff 60%,#b27cff)}
+.cr2-v b.neg{background-image:linear-gradient(90deg,#ff9a3a,#ff5a8a)}
+.cr2-v b.gn{background-image:linear-gradient(90deg,#7af0a8,#3ad98a)}
+.cr2-v b.pk{background-image:linear-gradient(90deg,#ff6ab8,#ff3fa0)}
+.cr2-s{display:flex;align-items:center;justify-content:center;gap:3px;margin-top:3px;font-size:8px;color:#8b98ad}
+.cr2-s u{display:inline-flex;gap:2px;margin-left:1px}
+.cr2-s u i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.12)}
+.cr2-s u i.on{background:var(--dc);box-shadow:0 0 5px var(--dc)}
 </style>
 <body>
 
@@ -4969,13 +4990,11 @@ html body .tr2-lvb{padding:5px 8px 4px;border-radius:14px}
 <!-- ── CORRELATION + SENTIMENT (merged) ── -->
 <div class="section-card sc-violet">
   <div class="sh">
-    <div><div class="sh-title">Correlation & Sentiment</div><div class="sh-sub">XAUUSD vs key assets <span style="color:var(--t3);">(คำนวณจริงจาก daily % change ย้อนหลัง ~30 วัน · ดูป้าย ●LIVE ต่อรายการ ถ้าดึงข้อมูลไม่สำเร็จจะ fallback เป็นค่าประมาณการ)</span></div></div>
+    <div><div class="sh-title">Correlation & Sentiment</div></div>
     <button onclick="liveCorrelationTime=0;updateCorrelation();showToast('🔄 กำลังคำนวณ correlation ใหม่...');" style="margin-left:auto;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);color:var(--indigo);font-size:9.5px;font-weight:700;padding:4px 9px;border-radius:7px;cursor:pointer;white-space:nowrap;box-shadow:0 0 9px rgba(99,102,241,.38),inset 0 0 7px rgba(99,102,241,.2);">รีเฟรช</button>
     <span class="sh-badge sb-v news-off" id="newsSentBadge">—</span>
   </div>
   <div id="corrList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;"></div>
-  <div class="hdiv"></div>
-  <div style="font-size:10.5px;color:var(--t2);line-height:1.6;margin-bottom:10px;" id="corrAdvice"></div>
   <div class="hdiv news-off"></div>
   <div class="news-off" style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;">📰 News Sentiment <span style="text-transform:none;letter-spacing:0;">(ข่าวจริงจาก Yahoo Finance · sentiment ประมาณจาก keyword)</span></div>
   <div id="newsList" class="news-off" style="display:flex;flex-direction:column;gap:7px;"></div>
@@ -5038,7 +5057,7 @@ html body .tr2-lvb{padding:5px 8px 4px;border-radius:14px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.229 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.230 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -13531,6 +13550,16 @@ async function computeLiveCorrelation(){
   return liveCorrelation;
 }
 
+function crRowHtml2(r){
+  const _mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));const _ramp=(st,t)=>{const n=st.length-1,x=Math.max(0,Math.min(.9999,t))*n,k=Math.floor(x),u=x-k,c=_mix(st[k],st[k+1],u);return `rgb(${c[0]},${c[1]},${c[2]})`;};
+  const _P=[[25,230,80],[45,226,245],[59,108,255],[176,76,255]],_N=[[255,47,170],[255,80,120],[255,130,60],[255,176,40]];
+  const a=Math.abs(r.val),n=Math.round(a*10),st=a>=0.6?3:a>=0.3?2:1,strength=['','อ่อน','กลาง','แรง'][st];
+  const cls=r.val>=0.6?'pos':r.val<=-0.6?'neg':r.val>=0?'gn':'pk',dc=r.val>=0.6?'#8aa6ff':r.val>=0?'#5ee59a':r.val<=-0.6?'#ff8a3a':'#ff5aa8';
+  const m=r.sym.match(/^(.*?)\s*\((.*)\)\s*$/),name=m?m[1]:r.sym.split(' ')[0],sub=m?m[2]:r.sym.split(' ').slice(1).join(' ');
+  const cells=side=>Array.from({length:10},(_,k)=>{const idx=side==='L'?9-k:k,on=((side==='R')===(r.val>=0))&&idx<n;return `<i class="${on?'on':''}" style="--cc:${_ramp(r.val>=0?_P:_N,idx/9)}"></i>`}).join('');
+  const bd=r.isLive?'<i style="color:#2de2f5">●LIVE</i>':'<i style="color:var(--t3)">est.</i>';
+  return `<div class="cr2"><div class="cr2-n"><b>${name}</b><small>${sub}${bd}</small></div><div class="cr2-t"><div class="cr2-h">${cells('L')}</div><b class="cr2-m"></b><div class="cr2-h">${cells('R')}</div></div><div class="cr2-v"><b class="${cls}">${r.val>=0?'+':''}${r.val.toFixed(2)}</b><div class="cr2-s">${strength}<u style="--dc:${dc}">${[1,2,3].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</u></div></div></div>`;
+}
 async function updateCorrelation(){
   const el=document.getElementById('corrList');
   if(!el)return;
@@ -13542,32 +13571,7 @@ async function updateCorrelation(){
     const val=isLive?realVal:a.base;
     return{...a,val,isLive};
   });
-  el.innerHTML=rows.map(r=>{
-    const pct=((r.val+1)/2)*100; // map -1..1 to 0..100
-    const vcls=r.val>0.3?'cr-vb':r.val<-0.3?'cr-vs':'cr-va';
-    const _mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));const _ramp=(st,t)=>{const n=st.length-1,x=Math.max(0,Math.min(.9999,t))*n,k=Math.floor(x),u=x-k,c=_mix(st[k],st[k+1],u);return `rgb(${c[0]},${c[1]},${c[2]})`;};
-    const _P=[[25,230,80],[45,226,245],[59,108,255],[176,76,255]],_N=[[255,47,216],[255,42,58],[255,138,26],[255,224,48]];
-    const badge=r.isLive?'<span style="font-size:7px;color:#2de2f5;font-weight:800;margin-left:4px;">●LIVE</span>':'<span style="font-size:7px;color:var(--t3);font-weight:700;margin-left:4px;">est.</span>';
-    const a=Math.abs(r.val),n=Math.round(a*10);
-    const strength=a>=0.6?'แรง':a>=0.3?'กลาง':'อ่อน';
-    const cells=side=>Array.from({length:10},(_,k)=>{
-      const idx=side==='L'?9-k:k; // นับจากเส้นกลางออกไป
-      const on=((side==='R')===(r.val>=0))&&idx<n;
-      return `<i class="${on?'on':''}" style="--cc:${_ramp(r.val>=0?_P:_N,idx/9)};--o:1"></i>`;
-    }).join('');
-    return `<div class="cr-row">
-      <span class="cr-sym">${r.sym}${badge}</span>
-      <div class="cr-seg"><div class="cr-half">${cells('L')}</div><b class="cr-mid"></b><div class="cr-half">${cells('R')}</div></div>
-      <span class="cr-val ${vcls}">${r.val>=0?'+':''}${r.val.toFixed(2)}<small>${strength}</small></span>
-    </div>`;
-  }).join('');
-  const adv=document.getElementById('corrAdvice');
-  if(adv){
-    const dxy=rows.find(r=>r.sym.includes('DXY'));
-    const anyLive=rows.some(r=>r.isLive);
-    const liveNote=anyLive?'คำนวณจริงจาก daily % change ย้อนหลัง (rolling Pearson correlation)':'⚠️ ดึงข้อมูลจริงไม่สำเร็จรอบนี้ ใช้ค่าประมาณการระยะยาวแทนชั่วคราว';
-    adv.innerHTML=`💡 ${dxy.desc} · ${liveNote} · ติดตาม DXY และ US10Y ใกล้ชิด เพราะมีผลต่อทองมากสุด`;
-  }
+  el.innerHTML=rows.map(crRowHtml2).join('');
 }
 
 // ═══ NEWS SENTIMENT (real) — ดึงข่าวการเงินจริงจาก Yahoo Finance Search API (domain เดียวกับที่ใช้ดึงราคาอยู่แล้ว ผ่าน proxy เดิม) ═══
