@@ -3307,6 +3307,24 @@ html body #kzAdvice{padding:4px 10px!important;border-radius:10px!important;font
 .sess-next-v{background:linear-gradient(90deg,#c46cff,#ff5a78 50%,#ffa028)!important;-webkit-background-clip:text!important;background-clip:text!important}
 .sd-wrap{background:linear-gradient(160deg,rgba(28,14,40,.7),rgba(10,10,20,.7))!important;border:1px solid rgba(255,255,255,.08)!important}
 #sessList+.sess-tl .tl-blk{opacity:1!important}
+
+html body #trendRing{filter:none!important}
+.sess-next-k{display:none!important}
+.sess-next{padding-top:7px!important;padding-bottom:7px!important}
+#volRegimeAdvice,#volRegimeAdvice+*{display:none!important}
+.section-card:has(#volRegimeAdvice) .hdiv{display:none!important}
+html body #overlapAdvice{box-shadow:0 0 5px rgba(110,120,255,.08)!important}
+html body #overlapAdvice.ov-neon{box-shadow:0 0 5px rgba(40,220,200,.08)!important}
+html body #kzAdvice{box-shadow:0 0 5px rgba(255,150,50,.07)!important}
+html body .ag-htf{margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;position:relative;top:-4px}
+html body .ag-verdict{margin-top:-8px}
+
+html body .m2{border:0!important;border-radius:0!important;padding:2px 0 0!important;background:transparent!important;overflow:visible!important;box-shadow:none!important}
+html body .m2-lv{margin:8px 0 0!important;padding:6px 2px 3px!important;border-top:1px solid rgba(255,255,255,.08)}
+html body .m2-kz{margin:4px 0 0!important;padding:4px 2px!important;border-top:1px solid rgba(255,255,255,.08)}
+html body .m2-gw{flex:0 0 55%}
+html body .m2-g svg{max-width:60px}
+html body .m2-lvc b{font-size:11px}
 </style>
 <body>
 
@@ -4247,21 +4265,27 @@ html body #kzAdvice{padding:4px 10px!important;border-radius:10px!important;font
       <div class="cbar" style="width:160px;"><div class="cfill" id="confFill" style="width:0%;background:linear-gradient(90deg,#3a1fe0,#8b3df5 40%,#e040f0 75%,#ff6ab8);"></div></div>
       <div style="font-size:13px;font-weight:700;color:var(--green);" id="confLabel">กำลังโหลด...</div>
     </div>
-    <svg width="88" height="88" viewBox="0 0 88 88" style="flex-shrink:0;margin-top:4px;">
-      <circle cx="44" cy="44" r="36" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="10"/>
-      <circle cx="44" cy="44" r="36" fill="none" stroke="url(#cg)" stroke-width="10"
-        stroke-dasharray="226.2" stroke-dashoffset="226.2" stroke-linecap="round"
-        transform="rotate(-90 44 44)" id="trendRing"/>
-      <defs><linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#3a1fe0"/><stop offset="40%" stop-color="#8b3df5"/><stop offset="75%" stop-color="#e040f0"/><stop offset="100%" stop-color="#ff6ab8"/>
-      </linearGradient></defs>
-      <text x="44" y="49" text-anchor="middle" font-size="15" font-weight="800" fill="#eadcff" font-family="Inter" id="ringTxt">—</text>
-    </svg>
+    <svg width="116" height="116" viewBox="0 0 120 120" style="flex-shrink:0;margin-top:0;overflow:visible" id="trendDial">
+<defs><linearGradient id="icg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b6cff"/><stop offset="1" stop-color="#ff6ab8"/></linearGradient>
+<radialGradient id="tdF" cx="50%" cy="50%" r="50%"><stop offset="25%" stop-color="#5b2de0"/><stop offset="70%" stop-color="#9a3cf0"/><stop offset="100%" stop-color="#e04fe0"/></radialGradient>
+<linearGradient id="tdO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a3cf0"/><stop offset=".5" stop-color="#a24bf0"/><stop offset="1" stop-color="#4a2cc0"/></linearGradient>
+<radialGradient id="tdB" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1a0c3a"/><stop offset="1" stop-color="#0b0620"/></radialGradient>
+<mask id="tdM"><circle id="trendRing" cx="60" cy="60" r="22" fill="none" stroke="#fff" stroke-width="44" pathLength="226.2" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 60 60)"/></mask>
+</defs>
+<circle cx="60" cy="60" r="56" fill="none" stroke="url(#tdO)" stroke-width="5" stroke-dasharray="4.2 2.4" opacity=".85"/>
+<circle cx="60" cy="60" r="49.5" fill="none" stroke="#7b4cf0" stroke-opacity=".55" stroke-width="1"/>
+<circle cx="60" cy="60" r="45" fill="url(#tdB)"/>
+<g opacity=".16"><circle cx="60" cy="60" r="44" fill="url(#tdF)"/><g fill="none" stroke="#0a0518" stroke-width="1.5"><circle cx="60" cy="60" r="20"/><circle cx="60" cy="60" r="28"/><circle cx="60" cy="60" r="36"/><line x1="72.0" y1="60.0" x2="104.0" y2="60.0"/><line x1="71.9" y1="61.3" x2="103.8" y2="64.6"/><line x1="71.7" y1="62.5" x2="103.0" y2="69.1"/><line x1="71.4" y1="63.7" x2="101.8" y2="73.6"/><line x1="71.0" y1="64.9" x2="100.2" y2="77.9"/><line x1="70.4" y1="66.0" x2="98.1" y2="82.0"/><line x1="69.7" y1="67.1" x2="95.6" y2="85.9"/><line x1="68.9" y1="68.0" x2="92.7" y2="89.4"/><line x1="68.0" y1="68.9" x2="89.4" y2="92.7"/><line x1="67.1" y1="69.7" x2="85.9" y2="95.6"/><line x1="66.0" y1="70.4" x2="82.0" y2="98.1"/><line x1="64.9" y1="71.0" x2="77.9" y2="100.2"/><line x1="63.7" y1="71.4" x2="73.6" y2="101.8"/><line x1="62.5" y1="71.7" x2="69.1" y2="103.0"/><line x1="61.3" y1="71.9" x2="64.6" y2="103.8"/><line x1="60.0" y1="72.0" x2="60.0" y2="104.0"/><line x1="58.7" y1="71.9" x2="55.4" y2="103.8"/><line x1="57.5" y1="71.7" x2="50.9" y2="103.0"/><line x1="56.3" y1="71.4" x2="46.4" y2="101.8"/><line x1="55.1" y1="71.0" x2="42.1" y2="100.2"/><line x1="54.0" y1="70.4" x2="38.0" y2="98.1"/><line x1="52.9" y1="69.7" x2="34.1" y2="95.6"/><line x1="52.0" y1="68.9" x2="30.6" y2="92.7"/><line x1="51.1" y1="68.0" x2="27.3" y2="89.4"/><line x1="50.3" y1="67.1" x2="24.4" y2="85.9"/><line x1="49.6" y1="66.0" x2="21.9" y2="82.0"/><line x1="49.0" y1="64.9" x2="19.8" y2="77.9"/><line x1="48.6" y1="63.7" x2="18.2" y2="73.6"/><line x1="48.3" y1="62.5" x2="17.0" y2="69.1"/><line x1="48.1" y1="61.3" x2="16.2" y2="64.6"/><line x1="48.0" y1="60.0" x2="16.0" y2="60.0"/><line x1="48.1" y1="58.7" x2="16.2" y2="55.4"/><line x1="48.3" y1="57.5" x2="17.0" y2="50.9"/><line x1="48.6" y1="56.3" x2="18.2" y2="46.4"/><line x1="49.0" y1="55.1" x2="19.8" y2="42.1"/><line x1="49.6" y1="54.0" x2="21.9" y2="38.0"/><line x1="50.3" y1="52.9" x2="24.4" y2="34.1"/><line x1="51.1" y1="52.0" x2="27.3" y2="30.6"/><line x1="52.0" y1="51.1" x2="30.6" y2="27.3"/><line x1="52.9" y1="50.3" x2="34.1" y2="24.4"/><line x1="54.0" y1="49.6" x2="38.0" y2="21.9"/><line x1="55.1" y1="49.0" x2="42.1" y2="19.8"/><line x1="56.3" y1="48.6" x2="46.4" y2="18.2"/><line x1="57.5" y1="48.3" x2="50.9" y2="17.0"/><line x1="58.7" y1="48.1" x2="55.4" y2="16.2"/><line x1="60.0" y1="48.0" x2="60.0" y2="16.0"/><line x1="61.3" y1="48.1" x2="64.6" y2="16.2"/><line x1="62.5" y1="48.3" x2="69.1" y2="17.0"/><line x1="63.7" y1="48.6" x2="73.6" y2="18.2"/><line x1="64.9" y1="49.0" x2="77.9" y2="19.8"/><line x1="66.0" y1="49.6" x2="82.0" y2="21.9"/><line x1="67.1" y1="50.3" x2="85.9" y2="24.4"/><line x1="68.0" y1="51.1" x2="89.4" y2="27.3"/><line x1="68.9" y1="52.0" x2="92.7" y2="30.6"/><line x1="69.7" y1="52.9" x2="95.6" y2="34.1"/><line x1="70.4" y1="54.0" x2="98.1" y2="38.0"/><line x1="71.0" y1="55.1" x2="100.2" y2="42.1"/><line x1="71.4" y1="56.3" x2="101.8" y2="46.4"/><line x1="71.7" y1="57.5" x2="103.0" y2="50.9"/><line x1="71.9" y1="58.7" x2="103.8" y2="55.4"/></g></g>
+<g mask="url(#tdM)"><circle cx="60" cy="60" r="44" fill="url(#tdF)"/><g fill="none" stroke="#0a0518" stroke-width="1.5"><circle cx="60" cy="60" r="20"/><circle cx="60" cy="60" r="28"/><circle cx="60" cy="60" r="36"/><line x1="72.0" y1="60.0" x2="104.0" y2="60.0"/><line x1="71.9" y1="61.3" x2="103.8" y2="64.6"/><line x1="71.7" y1="62.5" x2="103.0" y2="69.1"/><line x1="71.4" y1="63.7" x2="101.8" y2="73.6"/><line x1="71.0" y1="64.9" x2="100.2" y2="77.9"/><line x1="70.4" y1="66.0" x2="98.1" y2="82.0"/><line x1="69.7" y1="67.1" x2="95.6" y2="85.9"/><line x1="68.9" y1="68.0" x2="92.7" y2="89.4"/><line x1="68.0" y1="68.9" x2="89.4" y2="92.7"/><line x1="67.1" y1="69.7" x2="85.9" y2="95.6"/><line x1="66.0" y1="70.4" x2="82.0" y2="98.1"/><line x1="64.9" y1="71.0" x2="77.9" y2="100.2"/><line x1="63.7" y1="71.4" x2="73.6" y2="101.8"/><line x1="62.5" y1="71.7" x2="69.1" y2="103.0"/><line x1="61.3" y1="71.9" x2="64.6" y2="103.8"/><line x1="60.0" y1="72.0" x2="60.0" y2="104.0"/><line x1="58.7" y1="71.9" x2="55.4" y2="103.8"/><line x1="57.5" y1="71.7" x2="50.9" y2="103.0"/><line x1="56.3" y1="71.4" x2="46.4" y2="101.8"/><line x1="55.1" y1="71.0" x2="42.1" y2="100.2"/><line x1="54.0" y1="70.4" x2="38.0" y2="98.1"/><line x1="52.9" y1="69.7" x2="34.1" y2="95.6"/><line x1="52.0" y1="68.9" x2="30.6" y2="92.7"/><line x1="51.1" y1="68.0" x2="27.3" y2="89.4"/><line x1="50.3" y1="67.1" x2="24.4" y2="85.9"/><line x1="49.6" y1="66.0" x2="21.9" y2="82.0"/><line x1="49.0" y1="64.9" x2="19.8" y2="77.9"/><line x1="48.6" y1="63.7" x2="18.2" y2="73.6"/><line x1="48.3" y1="62.5" x2="17.0" y2="69.1"/><line x1="48.1" y1="61.3" x2="16.2" y2="64.6"/><line x1="48.0" y1="60.0" x2="16.0" y2="60.0"/><line x1="48.1" y1="58.7" x2="16.2" y2="55.4"/><line x1="48.3" y1="57.5" x2="17.0" y2="50.9"/><line x1="48.6" y1="56.3" x2="18.2" y2="46.4"/><line x1="49.0" y1="55.1" x2="19.8" y2="42.1"/><line x1="49.6" y1="54.0" x2="21.9" y2="38.0"/><line x1="50.3" y1="52.9" x2="24.4" y2="34.1"/><line x1="51.1" y1="52.0" x2="27.3" y2="30.6"/><line x1="52.0" y1="51.1" x2="30.6" y2="27.3"/><line x1="52.9" y1="50.3" x2="34.1" y2="24.4"/><line x1="54.0" y1="49.6" x2="38.0" y2="21.9"/><line x1="55.1" y1="49.0" x2="42.1" y2="19.8"/><line x1="56.3" y1="48.6" x2="46.4" y2="18.2"/><line x1="57.5" y1="48.3" x2="50.9" y2="17.0"/><line x1="58.7" y1="48.1" x2="55.4" y2="16.2"/><line x1="60.0" y1="48.0" x2="60.0" y2="16.0"/><line x1="61.3" y1="48.1" x2="64.6" y2="16.2"/><line x1="62.5" y1="48.3" x2="69.1" y2="17.0"/><line x1="63.7" y1="48.6" x2="73.6" y2="18.2"/><line x1="64.9" y1="49.0" x2="77.9" y2="19.8"/><line x1="66.0" y1="49.6" x2="82.0" y2="21.9"/><line x1="67.1" y1="50.3" x2="85.9" y2="24.4"/><line x1="68.0" y1="51.1" x2="89.4" y2="27.3"/><line x1="68.9" y1="52.0" x2="92.7" y2="30.6"/><line x1="69.7" y1="52.9" x2="95.6" y2="34.1"/><line x1="70.4" y1="54.0" x2="98.1" y2="38.0"/><line x1="71.0" y1="55.1" x2="100.2" y2="42.1"/><line x1="71.4" y1="56.3" x2="101.8" y2="46.4"/><line x1="71.7" y1="57.5" x2="103.0" y2="50.9"/><line x1="71.9" y1="58.7" x2="103.8" y2="55.4"/></g></g>
+<circle cx="60" cy="60" r="24" fill="#0b0620" stroke="#9d6cff" stroke-width="1.4" style="filter:drop-shadow(0 0 4px rgba(150,100,255,.7))"/>
+<text x="60" y="62" text-anchor="middle" font-size="19" font-weight="800" fill="#fff" font-family="Inter" id="ringTxt">—</text>
+<text x="60" y="72" text-anchor="middle" font-size="6" fill="#b9a7e8" font-family="Inter">Confidence</text>
+</svg>
   </div>
   <!-- Structure badges — เดิมเป็น "CHoCH H1 / BOS ✓ / SSL Sweep" ตายตัว ไม่เคยเปลี่ยน ตอนนี้ดึงจากสถานะจริง -->
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;" id="aiTrendTags"></div>
   <!-- Liquidity as product-row style -->
-  <div id="liqHdr" onclick="toggleLiqList()" style="cursor:pointer;font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;display:flex;align-items:center;gap:6px;"><span id="liqCaret" style="font-size:9px;">▶</span><span>💧 Liquidity Zones <span style="text-transform:none;letter-spacing:0;">(swing high/low จริงจาก candle H1 — กดเพื่อดูรายการ · สรุปแนวใกล้สุดอยู่ใน Key Levels ด้านล่าง)</span></span></div>
+  <div id="liqHdr" onclick="toggleLiqList()" style="cursor:pointer;font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;display:flex;align-items:center;gap:6px;"><span id="liqCaret" style="display:inline-flex;transition:transform .2s;"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="url(#icg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M3 1.5 6.8 5 3 8.5"/></svg></span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="url(#icg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:2px"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2 2.4"/></svg> Liquidity Zones <span style="text-transform:none;letter-spacing:0;">(swing high/low จริงจาก candle H1 — กดเพื่อดูรายการ · สรุปแนวใกล้สุดอยู่ใน Key Levels ด้านล่าง)</span></span></div>
   <div id="liqList" style="display:none;"></div>
   <div id="liqKey"></div>
   <!-- v20.48 — ลบส่วน Price Alerts ออกจาก UI (renderAlerts ข้ามเองเมื่อไม่มี #alList) -->
@@ -4987,7 +5011,7 @@ html body #kzAdvice{padding:4px 10px!important;border-radius:10px!important;font
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.226 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.228 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -5104,7 +5128,7 @@ function tickClock(){
   try{renderSessDial();}catch(e){}
   const _p2=x=>String(x).padStart(2,'0');
   try{renderSessTL();}catch(e){}
-  document.getElementById('nextWin').textContent=h<_b.lonOpen?`London Open — ${_p2(_b.lonOpen)}:00 UTC`:h<_b.nyOpen?`NY Open — ${_p2(_b.nyOpen)}:00 UTC`:h<_b.lonClose?'London+NY Overlap — ACTIVE 🔥':'Tokyo Open — 00:00 UTC';
+  document.getElementById('nextWin').textContent=h<_b.lonOpen?`London Open — ${_p2(_b.lonOpen)}:00 UTC`:h<_b.nyOpen?`NY Open — ${_p2(_b.nyOpen)}:00 UTC`:h<_b.lonClose?'London+NY Overlap — ACTIVE':'Tokyo Open — 00:00 UTC';
 }
 
 // ═══ TICKER ═══
@@ -6300,13 +6324,14 @@ function renderKeyLevels(price){
   else if(k.sup&&k.sup.atrDist!=null&&k.sup.atrDist<1)hint='แนวรับใกล้สุดอยู่ห่าง <1 ATR — ฝั่ง SELL มีที่วิ่งจำกัด';
   else if(k.res&&k.sup)hint='ห่างแนวใกล้สุดทั้งสองฝั่งเกิน 1 ATR';
   el.innerHTML=(k.res||k.sup)?`<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--border);">
-    <div style="font-size:10px;color:var(--t3);margin-bottom:3px;">🎯 Key Levels · แนวใกล้สุดจากทุกแหล่ง (ATR = H1)</div>
+    <div style="font-size:10px;color:var(--t3);margin-bottom:3px;">${KL_ICON} Key Levels · แนวใกล้สุดจากทุกแหล่ง (ATR = H1)</div>
     ${row(k.res,'▲ ต้าน','#ff6ab8')}${row(k.sup,'▼ รับ','#8f9bff')}${(k.res&&k.sup&&k.res.level>k.sup.level)?`<div class="kl-rng"><i style="left:${Math.max(0,Math.min(100,(price-k.sup.level)/(k.res.level-k.sup.level)*100)).toFixed(1)}%"></i></div>`:''}
     ${hint?`<div style="font-size:10px;color:var(--t3);margin-top:3px;">${hint}</div>`:''}</div>`:'';
 }
 // v20.48 — Liquidity Zones หุบไว้เป็นค่าเริ่มต้น (Key Levels ด้านล่างสรุปแนวใกล้สุดจากทุกแหล่งอยู่แล้ว) · ลดข้อมูลซ้ำซ้อน
-function toggleLiqList(){const l=document.getElementById('liqList'),c=document.getElementById('liqCaret');if(!l)return;const o=l.style.display==='none';l.style.display=o?'block':'none';if(c)c.textContent=o?'▼':'▶';try{localStorage.setItem('gtLiqOpen',o?'1':'0');}catch(_){}}
-(function(){try{if(localStorage.getItem('gtLiqOpen')==='1'){const l=document.getElementById('liqList'),c=document.getElementById('liqCaret');if(l)l.style.display='block';if(c)c.textContent='▼';}}catch(_){}})();
+const KL_ICON='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="url(#icg)" stroke-width="2" stroke-linecap="round" style="vertical-align:-2px;margin-right:4px"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="#c88bff"/></svg>';
+function toggleLiqList(){const l=document.getElementById('liqList'),c=document.getElementById('liqCaret');if(!l)return;const o=l.style.display==='none';l.style.display=o?'block':'none';if(c)c.style.transform=o?'rotate(90deg)':'';try{localStorage.setItem('gtLiqOpen',o?'1':'0');}catch(_){}}
+(function(){try{if(localStorage.getItem('gtLiqOpen')==='1'){const l=document.getElementById('liqList'),c=document.getElementById('liqCaret');if(l)l.style.display='block';if(c)c.style.transform='rotate(90deg)';}}catch(_){}})();
 function renderLiq(price){
   _renderLiqList(price);
   try{renderKeyLevels(price||livePrice||4300);}catch(e){} // v20.32
@@ -16141,7 +16166,7 @@ function updateKillZones(){
   }).join('');
   el.innerHTML=`<div class="kzw">${kzRows}</div>`;
   if(activeKZ){
-    badge.textContent=`🔥 ${activeKZ.n} ACTIVE`;badge.style.color=activeKZ.col;
+    badge.textContent=`${activeKZ.n} ACTIVE`;badge.style.color=activeKZ.col;
     badge.style.background=`rgba(${hexToRgb(activeKZ.col)},.1)`;badge.style.borderColor=`${activeKZ.col}44`;
     adv.innerHTML=`<span style="color:${activeKZ.col};font-weight:700;">⚡ ${activeKZ.n} Kill Zone</span> — ช่วงเวลาทอง! 80% ของ big move เกิดช่วงนี้ เฝ้าระวัง setup ใกล้ BSL/SSL`;
   }else{
