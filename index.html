@@ -3398,6 +3398,26 @@ html body .mw-ls-bar{height:4px;margin-bottom:3px}
 html body .mw-ls-v{font-size:8px}
 html body .mw-ls-v b{font-size:10.5px}
 html body .mw-ls-v em{font-size:7.5px}
+
+/* v21.233 Multi-TF SMC: การ์ดโซน 2 คอลัมน์ แบบเกจครึ่งวง (พื้นการ์ดเดิม) */
+#mtfSmcList{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#mtfSmcList>div:not(.hg){grid-column:1/-1}
+.hg{position:relative;padding:9px 9px 8px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);min-width:0;text-align:center}
+.hg.u{--c1:#3de58f;--c2:#2fe08a;--cg:rgba(40,230,140,.45)}
+.hg.d{--c1:#ff5a2a;--c2:#ff4a1a;--cg:rgba(255,100,30,.45)}
+.hg-h{display:flex;justify-content:space-between;align-items:flex-start;text-align:left}
+.hg-t b{display:block;font-size:12.5px;font-weight:900;color:var(--c1);line-height:1.15}
+.hg-t small{display:block;font-size:8px;font-weight:700;letter-spacing:.5px;color:#8a93b8;margin-top:1px}
+.hg-r{position:relative;width:26px;height:26px;flex:0 0 26px}.hg-r svg{width:26px;height:26px;display:block}
+.hg-r i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:9.5px;font-weight:800;color:var(--c1)}
+.hg-g{display:block;width:88%;margin:0 auto;height:auto;overflow:visible}
+.hg-mid{margin-top:-30px;position:relative;line-height:1.15}
+.hg-mid em{display:block;font-style:normal;font-size:8px;font-weight:800;letter-spacing:1px;color:#8a93b8}
+.hg-mid b{display:block;font-family:var(--sans);font-size:17px;font-weight:800;color:#fff;letter-spacing:.2px}
+.hg-mid span{display:block;font-size:9px;color:#9aa4c4;margin-top:2px;white-space:nowrap}
+.hg-c{display:flex;justify-content:center;gap:5px;margin-top:6px;min-height:16px}
+.hg-c u{text-decoration:none;font-size:8.5px;font-weight:800;padding:2px 8px;border-radius:99px;color:#d8e4ff;background:rgba(255,255,255,.08)}
+.hg-c u.nr{color:#fbbf24;background:rgba(251,191,36,.12)}
 </style>
 <body>
 
@@ -4639,7 +4659,7 @@ html body .mw-ls-v em{font-size:7.5px}
     <div><div class="sh-title">Multi-TF SMC Confluence</div><div class="sh-sub sub-collapsed-only">Order Block/FVG จาก H4 candle จริง — โซนระดับนี้มีน้ำหนักสูงกว่า H1 ตามหลัก SMC</div></div>
     <span class="sh-badge sb-i" id="mtfSmcBadge" style="font-size:9px;">กำลังโหลด</span>
   </div>
-  <div id="mtfSmcList" style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px;"></div>
+  <div id="mtfSmcList" style="margin-bottom:8px;"></div>
   <div class="hz-tip">โซน H4 ซ้อนกับโซน H1 ในแถวราคาเดียวกัน = จุดที่ confluence สูงสุด เพราะทั้งสอง timeframe ยืนยันตรงกัน</div>
 </div>
 
@@ -5082,7 +5102,7 @@ html body .mw-ls-v em{font-size:7.5px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.232 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.233 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -17178,18 +17198,26 @@ function hzHtml(z,price){
   const top=+z.top,bot=+z.bot,mid=+z.mid,p=+price,bull=z.type==='Bullish';
   const inside=p>=bot&&p<=top,near=z.proximity<30||inside;
   const lo=Math.min(bot,p),hi=Math.max(top,p),pad=Math.max(0.5,(hi-lo)*0.12),a=lo-pad,sp=(hi+pad)-a||1;
-  const pos=v=>Math.max(0,Math.min(100,(v-a)/sp*100));
-  const N=40,b0=pos(bot),b1=pos(top);let sg='';
-  for(let i=0;i<N;i++){const c=(i+.5)/N*100,on=c>=b0&&c<=b1,t=on?(c-b0)/Math.max(1,b1-b0):0;
-    const col=bull?`hsl(${215-t*95},90%,${58+t*6}%)`:`hsl(${8+t*30},95%,${34+t*26}%)`;
-    sg+=`<i style="${on?`background:${col};box-shadow:0 0 5px ${col}88`:''}"></i>`;}
+  const fr=v=>Math.max(0,Math.min(1,(v-a)/sp));
+  const CX=60,CY=60,R=46,A0=200,SW=220,rad=Math.PI/180;
+  const pt=(f,r)=>{const g=(A0-SW*f)*rad;return [CX+r*Math.cos(g),CY-r*Math.sin(g)];};
+  const arc=(f0,f1)=>{const p0=pt(f0,R),p1=pt(f1,R),lg=(f1-f0)*SW>180?1:0;return `M${p0[0].toFixed(1)} ${p0[1].toFixed(1)}A${R} ${R} 0 ${lg} 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`;};
+  const f0=fr(bot),f1=Math.max(fr(top),f0+.03),fm=fr(mid),fp=fr(p);
+  const id='hg'+Math.random().toString(36).slice(2,7);
+  const stops=bull?'<stop offset="0" stop-color="#4cc4ff"/><stop offset=".55" stop-color="#27d98a"/><stop offset="1" stop-color="#2fe08a"/>':'<stop offset="0" stop-color="#ff3b2a"/><stop offset=".55" stop-color="#ff8a1a"/><stop offset="1" stop-color="#ffd000"/>';
+  const m=pt(fm,R),t0=pt(fp,R-9),t1=pt(fp,R+9);
   const dist=inside?0:(p>top?p-top:bot-p),dTxt=inside?'ในโซน':`${p>top?'เหนือ':'ใต้'} ${dist.toFixed(1)}`;
-  const C=2*Math.PI*14,pr=Math.max(.06,Math.min(1,z.age/48));
-  return `<div class="hz ${bull?'u':'d'}"><i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i>
-  <div class="hz-h"><span class="hz-k">${bull?'▲':'▼'} H4 ${z.kind}</span>${z.overlap?'<span class="hz-ov">ซ้อน H1</span>':''}${near?'<span class="hz-near">⚡ NEAR</span>':''}<span class="hz-age">${z.age} bars ago</span></div>
-  <div class="hz-m"><div class="hz-r"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="rgba(0,0,0,.25)" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle cx="17" cy="17" r="14" fill="none" stroke="var(--c2)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pr)).toFixed(1)}" transform="rotate(-90 17 17)" style="filter:drop-shadow(0 0 3px var(--cg))"/></svg><b>${z.age}</b></div>
-  <div class="hz-c"><div class="hz-bar"><div class="sg">${sg}</div><span class="kn" style="left:${pos(mid).toFixed(1)}%"></span><span class="pt" style="left:${pos(p).toFixed(1)}%"></span></div>
-  <div class="hz-f"><span>${bot.toFixed(2)}</span><b>Mid ${mid.toFixed(2)}</b><span>${top.toFixed(2)}</span></div><div class="hz-d">${dTxt} · กว้าง ${(top-bot).toFixed(1)}</div></div></div></div>`;
+  const C=2*Math.PI*11,pr=Math.max(.06,Math.min(1,z.age/48));
+  return `<div class="hg ${bull?'u':'d'}">
+  <div class="hg-h"><div class="hg-t"><b>${bull?'▲':'▼'} H4 ${z.kind==='Order Block'?'OB':z.kind}</b><small>${z.age} BARS AGO</small></div>
+  <div class="hg-r"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11" fill="rgba(0,0,0,.25)" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle cx="14" cy="14" r="11" fill="none" stroke="var(--c2)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pr)).toFixed(1)}" transform="rotate(-90 14 14)"/></svg><i>${z.age}</i></div></div>
+  <svg class="hg-g" viewBox="0 6 120 62"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0">${stops}</linearGradient></defs>
+  <path d="${arc(0,1)}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9" stroke-linecap="round"/>
+  <path d="${arc(f0,f1)}" fill="none" stroke="url(#${id})" stroke-width="9" stroke-linecap="round" style="filter:drop-shadow(0 0 3px var(--cg))"/>
+  <circle cx="${m[0].toFixed(1)}" cy="${m[1].toFixed(1)}" r="2.6" fill="#05060c"/>
+  <line x1="${t0[0].toFixed(1)}" y1="${t0[1].toFixed(1)}" x2="${t1[0].toFixed(1)}" y2="${t1[1].toFixed(1)}" stroke="#fff" stroke-width="2.6" stroke-linecap="round" style="filter:drop-shadow(0 0 3px #fff)"/></svg>
+  <div class="hg-mid"><em>MID</em><b>${mid.toFixed(2)}</b><span>${dTxt} · กว้าง ${(top-bot).toFixed(1)}</span></div>
+  <div class="hg-c">${z.overlap?'<u>ซ้อน H1</u>':''}${near?'<u class="nr">⚡ NEAR</u>':''}</div></div>`;
 }
 function mtfZoneHtml(z,price){try{return hzHtml(z,price);}catch(e){return '';}}
 function renderMultiTFSMC(price){
