@@ -3373,6 +3373,12 @@ html body .tr2-lvb{padding:5px 8px 4px;border-radius:14px}
 .cr2-s u{display:inline-flex;gap:2px;margin-left:1px}
 .cr2-s u i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.12)}
 .cr2-s u i.on{background:var(--dc);box-shadow:0 0 5px var(--dc)}
+
+/* v21.231 ATR Gauge: สี Low/Current/High + คำแนะนำ โทนม่วง */
+html body #atrLow{color:#9db4ff!important}
+html body #atrCur{color:#eadcff!important}
+html body #atrHigh{color:#ff8ad6!important}
+html body #atrAdvice span{color:#d6b8ff!important}
 </style>
 <body>
 
@@ -3906,19 +3912,19 @@ html body .tr2-lvb{padding:5px 8px 4px;border-radius:14px}
     <button type="button" class="ico-btn" id="sysRefreshBtn" aria-label="รีเฟรชสถานะ" title="รีเฟรชตอนนี้" onclick="this.classList.add('spin');setTimeout(()=>this.classList.remove('spin'),1200);checkSystemStatus()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.5L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.5L20 15.5"/><path d="M20 20v-4.5h-4.5"/></svg></button>
   </div>
   <div id="sysStatusList" style="display:flex;flex-direction:column;gap:8px;">
-    <div style="font-size:11px;color:var(--t3);text-align:center;padding:10px 0;">⏳ กำลังเช็คสถานะ...</div>
+    <div style="font-size:11px;color:var(--t3);text-align:center;padding:10px 0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9aa7bd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>กำลังเช็คสถานะ...</div>
   </div>
   <div style="font-size:9px;color:var(--t3);margin-top:8px;">อัปเดตทุก 5 นาที · กดปุ่มรีเฟรชมุมขวาบนเพื่อเช็คทันที</div>
-  <button type="button" id="authKeyToggle" onclick="toggleAuthKeyPanel()" style="margin-top:10px;width:100%;padding:6px;border-radius:9px;background:transparent;border:1px dashed var(--border);color:var(--t3);font-size:10px;cursor:pointer;">🔑 ตั้งค่า Auth Key (ซ่อนอยู่ — กดเพื่อแสดง)</button>
+  <button type="button" id="authKeyToggle" onclick="toggleAuthKeyPanel()" style="margin-top:10px;width:100%;padding:6px;border-radius:9px;background:transparent;border:1px dashed var(--border);color:var(--t3);font-size:10px;cursor:pointer;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px;margin-right:4px"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></svg>ตั้งค่า Auth Key (ซ่อนอยู่ — กดเพื่อแสดง)</button>
   <div id="authKeyPanel" style="display:none;margin-top:8px;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--border);">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-      <span style="font-size:11.5px;font-weight:700;color:var(--t1);">🔑 Worker Auth Key</span>
+      <span style="font-size:11.5px;font-weight:700;color:var(--t1);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px;margin-right:4px"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></svg>Worker Auth Key</span>
       <span id="authKeyState" style="font-size:10px;color:var(--t3);">—</span>
     </div>
     <div style="font-size:9.5px;color:var(--t3);margin-top:3px;line-height:1.5;">key นี้เก็บเฉพาะในเครื่อง/เบราว์เซอร์นี้ ต้องตรงกับ Secret <code style="background:rgba(255,255,255,.08);padding:1px 4px;border-radius:4px;">WORKER_AUTH_KEY</code> ใน Cloudflare (ใช้ตัวเดียวกันทั้ง gold-trade-ai-cron และ gold-dashboard-ai) · เปลี่ยนเครื่องใหม่/เปลี่ยน key ต้องกรอกใหม่ทุกอุปกรณ์</div>
     <div style="display:flex;gap:6px;margin-top:7px;">
-      <button onclick="changeAuthKey()" style="flex:1;padding:7px;border-radius:8px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);color:var(--indigo);font-size:10.5px;font-weight:700;cursor:pointer;">✏️ เปลี่ยน key</button>
-      <button onclick="testAuthKey()" style="flex:1;padding:7px;border-radius:8px;background:rgba(34,211,153,.1);border:1px solid rgba(34,211,153,.3);color:var(--green);font-size:10.5px;font-weight:700;cursor:pointer;">🧪 ทดสอบ key</button>
+      <button onclick="changeAuthKey()" style="flex:1;padding:7px;border-radius:8px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);color:var(--indigo);font-size:10.5px;font-weight:700;cursor:pointer;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px;margin-right:4px"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg>เปลี่ยน key</button>
+      <button onclick="testAuthKey()" style="flex:1;padding:7px;border-radius:8px;background:rgba(34,211,153,.1);border:1px solid rgba(34,211,153,.3);color:var(--green);font-size:10.5px;font-weight:700;cursor:pointer;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px;margin-right:4px"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></svg>ทดสอบ key</button>
     </div>
     <div id="authKeyMsg" style="font-size:10px;color:var(--t2);margin-top:6px;min-height:12px;"></div>
   </div>
@@ -5057,7 +5063,7 @@ html body .tr2-lvb{padding:5px 8px 4px;border-radius:14px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.230 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.231 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -8316,7 +8322,7 @@ function updateAgreementSummary(){
 
   let verdict,verdictColor;
   if(!agree){verdict='❌ H1/M15 ขัดกันเอง — รอให้สอดคล้องกันก่อนตัดสินใจ';verdictColor='var(--red)';}
-  else if(!htfLocked){verdict=`🟡 H1/M15 ตรงกัน (${h1Dir}) แต่ HTF Lock ยังไม่ล็อก — ระวังเป็นแค่จังหวะสั้น`;verdictColor='var(--amber)';}
+  else if(!htfLocked){verdict=`🟡 H1/M15 ตรงกัน (${h1Dir}) แต่ HTF Lock ยังไม่ล็อก`;verdictColor='var(--amber)';}
   else if(htfAgreesH1){verdict='✅ ทุกอย่างตรงกัน — H1/M15/HTF Lock ไปทางเดียวกันหมด';verdictColor='var(--green)';}
   else{verdict='⚠️ H1/M15 ตรงกัน แต่สวนทาง HTF Lock — ระวังเทรนด์ใหญ่ยังไม่เปลี่ยน';verdictColor='var(--orange)';}
 
@@ -14387,28 +14393,31 @@ function sysDataSourceRowInfo(ds){
 async function checkSystemStatus(){
   const el=document.getElementById('sysStatusList');
   if(!el)return;
-  el.innerHTML='<div style="font-size:11px;color:var(--t3);text-align:center;padding:10px 0;">⏳ กำลังเช็คสถานะ...</div>';
+  el.innerHTML='<div style="font-size:11px;color:var(--t3);text-align:center;padding:10px 0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9aa7bd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>กำลังเช็คสถานะ...</div>';
 
   // v21.126 — ขอบไล่สี (opaque padding layer + gradient border-box กันสีขอบทะลุพื้น)
   const _srBox=(fill,c1,c2)=>`padding:9px 11px;border-radius:12px;border:1.5px solid transparent;background:linear-gradient(${fill},${fill}) padding-box,linear-gradient(135deg,${c1},${c2}) border-box;`;
+  const _noE=t=>t==null?t:String(t).replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B50\u23F3\u231B\uFE0F]/gu,'').replace(/ {2,}/g,' ').replace(/^\s+|\s+$/g,'');
+  const _IC={ok:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5ee59a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16 9.5"/></svg>`,er:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ff6a8a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>`,wn:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;flex:0 0 auto"><path d="M12 3.5 2.8 19.5h18.4L12 3.5Z"/><path d="M12 10v4.2M12 17v.1"/></svg>`,wt:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9aa7bd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`};
   function statusRow(name, ok, detail, extra){
+    name=_noE(name);detail=_noE(detail);extra=_noE(extra);
     if(ok==='warn'){ // v20.19 — เหลือง: ทำงานได้แต่ใช้แหล่งสำรอง/ควรสังเกต
       return `<div style="${_srBox('#16140f','#fbbf24','#fb923c')}">
       <div style="display:flex;align-items:center;justify-content:space-between;">
-        <span style="font-size:11.5px;font-weight:700;color:var(--amber);">⚠️ ${name}</span>
+        <span style="font-size:11.5px;font-weight:700;color:var(--amber);display:flex;align-items:center;">${_IC.wn}${name}</span>
         ${extra?`<span style="font-size:9.5px;color:var(--t3);">${extra}</span>`:''}
       </div>
       <div style="font-size:10px;color:var(--t2);margin-top:3px;">${detail}</div>
     </div>`;
     }
     const col=ok===null?'var(--t3)':(ok?'var(--green)':'var(--red)');
-    const icon=ok===null?'⏳':(ok?'✅':'❌');
+    const icon=ok===null?_IC.wt:(ok?_IC.ok:_IC.er);
     const bg=ok===null?'rgba(255,255,255,.03)':(ok?'rgba(34,211,153,.06)':'rgba(244,63,94,.06)');
     const border=ok===null?'var(--border)':(ok?'rgba(34,211,153,.2)':'rgba(244,63,94,.2)');
-    const _bx=ok===null?_srBox('#0e1224','rgba(255,255,255,.28)','rgba(255,255,255,.08)'):(ok?_srBox('#0b1a20','#2de2d0','#4f6cf0'):_srBox('#1a0e18','#f43f5e','#fb923c'));
+    const _bx=ok===null?_srBox('#0e1224','rgba(255,255,255,.28)','rgba(255,255,255,.08)'):(ok?_srBox('#0d1026','#8b6cff','#4f6cf0'):_srBox('#1a0e18','#f43f5e','#ff7a5a'));
     return `<div style="${_bx}">
       <div style="display:flex;align-items:center;justify-content:space-between;">
-        <span style="font-size:11.5px;font-weight:700;color:${col};">${icon} ${name}</span>
+        <span style="font-size:11.5px;font-weight:700;color:${ok===true?'#e6e4ff':col};display:flex;align-items:center;">${icon}${name}</span>
         ${extra?`<span style="font-size:9.5px;color:var(--t3);">${extra}</span>`:''}
       </div>
       <div style="font-size:10px;color:var(--t2);margin-top:3px;">${detail}</div>
