@@ -3534,6 +3534,29 @@ html body #htfVerdict{padding:12px 14px!important;text-align:left!important;marg
 .mc-bars i.on{background:linear-gradient(180deg,var(--mc),color-mix(in srgb,var(--mc) 60%,#4f6cf0));box-shadow:0 0 7px -1px var(--mc)}
 .mc-bars.dn{align-items:flex-start}
 .mc-bars.dn i{border-radius:4px}
+
+/* v21.248 Divergence Detector: วงแหวนประ + ชิป 4 ช่อง + กล่องเตือน · Watchlist 6 แถว */
+#divergenceList .dv{text-align:left;font-family:var(--sans,inherit)}
+#divergenceList .dv *{text-align:left}
+#divergenceList .dv-chips *{text-align:center}
+#divergenceList .dv-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.dv-ring{flex:0 0 64px;width:64px;height:64px}
+.dv-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dv-t b{font-size:20px;font-weight:800;color:var(--dc);line-height:1.2}
+.dv-t span{font-size:11px;color:#aab2cc;line-height:1.55}
+.dv-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}
+.dv-c{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:12px;background:rgba(79,108,240,.07);border:1px solid rgba(110,125,255,.28)}
+.dv-c em{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.8px}
+.dv-c b{font-family:var(--mono);font-size:12.5px;font-weight:800;color:#e8ecff;white-space:nowrap}
+.dv-c b i{font-style:normal;color:#8a93b8;margin:0 1px}
+.dv-cb em{color:#ff5a7a}.dv-cu em{color:#34e06a}.dv-cn em{color:#9a8cff}.dv-cc em{color:#ffc83a}
+.dv-cb.on{border-color:rgba(255,90,122,.7);box-shadow:0 0 10px -2px rgba(255,90,122,.6)}
+.dv-cu.on{border-color:rgba(52,224,106,.7);box-shadow:0 0 10px -2px rgba(52,224,106,.6)}
+.dv-row{margin-bottom:8px;padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--c) 8%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.dv-row b{display:block;font-size:11px;color:var(--c)}
+.dv-row span{display:block;font-size:9.5px;color:var(--t3);margin-top:2px;line-height:1.5}
+.dv-warn{padding:10px 14px;border-radius:12px;font-size:10.5px;color:#c9c3b0;background:rgba(245,197,24,.06);border:1px solid rgba(245,197,24,.4);line-height:1.5}
+.dv-warn b{color:#ffc83a}
 </style>
 <body>
 
@@ -4788,12 +4811,11 @@ html body #htfVerdict{padding:12px 14px!important;text-align:left!important;marg
 <!-- ── DIVERGENCE DETECTOR ── -->
 <div class="section-card" style="border-color:rgba(244,63,94,.18);">
   <div class="sh">
-    <div><div class="sh-title">Divergence Detector</div><div class="sh-sub">ราคา vs RSI/MACD · เทียบ swing high/low จริงจาก candle H1 (fractal 3 แท่งซ้าย-ขวา)</div></div>
+    <div><div class="sh-title">Divergence Detector</div><div class="sh-sub sub-collapsed-only">ราคา vs RSI/MACD · เทียบ swing high/low จริงจาก candle H1 (fractal 3 แท่งซ้าย-ขวา)</div></div>
     <span class="sh-badge" id="divergenceBadge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;">—</span>
   </div>
-  <div id="divergenceList" style="font-size:10.5px;color:var(--t2);line-height:1.7;">⏳ กำลังรอข้อมูล H1 candle ให้ครบพอหา swing point...</div>
-  <div class="hdiv"></div>
-  <div style="font-size:8.5px;color:var(--t3);margin-top:6px;">* Bearish Divergence = ราคาทำ high ใหม่สูงกว่าเดิม แต่ indicator ทำ high ต่ำกว่าเดิม (สัญญาณเตือนกลับตัวลงล่วงหน้า) · Bullish Divergence = ราคาทำ low ใหม่ต่ำกว่าเดิม แต่ indicator ทำ low สูงกว่าเดิม (สัญญาณเตือนกลับตัวขึ้นล่วงหน้า) · กรอง noise ออกแล้ว (ต้องต่างกันอย่างน้อย 15% ของ range ตัวเองใน 60 แท่งย้อนหลัง ถึงจะนับ) · เป็นสัญญาณเตือนล่วงหน้า ไม่ใช่คำสั่งเข้าเทรดทันที ควรรอ price action ยืนยันก่อน (เช่น break structure/candle pattern) · ตอนนี้หักคะแนน Confluence 1 แต้มถ้าสวนทางกับสัญญาณที่จะออก (ไม่บล็อกเลยทีเดียว)</div>
+  <div id="divergenceList">กำลังรอข้อมูล H1 candle ให้ครบพอหา swing point...</div>
+
 </div>
 
 <!-- ── FACTOR WIN-RATE ATTRIBUTION ── -->
@@ -5208,7 +5230,7 @@ html body #htfVerdict{padding:12px 14px!important;text-align:left!important;marg
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.247 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.248 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -10321,6 +10343,8 @@ let watchlist=[
   {sym:'XAGUSD',price:null,chg:null},
   {sym:'DXY',   price:null,chg:null},
   {sym:'WTI',   price:null,chg:null},
+  {sym:'US10Y', price:null,chg:null},
+  {sym:'VIX',   price:null,chg:null},
 ];
 // v20.23 — เดิม DXY/EURUSD/USDJPY/WTI เป็นเลขตายตัว (103.42/1.0842/153.24/78.92 พร้อมสีเขียว-แดงและ % ปลอม) ไม่เคยอัปเดต → ตอนนี้ดึงค่าจริงชุดเดียวกับ ticker
 // สัญลักษณ์ที่ไม่มีแหล่งสด (EURUSD, USDJPY และที่ผู้ใช้เพิ่มเอง) แสดง "—" ไม่ใช่เลขเดา
@@ -10342,7 +10366,7 @@ function renderWatchlist(){
   if(!el)return;
   if(!wlShown.length){el.innerHTML='<div style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">กำลังโหลดราคา…</div>';return;}
   el.innerHTML=wlShown.map(({w,i})=>{
-    const p=w.price?w.price.toFixed(w.price>100?2:4):'—';
+    const p=w.price?w.price.toFixed(w.price>100||w.sym==='US10Y'||w.sym==='VIX'?2:4):'—';
     const c=w.chg;
     const col=c===null?'var(--t3)':c>=0?'#6fb6ff':'#ff9a3a';
     const cStr=c===null?'—':`${c>=0?'+':''}${c.toFixed(2)}%`;
@@ -10354,7 +10378,7 @@ function renderWatchlist(){
       <span class="wl-sym">${w.sym}</span>
       <span class="wl-price" style="${c===null?'color:var(--t3)':''}">${p}</span>
       <span class="wl-chg" style="background:${chgBg};color:${col};">${cStr}</span>
-      <button class="wl-del" onclick="removeWatchlist(${i})">✕</button>
+      <button class="wl-del" onclick="removeWatchlist(${i})"${w.sym==='XAUUSD'?' style="visibility:hidden" tabindex="-1" aria-hidden="true"':''}>✕</button>
     </div>`;
   }).join('');
 }
@@ -10825,30 +10849,36 @@ function renderDivergence(){
   const listEl=document.getElementById('divergenceList');
   if(!badge||!listEl)return;
   const results=detectDivergence();
+  const setB=(t,bg,c,bd)=>{badge.textContent=t;badge.style.background=bg;badge.style.color=c;badge.style.border='1px solid '+bd;};
+  let st,ttl,desc,col,ic,nb=0,nu=0;
   if(results===null){
-    badge.textContent='Loading';badge.style.background='rgba(120,110,255,.08)';badge.style.color='#a9b4ff';badge.style.border='1px solid rgba(139,124,255,.4)';
-    listEl.textContent='⏳ กำลังรอข้อมูล H1 candle ให้ครบพอหา swing point...';
-    return;
+    st='ld';ttl='Loading';col='#a9b4ff';desc='กำลังรอข้อมูล H1 candle ให้ครบพอหา swing point...';
+    ic='<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>';
+    setB('Loading','rgba(120,110,255,.08)','#a9b4ff','rgba(139,124,255,.4)');
+  }else if(results.length===0){
+    st='no';ttl='None';col='#a58bff';desc='ตอนนี้ไม่พบ divergence ระหว่างราคากับ RSI/MACD ใน swing point ล่าสุด (60 แท่งย้อนหลัง)';
+    ic='<path d="M6 12.5l4 4 8-9"/>';
+    setB('None','rgba(120,110,255,.08)','#a9b4ff','rgba(139,124,255,.4)');
+  }else{
+    nb=results.filter(r=>r.type==='bearish').length;nu=results.length-nb;
+    if(nb&&!nu){st='bear';ttl='BEARISH';col='#ff5a8a';ic='<path d="M12 6v12M6.5 12.5 12 18l5.5-5.5"/>';setB('BEARISH','rgba(244,63,94,.15)','var(--red)','rgba(244,63,94,.3)');desc='ราคาทำ High ใหม่แต่ indicator อ่อนลง — เตือนกลับตัวลง';}
+    else if(nu&&!nb){st='bull';ttl='BULLISH';col='#34e0a1';ic='<path d="M12 18V6M6.5 11.5 12 6l5.5 5.5"/>';setB('BULLISH','rgba(34,211,153,.15)','var(--green)','rgba(34,211,153,.3)');desc='ราคาทำ Low ใหม่แต่ indicator แข็งแรงขึ้น — เตือนกลับตัวขึ้น';}
+    else{st='mix';ttl='MIXED';col='#ffc83a';ic='<path d="M12 7v6M12 16.5v.5"/>';setB('MIXED','rgba(245,197,24,.15)','var(--amber)','rgba(245,197,24,.3)');desc='พบทั้ง Bearish และ Bullish divergence พร้อมกัน — สัญญาณขัดกัน';}
   }
-  if(results.length===0){
-    badge.textContent='None';badge.style.background='rgba(120,110,255,.08)';badge.style.color='#a9b4ff';badge.style.border='1px solid rgba(139,124,255,.4)';
-    listEl.textContent='ตอนนี้ไม่พบ divergence ระหว่างราคากับ RSI/MACD ใน swing point ล่าสุด (60 แท่งย้อนหลัง)';
-    return;
-  }
-  const hasBear=results.some(r=>r.type==='bearish'),hasBull=results.some(r=>r.type==='bullish');
-  if(hasBear&&!hasBull){badge.textContent='BEARISH';badge.style.background='rgba(244,63,94,.15)';badge.style.color='var(--red)';badge.style.border='1px solid rgba(244,63,94,.3)';}
-  else if(hasBull&&!hasBear){badge.textContent='BULLISH';badge.style.background='rgba(34,211,153,.15)';badge.style.color='var(--green)';badge.style.border='1px solid rgba(34,211,153,.3)';}
-  else{badge.textContent='MIXED';badge.style.background='rgba(245,197,24,.15)';badge.style.color='var(--amber)';badge.style.border='1px solid rgba(245,197,24,.3)';}
-  listEl.innerHTML=results.map(r=>{
-    const col=r.type==='bearish'?'var(--red)':'var(--green)';
-    const lbl=r.type==='bearish'?'🔴 Bearish Divergence':'🟢 Bullish Divergence';
+  const net=nu-nb;
+  const rows=(results||[]).map(r=>{
+    const c=r.type==='bearish'?'#ff5a8a':'#34e0a1';
+    const lbl=r.type==='bearish'?'Bearish Divergence':'Bullish Divergence';
     const pWord=r.type==='bearish'?'ราคาทำ High ใหม่สูงกว่าเดิม':'ราคาทำ Low ใหม่ต่ำกว่าเดิม';
     const iWord=r.type==='bearish'?`${r.ind} กลับทำจุดต่ำกว่าเดิม`:`${r.ind} กลับทำจุดสูงกว่าเดิม`;
-    return `<div style="margin-bottom:6px;padding:6px 8px;border-radius:8px;background:${col}11;border:1px solid ${col}33;">
-      <div style="font-weight:700;color:${col};">${lbl} (${r.ind})</div>
-      <div style="font-size:9.5px;color:var(--t3);margin-top:2px;">${pWord} (${r.pFrom.toFixed(2)}→${r.pTo.toFixed(2)}) แต่ ${iWord} (${r.vFrom.toFixed(1)}→${r.vTo.toFixed(1)})</div>
-    </div>`;
+    return `<div class="dv-row" style="--c:${c}"><b>${lbl} (${r.ind})</b><span>${pWord} (${r.pFrom.toFixed(2)}→${r.pTo.toFixed(2)}) แต่ ${iWord} (${r.vFrom.toFixed(1)}→${r.vTo.toFixed(1)})</span></div>`;
   }).join('');
+  listEl.innerHTML=`<div class="dv dv-${st}" style="--dc:${col}">
+    <div class="dv-top"><svg class="dv-ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="5.2 5.2" style="filter:drop-shadow(0 0 4px ${col}99)"/><g fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="translate(14 14) scale(1.5)">${ic}</g></svg>
+    <div class="dv-t"><b>${ttl}</b><span>${desc}</span></div></div>
+    <div class="dv-chips"><div class="dv-c dv-cb${nb?' on':''}"><em>BEAR</em><b>HH<i>/</i>LH</b></div><div class="dv-c dv-cu${nu?' on':''}"><em>BULL</em><b>LL<i>/</i>HL</b></div><div class="dv-c dv-cn"><em>NOISE</em><b>≥15%</b></div><div class="dv-c dv-cc"><em>CONF</em><b>${net>0?'+':net<0?'−':''}${Math.abs(net)}</b></div></div>
+    ${rows}
+    <div class="dv-warn"><b>เตือนล่วงหน้า</b> · ไม่ใช่คำสั่งเข้าเทรดทันที ควรรอ price action ยืนยันก่อน</div></div>`;
 }
 function getSweepLevels(price){
   let bslLevel=null,sslLevel=null,bslSource='swing',sslSource='swing';
