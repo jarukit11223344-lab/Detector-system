@@ -3491,10 +3491,12 @@ html body #heroCard .sess-row .sp:not(.sp-off){color:color-mix(in srgb,var(--a) 
 html body #heroCard .sess-row .sp.sp-off{text-shadow:0 0 4px color-mix(in srgb,var(--a) 35%,transparent)}
 
 /* v21.240 Trend Analysis: โดนัทเซกเมนต์ใหญ่ขึ้น อยู่ใต้ตัวเลข · COT: เกจโค้งแบบเซกเมนต์ */
-.tdn{display:flex;justify-content:center;margin:2px 0 10px}
-.tdn svg{width:190px;height:190px;display:block}
 html body #ringTxt{font-weight:700}
 .cot3-g circle{filter:none}
+
+/* v21.241 Trend Rider: บรรทัด Kill Zone บรรทัดเดียว · M15: ป้ายเอนไป เล็กลงและขยับขึ้น */
+html body .tr2-kz{white-space:nowrap;font-size:7.9px;letter-spacing:-.15px;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
+html body .m2-pill{padding:2px 8px!important;font-size:8.8px!important;gap:3px;position:relative;top:-7px}
 </style>
 <body>
 
@@ -4436,16 +4438,14 @@ html body #ringTxt{font-weight:700}
       <div style="font-size:13px;font-weight:700;color:var(--green);" id="confLabel">กำลังโหลด...</div>
     </div>
 
+    <svg width="124" height="124" viewBox="0 0 120 120" style="flex-shrink:0;margin-top:0;overflow:visible" id="trendDial"><defs><linearGradient id="icg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b6cff"/><stop offset="1" stop-color="#ff6ab8"/></linearGradient><linearGradient id="tdv" gradientUnits="userSpaceOnUse" x1="26" y1="92" x2="94" y2="28"><stop offset="0" stop-color="#7c5cff"/><stop offset=".55" stop-color="#c06bff"/><stop offset="1" stop-color="#ff7ac8"/></linearGradient></defs>
+<path d="M30.3 89.7A42 42 0 1 1 89.7 89.7" fill="none" stroke="#1b1740" stroke-width="15" stroke-linecap="round"/>
+<path id="trendRing" d="M30.3 89.7A42 42 0 1 1 89.7 89.7" fill="none" stroke="url(#tdv)" stroke-width="15" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" style="filter:drop-shadow(0 0 5px rgba(170,90,255,.45))"/>
+<circle cx="30.3" cy="89.7" r="8.5" fill="#241d52" stroke="#0b0d1c" stroke-width="2.5"/><path d="M30.3 93v-6.4M27.6 89l2.7-2.7 2.7 2.7" fill="none" stroke="#b9a7ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="tdnK1" cx="30.3" cy="89.7" r="8.5" fill="#fff" stroke="#8b6cff" stroke-width="3" style="filter:drop-shadow(0 0 5px rgba(160,110,255,.8))"/>
+<text x="60" y="64" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="Inter" id="ringTxt">—</text>
+<text x="60" y="79" text-anchor="middle" font-size="8.5" fill="#9aa4c4" font-family="Inter">Confidence</text></svg>
   </div>
-  <div class="tdn"><svg viewBox="0 0 160 160" id="trendDial" style="overflow:visible"><defs><mask id="tdnM"><circle id="trendRing" cx="80" cy="80" r="52" fill="none" stroke="#fff" stroke-width="30" pathLength="100" stroke-dasharray="0 100"/></mask>
-<linearGradient id="icg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b6cff"/><stop offset="1" stop-color="#ff6ab8"/></linearGradient></defs>
-<circle cx="80" cy="80" r="52" fill="none" stroke="#0e0f1c" stroke-width="26"/>
-<g mask="url(#tdnM)" transform="rotate(-90 80 80)" style="filter:drop-shadow(0 0 6px rgba(190,80,255,.35))"><circle cx="80" cy="80" r="52" fill="none" stroke="#6b2c9c" stroke-width="26" pathLength="100" stroke-dasharray="13.00 200" stroke-dashoffset="-0.50"/><circle cx="80" cy="80" r="52" fill="none" stroke="#cf2f9e" stroke-width="26" pathLength="100" stroke-dasharray="15.00 200" stroke-dashoffset="-14.50"/><circle cx="80" cy="80" r="52" fill="none" stroke="#ff2d6d" stroke-width="26" pathLength="100" stroke-dasharray="13.00 200" stroke-dashoffset="-30.50"/><circle cx="80" cy="80" r="52" fill="none" stroke="#3f929c" stroke-width="26" pathLength="100" stroke-dasharray="11.00 200" stroke-dashoffset="-44.50"/><circle cx="80" cy="80" r="52" fill="none" stroke="#5b86d6" stroke-width="26" pathLength="100" stroke-dasharray="19.00 200" stroke-dashoffset="-56.50"/><circle cx="80" cy="80" r="52" fill="none" stroke="#ff8a1f" stroke-width="26" pathLength="100" stroke-dasharray="15.00 200" stroke-dashoffset="-76.50"/><circle cx="80" cy="80" r="52" fill="none" stroke="#e6b012" stroke-width="26" pathLength="100" stroke-dasharray="7.00 200" stroke-dashoffset="-92.50"/></g>
-<circle cx="80" cy="80" r="37" fill="#0b0d1c"/>
-<circle id="tdnK0" cx="80" cy="28" r="6" fill="#0b0d1c" stroke="#fff" stroke-width="2"/><circle cx="80" cy="28" r="2.2" fill="#fff"/>
-<circle id="tdnK1" cx="80" cy="28" r="9" fill="#fff" style="filter:drop-shadow(0 0 5px rgba(255,255,255,.8))"/>
-<text x="80" y="82" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="Inter" id="ringTxt">—</text>
-<text x="80" y="98" text-anchor="middle" font-size="9" fill="#9aa4c4" font-family="Inter">Confidence</text></svg></div>
   <!-- Structure badges — เดิมเป็น "CHoCH H1 / BOS ✓ / SSL Sweep" ตายตัว ไม่เคยเปลี่ยน ตอนนี้ดึงจากสถานะจริง -->
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;" id="aiTrendTags"></div>
   <!-- Liquidity as product-row style -->
@@ -5172,7 +5172,7 @@ html body #ringTxt{font-weight:700}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.240 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.242 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -17360,7 +17360,7 @@ function zoneCardHtml(z,label,price,tf){
     <div class="zc-px"><span><small>Bot</small><b>${bot.toFixed(2)}</b></span><span><small>Mid</small><b style="color:var(--zc)">${mid.toFixed(2)}</b></span><span><small>Top</small><b>${top.toFixed(2)}</b></span></div>
   </div>`;
 }
-function setTrendDonut(conf){try{const r=document.getElementById('trendRing');if(!r)return;conf=Math.max(0,Math.min(100,conf));r.setAttribute('stroke-dasharray',conf+' 100');const g=(-90+conf*3.6)*Math.PI/180,x=80+52*Math.cos(g),y=80+52*Math.sin(g);const k=document.getElementById('tdnK1');k.setAttribute('cx',x.toFixed(1));k.setAttribute('cy',y.toFixed(1));}catch(e){}}
+function setTrendDonut(conf){try{const r=document.getElementById('trendRing');if(!r)return;conf=Math.max(0,Math.min(100,conf));r.setAttribute('stroke-dasharray',conf+' 100');const g=(135+270*conf/100)*Math.PI/180,k=document.getElementById('tdnK1');k.setAttribute('cx',(60+42*Math.cos(g)).toFixed(1));k.setAttribute('cy',(60+42*Math.sin(g)).toFixed(1));}catch(e){}}
 function _ico(n,c){c=c||'currentColor';const P={
 bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/>',
 xc:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
