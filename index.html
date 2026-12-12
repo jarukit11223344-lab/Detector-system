@@ -3489,6 +3489,12 @@ html body .wl-dn .wl-chg{color:#ffa23a!important;background:rgba(255,60,40,.24)!
 /* v21.239 Hero session pills: ตัวหนังสือเรืองตามขอบ */
 html body #heroCard .sess-row .sp:not(.sp-off){color:color-mix(in srgb,var(--a) 40%,#fff)!important;text-shadow:0 0 5px var(--a),0 0 11px color-mix(in srgb,var(--b) 75%,transparent);font-weight:800}
 html body #heroCard .sess-row .sp.sp-off{text-shadow:0 0 4px color-mix(in srgb,var(--a) 35%,transparent)}
+
+/* v21.240 Trend Analysis: โดนัทเซกเมนต์ใหญ่ขึ้น อยู่ใต้ตัวเลข · COT: เกจโค้งแบบเซกเมนต์ */
+.tdn{display:flex;justify-content:center;margin:2px 0 10px}
+.tdn svg{width:190px;height:190px;display:block}
+html body #ringTxt{font-weight:700}
+.cot3-g circle{filter:none}
 </style>
 <body>
 
@@ -4429,23 +4435,17 @@ html body #heroCard .sess-row .sp.sp-off{text-shadow:0 0 4px color-mix(in srgb,v
       <div class="cbar" style="width:160px;"><div class="cfill" id="confFill" style="width:0%;background:linear-gradient(90deg,#3a1fe0,#8b3df5 40%,#e040f0 75%,#ff6ab8);"></div></div>
       <div style="font-size:13px;font-weight:700;color:var(--green);" id="confLabel">กำลังโหลด...</div>
     </div>
-    <svg width="116" height="116" viewBox="0 0 120 120" style="flex-shrink:0;margin-top:0;overflow:visible" id="trendDial">
-<defs><linearGradient id="icg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b6cff"/><stop offset="1" stop-color="#ff6ab8"/></linearGradient>
-<radialGradient id="tdF" cx="50%" cy="50%" r="50%"><stop offset="25%" stop-color="#5b2de0"/><stop offset="70%" stop-color="#9a3cf0"/><stop offset="100%" stop-color="#e04fe0"/></radialGradient>
-<linearGradient id="tdO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a3cf0"/><stop offset=".5" stop-color="#a24bf0"/><stop offset="1" stop-color="#4a2cc0"/></linearGradient>
-<radialGradient id="tdB" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1a0c3a"/><stop offset="1" stop-color="#0b0620"/></radialGradient>
-<mask id="tdM"><circle id="trendRing" cx="60" cy="60" r="22" fill="none" stroke="#fff" stroke-width="44" pathLength="226.2" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 60 60)"/></mask>
-</defs>
-<circle cx="60" cy="60" r="56" fill="none" stroke="url(#tdO)" stroke-width="5" stroke-dasharray="4.2 2.4" opacity=".85"/>
-<circle cx="60" cy="60" r="49.5" fill="none" stroke="#7b4cf0" stroke-opacity=".55" stroke-width="1"/>
-<circle cx="60" cy="60" r="45" fill="url(#tdB)"/>
-<g opacity=".16"><circle cx="60" cy="60" r="44" fill="url(#tdF)"/><g fill="none" stroke="#0a0518" stroke-width="1.5"><circle cx="60" cy="60" r="20"/><circle cx="60" cy="60" r="28"/><circle cx="60" cy="60" r="36"/><line x1="72.0" y1="60.0" x2="104.0" y2="60.0"/><line x1="71.9" y1="61.3" x2="103.8" y2="64.6"/><line x1="71.7" y1="62.5" x2="103.0" y2="69.1"/><line x1="71.4" y1="63.7" x2="101.8" y2="73.6"/><line x1="71.0" y1="64.9" x2="100.2" y2="77.9"/><line x1="70.4" y1="66.0" x2="98.1" y2="82.0"/><line x1="69.7" y1="67.1" x2="95.6" y2="85.9"/><line x1="68.9" y1="68.0" x2="92.7" y2="89.4"/><line x1="68.0" y1="68.9" x2="89.4" y2="92.7"/><line x1="67.1" y1="69.7" x2="85.9" y2="95.6"/><line x1="66.0" y1="70.4" x2="82.0" y2="98.1"/><line x1="64.9" y1="71.0" x2="77.9" y2="100.2"/><line x1="63.7" y1="71.4" x2="73.6" y2="101.8"/><line x1="62.5" y1="71.7" x2="69.1" y2="103.0"/><line x1="61.3" y1="71.9" x2="64.6" y2="103.8"/><line x1="60.0" y1="72.0" x2="60.0" y2="104.0"/><line x1="58.7" y1="71.9" x2="55.4" y2="103.8"/><line x1="57.5" y1="71.7" x2="50.9" y2="103.0"/><line x1="56.3" y1="71.4" x2="46.4" y2="101.8"/><line x1="55.1" y1="71.0" x2="42.1" y2="100.2"/><line x1="54.0" y1="70.4" x2="38.0" y2="98.1"/><line x1="52.9" y1="69.7" x2="34.1" y2="95.6"/><line x1="52.0" y1="68.9" x2="30.6" y2="92.7"/><line x1="51.1" y1="68.0" x2="27.3" y2="89.4"/><line x1="50.3" y1="67.1" x2="24.4" y2="85.9"/><line x1="49.6" y1="66.0" x2="21.9" y2="82.0"/><line x1="49.0" y1="64.9" x2="19.8" y2="77.9"/><line x1="48.6" y1="63.7" x2="18.2" y2="73.6"/><line x1="48.3" y1="62.5" x2="17.0" y2="69.1"/><line x1="48.1" y1="61.3" x2="16.2" y2="64.6"/><line x1="48.0" y1="60.0" x2="16.0" y2="60.0"/><line x1="48.1" y1="58.7" x2="16.2" y2="55.4"/><line x1="48.3" y1="57.5" x2="17.0" y2="50.9"/><line x1="48.6" y1="56.3" x2="18.2" y2="46.4"/><line x1="49.0" y1="55.1" x2="19.8" y2="42.1"/><line x1="49.6" y1="54.0" x2="21.9" y2="38.0"/><line x1="50.3" y1="52.9" x2="24.4" y2="34.1"/><line x1="51.1" y1="52.0" x2="27.3" y2="30.6"/><line x1="52.0" y1="51.1" x2="30.6" y2="27.3"/><line x1="52.9" y1="50.3" x2="34.1" y2="24.4"/><line x1="54.0" y1="49.6" x2="38.0" y2="21.9"/><line x1="55.1" y1="49.0" x2="42.1" y2="19.8"/><line x1="56.3" y1="48.6" x2="46.4" y2="18.2"/><line x1="57.5" y1="48.3" x2="50.9" y2="17.0"/><line x1="58.7" y1="48.1" x2="55.4" y2="16.2"/><line x1="60.0" y1="48.0" x2="60.0" y2="16.0"/><line x1="61.3" y1="48.1" x2="64.6" y2="16.2"/><line x1="62.5" y1="48.3" x2="69.1" y2="17.0"/><line x1="63.7" y1="48.6" x2="73.6" y2="18.2"/><line x1="64.9" y1="49.0" x2="77.9" y2="19.8"/><line x1="66.0" y1="49.6" x2="82.0" y2="21.9"/><line x1="67.1" y1="50.3" x2="85.9" y2="24.4"/><line x1="68.0" y1="51.1" x2="89.4" y2="27.3"/><line x1="68.9" y1="52.0" x2="92.7" y2="30.6"/><line x1="69.7" y1="52.9" x2="95.6" y2="34.1"/><line x1="70.4" y1="54.0" x2="98.1" y2="38.0"/><line x1="71.0" y1="55.1" x2="100.2" y2="42.1"/><line x1="71.4" y1="56.3" x2="101.8" y2="46.4"/><line x1="71.7" y1="57.5" x2="103.0" y2="50.9"/><line x1="71.9" y1="58.7" x2="103.8" y2="55.4"/></g></g>
-<g mask="url(#tdM)"><circle cx="60" cy="60" r="44" fill="url(#tdF)"/><g fill="none" stroke="#0a0518" stroke-width="1.5"><circle cx="60" cy="60" r="20"/><circle cx="60" cy="60" r="28"/><circle cx="60" cy="60" r="36"/><line x1="72.0" y1="60.0" x2="104.0" y2="60.0"/><line x1="71.9" y1="61.3" x2="103.8" y2="64.6"/><line x1="71.7" y1="62.5" x2="103.0" y2="69.1"/><line x1="71.4" y1="63.7" x2="101.8" y2="73.6"/><line x1="71.0" y1="64.9" x2="100.2" y2="77.9"/><line x1="70.4" y1="66.0" x2="98.1" y2="82.0"/><line x1="69.7" y1="67.1" x2="95.6" y2="85.9"/><line x1="68.9" y1="68.0" x2="92.7" y2="89.4"/><line x1="68.0" y1="68.9" x2="89.4" y2="92.7"/><line x1="67.1" y1="69.7" x2="85.9" y2="95.6"/><line x1="66.0" y1="70.4" x2="82.0" y2="98.1"/><line x1="64.9" y1="71.0" x2="77.9" y2="100.2"/><line x1="63.7" y1="71.4" x2="73.6" y2="101.8"/><line x1="62.5" y1="71.7" x2="69.1" y2="103.0"/><line x1="61.3" y1="71.9" x2="64.6" y2="103.8"/><line x1="60.0" y1="72.0" x2="60.0" y2="104.0"/><line x1="58.7" y1="71.9" x2="55.4" y2="103.8"/><line x1="57.5" y1="71.7" x2="50.9" y2="103.0"/><line x1="56.3" y1="71.4" x2="46.4" y2="101.8"/><line x1="55.1" y1="71.0" x2="42.1" y2="100.2"/><line x1="54.0" y1="70.4" x2="38.0" y2="98.1"/><line x1="52.9" y1="69.7" x2="34.1" y2="95.6"/><line x1="52.0" y1="68.9" x2="30.6" y2="92.7"/><line x1="51.1" y1="68.0" x2="27.3" y2="89.4"/><line x1="50.3" y1="67.1" x2="24.4" y2="85.9"/><line x1="49.6" y1="66.0" x2="21.9" y2="82.0"/><line x1="49.0" y1="64.9" x2="19.8" y2="77.9"/><line x1="48.6" y1="63.7" x2="18.2" y2="73.6"/><line x1="48.3" y1="62.5" x2="17.0" y2="69.1"/><line x1="48.1" y1="61.3" x2="16.2" y2="64.6"/><line x1="48.0" y1="60.0" x2="16.0" y2="60.0"/><line x1="48.1" y1="58.7" x2="16.2" y2="55.4"/><line x1="48.3" y1="57.5" x2="17.0" y2="50.9"/><line x1="48.6" y1="56.3" x2="18.2" y2="46.4"/><line x1="49.0" y1="55.1" x2="19.8" y2="42.1"/><line x1="49.6" y1="54.0" x2="21.9" y2="38.0"/><line x1="50.3" y1="52.9" x2="24.4" y2="34.1"/><line x1="51.1" y1="52.0" x2="27.3" y2="30.6"/><line x1="52.0" y1="51.1" x2="30.6" y2="27.3"/><line x1="52.9" y1="50.3" x2="34.1" y2="24.4"/><line x1="54.0" y1="49.6" x2="38.0" y2="21.9"/><line x1="55.1" y1="49.0" x2="42.1" y2="19.8"/><line x1="56.3" y1="48.6" x2="46.4" y2="18.2"/><line x1="57.5" y1="48.3" x2="50.9" y2="17.0"/><line x1="58.7" y1="48.1" x2="55.4" y2="16.2"/><line x1="60.0" y1="48.0" x2="60.0" y2="16.0"/><line x1="61.3" y1="48.1" x2="64.6" y2="16.2"/><line x1="62.5" y1="48.3" x2="69.1" y2="17.0"/><line x1="63.7" y1="48.6" x2="73.6" y2="18.2"/><line x1="64.9" y1="49.0" x2="77.9" y2="19.8"/><line x1="66.0" y1="49.6" x2="82.0" y2="21.9"/><line x1="67.1" y1="50.3" x2="85.9" y2="24.4"/><line x1="68.0" y1="51.1" x2="89.4" y2="27.3"/><line x1="68.9" y1="52.0" x2="92.7" y2="30.6"/><line x1="69.7" y1="52.9" x2="95.6" y2="34.1"/><line x1="70.4" y1="54.0" x2="98.1" y2="38.0"/><line x1="71.0" y1="55.1" x2="100.2" y2="42.1"/><line x1="71.4" y1="56.3" x2="101.8" y2="46.4"/><line x1="71.7" y1="57.5" x2="103.0" y2="50.9"/><line x1="71.9" y1="58.7" x2="103.8" y2="55.4"/></g></g>
-<circle cx="60" cy="60" r="24" fill="#0b0620" stroke="#9d6cff" stroke-width="1.4" style="filter:drop-shadow(0 0 4px rgba(150,100,255,.7))"/>
-<text x="60" y="62" text-anchor="middle" font-size="19" font-weight="800" fill="#fff" font-family="Inter" id="ringTxt">—</text>
-<text x="60" y="72" text-anchor="middle" font-size="6" fill="#b9a7e8" font-family="Inter">Confidence</text>
-</svg>
+
   </div>
+  <div class="tdn"><svg viewBox="0 0 160 160" id="trendDial" style="overflow:visible"><defs><mask id="tdnM"><circle id="trendRing" cx="80" cy="80" r="52" fill="none" stroke="#fff" stroke-width="30" pathLength="100" stroke-dasharray="0 100"/></mask>
+<linearGradient id="icg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b6cff"/><stop offset="1" stop-color="#ff6ab8"/></linearGradient></defs>
+<circle cx="80" cy="80" r="52" fill="none" stroke="#0e0f1c" stroke-width="26"/>
+<g mask="url(#tdnM)" transform="rotate(-90 80 80)" style="filter:drop-shadow(0 0 6px rgba(190,80,255,.35))"><circle cx="80" cy="80" r="52" fill="none" stroke="#6b2c9c" stroke-width="26" pathLength="100" stroke-dasharray="13.00 200" stroke-dashoffset="-0.50"/><circle cx="80" cy="80" r="52" fill="none" stroke="#cf2f9e" stroke-width="26" pathLength="100" stroke-dasharray="15.00 200" stroke-dashoffset="-14.50"/><circle cx="80" cy="80" r="52" fill="none" stroke="#ff2d6d" stroke-width="26" pathLength="100" stroke-dasharray="13.00 200" stroke-dashoffset="-30.50"/><circle cx="80" cy="80" r="52" fill="none" stroke="#3f929c" stroke-width="26" pathLength="100" stroke-dasharray="11.00 200" stroke-dashoffset="-44.50"/><circle cx="80" cy="80" r="52" fill="none" stroke="#5b86d6" stroke-width="26" pathLength="100" stroke-dasharray="19.00 200" stroke-dashoffset="-56.50"/><circle cx="80" cy="80" r="52" fill="none" stroke="#ff8a1f" stroke-width="26" pathLength="100" stroke-dasharray="15.00 200" stroke-dashoffset="-76.50"/><circle cx="80" cy="80" r="52" fill="none" stroke="#e6b012" stroke-width="26" pathLength="100" stroke-dasharray="7.00 200" stroke-dashoffset="-92.50"/></g>
+<circle cx="80" cy="80" r="37" fill="#0b0d1c"/>
+<circle id="tdnK0" cx="80" cy="28" r="6" fill="#0b0d1c" stroke="#fff" stroke-width="2"/><circle cx="80" cy="28" r="2.2" fill="#fff"/>
+<circle id="tdnK1" cx="80" cy="28" r="9" fill="#fff" style="filter:drop-shadow(0 0 5px rgba(255,255,255,.8))"/>
+<text x="80" y="82" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="Inter" id="ringTxt">—</text>
+<text x="80" y="98" text-anchor="middle" font-size="9" fill="#9aa4c4" font-family="Inter">Confidence</text></svg></div>
   <!-- Structure badges — เดิมเป็น "CHoCH H1 / BOS ✓ / SSL Sweep" ตายตัว ไม่เคยเปลี่ยน ตอนนี้ดึงจากสถานะจริง -->
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;" id="aiTrendTags"></div>
   <!-- Liquidity as product-row style -->
@@ -5172,7 +5172,7 @@ html body #heroCard .sess-row .sp.sp-off{text-shadow:0 0 4px color-mix(in srgb,v
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.239 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.240 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -6003,12 +6003,15 @@ function renderCOT(){
     if(mini){const ns=H.map(h=>h.n),mn=Math.min(...ns),mx=Math.max(...ns),rg=(mx-mn)||1,bw=9,gp=4;
       mini.innerHTML='<svg width="'+(H.length*(bw+gp))+'" height="40" viewBox="0 0 '+(H.length*(bw+gp))+' 40"><defs><linearGradient id="cotMg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5fa8"/><stop offset=".5" stop-color="#b13cf0"/><stop offset="1" stop-color="#4f6bff"/></linearGradient></defs>'+H.map((h,k)=>{const hh=8+(h.n-mn)/rg*30;return '<rect x="'+(k*(bw+gp))+'" y="'+(40-hh)+'" width="'+bw+'" height="'+hh+'" rx="'+(bw/2)+'" fill="url(#cotMg)" stroke="rgba(255,255,255,.55)" stroke-width=".7" opacity="'+(k===H.length-1?1:.5)+'" style="filter:drop-shadow(0 0 '+(k===H.length-1?4:1.5)+'px rgba(177,60,240,.7))"/>';}).join('')+'</svg>';}
     const lerp=(a,b,t)=>a.map((v,k)=>Math.round(v+(b[k]-v)*t)),ST=[[255,138,61],[255,62,165],[139,92,246],[79,107,255]],pal=t=>{const q=Math.min(2.999,Math.max(0,t*3)),i=Math.floor(q);return lerp(ST[i],ST[i+1],q-i);};
-    const N=33,cx=100,cy=92,R=76,pos=Math.min(1,Math.max(0,longPct/100));
-    let dots='';for(let k=0;k<N;k++){const t=k/(N-1),a=Math.PI*(1-t),x=cx+R*Math.cos(a),y=cy-R*Math.sin(a);
-      const c=pal(t);
-      dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(t<=pos?3.3:2.6)+'" fill="rgb('+c+')" opacity="'+(t<=pos?1:.32)+'"/>';}
-    const pa=Math.PI*(1-pos),px=cx+R*Math.cos(pa),py=cy-R*Math.sin(pa),pc=pal(pos);
-    const gauge='<svg class="cot3-g" viewBox="0 0 200 104" style="overflow:visible">'+dots+'<rect x="'+(px-9).toFixed(1)+'" y="'+(py-5).toFixed(1)+'" width="18" height="10" rx="5" fill="rgb('+pc+')" stroke="var(--card)" stroke-width="2" style="filter:drop-shadow(0 0 5px rgb('+pc+'))"/><text x="100" y="80" text-anchor="middle" font-family="var(--mono)" font-size="24" font-weight="800" fill="rgb('+pc+')">'+(longPct>=50?'+':'')+longPct+'%</text></svg>';
+    const pos=Math.min(1,Math.max(0,longPct/100)),cx=100,cy=100,R=72,A0=200,SW=220,rd=Math.PI/180;
+    const P2=(t)=>{const g=(A0-SW*t)*rd;return [cx+R*Math.cos(g),cy-R*Math.sin(g)];};
+    const arcD=(t0,t1)=>{const p0=P2(t0),p1=P2(t1),lg=(t1-t0)*SW>180?1:0;return 'M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+'A'+R+' '+R+' 0 '+lg+' 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1);};
+    const SEGC=['#ffb02e','#ff4d8d','#9b5cff'],GP=0.035;
+    let arcs='<path d="'+arcD(0,1)+'" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="13" stroke-linecap="round"/>';
+    if(pos>0.01){const nS=pos>0.5?3:pos>0.2?2:1,w=pos/nS;
+      for(let k=0;k<nS;k++){const t0=k*w+(k?GP/2:0),t1=(k+1)*w-(k<nS-1?GP/2:0);arcs+='<path d="'+arcD(t0,Math.max(t0+.012,t1))+'" fill="none" stroke="'+SEGC[nS===1?1:k+(nS===2&&k===1?1:0)]+'" stroke-width="13" stroke-linecap="round" style="filter:drop-shadow(0 0 3px '+SEGC[nS===1?1:k+(nS===2&&k===1?1:0)]+'88)"/>';}}
+    const kp=P2(pos),pc=SEGC[pos>0.5?2:pos>0.2?1:0];
+    const gauge='<svg class="cot3-g" viewBox="0 0 200 124" style="overflow:visible">'+arcs+'<circle cx="'+kp[0].toFixed(1)+'" cy="'+kp[1].toFixed(1)+'" r="8.5" fill="#fff" stroke="'+pc+'" stroke-width="3.5" style="filter:drop-shadow(0 0 5px '+pc+')"/><text x="100" y="104" text-anchor="middle" font-family="var(--mono)" font-size="30" font-weight="800" fill="#fff">'+(longPct>=50?'+':'')+longPct+'%</text><text x="100" y="121" text-anchor="middle" font-size="9.5" fill="#8d96b4">สัดส่วน Long ของนักเก็งกำไร</text></svg>';
     const spark=(key,col)=>{const v=H.map(h=>h[key]),mn=Math.min(...v),mx=Math.max(...v),rg=(mx-mn)||1,W=64,Hh=26;
       const pts=v.map((y,k)=>[(k/(v.length-1))*W,Hh-3-((y-mn)/rg)*(Hh-8)]);
       return '<svg class="cot3-sp" viewBox="0 0 '+W+' '+Hh+'" preserveAspectRatio="none"><polyline points="'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 3px '+col+')"/></svg>';};
@@ -9932,7 +9935,7 @@ async function generateSignal(){
     const conf=Math.min(100,Math.max(0,sig.confidence||78));
     document.getElementById('confNum').textContent=conf;document.getElementById('kpiConf').textContent=conf+'%';
     document.getElementById('confFill').style.width=conf+'%';document.getElementById('ringTxt').textContent=conf+'%';
-    document.getElementById('trendRing').setAttribute('stroke-dashoffset',(226.2*(1-conf/100)).toFixed(1));
+    setTrendDonut(conf);
     document.getElementById('confLabel').textContent=conf>=75?'Great Setup!':conf>=60?'Good Setup':'Moderate';
   }catch(e){
     res.style.display='block';res.className='sig-res sig-sell-r';
@@ -15497,7 +15500,7 @@ function updateAITrendCard(){
     const conf=Math.round(cf.score*10); // Confluence Score (0-10) → Confidence % (0-100) ตรงๆ ไม่มีการปรับแต่งเพิ่ม
     if(confNumEl)confNumEl.textContent=conf;
     if(confFillEl)confFillEl.style.width=conf+'%';
-    if(ringEl)ringEl.setAttribute('stroke-dashoffset',(226.2*(1-conf/100)).toFixed(1));
+    setTrendDonut(conf);
     if(ringTxtEl)ringTxtEl.textContent=conf+'%';
     if(confLabelEl){
       confLabelEl.textContent=conf>=65?'Great Setup!':conf>=40?'Moderate Setup':'Weak Setup';
@@ -17357,6 +17360,7 @@ function zoneCardHtml(z,label,price,tf){
     <div class="zc-px"><span><small>Bot</small><b>${bot.toFixed(2)}</b></span><span><small>Mid</small><b style="color:var(--zc)">${mid.toFixed(2)}</b></span><span><small>Top</small><b>${top.toFixed(2)}</b></span></div>
   </div>`;
 }
+function setTrendDonut(conf){try{const r=document.getElementById('trendRing');if(!r)return;conf=Math.max(0,Math.min(100,conf));r.setAttribute('stroke-dasharray',conf+' 100');const g=(-90+conf*3.6)*Math.PI/180,x=80+52*Math.cos(g),y=80+52*Math.sin(g);const k=document.getElementById('tdnK1');k.setAttribute('cx',x.toFixed(1));k.setAttribute('cy',y.toFixed(1));}catch(e){}}
 function _ico(n,c){c=c||'currentColor';const P={
 bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/>',
 xc:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
