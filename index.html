@@ -3485,6 +3485,10 @@ html body .wl-row.wl-up,html body .wl-row.wl-dn{background:linear-gradient(100de
 .wl-up .wl-price,.wl-dn .wl-price{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--wm) 70%,transparent));font-weight:800}
 html body .wl-up .wl-chg{color:#5fd8ff!important;background:rgba(40,120,255,.24)!important}
 html body .wl-dn .wl-chg{color:#ffa23a!important;background:rgba(255,60,40,.24)!important}
+
+/* v21.239 Hero session pills: ตัวหนังสือเรืองตามขอบ */
+html body #heroCard .sess-row .sp:not(.sp-off){color:color-mix(in srgb,var(--a) 40%,#fff)!important;text-shadow:0 0 5px var(--a),0 0 11px color-mix(in srgb,var(--b) 75%,transparent);font-weight:800}
+html body #heroCard .sess-row .sp.sp-off{text-shadow:0 0 4px color-mix(in srgb,var(--a) 35%,transparent)}
 </style>
 <body>
 
@@ -4042,7 +4046,7 @@ html body .wl-dn .wl-chg{color:#ffa23a!important;background:rgba(255,60,40,.24)!
 <div class="section-card sc-indigo" id="secSignalHistory">
   <div class="sh sh-hist">
     <div><div class="sh-title">1H Signal History</div></div>
-    <div style="display:flex;gap:6px;flex-shrink:0;"><button onclick="exportSignalHistoryCSV()" title="ดาวน์โหลดประวัติทั้งหมดเป็นไฟล์ CSV" style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);color:var(--indigo);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;">⬇️ CSV</button></div>
+    <div style="display:flex;gap:6px;flex-shrink:0;"><button onclick="exportSignalHistoryCSV()" title="ดาวน์โหลดประวัติทั้งหมดเป็นไฟล์ CSV" style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);color:var(--indigo);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px;margin-right:4px"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>CSV</button></div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;" id="shStats">
     <div class="ds-stat"><div class="ds-stat-lbl">Win Rate</div><div class="ds-stat-val" style="color:var(--green);">—</div></div>
@@ -4067,7 +4071,7 @@ html body .wl-dn .wl-chg{color:#ffa23a!important;background:rgba(255,60,40,.24)!
     <div style="font-size:11px;color:var(--t3);text-align:center;padding:16px 0;">ยังไม่มีประวัติ — ระบบจะบันทึกให้อัตโนมัติเมื่อมีสัญญาณแรกเก็บสถิติ</div>
   </div>
   <div class="hdiv"></div>
-  <div style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;">📊 Win Rate แยกตาม Session (เวลาเปิดสัญญาณ)</div>
+  <div style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Win Rate แยกตาม Session (เวลาเปิดสัญญาณ)</div>
   <div id="shSessionStats" style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px;"></div>
 </div>
 
@@ -4099,7 +4103,7 @@ html body .wl-dn .wl-chg{color:#ffa23a!important;background:rgba(255,60,40,.24)!
 <div class="section-card sc-indigo" id="secM15SignalHistory">
   <div class="sh sh-hist">
     <div><div class="sh-title">M15 Signal History</div></div>
-    <div style="display:flex;gap:6px;flex-shrink:0;"><button onclick="exportM15EntryHistoryCSV()" title="ดาวน์โหลดประวัติทั้งหมดเป็นไฟล์ CSV" style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);color:var(--indigo);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;">⬇️ CSV</button></div>
+    <div style="display:flex;gap:6px;flex-shrink:0;"><button onclick="exportM15EntryHistoryCSV()" title="ดาวน์โหลดประวัติทั้งหมดเป็นไฟล์ CSV" style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);color:var(--indigo);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px;margin-right:4px"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>CSV</button></div>
   </div>
   <div id="m15shSourceBadge" style="font-size:9.5px;color:var(--t3);margin-bottom:8px;"></div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;" id="m15shStats">
@@ -4125,7 +4129,7 @@ html body .wl-dn .wl-chg{color:#ffa23a!important;background:rgba(255,60,40,.24)!
     <div style="font-size:11px;color:var(--t3);text-align:center;padding:16px 0;">ยังไม่มีประวัติ — รอการ์ด M15 Entry Signal ออกสัญญาณแล้ว resolve ก่อน (บันทึกอัตโนมัติ ไม่ต้องกดปุ่ม)</div>
   </div>
   <div class="hdiv"></div>
-  <div style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;">📊 Win Rate แยกตาม Session (เวลาที่สัญญาณล็อก)</div>
+  <div style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Win Rate แยกตาม Session (เวลาที่สัญญาณล็อก)</div>
   <div id="m15shSessionStats" style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px;"></div>
 </div>
 
@@ -4135,7 +4139,7 @@ html body .wl-dn .wl-chg{color:#ffa23a!important;background:rgba(255,60,40,.24)!
 <div class="section-card sc-indigo" id="secM15ConfirmHistory">
   <div class="sh sh-hist">
     <div><div class="sh-title">M15 Confirmation History</div></div>
-    <div style="display:flex;gap:6px;flex-shrink:0;"><button onclick="exportM15ConfirmHistoryCSV()" title="ดาวน์โหลดประวัติทั้งหมดเป็นไฟล์ CSV" style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);color:var(--indigo);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;">⬇️ CSV</button></div>
+    <div style="display:flex;gap:6px;flex-shrink:0;"><button onclick="exportM15ConfirmHistoryCSV()" title="ดาวน์โหลดประวัติทั้งหมดเป็นไฟล์ CSV" style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);color:var(--indigo);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px;margin-right:4px"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>CSV</button></div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;" id="m15ccStats">
     <div class="ds-stat"><div class="ds-stat-lbl">Win Rate</div><div class="ds-stat-val" style="color:var(--green);">—</div></div>
@@ -4160,7 +4164,7 @@ html body .wl-dn .wl-chg{color:#ffa23a!important;background:rgba(255,60,40,.24)!
     <div style="font-size:11px;color:var(--t3);text-align:center;padding:16px 0;">ยังไม่มีประวัติ — รอการ์ด M15 Confirmation ล็อกสัญญาณแล้ว resolve ก่อน (บันทึกอัตโนมัติ ไม่ต้องกดปุ่ม)</div>
   </div>
   <div class="hdiv"></div>
-  <div style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;">📊 Win Rate แยกตาม Session (เวลาที่สัญญาณล็อก)</div>
+  <div style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Win Rate แยกตาม Session (เวลาที่สัญญาณล็อก)</div>
   <div id="m15ccSessionStats" style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px;"></div>
 </div>
 
@@ -4860,7 +4864,7 @@ html body .wl-dn .wl-chg{color:#ffa23a!important;background:rgba(255,60,40,.24)!
 <div class="section-card" style="border-color:rgba(129,140,248,.2);">
   <div class="sh">
     <div><div class="sh-title">Confluence History</div><div class="sh-sub">คะแนนย้อนหลัง 24 ชม. · เก็บทุก ~5 นาที</div></div>
-    <button onclick="clearCSHistory()" style="background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.25);color:var(--red);font-size:9.5px;font-weight:700;padding:4px 10px;border-radius:7px;cursor:pointer;">ล้าง</button>
+
   </div>
   <div id="cshEmpty" style="font-size:10.5px;color:var(--t3);text-align:center;padding:16px 0;">ยังไม่มีข้อมูลพอ — รอสัก 5-10 นาทีให้ระบบเก็บคะแนนสะสมก่อน</div>
   <div id="cshHud" style="display:none;"></div>
@@ -5168,7 +5172,7 @@ html body .wl-dn .wl-chg{color:#ffa23a!important;background:rgba(255,60,40,.24)!
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.238 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.239 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -15443,15 +15447,15 @@ function updateConfluenceScore(price,chg){
   }
 
   const verdictEl=document.getElementById('csVerdict');
-  if(verdictEl){verdictEl.textContent=csNoEmo(verdict);verdictEl.style.color=verdictCol;verdictEl.style.background=verdictCol.replace('var(','rgba(').replace(')','')+',0.12)';verdictEl.style.borderColor=verdictCol.replace('var(','rgba(').replace(')','')+',0.3)';}
+  if(verdictEl){verdictEl.innerHTML=_ico('dot')+csNoEmo(verdict);verdictEl.style.display='inline-flex';verdictEl.style.alignItems='center';verdictEl.style.color=verdictCol;verdictEl.style.background=verdictCol.replace('var(','rgba(').replace(')','')+',0.12)';verdictEl.style.borderColor=verdictCol.replace('var(','rgba(').replace(')','')+',0.3)';}
   const actionEl=document.getElementById('csAction');
-  if(actionEl){actionEl.textContent=csNoEmo(action);actionEl.style.color=verdictCol;}
+  if(actionEl){actionEl.innerHTML=_ico(score>=8?'check':score>=6?'bolt':score>=4?'clock':'xc')+csNoEmo(action);actionEl.style.color=verdictCol;}
   const reasonEl=document.getElementById('csReason');
   if(reasonEl)reasonEl.textContent=csNoEmo(reason);
   const glowEl=document.getElementById('csGlow');
   if(glowEl)glowEl.style.background=glowCol;
   const tipEl=document.getElementById('csTip');
-  if(tipEl)tipEl.textContent=csNoEmo(tipText);
+  if(tipEl)tipEl.innerHTML=_ico('bulb')+csNoEmo(tipText);
 
   // Factor breakdown rows
   const factEl=document.getElementById('csFactors');
@@ -17354,6 +17358,8 @@ function zoneCardHtml(z,label,price,tf){
   </div>`;
 }
 function _ico(n,c){c=c||'currentColor';const P={
+bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/>',
+xc:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
 bolt:'<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H13L13 2Z"/>',
 brick:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 9.3v5.4M9 14.7V20"/>',
 star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>',
