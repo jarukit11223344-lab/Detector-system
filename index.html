@@ -3513,6 +3513,27 @@ html body #htfVerdict{border-radius:14px!important;padding:13px 14px!important;b
 
 /* v21.246 Confluence Score: ไอคอน SVG นำหน้าผลของแต่ละปัจจัย แทนอิโมจิเดิม */
 .cf-lbl svg{width:12px;height:12px;vertical-align:-2px;margin-right:5px;filter:drop-shadow(0 0 3px currentColor)}
+
+/* v21.247 HTF Bias Lock: แผงสถานะวงแหวน+ไอคอนล็อก · ไทล์ TF ไอคอนวงกลม+จุดโหวต · บาร์สัญญาณ */
+html body #htfVerdict{padding:12px 14px!important;text-align:left!important;margin-bottom:12px!important}
+.hl{display:flex;align-items:center;gap:14px}
+.hl-ring{flex:0 0 96px;width:96px;height:96px}
+.hl-t{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.hl-t b{font-size:17px;font-weight:800;line-height:1.2}
+.hl-t span{font-size:11px;color:#b3bad0;line-height:1.5}
+.hl-t em{font-style:normal;font-family:var(--mono);font-size:11px;font-weight:800;color:#1a1305;padding:2px 12px;border-radius:99px;margin-top:2px}
+.htf-rings .hr{padding:12px 4px 10px;gap:4px;background:linear-gradient(180deg,color-mix(in srgb,var(--g1) 8%,transparent),transparent 70%),rgba(255,255,255,.02);border:1px solid color-mix(in srgb,var(--g1) 40%,transparent);border-radius:16px}
+.hr-ic{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2));display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px -2px var(--g1);margin-bottom:2px}
+.hr-ic svg{width:22px;height:22px}
+.htf-rings .hr-d{color:var(--g1);letter-spacing:.3px}
+.hr-dots{display:flex;gap:5px;min-height:8px;margin-top:2px}
+.hr-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.1)}
+.hr-dots i.on{background:var(--g1);box-shadow:0 0 6px var(--g1)}
+.mc-bars{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:50px;margin:6px 0 6px}
+.mc-bars i{width:7px;border-radius:4px;background:rgba(255,255,255,.1)}
+.mc-bars i.on{background:linear-gradient(180deg,var(--mc),color-mix(in srgb,var(--mc) 60%,#4f6cf0));box-shadow:0 0 7px -1px var(--mc)}
+.mc-bars.dn{align-items:flex-start}
+.mc-bars.dn i{border-radius:4px}
 </style>
 <body>
 
@@ -4619,9 +4640,8 @@ html body #htfVerdict{border-radius:14px!important;padding:13px 14px!important;b
     <span class="sh-badge" id="htfLockBadge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;">—</span>
   </div>
   <!-- HTF rows: D1/H4/H1 ข้อมูลจริงจาก candle ทุก timeframe -->
-  <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;" id="htfRows"></div>
-  <!-- Lock verdict -->
   <div id="htfVerdict" style="padding:14px 16px;border-radius:12px;text-align:center;margin-bottom:12px;line-height:1.7;"></div>
+  <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;" id="htfRows"></div>
   <div class="hdiv"></div>
   <!-- Granular MTF (M5-D1) -->
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
@@ -5188,7 +5208,7 @@ html body #htfVerdict{border-radius:14px!important;padding:13px 14px!important;b
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.246 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.247 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -10184,11 +10204,9 @@ function updateMTF(price,chg){
     const signal=loading?'...':b.dir==='BULLISH'?'BUY':b.dir==='BEARISH'?'SELL':'NEUTRAL';
     const strength=loading?0:Math.min(95,Math.round((Math.abs(b.bullVotes-b.bearVotes)/Math.max(1,b.total))*100));
     const col=signal==='BUY'?'var(--green)':signal==='SELL'?'var(--red)':'var(--amber)';
-    const on=Math.round(strength/100*5);
-    const up=Array.from({length:5},(_,k)=>`<i class="${signal==='BUY'&&(4-k)<on?'on':''}"></i>`).join('');
-    const dn=Array.from({length:5},(_,k)=>`<i class="${signal==='SELL'&&k<on?'on':''}"></i>`).join('');
-    const mid=signal==='NEUTRAL'?'<u class="nt"></u>':'';
-    return `<div class="mc ${signal==='BUY'?'mc-b':signal==='SELL'?'mc-s':'mc-n'}" style="--mc:${col}"><div class="mc-v">${loading?'—':strength+'%'}</div><div class="mc-half up">${up}</div><div class="mc-axis"></div><div class="mc-half dn">${dn}</div>${mid}<div class="mc-tf">${f.tf}</div><div class="mc-sig">${signal}</div></div>`;
+    const on=Math.max(signal==='NEUTRAL'?1:0,Math.round(strength/100*5));
+    const bars=Array.from({length:5},(_,k)=>`<i class="${(signal==='BUY'||signal==='SELL')&&k<on||signal==='NEUTRAL'&&k<1?'on':''}" style="height:${8+k*7}px"></i>`).join('');
+    return `<div class="mc ${signal==='BUY'?'mc-b':signal==='SELL'?'mc-s':'mc-n'}" style="--mc:${signal==='BUY'?'#19e6ff':signal==='SELL'?'#ff2fb8':'#8b6cff'}"><div class="mc-v">${loading?'—':strength+'%'}</div><div class="mc-bars ${signal==='SELL'?'dn':''}">${bars}</div><div class="mc-tf">${f.tf}</div><div class="mc-sig">${signal}</div></div>`;
   }).join('');}
 
   // สรุป alignment จากข้อมูลจริงทุก TF ที่โหลดสำเร็จ (ไม่บังคับว่าต้องครบ 4 — TF ไหนยังโหลดไม่เสร็จจะไม่นับ)
@@ -16473,16 +16491,19 @@ function updateHTFLock(price,chg){
     const R=26,C=2*Math.PI*R,f=loading?0:Math.max(.08,dom/tot);
     const gk=loading?'n':dir==='BULLISH'?'b':dir==='BEARISH'?'s':'n';
     const pct=loading?'…':Math.round(dom/tot*100);
-    return `<div class="hr hr-${gk}"><svg viewBox="0 0 64 64"><defs><linearGradient id="hg${t.tf}${gk}" x1="0" y1="0" x2="1" y2="1">${gk==='b'?'<stop offset="0" stop-color="#2de2d0"/><stop offset="1" stop-color="#4f6cf0"/>':gk==='s'?'<stop offset="0" stop-color="#c13bd8"/><stop offset="1" stop-color="#f6e3ff"/>':'<stop offset="0" stop-color="#4f6cf0"/><stop offset="1" stop-color="#b04ff0"/>'}</linearGradient></defs><circle cx="32" cy="32" r="${R}" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="3.2"/><circle cx="32" cy="32" r="${R}" fill="none" stroke="url(#hg${t.tf}${gk})" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="${(f*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="${loading?36:33}" text-anchor="middle" font-size="${loading?16:17}" font-weight="800" fill="url(#hg${t.tf}${gk})">${pct}</text>${loading?'':`<text x="32" y="43" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" fill-opacity=".55">${icon}</text>`}</svg><div class="hr-tf">${t.tf} <small>×${t.weight}</small></div><div class="hr-d">${loading?'Loading...':dir}</div><div class="hr-v">${loading?'':dom+'/'+tot+' โหวต'}</div></div>`;
+    const GR={b:['#2de2d0','#4f9bf0'],s:['#c13bd8','#e87bff'],n:['#4f6cf0','#8b6cff']}[gk];
+    const glyph=gk==='b'?'<path d="M12 7.5 18 17H6z" fill="#08121f"/>':gk==='s'?'<path d="M12 16.5 6 7h12z" fill="#08121f"/>':'<path d="M7 12h10" stroke="#08121f" stroke-width="2.6" stroke-linecap="round"/>';
+    const dots=Array.from({length:loading?0:tot},(_,k)=>`<i class="${k<dom?'on':''}"></i>`).join('');
+    return `<div class="hr hr-${gk}" style="--g1:${GR[0]};--g2:${GR[1]}"><div class="hr-ic">${loading?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" fill="#08121f"/></svg>':`<svg viewBox="0 0 24 24">${glyph}</svg>`}</div><div class="hr-tf">${t.tf} <small>×${t.weight}</small></div><div class="hr-d">${loading?'Loading...':dir}</div><div class="hr-dots">${dots}</div></div>`;
   }).join('');}
 
   // ต้องมีอย่างน้อย D1+H4 หรือครบทุก TF ก่อนจึงจะสรุปผล ไม่งั้นถือว่ายังโหลดไม่พอ
   if(loadedTfs.length<2){
     if(verdictEl){
       verdictEl.style.cssText='padding:12px 14px;border-radius:12px;text-align:center;background:rgba(255,255,255,.03);border:1px solid var(--border);';
-      verdictEl.innerHTML=`<div style="font-size:13px;font-weight:800;color:var(--t3);margin-bottom:3px;">⏳ กำลังโหลดข้อมูล D1/H4 จริง...</div><div style="font-size:10.5px;color:var(--t2);">ต้องใช้ candle จริงอย่างน้อย 2 TF ก่อนจึงจะสรุป bias ได้ — โปรดรอสักครู่</div>`;
+      verdictEl.innerHTML=`<div style="font-size:13px;font-weight:800;color:var(--t3);margin-bottom:3px;">กำลังโหลดข้อมูล D1/H4 จริง...</div><div style="font-size:10.5px;color:var(--t2);">ต้องใช้ candle จริงอย่างน้อย 2 TF ก่อนจึงจะสรุป bias ได้ — โปรดรอสักครู่</div>`;
     }
-    if(badge){badge.textContent='⏳ LOADING';badge.style.color='var(--t3)';badge.style.background='rgba(255,255,255,.05)';badge.style.borderColor='var(--border)';}
+    if(badge){badge.innerHTML=_ico('clock')+'LOADING';badge.style.display='inline-flex';badge.style.alignItems='center';badge.style.color='var(--t3)';badge.style.background='rgba(255,255,255,.05)';badge.style.borderColor='var(--border)';}
     if(advEl)advEl.textContent='กำลังดึงแท่งเทียนจริงของ D1/H4 — ถ้าใช้เวลานานผิดปกติ อาจเป็นเพราะ proxy ที่ใช้ดึงข้อมูลถูกบล็อกชั่วคราว';
     window.htfLockState={locked:false,bias:null}; // ยังโหลดไม่พอ ห้ามใช้ล็อกเก่าค้าง
     return;
@@ -16500,20 +16521,25 @@ function updateHTFLock(price,chg){
   checkHTFLockChange(_prevHTFState,window.htfLockState);
 
   if(verdictEl){
-    if(locked){
-      verdictEl.style.cssText=`padding:12px 14px;border-radius:12px;text-align:center;background:${lockBias==='BULLISH'?'rgba(34,211,153,.08)':'rgba(244,63,94,.08)'};border:1px solid ${lockBias==='BULLISH'?'rgba(34,211,153,.3)':'rgba(244,63,94,.3)'};--hv:${lockBias==='BULLISH'?'rgba(34,211,153,.2)':'rgba(244,63,94,.2)'};--hb:${lockBias==='BULLISH'?'rgba(34,211,153,.42)':'rgba(244,63,94,.42)'};`;
-      const agreeCount=loadedTfs.filter(t=>t.bias.dir===lockBias).length;
-      const winW=lockBias==='BULLISH'?bullW:bearW;
-      verdictEl.innerHTML=`<div style="font-size:15px;font-weight:900;color:${lockCol};margin-bottom:3px;">${lockBias==='BULLISH'?'✅ LOCKED → BUY ONLY':'⛔ LOCKED → SELL ONLY'}</div><div style="font-size:10.5px;color:var(--t2);">${agreeCount}/${loadedTfs.length} TF เห็นตรงกัน (ถ่วงน้ำหนัก D1×3 > H4×2 > H1×1 = ${winW}/${totalW}) · อนุญาตให้เข้า ${lockBias==='BULLISH'?'BUY':'SELL'} เท่านั้น</div>`;
-      if(badge){badge.textContent=`🔐 ${lockBias==='BULLISH'?'BUY LOCKED':'SELL LOCKED'}`;badge.style.color=lockCol;badge.style.background=lockCol.replace('var(--green)','rgba(34,211,153,.1)').replace('var(--red)','rgba(244,63,94,.1)');badge.style.borderColor=lockCol.replace('var(--green)','rgba(34,211,153,.25)').replace('var(--red)','rgba(244,63,94,.25)');}
-    }else{
-      verdictEl.style.cssText='padding:12px 14px;border-radius:12px;text-align:center;background:rgba(245,197,24,.06);border:1px solid rgba(245,197,24,.2);--hv:rgba(245,197,24,.18);--hb:rgba(245,197,24,.42);';
-      verdictEl.innerHTML=`<div style="font-size:13px;font-weight:800;color:var(--amber);margin-bottom:3px;">HTF ยังไม่ Lock</div><div style="font-size:10px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">รอน้ำหนักฝั่งใดฝั่งหนึ่งถึง ≥4/${totalW} — อย่าเร่ง entry</div>`;
-      if(badge){badge.textContent='⏳ NOT LOCKED';badge.style.color='var(--amber)';badge.style.background='rgba(245,197,24,.08)';badge.style.borderColor='rgba(245,197,24,.2)';}
+    const lead=Math.max(bullW,bearW),HC=locked?(lockBias==='BULLISH'?'#34e0a1':'#ff5470'):'#ffc83a';
+    const HV=locked?(lockBias==='BULLISH'?'rgba(34,211,153,.2)':'rgba(244,63,94,.2)'):'rgba(245,197,24,.18)';
+    const HB=locked?(lockBias==='BULLISH'?'rgba(34,211,153,.45)':'rgba(244,63,94,.45)'):'rgba(245,197,24,.42)';
+    verdictEl.style.cssText=`--hv:${HV};--hb:${HB};--hc:${HC};`;
+    const pv=Math.max(2,Math.min(100,lead/Math.max(1,totalW)*100)),ta=(135+270*Math.min(1,4/Math.max(4,totalW)))*Math.PI/180;
+    const tx1=50+33*Math.cos(ta),ty1=50+33*Math.sin(ta),tx2=50+47*Math.cos(ta),ty2=50+47*Math.sin(ta);
+    const ringSvg=`<svg class="hl-ring" viewBox="0 0 100 100"><path d="M21.7 78.3A40 40 0 1 1 78.3 78.3" fill="none" stroke="#1c2142" stroke-width="9" stroke-linecap="round"/><path d="M21.7 78.3A40 40 0 1 1 78.3 78.3" fill="none" stroke="${HC}" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="${pv.toFixed(1)} 100" style="filter:drop-shadow(0 0 5px ${HC}88)"/><line x1="${tx1.toFixed(1)}" y1="${ty1.toFixed(1)}" x2="${tx2.toFixed(1)}" y2="${ty2.toFixed(1)}" stroke="#fff" stroke-width="3" stroke-linecap="round"/><g fill="none" stroke="${HC}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><rect x="37" y="46" width="26" height="20" rx="5"/><path d="M42 46v-5a8 8 0 0 1 16 0v5"/></g></svg>`;
+    const title=locked?(lockBias==='BULLISH'?'LOCKED → BUY ONLY':'LOCKED → SELL ONLY'):'HTF ยังไม่ Lock';
+    const agreeCount=loadedTfs.filter(t=>t.bias.dir===lockBias).length;
+    const desc=locked?`${agreeCount}/${loadedTfs.length} TF เห็นตรงกัน (ถ่วงน้ำหนัก ${lead}/${totalW}) — เข้าได้เฉพาะ ${lockBias==='BULLISH'?'BUY':'SELL'}`:`รอน้ำหนักฝั่งใดฝั่งหนึ่งถึง ≥4/${totalW} — อย่าเร่ง entry`;
+    verdictEl.innerHTML=`<div class="hl">${ringSvg}<div class="hl-t"><b style="color:${HC}">${title}</b><span>${desc}</span><em style="background:${HC}">${lead} / ${totalW}</em></div></div>`;
+    if(badge){
+      badge.innerHTML=locked?_ico('lock')+(lockBias==='BULLISH'?'BUY LOCKED':'SELL LOCKED'):_ico('clock')+'NOT LOCKED';
+      badge.style.display='inline-flex';badge.style.alignItems='center';
+      badge.style.color=HC;badge.style.background=HV.replace('.2)','.1)').replace('.18)','.08)');badge.style.borderColor=HB;
     }
   }
   if(advEl){
-    if(locked)advEl.innerHTML=`💡 HTF Bias Lock: <strong style="color:${lockCol};">${lockBias}</strong> (จากข้อมูลจริงของ D1/H4/H1 ถ่วงน้ำหนักตามขนาด timeframe) · เข้าได้เฉพาะ ${lockBias==='BULLISH'?'BUY':'SELL'} บน M15/H1 จนกว่า D1 หรือ H4 จะเปลี่ยนทิศ`;
+    if(locked)advEl.innerHTML=`HTF Bias Lock: <strong style="color:${lockCol};">${lockBias}</strong> (จากข้อมูลจริงของ D1/H4/H1 ถ่วงน้ำหนักตามขนาด timeframe) · เข้าได้เฉพาะ ${lockBias==='BULLISH'?'BUY':'SELL'} บน M15/H1 จนกว่า D1 หรือ H4 จะเปลี่ยนทิศ`;
     else advEl.textContent='HTF ยังไม่ consensus — รอก่อน หรือลด position size ลงมาก';
   }
 }
@@ -17378,6 +17404,7 @@ function zoneCardHtml(z,label,price,tf){
 }
 function setTrendDonut(conf){try{const r=document.getElementById('trendRing');if(!r)return;conf=Math.max(0,Math.min(100,conf));r.setAttribute('stroke-dasharray',conf+' 100');const g=(135+270*conf/100)*Math.PI/180,k=document.getElementById('tdnK1');k.setAttribute('cx',(60+42*Math.cos(g)).toFixed(1));k.setAttribute('cy',(60+42*Math.sin(g)).toFixed(1));}catch(e){}}
 function _ico(n,c){c=c||'currentColor';const P={
+lock:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
 bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/>',
 xc:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
 bolt:'<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H13L13 2Z"/>',
