@@ -3578,6 +3578,21 @@ html body #htfVerdict{padding:12px 14px!important;text-align:left!important;marg
 html body #overlapAdvice.ov-neon{box-shadow:0 0 3px rgba(40,220,200,.03)!important}
 html body #kzAdvice{box-shadow:0 0 3px rgba(255,150,50,.03)!important}
 html body .ag-htf{top:2px!important}
+
+/* v21.253 Market Structure สี wallpaper · Agreement verdict+pill แถวเดียว · hero session pill ตัวอักษรชัด */
+.sc-w i.up{background:linear-gradient(180deg,#b23bff 0%,#6a5cff 45%,#3fd8ff 100%)!important;box-shadow:0 0 6px rgba(120,90,255,.35),inset 0 0 0 1px rgba(200,190,255,.35)!important}
+.sc-w i.dn{background:linear-gradient(180deg,#ff2fa8 0%,#ff7a3a 55%,#ffc23a 100%)!important;box-shadow:0 0 6px rgba(255,110,70,.35),inset 0 0 0 1px rgba(255,210,170,.35)!important}
+.sc-l.up{color:#7fe0ff}.sc-l.dn{color:#ff9a7a}
+#structList .sc2{background:rgba(106,92,255,.18)!important;color:#8fd8ff!important}
+#structList .ss3{background:rgba(255,95,90,.15)!important;color:#ff9a8a!important}
+#structList .sb3{background:rgba(255,194,58,.15)!important;color:#ffc23a!important}
+.lq-b{background:linear-gradient(90deg,#3fd8ff,#6a5cff 35%,#c13bd8 65%,#ff7a3a)!important}
+#agreementSummaryBody{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px}
+#agreementSummaryBody .ag-grid{grid-column:1/-1}
+#agreementSummaryBody .ag-verdict{grid-column:1;grid-row:2}
+html body #agreementSummaryBody .ag-htf{grid-column:2;grid-row:2;top:0!important;margin:0!important;padding:0!important}
+#heroCard .sess-row .sp:not(.sp-off){color:color-mix(in srgb,var(--a) 28%,#fff)!important;font-weight:800!important;text-shadow:0 1px 2px rgba(0,0,0,.55)!important;letter-spacing:.2px}
+#heroCard .sess-row .sp.sp-off{font-weight:700!important}
 </style>
 <body>
 
@@ -5251,7 +5266,7 @@ html body .ag-htf{top:2px!important}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.252 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.253 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -10977,7 +10992,7 @@ function renderStructure(price){
     }
   }catch(e){}
   if(el)el.innerHTML=swChart+(events.length?events.slice(0,5).map(e=>{
-    const dCol=e.d.includes('Bull')?'#5fd4ff':'#ff7ab8';
+    const dCol=e.d.includes('Bull')?'#5ad0ff':'#ff8f7a';
     return `<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04);">
       <div style="display:flex;align-items:center;gap:8px;">
         <div style="width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
@@ -11001,9 +11016,9 @@ function renderStructure(price){
   const lqPos=(sw.bslLevel>sw.sslLevel)?Math.max(0,Math.min(100,(price-sw.sslLevel)/(sw.bslLevel-sw.sslLevel)*100)):null;
   const lqBar=lqPos==null?'':`<div class="lq-w"><div class="lq-b"><i style="left:${lqPos.toFixed(1)}%"></i></div><div class="lq-l"><span>SSL ${sw.sslLevel.toFixed(0)}</span><span>${lqPos.toFixed(0)}% ของช่วง</span><span>BSL ${sw.bslLevel.toFixed(0)}</span></div></div>`;
   if(el2)el2.innerHTML=lqBar+(zones.length?zones.map(z=>{
-    const bg=z.t==='r'?'linear-gradient(90deg,rgba(255,79,192,.14),rgba(255,160,77,.05))':'linear-gradient(90deg,rgba(45,226,245,.12),rgba(139,92,246,.06))';
-    const border=z.t==='r'?'rgba(255,122,184,.32)':'rgba(95,212,255,.3)';
-    const col=z.t==='r'?'#ff7ab8':'#5fd4ff';
+    const bg=z.t==='r'?'linear-gradient(90deg,rgba(255,61,138,.15),rgba(255,160,40,.06))':'linear-gradient(90deg,rgba(63,208,255,.13),rgba(162,59,255,.07))';
+    const border=z.t==='r'?'rgba(255,122,100,.4)':'rgba(90,208,255,.38)';
+    const col=z.t==='r'?'#ff9a7a':'#5ad0ff';
     return `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 11px;border-radius:9px;margin-bottom:5px;background:${bg};border:1px solid ${border};">
       <span style="font-size:11px;color:${col};font-weight:600;">${z.l}</span>
       <span style="font-family:var(--mono);font-size:13px;font-weight:800;color:var(--t1);">${z.p}</span>
