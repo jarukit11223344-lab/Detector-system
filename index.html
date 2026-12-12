@@ -3497,6 +3497,11 @@ html body #ringTxt{font-weight:700}
 /* v21.241 Trend Rider: บรรทัด Kill Zone บรรทัดเดียว · M15: ป้ายเอนไป เล็กลงและขยับขึ้น */
 html body .tr2-kz{white-space:nowrap;font-size:7.9px;letter-spacing:-.15px;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
 html body .m2-pill{padding:2px 8px!important;font-size:8.8px!important;gap:3px;position:relative;top:-7px}
+
+/* v21.243 Trend Rider M15: แถบผลเสมือนสะสม สีวอลเปเปอร์ (ไซยาน/แมเจนตา/ส้ม) */
+.trs{border:1px solid transparent;background:linear-gradient(#0d1024,#0d1024) padding-box,linear-gradient(100deg,#19e6ff,#ff2dd0 55%,#ff8a2a) border-box;box-shadow:0 0 12px -3px rgba(255,45,208,.35)}
+.trs b{color:#fff}
+.trs>div:first-child>span:last-child{color:#ff9a6a!important}
 </style>
 <body>
 
@@ -5172,7 +5177,7 @@ html body .m2-pill{padding:2px 8px!important;font-size:8.8px!important;gap:3px;p
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.242 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.243 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -6006,7 +6011,7 @@ function renderCOT(){
     const pos=Math.min(1,Math.max(0,longPct/100)),cx=100,cy=100,R=72,A0=200,SW=220,rd=Math.PI/180;
     const P2=(t)=>{const g=(A0-SW*t)*rd;return [cx+R*Math.cos(g),cy-R*Math.sin(g)];};
     const arcD=(t0,t1)=>{const p0=P2(t0),p1=P2(t1),lg=(t1-t0)*SW>180?1:0;return 'M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+'A'+R+' '+R+' 0 '+lg+' 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1);};
-    const SEGC=['#ffb02e','#ff4d8d','#9b5cff'],GP=0.035;
+    const SEGC=pos>=0.5?['#4f6bff','#8a5cf6','#c06bff']:['#ff7a45','#ff4d8d','#c06bff'],GP=0.035;
     let arcs='<path d="'+arcD(0,1)+'" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="13" stroke-linecap="round"/>';
     if(pos>0.01){const nS=pos>0.5?3:pos>0.2?2:1,w=pos/nS;
       for(let k=0;k<nS;k++){const t0=k*w+(k?GP/2:0),t1=(k+1)*w-(k<nS-1?GP/2:0);arcs+='<path d="'+arcD(t0,Math.max(t0+.012,t1))+'" fill="none" stroke="'+SEGC[nS===1?1:k+(nS===2&&k===1?1:0)]+'" stroke-width="13" stroke-linecap="round" style="filter:drop-shadow(0 0 3px '+SEGC[nS===1?1:k+(nS===2&&k===1?1:0)]+'88)"/>';}}
@@ -13221,11 +13226,11 @@ function updateTRM15(){
       <div class="trn-rings mw-nr">${mwNeoRing('a',adxV==null?0:adxP,adxV!=null?adxV.toFixed(1):'—','เกณฑ์ 20','เทรนด์ H4','#a855f7','#d98bff')}${mwNeoRing('b',touched?1:nearP,distA!=null?distA.toFixed(1):'—','เกณฑ์ ≤1','ใกล้ EMA20','#3b82f6','#19e6ff')}${mwNeoRing('c',(((dir?1:0)+(touched?1:0)+(confirmed?1:0))/3),((dir?1:0)+(touched?1:0)+(confirmed?1:0))+'/3','','เงื่อนไขเข้า','#19d6a0','#7dff9a')}${mwNeoRing('t',pAll,Math.round(pAll*100)+'%','','ความพร้อมรวม','#ff8a00','#ffd21f')}</div>
       <div class="mw-bars">${bar('H4 ADX',adxV,adxV==null?0:adxV/30*100,66.7,adxV!=null?adxV.toFixed(1):'—','#a855f7')}${bar('ห่าง EMA20',distA,distA==null?0:distA/3*100,33.3,distA!=null?distA.toFixed(1)+' ATR':'—','#ff4fb8')}</div>
       <div class="tw-chs" style="margin-top:9px;">${chip(!!dir,'H4 EMA เรียงทิศ',dir?'ผ่าน':'ยังไม่')}${chip(touched,'แตะ EMA20 ใน 6 แท่ง',touched?'แล้ว':'ยัง')}${chip(confirmed,'แท่งปิดกลับ',confirmed?'ผ่าน':'รอ')}</div>
-      ${atr?mwStripHTML({entry:cur,sl:cur-lean*sd,tp1:cur+lean*sd,tp2:cur+lean*2*sd}):''}</div>`;
+      </div>`;
   }
   const rows=st.hist.slice(-5).reverse().map(x=>`<div style="display:flex;justify-content:space-between;font-size:9.5px;color:var(--t2);padding:2px 0;"><span style="color:${x.dir>0?'var(--green)':'var(--red)'};font-weight:700;">${x.dir>0?'BUY':'SELL'} ${f2(x.entry)}</span><span>${_escH(x.why)}</span><b style="color:${x.r>0?'var(--green)':x.r<0?'var(--red)':'var(--t2)'};">${x.r>=0?'+':''}${x.r.toFixed(2)}R</b></div>`).join('');
   const stOpen=!!window._trm15StatsOpen;
-  const stats=sum?`<div style="margin-top:8px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--border);font-size:10px;color:var(--t2);line-height:1.6;overflow:hidden;"><div onclick="toggleTRM15Stats()" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;cursor:pointer;"><span>📊 ผลเสมือนสะสม · <b>${sum.n} ไม้</b> · ${sum.g>=0?'+':''}${sum.g.toFixed(1)}R</span><span style="color:var(--t3);font-size:9px;">${stOpen?'ซ่อน ▲':'ดูรายละเอียด ▼'}</span></div>${stOpen?`<div style="padding:0 10px 7px;border-top:1px solid var(--border);padding-top:5px;">ชนะ ${sum.wr}% · หลังต้นทุน ${sum.net>=0?'+':''}${sum.net.toFixed(1)}R${sum.n<30?` <span style="color:var(--amber);">· ยังน้อยกว่า 30 ไม้ ห้ามสรุป</span>`:''}${rows?`<div style="margin-top:5px;border-top:1px solid var(--border);padding-top:4px;">${rows}</div>`:''}</div>`:''}</div>`:'<div style="margin-top:8px;font-size:9.5px;color:var(--t3);text-align:center;">ยังไม่มีไม้เสมือน</div>';
+  const stats=sum?`<div class="trs" style="margin-top:8px;border-radius:10px;font-size:10px;color:var(--t2);line-height:1.6;overflow:hidden;"><div onclick="toggleTRM15Stats()" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;cursor:pointer;"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" style="vertical-align:-2px;margin-right:6px"><path d="M5 20V12" stroke="#19e6ff"/><path d="M12 20V5" stroke="#ff2dd0"/><path d="M19 20v-9" stroke="#ff8a2a"/></svg>ผลเสมือนสะสม · <b>${sum.n} ไม้</b> · <b style="color:${sum.g>=0?'#19e6ff':'#ff4d7a'}">${sum.g>=0?'+':''}${sum.g.toFixed(1)}R</b></span><span style="color:var(--t3);font-size:9px;">${stOpen?'ซ่อน ▲':'ดูรายละเอียด ▼'}</span></div>${stOpen?`<div style="padding:0 10px 7px;border-top:1px solid var(--border);padding-top:5px;">ชนะ ${sum.wr}% · หลังต้นทุน ${sum.net>=0?'+':''}${sum.net.toFixed(1)}R${sum.n<30?` <span style="color:var(--amber);">· ยังน้อยกว่า 30 ไม้ ห้ามสรุป</span>`:''}${rows?`<div style="margin-top:5px;border-top:1px solid var(--border);padding-top:4px;">${rows}</div>`:''}</div>`:''}</div>`:'<div style="margin-top:8px;font-size:9.5px;color:var(--t3);text-align:center;">ยังไม่มีไม้เสมือน</div>';
   body.innerHTML=main+stats;
   if(st.open){const pp=st.open;try{renderSignalProgressBar('trm15Prog',{dir:pp.dir>0?'BUY':'SELL',entry:pp.entry,sl:pp.sl,tp1:pp.tp1,tp2:pp.tp2},cur);}catch(e){}}
   const srcEl=document.getElementById('trm15Src');if(srcEl)srcEl.textContent=useSrv?'':'⚠️ ยังเชื่อม server ไม่ได้ ใช้ผลในเครื่องนี้ชั่วคราว (ตรวจ Worker URL/Auth Key)';
