@@ -3502,6 +3502,11 @@ html body .m2-pill{padding:2px 8px!important;font-size:8.8px!important;gap:3px;p
 .trs{border:1px solid transparent;background:linear-gradient(#0d1024,#0d1024) padding-box,linear-gradient(100deg,#19e6ff,#ff2dd0 55%,#ff8a2a) border-box;box-shadow:0 0 12px -3px rgba(255,45,208,.35)}
 .trs b{color:#fff}
 .trs>div:first-child>span:last-child{color:#ff9a6a!important}
+
+/* v21.244 Smart Summary: มิเตอร์เป็นแท่งตรงต่อเนื่อง · สีน้ำเงินผสมม่วง */
+html body .ss-meter{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:8px}
+html body .ss-meter b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2f6bff,#6a5cff 50%,#b46cff);box-shadow:0 0 10px rgba(110,100,255,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+html body .ss-vt{background:linear-gradient(90deg,#4f8cff,#8b6cff 55%,#c58cff)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;color:transparent}
 </style>
 <body>
 
@@ -5177,7 +5182,7 @@ html body .m2-pill{padding:2px 8px!important;font-size:8.8px!important;gap:3px;p
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.243 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.244 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -15572,7 +15577,7 @@ function renderSmartSummary(){
   const segs=Array.from({length:10},(_,k)=>`<i class="${k<Math.round(score)?'on':''}" style="--k:${k}"></i>`).join('');
   let html=`<div class="ss-hero ss-${tier}">
     <div class="ss-ring"><svg viewBox="0 0 60 60"><defs><linearGradient id="ssg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="ss-s1"/><stop offset=".5" class="ss-s2"/><stop offset="1" class="ss-s3"/></linearGradient></defs><circle cx="30" cy="30" r="24" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/><circle cx="30" cy="30" r="24" fill="none" stroke="url(#ssg)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off}" transform="rotate(-90 30 30)"/></svg><b>${score.toFixed(1)}</b><small>/10</small></div>
-    <div class="ss-hmain"><div class="ss-verdict"><span class="ss-vt">${csNoEmo(verdict)}</span></div><div class="ss-meter">${segs}</div>
+    <div class="ss-hmain"><div class="ss-verdict"><span class="ss-vt">${csNoEmo(verdict)}</span></div><div class="ss-meter"><b style="width:${Math.max(2,Math.min(100,score*10))}%"></b></div>
       <div class="ss-chips"><span class="ss-chip ss-cg">▲ ${nSup} สนับสนุน</span><span class="ss-chip ss-ca">● ${nMid} กลาง</span><span class="ss-chip ss-cr">▼ ${nCon} ขัดแย้ง</span></div></div>
   </div>
   <div class="ss-bal"><i class="ss-bg" style="flex:${nSup}"></i><i class="ss-ba" style="flex:${nMid}"></i><i class="ss-br" style="flex:${nCon}"></i></div>
