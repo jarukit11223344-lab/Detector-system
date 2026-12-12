@@ -3557,6 +3557,18 @@ html body #htfVerdict{padding:12px 14px!important;text-align:left!important;marg
 .dv-row span{display:block;font-size:9.5px;color:var(--t3);margin-top:2px;line-height:1.5}
 .dv-warn{padding:10px 14px;border-radius:12px;font-size:10.5px;color:#c9c3b0;background:rgba(245,197,24,.06);border:1px solid rgba(245,197,24,.4);line-height:1.5}
 .dv-warn b{color:#ffc83a}
+
+/* v21.249 Divergence: โทนสีวอลเปเปอร์ม่วง→ชมพู→ส้ม→เหลือง→น้ำเงิน + วงแหวนหนาเปิดล่าง */
+.dv-ring{flex:0 0 92px!important;width:92px!important;height:92px!important}
+#divergenceList .dv-t b{background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;display:inline-block;width:fit-content}
+.dv-c{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0)),rgba(20,16,50,.55)!important;border:1px solid transparent!important;background-clip:padding-box,border-box!important;position:relative}
+.dv-c::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,var(--k1),var(--k2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.dv-cb{--k1:#ff3d8a;--k2:#ff8a2a}.dv-cu{--k1:#3b6bff;--k2:#3fd0ff}.dv-cn{--k1:#8b5cff;--k2:#e05cff}.dv-cc{--k1:#ff9a2a;--k2:#ffd24a}
+.dv-c em{background:linear-gradient(90deg,var(--k1),var(--k2));-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+.dv-cb.on,.dv-cu.on{box-shadow:0 0 12px -2px var(--k1)}
+.dv-warn{background:linear-gradient(90deg,rgba(255,138,42,.12),rgba(255,210,74,.05))!important;border:1px solid transparent!important;position:relative}
+.dv-warn::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(90deg,#ff5a8a,#ff8a2a,#ffd24a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.dv-warn b{background:linear-gradient(90deg,#ff8a2a,#ffd24a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 </style>
 <body>
 
@@ -5230,7 +5242,7 @@ html body #htfVerdict{padding:12px 14px!important;text-align:left!important;marg
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.248 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.249 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -10866,6 +10878,7 @@ function renderDivergence(){
     else{st='mix';ttl='MIXED';col='#ffc83a';ic='<path d="M12 7v6M12 16.5v.5"/>';setB('MIXED','rgba(245,197,24,.15)','var(--amber)','rgba(245,197,24,.3)');desc='พบทั้ง Bearish และ Bullish divergence พร้อมกัน — สัญญาณขัดกัน';}
   }
   const net=nu-nb;
+  const G={ld:['#6b7bff','#b9c2ff'],no:['#8b5cff','#e05cff'],bear:['#ff3d8a','#ff9a2a'],bull:['#3b6bff','#3fe0ff'],mix:['#ff8a2a','#ffd24a']}[st],g1=G[0],g2=G[1];
   const rows=(results||[]).map(r=>{
     const c=r.type==='bearish'?'#ff5a8a':'#34e0a1';
     const lbl=r.type==='bearish'?'Bearish Divergence':'Bullish Divergence';
@@ -10873,8 +10886,8 @@ function renderDivergence(){
     const iWord=r.type==='bearish'?`${r.ind} กลับทำจุดต่ำกว่าเดิม`:`${r.ind} กลับทำจุดสูงกว่าเดิม`;
     return `<div class="dv-row" style="--c:${c}"><b>${lbl} (${r.ind})</b><span>${pWord} (${r.pFrom.toFixed(2)}→${r.pTo.toFixed(2)}) แต่ ${iWord} (${r.vFrom.toFixed(1)}→${r.vTo.toFixed(1)})</span></div>`;
   }).join('');
-  listEl.innerHTML=`<div class="dv dv-${st}" style="--dc:${col}">
-    <div class="dv-top"><svg class="dv-ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="5.2 5.2" style="filter:drop-shadow(0 0 4px ${col}99)"/><g fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="translate(14 14) scale(1.5)">${ic}</g></svg>
+  listEl.innerHTML=`<div class="dv dv-${st}" style="--dc:${col};--g1:${g1};--g2:${g2}">
+    <div class="dv-top">${(()=>{const fill=st==='ld'?0:st==='no'?100:Math.min(100,45+25*(nb+nu)),an=(135+270*fill/100)*Math.PI/180,kx=50+38*Math.cos(an),ky=50+38*Math.sin(an),sx=50+38*Math.cos(135*Math.PI/180),sy=50+38*Math.sin(135*Math.PI/180);const P='M21.1 78.9A38 38 0 1 1 78.9 78.9';return `<svg class="dv-ring" viewBox="0 0 100 100"><defs><linearGradient id="dvg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${g1}"/><stop offset="1" stop-color="${g2}"/></linearGradient></defs><path d="${P}" fill="none" stroke="rgba(150,140,255,.14)" stroke-width="13" stroke-linecap="round"/><path d="${P}" fill="none" stroke="url(#dvg)" stroke-width="13" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.max(1,fill)} 100" style="filter:drop-shadow(0 0 5px ${g1}88)"/><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="6.5" fill="#0b0e22" stroke="${g1}" stroke-width="2"/><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="2" fill="${g1}"/><circle cx="${kx.toFixed(1)}" cy="${ky.toFixed(1)}" r="7" fill="#0b0e22" stroke="${g2}" stroke-width="2.4"/><circle cx="${kx.toFixed(1)}" cy="${ky.toFixed(1)}" r="2.6" fill="${g2}"/><g fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(26 26) scale(1.9)">${ic}</g></svg>`})()}
     <div class="dv-t"><b>${ttl}</b><span>${desc}</span></div></div>
     <div class="dv-chips"><div class="dv-c dv-cb${nb?' on':''}"><em>BEAR</em><b>HH<i>/</i>LH</b></div><div class="dv-c dv-cu${nu?' on':''}"><em>BULL</em><b>LL<i>/</i>HL</b></div><div class="dv-c dv-cn"><em>NOISE</em><b>≥15%</b></div><div class="dv-c dv-cc"><em>CONF</em><b>${net>0?'+':net<0?'−':''}${Math.abs(net)}</b></div></div>
     ${rows}
