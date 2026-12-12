@@ -3569,6 +3569,9 @@ html body #htfVerdict{padding:12px 14px!important;text-align:left!important;marg
 .dv-cn em,.dv-cn b{background-image:linear-gradient(90deg,#9a6bff,#e05cff)}
 .dv-cc em,.dv-cc b{background-image:linear-gradient(90deg,#ff9a2a,#ffd24a)}
 .dv-warn b{background-image:linear-gradient(90deg,#ff8a2a,#ffd24a)}
+
+/* v21.250 HTF tile icon ขอบชัด */
+.hr-ic{border:2.5px solid rgba(255,255,255,.9)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--g1) 38%,transparent),0 0 16px -1px var(--g1)!important}
 </style>
 <body>
 
@@ -5242,7 +5245,7 @@ html body #htfVerdict{padding:12px 14px!important;text-align:left!important;marg
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.249 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.250 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -10356,7 +10359,6 @@ let watchlist=[
   {sym:'DXY',   price:null,chg:null},
   {sym:'WTI',   price:null,chg:null},
   {sym:'US10Y', price:null,chg:null},
-  {sym:'VIX',   price:null,chg:null},
 ];
 // v20.23 — เดิม DXY/EURUSD/USDJPY/WTI เป็นเลขตายตัว (103.42/1.0842/153.24/78.92 พร้อมสีเขียว-แดงและ % ปลอม) ไม่เคยอัปเดต → ตอนนี้ดึงค่าจริงชุดเดียวกับ ticker
 // สัญลักษณ์ที่ไม่มีแหล่งสด (EURUSD, USDJPY และที่ผู้ใช้เพิ่มเอง) แสดง "—" ไม่ใช่เลขเดา
@@ -10390,7 +10392,6 @@ function renderWatchlist(){
       <span class="wl-sym">${w.sym}</span>
       <span class="wl-price" style="${c===null?'color:var(--t3)':''}">${p}</span>
       <span class="wl-chg" style="background:${chgBg};color:${col};">${cStr}</span>
-      <button class="wl-del" onclick="removeWatchlist(${i})"${w.sym==='XAUUSD'?' style="visibility:hidden" tabindex="-1" aria-hidden="true"':''}>✕</button>
     </div>`;
   }).join('');
 }
@@ -15733,7 +15734,7 @@ function updateDailySummary(price,chg,hi,lo){
     else if(Math.abs(dayChg)>1)headline=`ทองเคลื่อนไหวแรง ${cs} วันนี้`;
     else headline=`ทองเคลื่อนไหว ${dayChg>=0?'ขึ้นเล็กน้อย':'ลงเล็กน้อย'} ${cs} · ตลาดค่อนข้างนิ่ง`;
     headEl.style.cssText='display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:var(--t1);line-height:1.45;margin-bottom:10px;';
-    headEl.innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" style="flex:0 0 22px"><rect x="3" y="11" width="5" height="10" rx="2" fill="#ff5a7a"/><rect x="10" y="4" width="5" height="17" rx="2" fill="#2fe08a"/><rect x="17" y="8" width="4" height="13" rx="2" fill="#22d3ee"/></svg><span>${headline}</span>`;
+    headEl.innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" style="flex:0 0 22px"><rect x="3" y="11" width="5" height="10" rx="2" fill="#ff2bd6"/><rect x="10" y="4" width="5" height="17" rx="2" fill="#19e65a"/><rect x="17" y="8" width="4" height="13" rx="2" fill="#19e6ff"/></svg><span>${headline}</span>`;
   }
   // Stats grid
   const statsEl=document.getElementById('dsStats');
@@ -15742,7 +15743,7 @@ function updateDailySummary(price,chg,hi,lo){
     const ok=hi&&lo&&hi>lo&&cur>0;
     const pct=ok?Math.max(0,Math.min(100,(cur-lo)/(hi-lo)*100)):0;
     const zone=pct>=80?'ใกล้ยอดวัน':pct<=20?'ใกล้ก้นวัน':'กลางช่วง';
-    const zc=pct>=80?'#ffb02e':pct<=20?'#22d3ee':'#a78bfa';
+    const zc=pct>=80?'#ff8a1a':pct<=20?'#19e6ff':'#b04bff';
     const rsiV=realTA?.rsi!=null?Math.max(0,Math.min(100,realTA.rsi)):null;
     // ── วงแหวน 3 ส่วน (สี่เหลี่ยมมน) ──
     const P='M60 12H74A34 34 0 0 1 108 46V74A34 34 0 0 1 74 108H46A34 34 0 0 1 12 74V46A34 34 0 0 1 46 12Z';
@@ -15754,16 +15755,16 @@ function updateDailySummary(price,chg,hi,lo){
     const seg=(st,len,stroke,extra)=>`<path d="${P}" pathLength="100" fill="none" stroke="${stroke}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${Math.max(.1,len-CAP).toFixed(2)} 200" stroke-dashoffset="${(-(st+CAP/2)).toFixed(2)}" ${extra||''}/>`;
     const s1=GAP/2,s2=s1+mL+GAP,s3=s2+gL+GAP;
     const lab=(st,len,txt,col)=>len>=9?`<text class="dsr-t" data-s="${(st+len/2).toFixed(2)}" fill="${col}">${txt}</text>`:'';
-    const ring=`<svg class="dsr-svg" viewBox="0 0 120 120"><defs><linearGradient id="dsrg" gradientUnits="userSpaceOnUse" x1="70" y1="10" x2="26" y2="110"><stop offset="0" stop-color="#ffb02e"/><stop offset=".5" stop-color="#e58bd8"/><stop offset="1" stop-color="#a06cf5"/></linearGradient></defs>
+    const ring=`<svg class="dsr-svg" viewBox="0 0 120 120"><defs><linearGradient id="dsrg" gradientUnits="userSpaceOnUse" x1="70" y1="10" x2="26" y2="110"><stop offset="0" stop-color="#ffd60a"/><stop offset=".33" stop-color="#ff8a1a"/><stop offset=".66" stop-color="#ff2bd6"/><stop offset="1" stop-color="#a23bff"/></linearGradient></defs>
       ${seg(0,100,'rgba(255,255,255,.04)')}
-      ${seg(s1,mL,'url(#dsrg)','style="filter:drop-shadow(0 0 4px rgba(200,120,230,.35))"')}${seg(s2,gL,'#585d6e')}${rsiV!=null?seg(s3,W,'#f3f3fa'):''}
+      ${seg(s1,mL,'url(#dsrg)','style="filter:drop-shadow(0 0 4px rgba(255,60,200,.4))"')}${seg(s2,gL,'#585d6e')}${rsiV!=null?seg(s3,W,'#f3f3fa'):''}
       ${ok?(mL>=9?`<text class="dsr-t" data-s="${((s1+4<25&&25<s1+mL-4)?25:s1+mL/2).toFixed(2)}" fill="#1d1030">${(cur-lo).toFixed(1)}</text>`:''):''}${ok?lab(s2,gL,(hi-cur).toFixed(1),'#fff'):''}${rsiV!=null?lab(s3,W,rsiV.toFixed(0),'#4a3a7a'):''}</svg>`;
     const ic=(d,c)=>`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     const rows=[
-      ['DAY HIGH',ic('<polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/>','#ff5a6e'),hi?hi.toFixed(2):'—','#ff5a6e'],
-      ['DAY LOW',ic('<polyline points="3 7 9 13 13 9 21 17"/><polyline points="15 17 21 17 21 11"/>','#4cc9ff'),lo?lo.toFixed(2):'—','#4cc9ff'],
-      ['RANGE',ic('<line x1="7" y1="3" x2="7" y2="21"/><rect x="4.5" y="8" width="5" height="8" rx="1"/><line x1="16" y1="5" x2="16" y2="19"/><rect x="13.5" y="9" width="5" height="6" rx="1"/>','#ffd23a'),rangePct+(rangePct==='—'?'':'%'),'#ffd23a'],
-      ['CHG TODAY',ic('<polygon points="12 4 21 19 3 19"/>',dayChg>=0?'#2fe08a':'#ff5a6e'),`${dayChg>=0?'+':''}${dayChg.toFixed(2)}%`,dayChg>=0?'#2fe08a':'#ff5a6e']];
+      ['DAY HIGH',ic('<polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/>','#ff3bd0'),hi?hi.toFixed(2):'—','#ff3bd0'],
+      ['DAY LOW',ic('<polyline points="3 7 9 13 13 9 21 17"/><polyline points="15 17 21 17 21 11"/>','#19e6ff'),lo?lo.toFixed(2):'—','#19e6ff'],
+      ['RANGE',ic('<line x1="7" y1="3" x2="7" y2="21"/><rect x="4.5" y="8" width="5" height="8" rx="1"/><line x1="16" y1="5" x2="16" y2="19"/><rect x="13.5" y="9" width="5" height="6" rx="1"/>','#ffe033'),rangePct+(rangePct==='—'?'':'%'),'#ffe033'],
+      ['CHG TODAY',ic('<polygon points="12 4 21 19 3 19"/>',dayChg>=0?'#19e65a':'#ff4a2a'),`${dayChg>=0?'+':''}${dayChg.toFixed(2)}%`,dayChg>=0?'#19e65a':'#ff4a2a']];
     statsEl.style.cssText='display:block;margin-bottom:6px;';
     statsEl.innerHTML=`<div class="dsp"><div class="dsp-main"><div class="dsr">${ring}<div class="dsr-c"><b>${ok?pct.toFixed(0)+'%':'—'}</b><small>${cur.toFixed(2)}</small></div></div>
       <div class="dsp-l">${rows.map(r=>`<div><span>${r[1]}<em>${r[0]}</em></span><b style="color:${r[3]}">${r[2]}</b></div>`).join('')}</div></div>
