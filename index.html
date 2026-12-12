@@ -3507,6 +3507,9 @@ html body .m2-pill{padding:2px 8px!important;font-size:8.8px!important;gap:3px;p
 html body .ss-meter{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:8px}
 html body .ss-meter b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2f6bff,#6a5cff 50%,#b46cff);box-shadow:0 0 10px rgba(110,100,255,.55),inset 0 1px 0 rgba(255,255,255,.3)}
 html body .ss-vt{background:linear-gradient(90deg,#4f8cff,#8b6cff 55%,#c58cff)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;color:transparent}
+
+/* v21.245 HTF Bias Lock: กรอบสถานะแบบกล่อง Next Event ของ Economic Calendar (ไล่สีจากมุมซ้าย · ขอบบาง · มุมมน) ใช้สีเดิม */
+html body #htfVerdict{border-radius:14px!important;padding:13px 14px!important;background:linear-gradient(120deg,var(--hv,rgba(245,197,24,.18)),transparent 72%),rgba(255,255,255,.02)!important;border:1px solid var(--hb,rgba(245,197,24,.42))!important;box-shadow:inset 0 0 22px -8px var(--hv,rgba(245,197,24,.3)),0 0 14px -6px var(--hb,rgba(245,197,24,.4))}
 </style>
 <body>
 
@@ -5182,7 +5185,7 @@ html body .ss-vt{background:linear-gradient(90deg,#4f8cff,#8b6cff 55%,#c58cff)!i
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.244 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.245 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -16495,13 +16498,13 @@ function updateHTFLock(price,chg){
 
   if(verdictEl){
     if(locked){
-      verdictEl.style.cssText=`padding:12px 14px;border-radius:12px;text-align:center;background:${lockBias==='BULLISH'?'rgba(34,211,153,.08)':'rgba(244,63,94,.08)'};border:1px solid ${lockBias==='BULLISH'?'rgba(34,211,153,.3)':'rgba(244,63,94,.3)'};`;
+      verdictEl.style.cssText=`padding:12px 14px;border-radius:12px;text-align:center;background:${lockBias==='BULLISH'?'rgba(34,211,153,.08)':'rgba(244,63,94,.08)'};border:1px solid ${lockBias==='BULLISH'?'rgba(34,211,153,.3)':'rgba(244,63,94,.3)'};--hv:${lockBias==='BULLISH'?'rgba(34,211,153,.2)':'rgba(244,63,94,.2)'};--hb:${lockBias==='BULLISH'?'rgba(34,211,153,.42)':'rgba(244,63,94,.42)'};`;
       const agreeCount=loadedTfs.filter(t=>t.bias.dir===lockBias).length;
       const winW=lockBias==='BULLISH'?bullW:bearW;
       verdictEl.innerHTML=`<div style="font-size:15px;font-weight:900;color:${lockCol};margin-bottom:3px;">${lockBias==='BULLISH'?'✅ LOCKED → BUY ONLY':'⛔ LOCKED → SELL ONLY'}</div><div style="font-size:10.5px;color:var(--t2);">${agreeCount}/${loadedTfs.length} TF เห็นตรงกัน (ถ่วงน้ำหนัก D1×3 > H4×2 > H1×1 = ${winW}/${totalW}) · อนุญาตให้เข้า ${lockBias==='BULLISH'?'BUY':'SELL'} เท่านั้น</div>`;
       if(badge){badge.textContent=`🔐 ${lockBias==='BULLISH'?'BUY LOCKED':'SELL LOCKED'}`;badge.style.color=lockCol;badge.style.background=lockCol.replace('var(--green)','rgba(34,211,153,.1)').replace('var(--red)','rgba(244,63,94,.1)');badge.style.borderColor=lockCol.replace('var(--green)','rgba(34,211,153,.25)').replace('var(--red)','rgba(244,63,94,.25)');}
     }else{
-      verdictEl.style.cssText='padding:12px 14px;border-radius:12px;text-align:center;background:rgba(245,197,24,.06);border:1px solid rgba(245,197,24,.2);';
+      verdictEl.style.cssText='padding:12px 14px;border-radius:12px;text-align:center;background:rgba(245,197,24,.06);border:1px solid rgba(245,197,24,.2);--hv:rgba(245,197,24,.18);--hb:rgba(245,197,24,.42);';
       verdictEl.innerHTML=`<div style="font-size:13px;font-weight:800;color:var(--amber);margin-bottom:3px;">HTF ยังไม่ Lock</div><div style="font-size:10px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">รอน้ำหนักฝั่งใดฝั่งหนึ่งถึง ≥4/${totalW} — อย่าเร่ง entry</div>`;
       if(badge){badge.textContent='⏳ NOT LOCKED';badge.style.color='var(--amber)';badge.style.background='rgba(245,197,24,.08)';badge.style.borderColor='rgba(245,197,24,.2)';}
     }
