@@ -3677,6 +3677,10 @@ html body #mkEvCard #extRiskGauge i{background:linear-gradient(180deg,rgba(255,2
 .ai-core.busy svg{animation:aiCorePulse 1s ease-in-out infinite}
 @keyframes aiCorePulse{0%,100%{box-shadow:0 0 18px rgba(120,100,255,.5),inset 0 0 14px rgba(160,150,255,.35)}50%{box-shadow:0 0 30px rgba(140,120,255,.85),inset 0 0 18px rgba(180,170,255,.5)}}
 @keyframes aiCoreSpin{0%{box-shadow:0 0 22px rgba(120,100,255,.6),inset 0 0 14px rgba(160,150,255,.4);filter:hue-rotate(0)}100%{box-shadow:0 0 22px rgba(120,100,255,.6),inset 0 0 14px rgba(160,150,255,.4);filter:hue-rotate(360deg)}}
+
+/* v21.267 Trading Sessions นาฬิกา: ชื่อเซสชัน/เวลาสว่างขึ้น */
+.sd-lg:not(.on){opacity:.95!important}
+.sd-lg em{color:#b4bbd6!important}
 </style>
 <body>
 
@@ -5328,7 +5332,7 @@ html body #mkEvCard #extRiskGauge i{background:linear-gradient(180deg,rgba(255,2
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.266 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.267 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -5422,10 +5426,10 @@ function renderSessDial(){ // v21.181 — นาฬิกา 24 ชม. (เว�
   const arc=(r,h1,h2)=>{const sp=((h2-h1)%24+24)%24||24;const[x1,y1]=pt(r,h1),[x2,y2]=pt(r,h1+sp);return `M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${sp>12?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;};
   const radii=[88,76,64,52];
   const rings=SESS.map((se,i)=>{const r=radii[i],op=isOpen(se,uh),h1=(se.o+7)%24,h2=(se.c+7)%24;
-    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="8"/><path d="${arc(r,h1,h2)}" fill="none" stroke="${sessUiCol(se)}" stroke-width="8" stroke-linecap="round" opacity="${op?1:.55}"${op?` style="filter:drop-shadow(0 0 4px ${sessUiCol(se)}88)"`:''}/>`;}).join('');
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="8"/><path d="${arc(r,h1,h2)}" fill="none" stroke="${sessUiCol(se)}" stroke-width="8" stroke-linecap="round" opacity="${op?1:.85}"${op?` style="filter:drop-shadow(0 0 4px ${sessUiCol(se)}88)"`:''}/>`;}).join('');
   const[hx1,hy1]=pt(36,tf),[hx2,hy2]=pt(94,tf);
   const lab=[['00',0],['06',6],['12',12],['18',18]].map(([t,h])=>{const[x,y]=pt(106,h);return `<text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)" font-family="monospace">${t}</text>`;}).join('');
-  const lg=SESS.map(se=>{const op=isOpen(se,uh);return `<div class="sd-lg${op?' on':''}"><span style="color:${sessUiCol(se)};font-weight:700;">● ${se.n}</span><em>${p2((se.o+7)%24)}:00–${p2((se.c+7)%24)}:00</em></div>`;}).join('');
+  const lg=SESS.map(se=>{const op=isOpen(se,uh);return `<div class="sd-lg${op?' on':''}"><span style="color:color-mix(in srgb,${sessUiCol(se)} 58%,#fff);font-weight:800;text-shadow:0 0 8px ${sessUiCol(se)}66;">● ${se.n}</span><em>${p2((se.o+7)%24)}:00–${p2((se.c+7)%24)}:00</em></div>`;}).join('');
   el.innerHTML=`<div class="sd-wrap"><svg viewBox="-14 -14 228 228" class="sd-svg">${rings}<line x1="${hx1.toFixed(1)}" y1="${hy1.toFixed(1)}" x2="${hx2.toFixed(1)}" y2="${hy2.toFixed(1)}" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>${lab}<text x="${cx}" y="${cy+3}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff" font-family="var(--sans)">${p2(th)}:${p2(tm)}</text><text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,.55)">เวลาไทย</text></svg><div class="sd-legend">${lg}</div></div>`;
 }
 function tickClock(){
