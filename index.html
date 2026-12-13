@@ -3734,6 +3734,73 @@ html body #mkEvCard #extRiskGauge{height:12px;border-radius:8px;margin:12px 0 5p
 html body #mkEvCard #extRiskGauge b{width:10px;height:20px;margin:-10px 0 0 -5px;border-radius:6px;border:0;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.7)}
 #mkEvCard .mk-gl{font-size:9px}
 #mkEvCard #extRiskDetail{font-size:9.5px!important;margin-top:7px!important}
+
+/* v21.271 — AI Chart Analysis + Risk Calculator redesign */
+.section-card:has(#caDropZone){background-image:none}
+html body #caDropZone{border:0!important;border-radius:22px!important;padding:34px 16px!important;background:radial-gradient(ellipse at 50% 40%,rgba(80,70,200,.28),rgba(20,22,60,.55) 70%),#0d1030!important;box-shadow:0 0 28px rgba(110,90,255,.14)}
+#caDropZone .ca-c{position:absolute;width:28px;height:28px;border:0 solid #8f86ff;pointer-events:none;filter:drop-shadow(0 0 5px rgba(130,120,255,.7))}
+#caDropZone .ca-c.tl{left:16px;top:16px;border-width:4px 0 0 4px;border-top-left-radius:16px}
+#caDropZone .ca-c.tr{right:16px;top:16px;border-width:4px 4px 0 0;border-top-right-radius:16px}
+#caDropZone .ca-c.bl{left:16px;bottom:16px;border-width:0 0 4px 4px;border-bottom-left-radius:16px}
+#caDropZone .ca-c.br{right:16px;bottom:16px;border-width:0 4px 4px 0;border-bottom-right-radius:16px}
+#caDropZone .ca-cam{width:50px;height:50px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22)}
+.ca-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:9px;margin-bottom:10px;position:relative;z-index:1}
+.ca-t{position:relative;padding:11px 14px 10px;border-radius:20px;background:rgba(255,255,255,.045);min-width:0}
+.ca-t .clbl{font-size:10px;font-weight:800;letter-spacing:.9px;color:#9aa0bd;margin:0 0 2px}
+.ca-ff .clbl{text-transform:none;letter-spacing:.2px;font-size:11px}
+.ca-t select.cinp{appearance:none;-webkit-appearance:none;background:transparent!important;border:0!important;box-shadow:none!important;padding:0 22px 0 0!important;font-family:var(--sans);font-size:17px;font-weight:800;color:#fff;width:100%;white-space:normal;line-height:1.25}
+.ca-ff select.cinp{font-size:13px}
+.ca-t::after{content:'';position:absolute;right:13px;top:50%;width:12px;height:16px;margin-top:-6px;opacity:.65;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16' fill='none' stroke='%23c9cde6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 6 4-4 4 4M2 10l4 4 4-4'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+#caBtn{grid-column:2;grid-row:1/3;margin:0!important;width:auto;height:100%;min-height:104px;flex-direction:column;justify-content:flex-end;gap:8px;padding:16px 10px 14px;border-radius:26px!important;border:0!important;color:#fff!important;font-family:var(--sans);font-size:12.5px!important;font-weight:800;line-height:1.35;text-align:center;letter-spacing:0;background:linear-gradient(160deg,#5b4df0,#4331c8 60%,#3a2aa8)!important;box-shadow:0 0 26px rgba(100,80,255,.38),inset 0 1px 0 rgba(255,255,255,.18);position:relative}
+#caBtn::before{content:'';width:54px;height:54px;border-radius:50%;border:4px solid #fff;box-sizing:border-box;position:absolute;left:50%;top:18px;margin-left:-27px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234331c8'%3E%3Cpath d='M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6zM17.5 12l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+#caBtn{padding-top:84px}
+#caBtn::before{inset:auto!important;right:auto!important;bottom:auto!important;transform:none!important;transition:none!important;left:50%!important;top:18px!important;opacity:1!important}
+#caBtn:disabled{opacity:.8!important}
+#caBtn:disabled{opacity:.55}
+#caNoChartBtn{border:0!important;border-radius:999px!important;background:rgba(255,255,255,.045)!important;color:#c3c8e0!important;font-size:12.5px!important;font-weight:600!important;padding:14px 16px!important;text-align:left}
+.section-card:has(#caDropZone) .clbl[style]{font-weight:800}
+#caContext{border:0!important;border-radius:20px!important;background:rgba(255,255,255,.045)!important;padding:12px 14px!important}
+@media(max-width:360px){.ca-t select.cinp{font-size:15px}}
+
+/* Risk Calculator */
+.section-card:has(#cAcc) .rc-src{background:rgba(255,255,255,.05);border-radius:999px;padding:5px;gap:4px;margin:4px 0 12px}
+.section-card:has(#cAcc) .rc-src-l{padding:0 8px 0 8px;font-size:11px;color:#a9aeca}
+.section-card:has(#cAcc) .rc-src button{flex:1;border:0;background:transparent;font-size:12.5px;padding:9px 6px;color:#9aa0bd}
+.section-card:has(#cAcc) .rc-src button.on{color:#fff;background:linear-gradient(135deg,#5b4df0,#6a5cff);box-shadow:0 0 16px rgba(100,80,255,.5)}
+.rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px}
+.rc-t{position:relative;padding:14px 16px;border-radius:22px;background:rgba(255,255,255,.045);min-width:0}
+.rc-t .clbl{font-size:11px;font-weight:800;letter-spacing:1px;color:#a2a7c2;margin:0 0 6px}
+.rc-t .cinp{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;font-family:var(--sans);font-weight:800;color:#fff;font-size:21px;width:100%;-moz-appearance:textfield}
+.rc-t .cinp::-webkit-outer-spin-button,.rc-t .cinp::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.rc-acc{padding-top:16px;padding-bottom:16px}
+.rc-acc .cinp{font-size:34px;margin-top:14px}
+.rc-rsk{background:linear-gradient(150deg,rgba(40,200,120,.16),rgba(20,60,50,.25) 70%)}
+.rc-rsk .cinp{font-size:34px;color:#4dff9d;text-shadow:0 0 14px rgba(60,255,150,.35)}
+.rc-cap{font-size:10.5px;color:#9aa0bd;margin-top:4px}
+.rc-ent,.rc-stp{padding-top:13px;padding-bottom:13px;border-left:3px solid #34e08a}
+.rc-stp{border-left-color:#ff6a4a}
+.rc-ent .cinp,.rc-stp .cinp{font-size:23px}
+.rc-stp .cinp{color:#ff8a6a}
+.section-card:has(#cAcc) .risk-pills{background:rgba(255,255,255,.045);border-radius:22px;padding:14px 16px 13px;margin:0 0 9px}
+.section-card:has(#cAcc) .risk-pills .rp-t{font-family:var(--sans);font-size:13px;color:#b7bcd6;margin-bottom:12px;align-items:center}
+.section-card:has(#cAcc) .risk-pills .rp-t span:first-child b{font-size:26px;font-weight:800;color:#fff;margin:0 3px}
+.section-card:has(#cAcc) .risk-pills .rp-t span:first-child{font-weight:700}
+.section-card:has(#cAcc) .risk-pills .rp-t span:last-child{font-size:11px}
+.section-card:has(#cAcc) .risk-pills .rp-r{align-items:flex-end;gap:5px;height:56px}
+.section-card:has(#cAcc) .risk-pills .rp-r i{border:0;border-radius:12px;background:rgba(255,255,255,.055);align-self:flex-end}
+.section-card:has(#cAcc) .risk-pills .rp-r i:nth-child(1){height:22px}.section-card:has(#cAcc) .risk-pills .rp-r i:nth-child(2){height:26px}.section-card:has(#cAcc) .risk-pills .rp-r i:nth-child(3){height:30px}.section-card:has(#cAcc) .risk-pills .rp-r i:nth-child(4){height:34px}.section-card:has(#cAcc) .risk-pills .rp-r i:nth-child(5){height:40px}.section-card:has(#cAcc) .risk-pills .rp-r i:nth-child(6){height:46px}.section-card:has(#cAcc) .risk-pills .rp-r i:nth-child(7){height:52px}.section-card:has(#cAcc) .risk-pills .rp-r i:nth-child(8){height:58px}
+#kellyHint{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.045);border-radius:22px;padding:14px 16px;margin:0 0 12px!important;font-size:11px!important;color:#a9aeca}
+#kellyHint:empty{display:none}
+#kellyHint .kl-ring{flex:none;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(#3fb8ff calc(var(--p)*360deg),rgba(255,255,255,.08) 0);-webkit-mask:radial-gradient(circle,transparent 0 22px,#000 23px);mask:radial-gradient(circle,transparent 0 22px,#000 23px);position:relative}
+#kellyHint .kl-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff;-webkit-mask:none}
+#kellyHint .kl-tx{display:flex;flex-direction:column;gap:3px;line-height:1.5}
+#kellyHint .kl-tx strong{font-size:14px;color:#fff}
+.rc-act{display:flex;align-items:center;gap:12px;margin-top:4px}
+.rc-calc{flex:1;margin:0!important;padding:17px 14px!important;border-radius:999px!important;border:0!important;color:#fff!important;font-size:16px!important;font-weight:800;font-family:var(--sans);letter-spacing:0;background:linear-gradient(90deg,#3aa8ff,#7a5cff 60%,#b05cf5)!important;box-shadow:0 0 22px rgba(120,90,255,.4)}
+.rc-ring{position:relative;flex:none;width:58px;height:58px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.04)}
+.rc-ring .cd-fill{position:absolute;inset:0;width:auto!important;height:auto!important;border-radius:50%!important;transform:none!important;transition:none!important;background:conic-gradient(#a45cf5 calc(var(--p,1)*360deg),rgba(255,255,255,.07) 0)!important;-webkit-mask:radial-gradient(circle,transparent 0 21px,#000 22px);mask:radial-gradient(circle,transparent 0 21px,#000 22px)}
+.rc-ring span{position:relative;font-size:12.5px;font-weight:800;color:#e6e8ff;font-family:var(--sans)}
+.rc-refresh{width:100%;margin-top:12px;padding:15px;border-radius:999px;border:1px solid rgba(120,110,255,.35);background:linear-gradient(180deg,#171a4a,#101340);color:#b9b4ff;font-size:15px;font-weight:800;font-family:var(--sans);display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}
 </style>
 <body>
 
@@ -4582,27 +4649,26 @@ html body #mkEvCard #extRiskGauge b{width:10px;height:20px;margin:-10px 0 0 -5px
     ondragover="event.preventDefault();this.style.borderColor='var(--violet)';this.style.background='rgba(139,92,246,.1)';"
     ondragleave="this.style.borderColor='rgba(139,92,246,.3)';this.style.background='rgba(139,92,246,.04)';"
     ondrop="event.preventDefault();this.style.borderColor='rgba(139,92,246,.3)';this.style.background='rgba(139,92,246,.04)';handleChartDrop(event);">
+    <i class="ca-c tl"></i><i class="ca-c tr"></i><i class="ca-c bl"></i><i class="ca-c br"></i>
     <div id="caPlaceholder">
-      <div style="font-size:32px;margin-bottom:8px;">📸</div>
+      <div class="ca-cam"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.4-2h6.2l1.4 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.3"/></svg></div>
       <div style="font-size:13px;font-weight:600;color:var(--t1);margin-bottom:4px;">วาง หรือ คลิกเพื่อเลือกรูป Chart</div>
       <div style="font-size:11px;color:var(--t3);">รองรับ JPG, PNG, WEBP · ขนาดไม่เกิน 5MB</div>
     </div>
     <img id="caPreview" style="display:none;max-width:100%;max-height:280px;border-radius:10px;object-fit:contain;" alt="Chart preview"/>
   </div>
   <input type="file" id="caFileInp" accept="image/*" style="display:none;" onchange="handleChartFile(this.files[0])"/>
-  <!-- ข้อ 2: "I don't have a chart" — เผื่อ user ไม่มีรูปกราฟพร้อม ใช้ข้อมูล indicator สดแทนได้ ไม่บังคับต้องมีรูปเสมอไป -->
-  <button id="caNoChartBtn" onclick="toggleNoChartMode()" style="width:100%;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--t2);font-size:11px;font-weight:600;padding:9px;border-radius:9px;cursor:pointer;margin-bottom:12px;position:relative;z-index:1;">📝 ไม่มีรูป Chart ตอนนี้ — ใช้ข้อมูลราคาสด/Indicator แทน</button>
   <!-- Options -->
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;position:relative;z-index:1;">
-    <div>
-      <div class="clbl">Timeframe ของ Chart</div>
+  <div class="ca-grid">
+    <div class="ca-t ca-tf">
+      <div class="clbl">Timeframe</div>
       <select class="cinp" id="caTF">
         <option>M5</option><option>M15</option><option value="H1" selected>H1</option>
         <option>H4</option><option>D1</option><option>W1</option>
       </select>
     </div>
-    <div>
-      <div class="clbl">สิ่งที่อยากให้โฟกัส</div>
+    <div class="ca-t ca-ff">
+      <div class="clbl">โฟกัส</div>
       <select class="cinp" id="caFocus">
         <option value="overall">ภาพรวม Buy/Sell/Wait</option>
         <option value="entry">จุดเข้า Entry ที่ดี</option>
@@ -4611,7 +4677,10 @@ html body #mkEvCard #extRiskGauge b{width:10px;height:20px;margin:-10px 0 0 -5px
         <option value="support">Support &amp; Resistance</option>
       </select>
     </div>
+    <button id="caBtn" class="sig-btn btn-indigo" onclick="analyzeChart()" disabled>วิเคราะห์ Chart ด้วย AI</button>
   </div>
+  <!-- ข้อ 2: "I don't have a chart" — เผื่อ user ไม่มีรูปกราฟพร้อม ใช้ข้อมูล indicator สดแทนได้ ไม่บังคับต้องมีรูปเสมอไป -->
+  <button id="caNoChartBtn" onclick="toggleNoChartMode()" style="width:100%;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--t2);font-size:11px;font-weight:600;padding:9px;border-radius:9px;cursor:pointer;margin-bottom:12px;position:relative;z-index:1;">ไม่มีรูป Chart ตอนนี้ — ใช้ข้อมูลราคาสด/Indicator แทน</button>
   <!-- ข้อ 3: Additional context พร้อม character counter -->
   <div style="margin-bottom:12px;position:relative;z-index:1;">
     <div class="clbl" style="display:flex;justify-content:space-between;align-items:center;">
@@ -4625,9 +4694,6 @@ html body #mkEvCard #extRiskGauge b{width:10px;height:20px;margin:-10px 0 0 -5px
     <div id="caStepDots" style="display:flex;gap:4px;margin-bottom:8px;"></div>
     <div id="caStepDesc" style="font-size:10.5px;color:var(--t3);text-align:center;"></div>
   </div>
-  <button id="caBtn" class="sig-btn btn-indigo" style="margin-bottom:12px;position:relative;z-index:1;" onclick="analyzeChart()" disabled>
-    🤖 วิเคราะห์ Chart ด้วย AI
-  </button>
   <div id="caResult" style="display:none;position:relative;z-index:1;">
     <div id="caVerdict" style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;margin-bottom:12px;"></div>
     <!-- ดึง Entry/SL/TP1/TP2/R:R จากคำตอบ AI มาโชว์เป็นการ์ดชัดๆ แทนที่จะให้จมอยู่ในข้อความยาวด้านล่าง -->
@@ -4725,26 +4791,23 @@ html body #mkEvCard #extRiskGauge b{width:10px;height:20px;margin:-10px 0 0 -5px
 <div class="section-card sc-indigo">
   <div class="sh sh-nw"><div><div class="sh-title">Risk Calculator</div><div class="sh-sub">Auto-fill จาก Signal</div></div><span class="sh-badge sb-i">Smart</span></div>
   <div class="rc-src" id="rcSrcRow"><span class="rc-src-l">ดึงค่าจาก</span><button type="button" data-s="qs" onclick="setRCSrc('qs')">Quick Signal</button><button type="button" data-s="tr" onclick="setRCSrc('tr')">Trend Rider</button></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px;">
-    <div><div class="clbl">Account ($)</div><input class="cinp" type="number" id="cAcc" value="10000"></div>
-    <div><div class="clbl">Risk %</div><input class="cinp" type="number" id="cRisk" value="1" step="0.1"></div>
-    <div><div class="clbl">Entry</div><input class="cinp" type="number" id="cEntry" value="4300"></div>
-    <div><div class="clbl">Stop Loss</div><input class="cinp" type="number" id="cStop" value="4282"></div>
+  <div class="rc-grid">
+    <div class="rc-t rc-acc"><div class="clbl">Account ($)</div><input class="cinp" type="number" id="cAcc" value="10000"></div>
+    <div class="rc-t rc-rsk"><div class="clbl">Risk %</div><input class="cinp" type="number" id="cRisk" value="1" step="0.1"><div class="rc-cap" id="rcRiskCap"></div></div>
+    <div class="rc-t rc-ent"><div class="clbl">Entry</div><input class="cinp" type="number" id="cEntry" value="4300"></div>
+    <div class="rc-t rc-stp"><div class="clbl">Stop Loss</div><input class="cinp" type="number" id="cStop" value="4282"></div>
   </div>
   <!-- v17 — Half-Kelly Position Sizing suggestion: ไม่บังคับใช้ แค่โชว์ให้เทียบกับ Risk % ที่ตั้งเอง ต้อง sample
     ≥20 ไม้ปิดจบแล้วก่อน (เกณฑ์เดียวกับ Factor Win-Rate Attribution กันเชื่อถือเลขจาก sample เล็กเกินไป) -->
   <div id="kellyHint" style="font-size:9.5px;color:var(--t3);line-height:1.5;margin:2px 0 6px;"></div>
-  <button class="sig-btn btn-indigo" style="margin-top:6px;" onclick="calcPos()">⚡ Calculate Position</button>
+  <div class="rc-act"><button class="sig-btn btn-indigo rc-calc" onclick="calcPos()"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>Calculate Position</button><div class="rc-ring"><div class="cd-fill" id="cdFill"></div><span id="cdEl">30s</span></div></div>
   <div class="cres" id="cRes" style="display:none;">
     <div class="crb"><div class="crl">Lot Size</div><div class="crv" style="color:var(--indigo);" id="rLot">—</div></div>
     <div class="crb"><div class="crl">Risk $</div><div class="crv" style="color:var(--red);" id="rRisk">—</div></div>
     <div class="crb"><div class="crl" id="rProfitL">Profit</div><div class="crv" style="color:var(--green);" id="rProfit">—</div></div>
   </div>
   <div id="rcExtra" class="rc-extra"></div>
-  <div class="hdiv"></div>
-  <div class="cd-row"><span>Next price update</span><span id="cdEl" style="font-family:var(--mono);color:var(--indigo);">30s</span></div>
-  <div class="cd-bar"><div class="cd-fill" id="cdFill" style="width:100%;"></div></div>
-  <button onclick="fetchGoldPrice()" style="width:100%;margin-top:10px;padding:9px;border-radius:10px;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2);color:var(--indigo);font-size:12px;font-weight:700;cursor:pointer;font-family:var(--sans);">🔄 Refresh Price</button>
+  <button class="rc-refresh" onclick="fetchGoldPrice()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg>Refresh Price</button>
 </div>
 
 <div id="secIndicators"></div>
@@ -5389,7 +5452,7 @@ html body #mkEvCard #extRiskGauge b{width:10px;height:20px;margin:-10px 0 0 -5px
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.270 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.271 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -10221,7 +10284,7 @@ function renderKellyHint(){
   const k=computeHalfKellySuggestion();
   if(!k){el.innerHTML='';return;}
   if(k.insufficientSample){
-    el.innerHTML=`ℹ️ Half-Kelly Position Sizing: มีไม้ปิดจบแล้ว ${k.sampleSize}/20 ไม้ (ต้องการอย่างน้อย 20 ไม้จาก Signal History ถึงจะเริ่มมีความหมายทางสถิติพอเสนอ Risk % ได้)`;
+    el.innerHTML=`<div class="kl-ring" style="--p:${Math.min(1,k.sampleSize/20)}"><b>${k.sampleSize}</b></div><div class="kl-tx"><strong>Half-Kelly · ${k.sampleSize}/20 ไม้</strong><span>ต้องการอย่างน้อย 20 ไม้จาก Signal History ถึงจะเริ่มมีความหมายทางสถิติพอเสนอ Risk % ได้</span></div>`;
     return;
   }
   if(k.halfKelly<=0){
@@ -16248,7 +16311,7 @@ function toggleNoChartMode(){
   if(caNoChartMode){
     clearChartAnalysis(); // เคลียร์รูปเดิม (ถ้ามี) กันสับสนว่าจะใช้รูปหรือใช้ indicator
     dropZone.style.display='none';
-    noChartBtn.textContent='📸 มีรูป Chart แล้ว — กลับไปอัปโหลดรูป';
+    noChartBtn.textContent='มีรูป Chart แล้ว — กลับไปอัปโหลดรูป';
     noChartBtn.style.background='rgba(139,92,246,.1)';
     noChartBtn.style.borderColor='rgba(139,92,246,.35)';
     btn.disabled=false; // ไม่ต้องรอรูป เปิดปุ่มวิเคราะห์ได้เลย
@@ -16256,7 +16319,7 @@ function toggleNoChartMode(){
     document.getElementById('caBadge').style.color='var(--violet)';
   }else{
     dropZone.style.display='block';
-    noChartBtn.textContent='📝 ไม่มีรูป Chart ตอนนี้ — ใช้ข้อมูลราคาสด/Indicator แทน';
+    noChartBtn.textContent='ไม่มีรูป Chart ตอนนี้ — ใช้ข้อมูลราคาสด/Indicator แทน';
     noChartBtn.style.background='rgba(255,255,255,.03)';
     noChartBtn.style.borderColor='var(--border)';
     btn.disabled=!caImageBase64;
@@ -16368,7 +16431,7 @@ ${liveDataBlock}${userCtx ? `\nบริบทเพิ่มเติมจา�
   const btn = document.getElementById('caBtn');
   const badge = document.getElementById('caBadge');
   btn.disabled = true;
-  btn.textContent = '🤖 กำลังวิเคราะห์...';
+  btn.textContent = 'กำลังวิเคราะห์...';
   badge.textContent = 'Analyzing...';
   badge.style.color = 'var(--amber)';
   document.getElementById('caResult').style.display = 'none';
@@ -16491,7 +16554,7 @@ ${liveDataBlock}${userCtx ? `\nบริบทเพิ่มเติมจา�
 
   stopCAStepper(); // ข้อ 1
   btn.disabled = false;
-  btn.textContent = '🤖 วิเคราะห์ Chart ด้วย AI';
+  btn.textContent = 'วิเคราะห์ Chart ด้วย AI';
 }
 
 function clearChartAnalysis() {
@@ -18222,5 +18285,10 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
   function tint(el){const t=(el.textContent||'').trim();el.classList.remove('hg-b','hg-s');if(/^[+-]?\d/.test(t))el.classList.add(t[0]==='-'?'hg-s':'hg-b');}
   ids.forEach(id=>{const el=document.getElementById(id);if(!el)return;tint(el);try{new MutationObserver(()=>tint(el)).observe(el,{childList:true,characterData:true,subtree:true});}catch(e){}});
 })();</script>
+<script>
+// v21.271 — Risk Calculator: คำบรรยายใต้ช่อง Risk % (= $ · สถานะ) อ่านจากค่าในช่องเดิม
+(function(){function u(){try{const a=parseFloat(document.getElementById('cAcc').value),r=parseFloat(document.getElementById('cRisk').value),c=document.getElementById('rcRiskCap');if(!c)return;if(!(a>0)||!(r>=0)){c.textContent='';return;}const l=r<=1?'ปลอดภัย':r<=2?'ระวัง':'เสี่ยงสูง';c.textContent='= $'+(a*r/100).toFixed(0)+' · '+l;}catch(e){}}
+['cAcc','cRisk'].forEach(i=>{const e=document.getElementById(i);if(e){e.addEventListener('input',u);e.addEventListener('change',u);}});u();setInterval(u,3000);})();
+</script>
 </body>
 </html>
