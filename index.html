@@ -3645,6 +3645,29 @@ html body #mkEvCard #extRiskGauge i{background:linear-gradient(180deg,rgba(255,2
 .pt-td{font-size:10px;color:#9aa1bb;text-align:center;line-height:1.5}
 #patternAdvice.pt-adv{display:flex;align-items:center;gap:7px;padding:10px 14px;border-radius:16px;font-size:11.5px!important;color:#cfd4e6;background:color-mix(in srgb,var(--pc) 8%,transparent);border:1px solid color-mix(in srgb,var(--pc) 35%,transparent)}
 #patternAdvice.pt-adv svg{width:15px;height:15px;flex:none}
+
+/* v21.265 AI Signal Generator: orbit hero + chips + legend */
+.ai-hero{position:relative;padding:12px 12px 16px;border-radius:24px;background:radial-gradient(ellipse at 50% 48%,rgba(110,90,255,.22),transparent 62%),rgba(255,255,255,.03);border:1px solid rgba(140,130,255,.14);cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:center}
+.ai-chips{display:flex;justify-content:space-between;gap:6px}
+.ai-chip{padding:6px 14px;border-radius:99px;font-size:12.5px;font-weight:800;font-family:var(--mono);background:rgba(255,255,255,.06)}
+.ai-c-p{color:#ffd60a}.ai-c-c{background:rgba(47,216,106,.12)}.ai-c-s{color:#2fd86a!important;background:rgba(47,216,106,.12);font-family:var(--sans)}
+.ai-orbit{position:relative;width:min(300px,100%);aspect-ratio:300/210;margin:2px auto 0}
+.ai-rings{position:absolute;inset:0;width:100%;height:100%}
+.ai-core{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#5a4bff,#2a2275 75%);border:3px solid #8f84ff;box-shadow:0 0 22px rgba(120,100,255,.55),inset 0 0 14px rgba(160,150,255,.35);display:flex;align-items:center;justify-content:center}
+.ai-core svg{width:30px;height:30px}
+.ai-nd{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(12,14,36,.85)}
+.ai-nd svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ai-n-p{left:24%;top:27%;color:#ffd60a;border:2px solid #ffd60a;box-shadow:0 0 12px rgba(255,214,10,.4)}
+.ai-n-t{left:76%;top:27%;color:#22d3ee;border:2px solid #22d3ee;box-shadow:0 0 12px rgba(34,211,238,.4)}
+.ai-n-s{left:50%;top:93%;color:#a99bff;border:2px solid #8f84ff;box-shadow:0 0 12px rgba(140,130,255,.4)}
+.ai-ttl{font-family:var(--display);font-size:21px;font-weight:900;letter-spacing:4px;color:#fff;margin-top:6px}
+.ai-sub{font-size:11px;color:#a2a9c2;margin-top:6px}
+.ai-leg{display:flex;justify-content:center;gap:22px;margin:12px 0 10px;font-size:13px;font-weight:700;color:#c9cde0}
+.ai-leg span{display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.ai-leg i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 6px currentColor}
+.ai-row{gap:10px!important;align-items:center}
+.ai-inp{border-radius:99px!important;padding:13px 18px!important;font-size:13px!important}
+.ai-go{display:inline-flex;align-items:center;gap:6px;border:none!important;border-radius:99px!important;padding:13px 24px!important;font-size:14px!important;font-weight:800;color:#fff!important;background:linear-gradient(135deg,#6a4dff,#a36bff)!important;box-shadow:0 4px 16px rgba(120,90,255,.45)}
 </style>
 <body>
 
@@ -4428,49 +4451,27 @@ html body #mkEvCard #extRiskGauge i{background:linear-gradient(180deg,rgba(255,2
     <span class="sh-badge sb-v">Claude AI</span>
   </div>
 
-  <!-- Context bar -->
-  <div style="background:rgba(0,0,0,.2);border-radius:10px;padding:9px 12px;margin-bottom:12px;border:1px solid rgba(255,255,255,.06);">
-    <div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;">ข้อมูลที่ AI ใช้วิเคราะห์</div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--t2);">
-      <span>Price: <span style="font-family:var(--mono);color:var(--gold);" id="aiPriceRef">—</span></span>
-      <span>Chg: <span id="aiChgRef" style="font-family:var(--mono);color:var(--green);">—</span></span>
-      <span>Session: <span id="aiSessRef" style="color:var(--green);">—</span></span>
+  <!-- AI hero: orbit + data chips -->
+  <div class="ai-hero" id="aiGenNode" role="button" tabindex="0" onclick="aiGenTap()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();aiGenTap();}">
+    <div class="ai-chips">
+      <span class="ai-chip ai-c-p" id="aiPriceRef">—</span>
+      <span class="ai-chip ai-c-c" id="aiChgRef">—</span>
+      <span class="ai-chip ai-c-s" id="aiSessRef">—</span>
     </div>
+    <div class="ai-orbit">
+      <svg viewBox="0 0 300 210" class="ai-rings"><circle cx="150" cy="105" r="98" fill="none" stroke="rgba(150,140,255,.28)" stroke-width="1" stroke-dasharray="3 5"/><circle cx="150" cy="105" r="78" fill="none" stroke="rgba(150,140,255,.22)" stroke-width="1.2"/><circle cx="150" cy="105" r="58" fill="none" stroke="rgba(150,140,255,.3)" stroke-width="1.2"/></svg>
+      <div class="ai-core"><svg viewBox="0 0 24 24"><path d="M10 3l1.6 5.4L17 10l-5.4 1.6L10 17l-1.6-5.4L3 10l5.4-1.6z" fill="#fff"/><path d="M18 14l.9 2.6L21.5 17.5l-2.6.9L18 21l-.9-2.6-2.6-.9 2.6-.9z" fill="#fff"/></svg></div>
+      <div class="ai-nd ai-n-p" onclick="event.stopPropagation();showAIInputDetail('price')"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+      <div class="ai-nd ai-n-t" onclick="event.stopPropagation();showAIInputDetail('trend')"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+      <div class="ai-nd ai-n-s" onclick="event.stopPropagation();showAIInputDetail('session')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
+    </div>
+    <div class="ai-ttl" id="aiGenLbl">AI ANALYSIS</div>
+    <div class="ai-sub" id="aiGenSub">Claude Sonnet · Gold Expert · แตะเพื่อ Generate Signal</div>
   </div>
-
-  <!-- API Gateway node (Platform Connections style) -->
-  <div class="api-node" id="aiGenNode" role="button" tabindex="0" onclick="aiGenTap()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();aiGenTap();}" style="cursor:pointer;-webkit-tap-highlight-color:transparent;">
-    <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-    <div class="api-node-lbl" id="aiGenLbl">AI ANALYSIS</div>
-    <div class="api-node-sub" id="aiGenSub">Claude Sonnet · Gold Expert · แตะเพื่อ Generate Signal</div>
-  </div>
-
-  <!-- Input channels (like Frontend/Backend grid) -->
-  <div class="plat-group" style="margin-bottom:12px;">
-    <div class="plat-title">
-      <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
-      Input Data Sources
-    </div>
-    <div class="plat-icons">
-      <div class="plat-cell" onclick="showAIInputDetail('price')">
-        <div class="plat-ico" style="background:rgba(245,197,24,.14);color:var(--gold);">
-          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
-        </div>
-        <span class="plat-lbl">Price</span>
-      </div>
-      <div class="plat-cell" onclick="showAIInputDetail('trend')">
-        <div class="plat-ico" style="background:rgba(34,211,238,.14);color:var(--cyan);">
-          <svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>
-        </div>
-        <span class="plat-lbl">Trend</span>
-      </div>
-      <div class="plat-cell" onclick="showAIInputDetail('session')">
-        <div class="plat-ico" style="background:rgba(99,102,241,.14);color:var(--indigo);">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-        </div>
-        <span class="plat-lbl">Session</span>
-      </div>
-    </div>
+  <div class="ai-leg">
+    <span onclick="showAIInputDetail('price')"><i style="background:#ffd60a"></i>Price</span>
+    <span onclick="showAIInputDetail('trend')"><i style="background:#22d3ee"></i>Trend</span>
+    <span onclick="showAIInputDetail('session')"><i style="background:#8b7cff"></i>Session</span>
   </div>
 
   <div class="sig-res" id="sigRes">
@@ -4493,7 +4494,7 @@ html body #mkEvCard #extRiskGauge i{background:linear-gradient(180deg,rgba(255,2
 
   <div class="ai-row">
     <input class="ai-inp" id="aiInp" placeholder="ถาม เช่น ทองจะขึ้นไหมวันนี้?"/>
-    <button class="ai-go" onclick="askAI()">ถาม ↗</button>
+    <button class="ai-go" onclick="askAI()">ถาม <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
   </div>
   <div class="ai-box" id="aiBox"></div>
 </div>
@@ -5318,7 +5319,7 @@ html body #mkEvCard #extRiskGauge i{background:linear-gradient(180deg,rgba(255,2
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.264 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.265 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
