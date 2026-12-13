@@ -3801,6 +3801,27 @@ html body #caDropZone{border:0!important;border-radius:22px!important;padding:34
 .rc-ring .cd-fill{position:absolute;inset:0;width:auto!important;height:auto!important;border-radius:50%!important;transform:none!important;transition:none!important;background:conic-gradient(#a45cf5 calc(var(--p,1)*360deg),rgba(255,255,255,.07) 0)!important;-webkit-mask:radial-gradient(circle,transparent 0 21px,#000 22px);mask:radial-gradient(circle,transparent 0 21px,#000 22px)}
 .rc-ring span{position:relative;font-size:12.5px;font-weight:800;color:#e6e8ff;font-family:var(--sans)}
 .rc-refresh{width:100%;margin-top:12px;padding:15px;border-radius:999px;border:1px solid rgba(120,110,255,.35);background:linear-gradient(180deg,#171a4a,#101340);color:#b9b4ff;font-size:15px;font-weight:800;font-family:var(--sans);display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}
+
+/* v21.272 — Trading Sessions: NEXT 12H panel + แถบ segment */
+.n12{border-radius:22px;padding:13px 10px 10px;margin:4px 0 14px;background:linear-gradient(180deg,rgba(60,70,160,.2),rgba(30,34,90,.28));border:1px solid rgba(120,130,230,.2)}
+.n12-h{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:1.2px;color:#8f95b8;padding:0 6px 8px}
+.n12-h span:last-child{font-weight:500;letter-spacing:0;font-size:11.5px}
+.n12-g{display:grid;grid-template-columns:repeat(12,1fr);gap:0}
+.n12-c{display:flex;flex-direction:column;align-items:center;padding:7px 0 6px;border-radius:18px;border:2px solid transparent;min-width:0}
+.n12-c.now{border-color:#fff;background:rgba(120,130,230,.14)}
+.n12-u{font-family:var(--mono);font-size:12.5px;font-weight:800;color:#d9dcf2}
+.n12-d{height:52px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;margin:7px 0 6px}
+.n12-d b{width:11px;height:11px;border-radius:50%;display:block}
+.n12-t{font-family:var(--mono);font-size:11px;color:#7f85a8}
+.sess-bar-row{gap:10px;margin-bottom:12px}
+.sess-bar-row .sbn{font-size:14.5px;font-weight:800;width:82px;flex:none}
+.sbb.sbs{display:flex;gap:2.5px;height:14px;background:none;border-radius:0;overflow:visible;align-items:center}
+.sbb.sbs i{flex:1;height:100%;border-radius:4px;background:rgba(255,255,255,.08);min-width:0}
+.sbb.sbs i.f{background:#4a6cff}
+.sess-bar-row .sbst{font-size:12px;font-weight:800;padding:6px 13px;border-radius:12px;letter-spacing:.3px;flex:none;border:1px solid rgba(130,140,220,.28);background:rgba(70,80,160,.2);color:#b9bfe0}
+.sess-bar-row .sbst.son{border-color:rgba(40,220,130,.5);background:rgba(30,160,90,.2);color:#34e08a}
+.sess-bar-row .sbp{font-family:var(--mono);font-size:13px;color:#8f95b8;width:34px;text-align:right;flex:none}
+.sess-bar-row .sbp.on{color:#fff}
 </style>
 <body>
 
@@ -5452,7 +5473,7 @@ html body #caDropZone{border:0!important;border-radius:22px!important;padding:34
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.271 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.272 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -5564,7 +5585,7 @@ function tickClock(){
   document.getElementById('aiSessRef').textContent=active.length?active.join('+'):'Off-hours';
   document.getElementById('sessList').innerHTML=SESS.map(se=>{
     const op=isOpen(se,h),pr=op?prog(se,h):0;
-    return `<div class="sess-bar-row"><span class="sbn" style="color:${op?sessUiCol(se):'var(--t3)'};">${se.n}</span><div class="sbb"><div class="sbf" style="width:${pr}%;background:${sessUiCol(se)};${op?'box-shadow:0 0 5px '+sessUiCol(se)+'55':''};"></div></div><span class="sbst ${op?'son':'sof'}">${op?'OPEN':'CLOSED'}</span><span style="font-family:var(--mono);font-size:9px;color:var(--t3);width:24px;text-align:right;">${Math.round(pr)}%</span></div>`;
+    return `<div class="sess-bar-row"><span class="sbn" style="color:${op?sessUiCol(se):'var(--t3)'};">${se.n}</span><div class="sbb sbs">${Array.from({length:24},(_,i)=>`<i${i<Math.round(pr/100*24)?` class="f" style="background:${sessUiCol(se)};box-shadow:0 0 6px ${sessUiCol(se)}66"`:''}></i>`).join('')}</div><span class="sbst ${op?'son':'sof'}">${op?'OPEN':'CLOSED'}</span><span class="sbp${op?' on':''}">${Math.round(pr)}%</span></div>`;
   }).join('');
   try{renderSessDial();}catch(e){}
   const _p2=x=>String(x).padStart(2,'0');
@@ -8467,17 +8488,17 @@ let _tlKey='';
 function renderSessTL(){
   const host=document.getElementById('sessList');if(!host)return;
   let el=document.getElementById('sessTL');
-  if(!el){el=document.createElement('div');el.id='sessTL';el.className='sess-tl';host.parentNode.insertBefore(el,host.nextSibling);}
+  if(!el){el=document.createElement('div');el.id='sessTL';el.className='sess-tl';host.parentNode.insertBefore(el,host);}
   const n=new Date(),hf=n.getUTCHours()+n.getUTCMinutes()/60;
   const key=SESS.map(s=>s.o+'-'+s.c).join()+'|'+Math.floor(hf*4);
   if(key===_tlKey)return;_tlKey=key;
-  const blk=[];
-  SESS.forEach((s,i)=>{
-    const o=s.o,c=s.c;
-    const seg=(a,b)=>blk.push(`<div class="tl-blk" style="top:${4+i*10}px;height:7px;bottom:auto;left:${a/24*100}%;width:${(b-a)/24*100}%;background:${sessUiCol(s)};"></div>`);
-    if(c>o)seg(o,c);else{seg(o,24);if(c>0)seg(0,c);}
-  });
-  el.innerHTML=`<div class="tl-track">${blk.join('')}<div class="tl-now" style="left:${hf/24*100}%"></div></div><div class="tl-ax"><span>00</span><span>06</span><span>12</span><span>18</span><span>24 UTC</span></div>`;
+  const h0=n.getUTCHours(),ORD=['London','Tokyo','New York','Sydney'];
+  const cols=Array.from({length:12},(_,k)=>{
+    const h=(h0+k)%24,th=(h+7)%24,p2=x=>String(x).padStart(2,'0');
+    const dots=ORD.map(nm=>SESS.find(x=>x.n===nm)).filter(se=>se&&isOpen(se,h)).map(se=>`<b style="background:${sessUiCol(se)};box-shadow:0 0 7px ${sessUiCol(se)}99"></b>`).join('');
+    return `<div class="n12-c${k===0?' now':''}"><span class="n12-u">${p2(h)}</span><div class="n12-d">${dots}</div><span class="n12-t">${p2(th)}</span></div>`;
+  }).join('');
+  el.innerHTML=`<div class="n12"><div class="n12-h"><span>NEXT 12H · UTC</span><span>ไทย ▾</span></div><div class="n12-g">${cols}</div></div>`;
 }
 
 // ── Risk: แถบช่องแบบน้ำดื่ม (1 ช่อง = 0.5% ของพอร์ต) ──
