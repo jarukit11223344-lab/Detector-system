@@ -3622,6 +3622,29 @@ html body #extRiskBox{background:linear-gradient(120deg,rgba(120,100,255,.2),rgb
 html body #extRiskBox>div:first-child>span:first-child{color:#fff!important}
 html body #mkEvCard #extRiskGauge{height:8px!important;background:linear-gradient(90deg,#d90f2e,#e8650a 24%,#7f6bd8 50%,#0aa9d6 76%,#0fb83c)!important}
 html body #mkEvCard #extRiskGauge i{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 48%,rgba(0,0,0,.3));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 8px rgba(130,120,255,.3)!important}
+
+/* v21.264 Pattern Recognition: Top Signal + ไทล์ pattern + กล่องคำแนะนำ */
+.section-card:has(#patternList)>.hdiv{display:none}
+#patternList{gap:10px!important}
+.pt-hero{padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,transparent 35%,color-mix(in srgb,var(--pc) 14%,transparent)),rgba(255,255,255,.03);border:1px solid color-mix(in srgb,var(--pc) 25%,rgba(255,255,255,.06))}
+.pt-hh{display:flex;justify-content:space-between;font-size:10px;font-weight:800;letter-spacing:1px;color:#8e95b3;margin-bottom:10px}
+.pt-str{display:inline-flex;align-items:center;gap:4px;letter-spacing:0;font-weight:600;font-size:11px}
+.pt-hb{display:flex;align-items:center;gap:16px}
+.pt-ht{display:flex;flex-direction:column;gap:3px}
+.pt-ht b{font-size:36px;font-weight:900;line-height:1;text-shadow:0 0 14px color-mix(in srgb,var(--pc) 50%,transparent)}
+.pt-ht em{font-style:normal;font-size:15px;font-weight:800;color:#fff}
+.pt-pips{display:flex;gap:4px;justify-content:center}
+.pt-ht .pt-pips{justify-content:flex-start}
+.pt-pips i{width:18px;height:5px;border-radius:3px;background:rgba(255,255,255,.12)}
+.pt-hd{margin-top:12px;font-size:11px;color:#a2a9c2}
+.pt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pt-tile{padding:12px 10px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;gap:7px}
+.pt-th{width:100%;display:flex;justify-content:space-between;align-items:center;gap:4px}
+.pt-th b{font-size:12px;font-weight:800;color:#fff}
+.pt-th span{font-size:10px;font-weight:900;letter-spacing:.5px;padding:3px 9px;border-radius:99px}
+.pt-td{font-size:10px;color:#9aa1bb;text-align:center;line-height:1.5}
+#patternAdvice.pt-adv{display:flex;align-items:center;gap:7px;padding:10px 14px;border-radius:16px;font-size:11.5px!important;color:#cfd4e6;background:color-mix(in srgb,var(--pc) 8%,transparent);border:1px solid color-mix(in srgb,var(--pc) 35%,transparent)}
+#patternAdvice.pt-adv svg{width:15px;height:15px;flex:none}
 </style>
 <body>
 
@@ -5295,7 +5318,7 @@ html body #mkEvCard #extRiskGauge i{background:linear-gradient(180deg,rgba(255,2
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.263 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.264 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -17598,29 +17621,32 @@ function detectCandlePatterns(price,chg){
   const ct=document.getElementById('patternCount');
   const advEl=document.getElementById('patternAdvice');
   if(ct)ct.textContent=patterns.length?`${patterns.length} found`:'Scanning';
-  if(el)el.innerHTML=patterns.map(p=>{
-    const strengthBg=p.strength==='Strong'?'rgba(34,211,153,.1)':p.strength==='Moderate'?'rgba(245,197,24,.1)':'rgba(255,255,255,.05)';
-    const strengthCol=p.strength==='Strong'?'var(--green)':p.strength==='Moderate'?'var(--amber)':'var(--t3)';
-    return `<div style="padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid ${p.col}33;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
-        <div style="display:flex;align-items:center;gap:7px;">
-          <span style="font-size:16px;">${p.icon}</span>
-          <span style="font-size:11.5px;font-weight:700;color:var(--t1);">${p.name}</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:5px;">
-          <span style="font-size:9px;font-weight:700;padding:2px 7px;border-radius:5px;background:${strengthBg};color:${strengthCol};">${p.strength}</span>
-          <span style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:5px;color:${p.col};background:${p.col}22;border:1px solid ${p.col}33;">${p.signal}</span>
-        </div>
-      </div>
-      <div style="font-size:10.5px;color:var(--t2);">${p.desc}</div>
-    </div>`;
-  }).join('')||'<div style="font-size:11px;color:var(--t3);text-align:center;padding:12px 0;">ไม่พบ pattern ชัดเจน</div>';
+  const SC={BUY:'#2fd86a',SELL:'#ff5a38',WAIT:'#ffd60a'};
+  const cdl=(x,w1,w2,b1,b2,col)=>`<line x1="${x}" y1="${w1}" x2="${x}" y2="${w2}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/><rect x="${x-7}" y="${b1}" width="14" height="${b2-b1}" rx="3.5" fill="${col}"/>`;
+  const G='#2fd86a',R='#ff5a38',Y='#ffd60a',W='#d3d6e4';
+  const art=(p,w,h)=>{
+    const n=p.name;let g;
+    if(n==='Morning Star')g=cdl(20,8,68,14,56,R)+cdl(50,38,72,48,58,W)+cdl(80,12,54,16,48,G);
+    else if(n==='Bullish Engulfing')g=cdl(34,30,64,38,56,R)+cdl(68,8,72,14,64,G);
+    else if(n==='Hammer (Pin Bar)')g=cdl(50,8,74,14,32,G);
+    else if(n==='Shooting Star')g=cdl(50,6,72,48,66,R);
+    else if(n==='Doji'||p.signal==='WAIT')g=`<line x1="50" y1="10" x2="50" y2="70" stroke="${Y}" stroke-width="3.2" stroke-linecap="round"/><rect x="39" y="38" width="22" height="4" rx="2" fill="${Y}"/>`;
+    else g=cdl(50,10,70,20,60,p.signal==='SELL'?R:G);
+    return `<svg viewBox="0 0 100 80" width="${w}" height="${h}" style="flex:none;filter:drop-shadow(0 0 5px ${p.signal==='BUY'?'rgba(47,216,106,.45)':p.signal==='SELL'?'rgba(255,90,56,.45)':'rgba(255,214,10,.4)'})">${g}</svg>`;
+  };
+  const pips=(p,c)=>{const n=p.strength==='Strong'?3:p.strength==='Moderate'?2:1;return `<div class="pt-pips">${[0,1,2].map(i=>`<i style="${i<n?`background:${c}`:''}"></i>`).join('')}</div>`;};
+  const sIco=p=>p.strength==='Strong'?_ico('star','#ffc83a'):p.strength==='Moderate'?_ico('bolt','#ffc83a'):'';
+  const top=patterns.find(p=>p.strength==='Strong')||patterns[0];
+  const rest=patterns.filter(p=>p!==top);
+  const heroHtml=top?(()=>{const c=SC[top.signal]||Y;return `<div class="pt-hero" style="--pc:${c}"><div class="pt-hh"><span>TOP SIGNAL</span><span class="pt-str">${sIco(top)}${top.strength}</span></div><div class="pt-hb">${art(top,92,76)}<div class="pt-ht"><b style="color:${c}">${top.signal}</b><em>${top.name}</em>${pips(top,c)}</div></div><div class="pt-hd">${top.desc}</div></div>`;})():'';
+  const tiles=rest.map(p=>{const c=SC[p.signal]||Y;return `<div class="pt-tile" style="--pc:${c}"><div class="pt-th"><b>${p.name}</b><span style="color:${c};background:${c}22">${p.signal}</span></div><div class="pt-ta">${art(p,50,48)}</div>${pips(p,p.strength==='Weak'?'#cfd2e0':'#ffc83a')}<div class="pt-td">${p.desc}</div></div>`;}).join('');
+  if(el)el.innerHTML=(heroHtml+(tiles?`<div class="pt-grid">${tiles}</div>`:''))||'<div style="font-size:11px;color:var(--t3);text-align:center;padding:12px 0;">ไม่พบ pattern ชัดเจน</div>';
   if(advEl){
     const strong=patterns.filter(p=>p.strength==='Strong');
     if(strong.length>0){
       const p=strong[0];
-      advEl.innerHTML=`💡 <strong style="color:${p.col};">${p.name}</strong> — ${p.signal==='BUY'?'หา entry BUY พร้อม SL ใต้ low ล่าสุด':p.signal==='SELL'?'หา entry SELL พร้อม SL เหนือ high ล่าสุด':'รอ confirmation ก่อน'}`;
-    }else advEl.textContent='ยังไม่มี pattern ที่แข็งแกร่งพอ — รอ setup ที่ชัดกว่านี้';
+      const pc=SC[p.signal]||Y;advEl.className='pt-adv';advEl.style.setProperty('--pc',pc);advEl.innerHTML=`${_ico('bulb',pc)}<strong style="color:${pc};">${p.name}</strong> — ${p.signal==='BUY'?'หา entry BUY พร้อม SL ใต้ low ล่าสุด':p.signal==='SELL'?'หา entry SELL พร้อม SL เหนือ high ล่าสุด':'รอ confirmation ก่อน'}`;
+    }else{advEl.className='';advEl.textContent='ยังไม่มี pattern ที่แข็งแกร่งพอ — รอ setup ที่ชัดกว่านี้';}
   }
 }
 
