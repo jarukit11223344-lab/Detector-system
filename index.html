@@ -3833,6 +3833,138 @@ html body .ss-hero{display:block!important;text-align:center;padding:12px 12px 1
 html body .ss-hero .ss-verdict{font-size:25px;font-weight:800;margin:4px 0 10px;text-align:center}
 html body .ss-hero .ss-chips{justify-content:center;gap:7px}
 html body .ss-hero .ss-chip{font-size:11px;padding:4px 11px}
+
+/* v21.274 — Smart Summary ส่วนล่าง: 2 คอลัมน์ ไทล์วงแหวนคะแนน + บริบทโครงสร้าง */
+.ss-cols{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:4px 0 12px;align-items:start}
+.ss-col{display:flex;flex-direction:column;gap:9px;min-width:0}
+.ss-hd{font-size:13px;font-weight:800;margin:6px 0 2px;line-height:1.3}
+.ss-hd.g{color:#34e08a}.ss-hd.r{color:#ff4fa0}
+.ss-hd.v{color:#a89bff;display:flex;align-items:center;gap:9px;font-size:13.5px;margin:10px 0 9px}
+.ss-hd.v::before{content:'';flex:none;width:15px;height:15px;border-radius:5px;background:#8b7cf6}
+.ss-tl{border-radius:18px;padding:11px 11px 12px;border:1px solid;min-width:0}
+.ss-tg{border-color:rgba(52,224,138,.38);background:linear-gradient(160deg,rgba(40,200,120,.12),rgba(255,255,255,.015));color:#34e08a}
+.ss-tr{border-color:rgba(255,79,160,.38);background:linear-gradient(160deg,rgba(255,79,130,.1),rgba(255,255,255,.015));color:#ff8a4a}
+.ss-th{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.ss-tr2{position:relative;flex:none;width:44px;height:44px}
+.ss-tr2 svg{width:100%;height:100%;display:block}
+.ss-tr2 b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:12.5px;font-weight:800;color:#fff}
+.ss-tn{display:flex;flex-direction:column;min-width:0}
+.ss-tn strong{font-size:12.5px;font-weight:800;color:#fff;line-height:1.2}
+.ss-tn span{font-size:10px;color:#8f95b8;font-family:var(--mono);margin-top:2px}
+.ss-td{font-size:10.5px;line-height:1.55;color:#a9aeca}
+.ss-cx{padding:11px 13px;margin-bottom:7px;border-radius:14px;border-left:3px solid #8b7cf6;background:linear-gradient(100deg,rgba(90,80,200,.2),rgba(40,36,100,.16));font-size:11px;line-height:1.55;color:#c3c8e0}
+
+/* v21.275 — ลดขนาดตัวอักษร/ตัวเลขในการ์ดที่ปรับใหม่ ให้สมดุลใกล้เวอร์ชั่นก่อนๆ */
+/* Markets & Events */
+#mkEvCard .mk-grid .dv{font-size:15.5px}
+#mkEvCard .mk-grid.g3 .dv{font-size:13px}
+#mkEvCard .mk-grid .dl{font-size:9.5px}
+#mkEvCard .mk-grid .ds{font-size:8.5px}
+#mkEvCard .mk-grid .dt{font-size:8.5px;padding:2px 5px}
+#mkEvCard .mk-grid>.dr{padding:8px 9px 8px}
+#mkEvCard .mk-lbl{font-size:9px}
+#mkEvCard .er-t{font-size:10.5px}
+#mkEvCard .er-t small{font-size:9px}
+html body #extRiskBadge{font-size:9.5px!important;padding:2px 9px}
+/* Trading Sessions */
+.n12{padding:10px 8px 8px}
+.n12-h{font-size:10px;padding-bottom:5px}
+.n12-h span:last-child{font-size:10.5px}
+.n12-u{font-size:11px}
+.n12-t{font-size:9.5px}
+.n12-d{height:42px;gap:4px;margin:5px 0 4px}
+.n12-d b{width:9px;height:9px}
+.sess-bar-row{margin-bottom:9px;gap:8px}
+.sess-bar-row .sbn{font-size:11.5px;width:70px}
+.sbb.sbs{height:11px;gap:2px}
+.sess-bar-row .sbst{font-size:9.5px;padding:3px 10px;border-radius:9px}
+.sess-bar-row .sbp{font-size:10.5px;width:30px}
+/* Risk Calculator */
+.rc-t{padding:10px 13px;border-radius:18px}
+.rc-t .clbl{font-size:9.5px;margin-bottom:4px}
+.rc-acc .cinp,.rc-rsk .cinp{font-size:24px}
+.rc-acc .cinp{margin-top:8px}
+.rc-ent .cinp,.rc-stp .cinp{font-size:17px}
+.rc-cap{font-size:9.5px}
+.rc-ent,.rc-stp{padding-top:9px;padding-bottom:9px}
+.section-card:has(#cAcc) .rc-src button{font-size:11px;padding:7px 6px}
+.section-card:has(#cAcc) .rc-src-l{font-size:10px}
+.section-card:has(#cAcc) .risk-pills{padding:10px 13px}
+.section-card:has(#cAcc) .risk-pills .rp-t{font-size:11px;margin-bottom:8px}
+.section-card:has(#cAcc) .risk-pills .rp-t span:first-child b{font-size:18px}
+.section-card:has(#cAcc) .risk-pills .rp-t span:last-child{font-size:9.5px}
+.section-card:has(#cAcc) .risk-pills .rp-r{height:44px;gap:4px}
+.section-card:has(#cAcc) .risk-pills .rp-r i:nth-child(n){height:calc(var(--n,1)*1px)}
+.section-card:has(#cAcc) .risk-pills .rp-r i:nth-child(1){--n:16}.section-card:has(#cAcc) .risk-pills .rp-r i:nth-child(2){--n:19}.section-card:has(#cAcc) .risk-pills .rp-r i:nth-child(3){--n:22}.section-card:has(#cAcc) .risk-pills .rp-r i:nth-child(4){--n:25}.section-card:has(#cAcc) .risk-pills .rp-r i:nth-child(5){--n:29}.section-card:has(#cAcc) .risk-pills .rp-r i:nth-child(6){--n:34}.section-card:has(#cAcc) .risk-pills .rp-r i:nth-child(7){--n:39}.section-card:has(#cAcc) .risk-pills .rp-r i:nth-child(8){--n:44}
+#kellyHint{padding:10px 13px;gap:11px;font-size:10px!important}
+#kellyHint .kl-ring{width:46px;height:46px;-webkit-mask:radial-gradient(circle,transparent 0 17px,#000 18px);mask:radial-gradient(circle,transparent 0 17px,#000 18px)}
+#kellyHint .kl-ring b{font-size:15px}
+#kellyHint .kl-tx strong{font-size:12px}
+.rc-calc{font-size:13.5px!important;padding:13px 12px!important}
+.rc-ring{width:48px;height:48px}
+.rc-ring .cd-fill{-webkit-mask:radial-gradient(circle,transparent 0 17px,#000 18px);mask:radial-gradient(circle,transparent 0 17px,#000 18px)}
+.rc-ring span{font-size:11px}
+.rc-refresh{font-size:12.5px;padding:11px;margin-top:9px}
+/* AI Chart Analysis */
+html body #caDropZone{padding:26px 14px!important}
+#caDropZone .ca-cam{width:42px;height:42px;margin-bottom:10px}
+.ca-t{padding:9px 12px 8px;border-radius:17px}
+.ca-t .clbl{font-size:9px}
+.ca-ff .clbl{font-size:10px}
+.ca-t select.cinp{font-size:14.5px}
+.ca-ff select.cinp{font-size:11.5px}
+#caBtn{font-size:11.5px!important;min-height:92px}
+#caNoChartBtn{font-size:11px!important;padding:11px 14px!important}
+/* Smart Summary */
+.ss-arc{width:min(100%,190px)}
+.ss-arc .ss-an b{font-size:30px}
+.ss-arc .ss-an small{font-size:12px}
+html body .ss-hero .ss-verdict{font-size:20px;margin:2px 0 8px}
+html body .ss-hero .ss-chip{font-size:10px;padding:3px 9px}
+html body .ss-hero{padding:9px 10px 11px!important}
+.ss-hd{font-size:11.5px}
+.ss-hd.v{font-size:11.5px}
+.ss-hd.v::before{width:12px;height:12px}
+.ss-tl{padding:9px 9px 10px;border-radius:15px}
+.ss-tr2{width:38px;height:38px}
+.ss-tr2 b{font-size:11px}
+.ss-th{gap:8px;margin-bottom:7px}
+.ss-tn strong{font-size:11px}
+.ss-tn span{font-size:9px}
+.ss-td{font-size:9.5px;line-height:1.5}
+.ss-cx{font-size:10px;padding:9px 11px}
+/* Pattern Recognition */
+.pt-ht b{font-size:27px}
+.pt-ht em{font-size:12.5px}
+.pt-th b{font-size:11px}
+.pt-th span{font-size:9px;padding:2px 8px}
+.pt-hd{font-size:10px}
+.pt-td{font-size:9.5px}
+/* Divergence Detector */
+.dv-t b{font-size:17px}
+.dv-t span{font-size:10px}
+.dv-ring{flex-basis:56px;width:56px;height:56px}
+/* Multi-TF SMC */
+.hg-mid b{font-size:15px}
+.hg-t b{font-size:11.5px}
+.hz-k{font-size:10.5px}
+/* Volatility Regime */
+html body #volRegimeRatio{font-size:20px}
+.vr-ring{flex-basis:96px;width:96px;height:96px}
+.vr-l b{font-size:10.5px}
+.vr-l span{font-size:9px}
+.vr-l>div{padding:5px 10px}
+/* Watchlist */
+.wl-sym{font-size:11px!important}
+.wl-price{font-size:11.5px!important}
+.wl-chg{font-size:9px!important}
+/* Correlation */
+.cr3-t b{font-size:11px}
+.cr3-t em{font-size:12.5px}
+/* COT */
+#cotNet{font-size:17px!important}
+.cot3-g text[font-size="30"]{font-size:24px}
+.cot3-tb b{font-size:12px}
 </style>
 <body>
 
@@ -5484,7 +5616,7 @@ html body .ss-hero .ss-chip{font-size:11px;padding:4px 11px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.273 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.275 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -15892,15 +16024,9 @@ function renderSmartSummary(){
   <div class="ss-bal"><i class="ss-bg" style="flex:${nSup}"></i><i class="ss-ba" style="flex:${nMid}"></i><i class="ss-br" style="flex:${nCon}"></i></div>
   <div class="ss-bl"><span>${Math.round(nSup/nAll*100)}%</span><span>สัดส่วนปัจจัยทั้งหมด ${scored.length} ตัว</span><span>${Math.round(nCon/nAll*100)}%</span></div>`;
 
-  if(supporting.length){
-    html+=`<div style="margin-bottom:8px;"><div class="ss-h ss-hg">✅ ปัจจัยที่สนับสนุน</div>`;
-    html+=supporting.map(f=>`<div class="ss-row ss-rg"><div class="ss-rt"><strong>${nameMap[f.id]||f.id}</strong><span class="ss-rw">w×${WEIGHTS[f.id]}</span><i class="ss-rb"><b style="width:${Math.max(6,(f.score||0)/2*100).toFixed(0)}%"></b></i><span class="ss-rs ss-tg">${(f.score||0).toFixed(1)}/2</span></div><div class="ss-rd">${f.detail}</div></div>`).join('');
-    html+=`</div>`;
-  }
-  if(conflicting.length){
-    html+=`<div style="margin-bottom:8px;"><div class="ss-h ss-hr">⚠️ ปัจจัยที่ยังขัดแย้ง/อ่อนแอ</div>`;
-    html+=conflicting.map(f=>`<div class="ss-row ss-rr"><div class="ss-rt"><strong>${nameMap[f.id]||f.id}</strong><span class="ss-rw">w×${WEIGHTS[f.id]}</span><i class="ss-rb"><b style="width:${Math.max(6,(f.score||0)/2*100).toFixed(0)}%"></b></i><span class="ss-rs ss-tr">${(f.score||0).toFixed(1)}/2</span></div><div class="ss-rd">${f.detail}</div></div>`).join('');
-    html+=`</div>`;
+  const _tile=(f,k)=>{const sc=Math.max(0,Math.min(2,f.score||0));return `<div class="ss-tl ss-t${k}"><div class="ss-th"><div class="ss-tr2"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="4.5"/><circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.max(sc>0?3:0.01,sc/2*100).toFixed(1)} 200" transform="rotate(-90 22 22)"/></svg><b>${(f.score||0).toFixed(1)}</b></div><div class="ss-tn"><strong>${nameMap[f.id]||f.id}</strong><span>w×${WEIGHTS[f.id]}</span></div></div><div class="ss-td">${f.detail}</div></div>`;};
+  if(supporting.length||conflicting.length){
+    html+=`<div class="ss-cols"><div class="ss-col"><div class="ss-hd g">▲ ปัจจัยที่สนับสนุน</div>${supporting.map(f=>_tile(f,'g')).join('')}</div><div class="ss-col"><div class="ss-hd r">▼ ขัดแย้ง/อ่อนแอ</div>${conflicting.map(f=>_tile(f,'r')).join('')}</div></div>`;
   }
 
   // บริบทเชิงโครงสร้าง (Real Yield/HTF Lock) — ไม่ได้ถูกรวมเป็นคะแนนใน Confluence Score แต่ให้ context เพิ่มเติม
@@ -15920,8 +16046,8 @@ function renderSmartSummary(){
     structCtx.push(`HTF Bias Lock (D1×3+H4×2+H1×1): ${htfBadge.textContent}`);
   }
   if(structCtx.length){
-    html+=`<div style="margin-bottom:8px;"><div class="ss-h ss-hv">🧭 บริบทเชิงโครงสร้าง (ไม่รวมในคะแนน Confluence)</div>`;
-    html+=structCtx.map(t=>`<div class="ss-row ss-rv"><div class="ss-rd">${t}</div></div>`).join('');
+    html+=`<div style="margin-bottom:8px;"><div class="ss-hd v">บริบทเชิงโครงสร้าง (ไม่รวมในคะแนน CONFLUENCE)</div>`;
+    html+=structCtx.map(t=>`<div class="ss-cx">${t}</div>`).join('');
     html+=`</div>`;
   }
 
