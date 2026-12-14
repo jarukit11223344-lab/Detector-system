@@ -3968,6 +3968,39 @@ html body #volRegimeRatio{font-size:20px}
 
 /* v21.276 — Smart Summary hero: พื้นหลังเทาเข้ม ไล่ม่วงด้านล่างตามภาพตัวอย่าง */
 html body .ss-hero{background:radial-gradient(ellipse 85% 65% at 50% 108%,rgba(130,60,230,.5),rgba(90,40,170,.18) 55%,transparent 80%),linear-gradient(180deg,#151517 0%,#17151f 50%,#1f1236 100%)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}
+
+/* v21.277 — Kill Zone & Sessions แบบภาพ: การ์ด NEXT · ไทม์ไลน์แท่งทึบ · ไทล์ 2×2 */
+.kz-hero{display:flex;align-items:center;gap:16px;padding:14px 16px;margin-bottom:10px;border-radius:22px;border:1px solid rgba(255,90,100,.45);background:linear-gradient(120deg,rgba(255,70,90,.14),rgba(120,30,50,.1) 60%,rgba(20,10,20,.2))}
+.kzh-r{position:relative;flex:none;width:76px;height:76px}
+.kzh-r svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 6px rgba(255,100,90,.35))}
+.kzh-r>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.kzh-r b{font-family:var(--sans);font-size:20px;font-weight:800;color:#fff}
+.kzh-r small{font-size:10.5px;color:#c3a8ad}
+.kzh-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.kzh-t small{font-size:11px;font-weight:800;letter-spacing:1.2px;color:#9aa0b6}
+.kzh-t b{font-size:26px;font-weight:800;line-height:1.1;width:fit-content;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.kzh-t span{font-size:11.5px;color:#aab0c6}
+html body .kz-cal{border-radius:22px;border:0;background:rgba(255,255,255,.04);padding:14px 14px 10px}
+html body .kz-cal .kc-h b{font-size:20px;font-weight:800;letter-spacing:0;font-family:var(--sans)}
+html body .kz-cal .kc-h span{font-family:var(--sans);font-size:11px}
+html body .kz-cal .kc-l{height:26px;margin-bottom:7px}
+html body .kz-cal .kc-k{border-radius:999px;color:#fff;font-size:10.5px;font-weight:800;box-shadow:none;background:var(--k1);padding:0 9px;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+html body .kz-cal .kc-k::before,html body .kz-cal .kc-k::after{display:none}
+html body .kz-cal .kc-k.kc-n{overflow:visible}
+html body .kz-cal .kc-k.kc-n span{position:absolute;left:calc(100% + 9px);top:50%;transform:translateY(-50%);color:var(--k1);text-shadow:none;overflow:visible}
+html body .kz-cal .kc-now{background:#2fd0ff;box-shadow:0 0 10px #2fd0ff}
+.kz-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 12px}
+.kzt{display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:18px;background:rgba(255,255,255,.04);min-width:0}
+.kzt-b{display:flex;flex-direction:column;min-width:0}
+.kzt-b b{font-size:14px;font-weight:800;color:#fff;line-height:1.2}
+.kzt-b em{font-style:normal;font-size:11px;color:#9aa0b6;margin-top:1px;white-space:nowrap}
+.kzt.on .kzt-b em{color:#4ee0a0}
+.kzf{flex:none;width:34px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:900;letter-spacing:.3px;color:#fff;background:#1f3f9a}
+.kzf-JP{background:#fff;color:#d2223a}
+.kzf-GB{background:#1f3a8a;color:#e04a5a}
+.kzf-US{background:repeating-linear-gradient(180deg,#d9374a 0 3px,#fff 3px 6px);color:#1f3a8a;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.kzf-AU{background:#1f3f9a;color:#fff}
+html body .kz-cal .kc-k.kc-nl span{left:auto;right:calc(100% + 9px)}
 </style>
 <body>
 
@@ -5619,7 +5652,7 @@ html body .ss-hero{background:radial-gradient(ellipse 85% 65% at 50% 108%,rgba(1
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.276 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.277 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -8684,9 +8717,9 @@ function renderKZCal(nowMins){
       const a=Math.max(s,ws),b=Math.min(e,ws+W);if(b<=a)continue;
       const act=nowMins>=s&&nowMins<e;
       const gc=KC_G[z.n]||[z.col,z.col];
-      blk+=`<div class="kc-k" style="--k1:${gc[0]};--k2:${gc[1]};left:${(a-ws)/W*100}%;width:${(b-a)/W*100}%;opacity:${act?1:.8};"><span>${z.n}${z.isKZ?' KZ':''} · ${p2(z.open)}–${p2(z.close)}</span></div>`;
+      blk+=`<div class="kc-k${(b-a)/W<.24?((b-ws)/W>.68?' kc-n kc-nl':' kc-n'):''}" style="--k1:${gc[0]};--k2:${gc[1]};left:${(a-ws)/W*100}%;width:${(b-a)/W*100}%;opacity:${act?1:.9};"><span>${z.n}${z.isKZ?' KZ':''} · ${p2(z.open)}–${p2(z.close)}</span></div>`;
     }
-    return `<div class="kc-l">${blk}</div>`;
+    return blk?`<div class="kc-l">${blk}</div>`:'';
   }).join('');
   let ax='';for(let i=0;i<=6;i++){ax+=`<span>${p2(Math.round((ws+i*120)/60))}</span>`;}
   const n=new Date(),d=n.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'});
@@ -16773,16 +16806,22 @@ function updateKillZones(){
     }
     const hh=Math.floor(Math.abs(minsLeft)/60),mm=Math.abs(minsLeft)%60;
     const timeStr=active?`Closes in ${hh}h ${mm}m`:`Opens in ${hh}h ${mm}m`;
-    const dur=((cM-oM+1440)%1440)||1440,pct=active?Math.max(3,Math.min(100,((nowMins-oM+1440)%1440)/dur*100)):0;
-    const ND=24,fill=Math.round(pct/100*ND);
-    const _g=KC_G[z.n]||[z.col,z.col],_h=x=>[1,3,5].map(k=>parseInt(x.slice(k,k+2),16)),_a=_h(_g[0]),_b=_h(_g[1]);
-    let dots='';for(let i=0;i<ND;i++){const t=i/(ND-1),c=_a.map((v,k)=>Math.round(v+(_b[k]-v)*t));dots+=`<i class="${i<fill?'on':''}${i===fill-1?' cur':''}"${i<fill?` style="--dc:rgb(${c})"`:''}></i>`;}
-    return `<div class="kzr${active?' on':''}" style="--zc:${z.col}">
-      <div class="kzr-h"><span class="f">${z.flag}</span><b>${z.n}</b>${z.isKZ?`<span class="kzr-k">KILL ZONE</span>`:''}<em>${timeStr}</em></div>
-      <div class="kzr-d">${dots}</div>
-    </div>`;
+    const _fl={Sydney:'AU',Tokyo:'JP',London:'GB','NY Open':'US','NY Close':'US'}[z.n]||'';
+    const _t=active?`ปิดใน ${hh}h ${mm}m`:`${hh}h ${mm}m`;
+    const _hid=z.n==='NY Close';
+    return _hid?'':`<div class="kzt${active?' on':''}" style="--zc:${z.col}"><span class="kzf kzf-${_fl}">${_fl}</span><div class="kzt-b"><b>${z.n}</b><em>${_t}${z.isKZ?' · KZ':''}</em></div></div>`;
   }).join('');
-  el.innerHTML=`<div class="kzw">${kzRows}</div>`;
+  el.innerHTML=`<div class="kz-grid">${kzRows}</div>`;
+  try{ // v21.277 — การ์ด NEXT: เหตุการณ์เปิดถัดไปของทุกโซน + วงแหวนนับถอยหลัง
+    let hero=document.getElementById('kzHero');
+    if(!hero){hero=document.createElement('div');hero.id='kzHero';hero.className='kz-hero';el.parentNode.insertBefore(hero,el.parentNode.firstElementChild.nextElementSibling);}
+    const nx=KILL_ZONES.map(z=>{const oM=z.open*60,mins=oM>nowMins?oM-nowMins:24*60-nowMins+oM;return{...z,mins};}).sort((a,b)=>a.mins-b.mins)[0];
+    const gc=KC_G[nx.n]||[nx.col,nx.col],hh=Math.floor(nx.mins/60),mm=nx.mins%60,fr=Math.max(.06,Math.min(1,1-nx.mins/720));
+    const p2=x=>String(x).padStart(2,'0');
+    const sub=activeKZ?`Kill Zone · ${activeKZ.n} กำลังทำงาน`:'Kill Zone · ยังไม่เปิดตอนนี้';
+    const hhtml=`<div class="kzh-r"><svg viewBox="0 0 64 64"><defs><linearGradient id="kzhg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${gc[1]}"/><stop offset="1" stop-color="${gc[0]}"/></linearGradient></defs><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="url(#kzhg)" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="${(fr*100).toFixed(1)} 200" transform="rotate(-90 32 32)"/></svg><div>${hh>0?`<b>${hh}h</b><small>${p2(mm)}m</small>`:`<b>${mm}m</b>`}</div></div><div class="kzh-t"><small>NEXT · UTC ${p2(nx.open)}:00</small><b style="background-image:linear-gradient(90deg,${gc[1]},${gc[0]})">${nx.n}</b><span>${sub}</span></div>`;
+    if(hero.innerHTML!==hhtml)hero.innerHTML=hhtml;
+  }catch(e){}
   if(activeKZ){
     badge.textContent=`${activeKZ.n} ACTIVE`;badge.style.color=activeKZ.col;
     badge.style.background=`rgba(${hexToRgb(activeKZ.col)},.1)`;badge.style.borderColor=`${activeKZ.col}44`;
