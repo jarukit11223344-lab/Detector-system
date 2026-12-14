@@ -4086,22 +4086,6 @@ html body .ss-br{background:linear-gradient(90deg,#e8582a,#ff8a3a 60%,#ffb04a);b
 #mkEvCard .mk-bar[data-d=dn] i{background:linear-gradient(90deg,#ff7a2a,#ff2bd6);box-shadow:0 0 8px rgba(255,60,170,.5)}
 html body #extRiskBox{background:linear-gradient(120deg,rgba(0,200,230,.18),rgba(40,30,90,.1) 50%,rgba(255,43,214,.14) 100%),rgba(255,255,255,.02)!important}
 html body #mkEvCard #extRiskGauge{background:linear-gradient(90deg,#ff4a2a,#ff8a3a 24%,#d63bff 50%,#00c8ff 76%,#12e8c8)!important}
-
-/* Markets & Events — สีจากภาพแท่งไฟนีออน (ชมพูม่วง · ส้มอำพัน · ม่วงน้ำเงิน บนพื้นดำ) */
-#mkEvCard .mk-grid>.dr{--c:255,79,174}
-#mkEvCard .mk-grid.g2>.dr:nth-child(even){--c:112,128,255}
-#mkEvCard .mk-grid.g3>.dr:nth-child(2){--c:255,138,48}
-#mkEvCard .mk-grid.g3>.dr:nth-child(3){--c:112,128,255}
-html body.glass3d:not(.light-mode) #mkEvCard .mk-grid>.dr{background:radial-gradient(90% 55% at 50% 108%,rgba(var(--c),.34),transparent 72%),linear-gradient(180deg,#07050c,rgba(var(--c),.09))!important;border-color:rgba(var(--c),.24)!important;box-shadow:inset 0 -1px 0 rgba(var(--c),.85),inset 0 -8px 14px -9px rgba(var(--c),.9),0 6px 16px -10px rgba(var(--c),.7)!important}
-html body #mkEvCard .mk-grid .dt[data-s=u]{color:#9db0ff!important;background:rgba(112,128,255,.18)!important}
-html body #mkEvCard .mk-grid .dt[data-s=d]{color:#ffa04d!important;background:rgba(255,122,48,.17)!important}
-html body.light-mode #mkEvCard .mk-grid .dt[data-s=u]{color:#4a4fd0!important}
-html body.light-mode #mkEvCard .mk-grid .dt[data-s=d]{color:#c2540a!important}
-html body #mkEvCard .mk-bar[data-d=up] i{background:linear-gradient(90deg,#a45cf0,#5b8cff);box-shadow:0 0 8px rgba(120,120,255,.65)}
-html body #mkEvCard .mk-bar[data-d=dn] i{background:linear-gradient(90deg,#ffc15a,#ff6a28);box-shadow:0 0 8px rgba(255,122,48,.65)}
-html body.glass3d:not(.light-mode) #mkEvCard #extRiskBox{background:radial-gradient(75% 60% at 50% 0%,rgba(224,51,138,.22),transparent 70%),radial-gradient(60% 55% at 50% 105%,rgba(255,138,48,.26),transparent 72%),linear-gradient(90deg,rgba(224,51,138,.12),#0a0508 30%,#0a0508 70%,rgba(91,124,250,.15))!important;border-color:rgba(224,70,160,.32)!important}
-html body #mkEvCard #extRiskGauge{background:linear-gradient(90deg,#ff6a28,#ffb347 20%,#ff3d8f 46%,#b04cf0 66%,#5b8cff)!important}
-html body:not(.light-mode) #mkEvCard .sh-badge{color:#ff8ac6!important;background:rgba(224,51,138,.14)!important;border-color:rgba(255,90,170,.4)!important}
 </style>
 <body>
 
@@ -15266,9 +15250,9 @@ function renderExternalRiskScore(){
   }
   const clamped=Math.max(-100,Math.min(100,score));
   let label,col;
-  if(clamped>15){label='หนุนทองขึ้น';col='#8fa4ff';}
-  else if(clamped<-15){label='กดดันทองลง';col='#ff8a3a';}
-  else{label='กลางๆ';col='var(--t2)';}
+  if(clamped>15){label='หนุนทองขึ้น';col='var(--green)';}
+  else if(clamped<-15){label='กดดันทองลง';col='var(--red)';}
+  else{label='กลางๆ';col='var(--t2);';}
   badgeEl.innerHTML=`${_ico('dot')}${label} (${clamped>=0?'+':''}${clamped.toFixed(0)})`;
   badgeEl.style.color=col;
   try{const mk=document.getElementById('extRiskMark');if(mk){mk.style.left=((clamped+100)/2).toFixed(1)+'%';mk.style.opacity='1';}}catch(e){}
