@@ -4020,6 +4020,16 @@ html body .kz-cal .kc-k{font-size:9.5px;padding:0 8px}
 .kzt-b b{font-size:12px}
 .kzt-b em{font-size:9.5px}
 .kzf{width:28px;height:21px;font-size:8.5px;border-radius:6px}
+
+/* v21.279 — Sweep Detector: สถานะว่างแบบเรดาร์ */
+.sw-empty{display:flex;align-items:center;gap:16px;padding:12px 16px;border-radius:18px;border:1px dashed rgba(150,140,255,.3);background:linear-gradient(180deg,rgba(40,36,90,.35),rgba(20,18,50,.4))}
+.sw-rd{flex:none;width:62px;height:62px}
+.sw-et{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sw-et b{font-size:13.5px;font-weight:800;color:#fff}
+.sw-et span{font-size:10.5px;color:#9aa0b6}
+.sw-lg{display:flex;align-items:center;gap:5px;margin-top:5px}
+.sw-lg i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.sw-lg em{font-style:normal;font-size:11px;font-weight:800;margin-right:9px}
 </style>
 <body>
 
@@ -5671,7 +5681,7 @@ html body .kz-cal .kc-k{font-size:9.5px;padding:0 8px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.278 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.279 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -16926,7 +16936,7 @@ function detectSweep(price,chg){
         </div>
         <span style="font-size:9px;color:var(--t3);font-family:var(--mono);">${s.time}</span>
       </div>`).join('')
-    :'<div style="font-size:11px;color:var(--t3);padding:8px 0;text-align:center;">ยังไม่พบ sweep · กำลังติดตาม...</div>';
+    :'<div class="sw-empty"><svg class="sw-rd" viewBox="0 0 80 80"><circle cx="40" cy="40" r="37" fill="rgba(120,110,255,.08)" stroke="rgba(150,140,255,.22)" stroke-dasharray="2 3"/><circle cx="40" cy="40" r="26" fill="none" stroke="rgba(150,140,255,.45)" stroke-width="2"/><circle cx="40" cy="40" r="15" fill="none" stroke="rgba(150,140,255,.7)" stroke-width="2"/><line x1="40" y1="40" x2="62" y2="24" stroke="#b9b2ff" stroke-width="2.4" stroke-linecap="round"/><circle cx="40" cy="40" r="3.4" fill="#fff"/></svg><div class="sw-et"><b>ยังไม่พบ sweep</b><span>กำลังติดตาม...</span><div class="sw-lg"><i style="--c:#ff6a3d"></i><em style="color:#ff8a6a">BSL</em><i style="--c:#22c8ff"></i><em style="color:#3fd0ff">SSL</em></div></div></div>';
   }
   if(advEl){
     const lastBuy=sweepLog.find(s=>s.dir==='BUY');
