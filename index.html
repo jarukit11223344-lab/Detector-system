@@ -3162,7 +3162,7 @@ html body .tr2-lvb{padding:8px 10px 6px}
 .tr2-sum .en u{font-size:8px}
 
 html body #kpiPrice,html body #kpiDXY,html body #kpiUS10Y,html body #kpiVIX,html body #kpiConf,html body #kpiXAG,html body #kpiRegime,html body #kpiNearLv{color:transparent!important;-webkit-text-fill-color:transparent;background:linear-gradient(90deg,var(--va),var(--vb));-webkit-background-clip:text;background-clip:text;text-shadow:none!important;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--va) 45%,transparent));display:inline-block}
-#kpiPrice{--va:#ffd60a;--vb:#ff8a00}#kpiDXY{--va:#ff2bd6;--vb:#ff3b30}#kpiUS10Y{--va:#ff3b30;--vb:#ff8a00}#kpiVIX{--va:#a23bff;--vb:#3b6bff}#kpiConf{--va:#19e65a;--vb:#00e0ff}#kpiXAG{--va:#00e0ff;--vb:#3b6bff}#kpiRegime{--va:#ff2bd6;--vb:#a23bff}#kpiNearLv{--va:#3b6bff;--vb:#a23bff}
+#kpiPrice{--va:#ffd60a;--vb:#ff8a00}#kpiDXY{--va:#ff2bd6;--vb:#ff3b30}#kpiUS10Y{--va:#ff3b30;--vb:#ff8a00}#kpiVIX{--va:#a23bff;--vb:#3b6bff}#kpiConf{--va:#19e65a;--vb:#00e0ff}#kpiXAG{--va:#3b6bff;--vb:#00e0ff}#kpiRegime{--va:#a23bff;--vb:#ff2bd6}#kpiNearLv{--va:#3b6bff;--vb:#a23bff}
 
 .m2{margin-top:0;padding:12px 11px 0;border-radius:16px;background:linear-gradient(180deg,rgba(18,22,52,.9),rgba(10,13,34,.95));border:1px solid rgba(120,130,255,.22);position:relative;overflow:hidden}
 .m2-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
@@ -4034,6 +4034,21 @@ html body .kz-cal .kc-k{font-size:9.5px;padding:0 8px}
 /* v21.280 — Markets & Events: ตัวเลขหลัก 7 ช่อง ใช้ฟอนต์ sans ทันสมัย (ตัวเลขกว้างเท่ากัน) */
 #mkEvCard .mk-grid .dv{font-family:var(--sans)!important;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1,"ss01" 1;font-weight:700!important;letter-spacing:-.4px;font-size:18px;text-shadow:0 0 14px rgba(150,160,255,.18)}
 #mkEvCard .mk-grid.g3 .dv{font-size:15px;letter-spacing:-.3px}
+
+/* v21.281 */
+/* AI Signal Generator: พื้นหลังเดียวกับโซนอัปโหลดของ AI Chart Analysis */
+html body .ai-hero{background:radial-gradient(ellipse at 50% 40%,rgba(80,70,200,.28),rgba(20,22,60,.55) 70%),#0d1030!important;box-shadow:0 0 28px rgba(110,90,255,.14)}
+/* Smart Summary: แถบสัดส่วนสีเข้ากับการ์ด (เขียว · ม่วง · ชมพู→ส้ม) */
+html body .ss-bg{background:linear-gradient(90deg,#1fae6a,#34e08a);box-shadow:0 0 8px -1px rgba(52,224,138,.5)}
+html body .ss-ba{background:linear-gradient(90deg,#5b4df0,#a45cf5);box-shadow:0 0 8px -1px rgba(130,90,245,.5)}
+html body .ss-br{background:linear-gradient(90deg,#ff4f9a,#ff7a4a 60%,#ff9a3a);box-shadow:0 0 8px -1px rgba(255,100,110,.5)}
+/* Smart Summary: ลดขนาดแผงเกจ */
+.ss-arc{width:min(100%,158px)}
+.ss-arc .ss-an b{font-size:26px}
+.ss-arc .ss-an small{font-size:11px}
+html body .ss-hero{padding:7px 10px 9px!important;margin-bottom:8px;border-radius:18px}
+html body .ss-hero .ss-verdict{font-size:17px;margin:0 0 6px}
+html body .ss-hero .ss-chip{font-size:9.5px;padding:2px 8px}
 </style>
 <body>
 
@@ -5685,7 +5700,7 @@ html body .kz-cal .kc-k{font-size:9.5px;padding:0 8px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.280 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.281 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -6763,7 +6778,7 @@ function updateDOM(cur,chg,prev,hi,lo){
 // ═══ v20.39 — SPARKLINES จริง (แทนชุดเดิมที่ไม่เคยถูกเรียกใช้ และเคยมีข้อมูลตัวอย่างปลอมฝังไว้) ═══
 // ทอง = ราคาปิด H1 ล่าสุด · DXY/US10Y/VIX/เงิน = Yahoo รายชั่วโมง 5 วัน (แคช ~25 นาที) · Regime = ATR(H1) · แนวใกล้สุด = ราคาทอง + เส้นประที่ระดับแนว
 // AI Confidence = บันทึกค่าจริงสะสมในเครื่องนี้ทุก ~3 นาที (เริ่มว่างแล้วค่อยๆ มีเส้น) · ไม่มีข้อมูลพอ = แสดงข้อความ ไม่วาดเส้นปลอม
-const SPARK_COL={gold:'#ffd60a|#ff8a00',dxy:'#ff5c9e|#ff2d2d',bond:'#ffd60a|#ff8a00',vix:'#a23bff|#3b6bff',conf:'#19e65a|#00e0ff',ag:'#00e0ff|#3b6bff',reg:'#ff2bd6|#a23bff',near:'#3b6bff|#a23bff'};
+const SPARK_COL={gold:'#ffd60a|#ff8a00',dxy:'#ff5c9e|#ff2d2d',bond:'#ffd60a|#ff8a00',vix:'#a23bff|#3b6bff',conf:'#19e65a|#00e0ff',ag:'#3b6bff|#00e0ff',reg:'#a23bff|#ff2bd6',near:'#3b6bff|#a23bff'};
 let _sparkHist={},_sparkHistT=0,_sparkHistBusy=false;
 function renderSpark(id,vals,color,ref){
   const el=document.getElementById(id);if(!el)return;
