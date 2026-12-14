@@ -4058,6 +4058,13 @@ html body .ss-hero .ss-chip{font-size:9.5px;padding:2px 8px}
 .sess-bar-row .sbst{border-color:rgba(255,43,214,.3);background:rgba(255,43,214,.07);color:#d8b8e8}
 .sess-bar-row .sbp.on{color:#fff}
 .sd-card,.section-card:has(#sessList) .sd-wrap{border-color:rgba(255,43,214,.28)}
+
+/* v21.283 — Trading Sessions: สีจากภาพแผ่นซ้อน (ม่วง · ชมพู · ส้ม · เหลือง · น้ำเงิน) ไม่มีขอบรุ้ง */
+.n12{background:linear-gradient(180deg,rgba(120,70,200,.16),rgba(30,26,80,.3));border:1px solid rgba(160,120,240,.28)}
+.n12-c.now{border-color:#fff;background:linear-gradient(180deg,rgba(181,101,245,.22),rgba(79,134,255,.1))}
+.n12-h{color:#b7a9d9}
+.sess-bar-row .sbst.son{border-color:rgba(255,160,46,.55);background:rgba(255,160,46,.13);color:#ffb347}
+.sess-bar-row .sbst{border-color:rgba(181,101,245,.32);background:rgba(181,101,245,.08);color:#cdbbe8}
 </style>
 <body>
 
@@ -5709,7 +5716,7 @@ html body .ss-hero .ss-chip{font-size:9.5px;padding:2px 8px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.282 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.283 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -5783,7 +5790,7 @@ const SESS=[
   {n:'London',  o:7, c:16, col:'#6366f1'},
   {n:'New York',o:13,c:22, col:'#22d3a0'},
 ];
-const SESS_UI={Sydney:'#ff2bd6',Tokyo:'#ff9a1a',London:'#19e65a','New York':'#22c4ff'};const sessUiCol=se=>SESS_UI[se.n]||se.col;
+const SESS_UI={Sydney:'#b565f5',Tokyo:'#ffa02e',London:'#f2527c','New York':'#4f86ff'};const sessUiCol=se=>SESS_UI[se.n]||se.col;
 const MOS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function isOpen(s,h){return s.o<s.c?(h>=s.o&&h<s.c):(h>=s.o||h<s.c);}
