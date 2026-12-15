@@ -4173,6 +4173,11 @@ html body #m15eEmpty{padding-top:2px!important;padding-bottom:0!important}
 .m3-lv{margin-top:6px;padding:6px 0 5px}
 .ag-verdict svg{width:11px;height:11px;margin-right:3px;vertical-align:-1.5px}
 .ag-htf svg{width:13px;height:13px;margin-right:5px;vertical-align:-2px}
+
+/* v21.294 — M15 Entry: ป้าย "เอนไป" ไม่ชนขอบบนของกล่อง (เดิมถูกดันขึ้น -7px จน glow โดนตัดเป็นเส้นบัง) */
+html body .m2-pill{top:0!important;box-shadow:0 0 6px rgba(255,63,120,.28),inset 0 0 6px rgba(255,63,120,.12)}
+html body .m2-pill.buy{box-shadow:0 0 6px rgba(34,211,160,.28),inset 0 0 6px rgba(34,211,160,.1)}
+html body .m2-h{padding-top:4px;margin-bottom:2px}
 </style>
 <body>
 
@@ -5824,7 +5829,7 @@ html body #m15eEmpty{padding-top:2px!important;padding-bottom:0!important}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.293 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.294 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -9462,7 +9467,7 @@ function m2HTML(w){
   let lvH='';
   if(lv){const m=Math.max(.01,Math.abs(lv.tp2-lv.entry)),bar=(l,x,c1,c2,cc)=>{const wd=Math.max(4,Math.min(100,Math.abs(x-lv.entry)/m*100));return `<div class="m3-lr"><label style="color:${cc}">${l}</label><div class="m3-bar"><i style="width:${wd.toFixed(0)}%;background:linear-gradient(90deg,${c1},${c2});box-shadow:0 0 7px -1px ${c2}88"></i></div><span style="color:${cc}">${dt(x)}</span><strong>${f(x)}</strong></div>`};
     lvH=`<div class="m3-lv"><div class="m3-lh"><span>ENTRY ${pk}</span><b>${f(lv.entry)}</b></div>${bar('SL',lv.sl,'#c93a5c','#ff5d7e','#ff6f8f')}${bar('TP1',lv.tp1,'#1fae6a','#3ee08a','#3ee08a')}${bar('TP2',lv.tp2,'#2f6bff','#5aa8ff','#5aa8ff')}</div>`;}
-  return `<div class="m2"><div class="m2-h"><b>ความพร้อมสัญญาณ</b><span class="m2-pill ${pk==='BUY'?'buy':''}">↗ เอนไป ${pk}</span></div><div class="m3-g">${gauge}<div class="m3-c"><b>${Math.round(pAll*100)}%</b><small${ready?' class="rd"':''}>${ready?'READY':'WAITING'}</small></div></div><div class="m3-ts">${tile('Confluence',score.toFixed(1),'/'+thr,pS,'#a574f5')}${tile('ADX M15',adxT,'/'+adxMin,pA,'#ff9a50')}${tile('ประตู',gOk+'/'+gN,'',pG,'#3ee6a8')}</div>${lvH}${kz}</div>`;
+  return `<div class="m2"><div class="m2-h"><b>ความพร้อมสัญญาณ</b><span class="m2-pill ${pk==='BUY'?'buy':''}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>เอนไป ${pk}</span></div><div class="m3-g">${gauge}<div class="m3-c"><b>${Math.round(pAll*100)}%</b><small${ready?' class="rd"':''}>${ready?'READY':'WAITING'}</small></div></div><div class="m3-ts">${tile('Confluence',score.toFixed(1),'/'+thr,pS,'#a574f5')}${tile('ADX M15',adxT,'/'+adxMin,pA,'#ff9a50')}${tile('ประตู',gOk+'/'+gN,'',pG,'#3ee6a8')}</div>${lvH}${kz}</div>`;
 }
 function m15WaitWidgetHTML(w){try{return m2HTML(w);}catch(e){return '';}}
 function renderM15EntryLocked(sig,cur){
