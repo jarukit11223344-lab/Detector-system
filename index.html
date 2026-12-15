@@ -4163,6 +4163,16 @@ html body #kzAdvice{border:1px solid transparent!important;background:linear-gra
 /* v21.292 — Markets & Events: พื้นหลังกล่องเข้มขึ้น */
 html body #mkEvCard .mk-grid>.dr{background:linear-gradient(135deg,rgba(0,200,230,.05),rgba(255,255,255,0) 55%,rgba(255,43,214,.045)),rgba(6,8,20,.72)!important}
 html body #extRiskBox{background:linear-gradient(120deg,rgba(0,200,230,.11),rgba(40,30,90,.06) 50%,rgba(255,43,214,.09) 100%),rgba(6,8,20,.74)!important}
+
+/* v21.293 — M15 Entry: ลดความยาวการ์ด · Agreement: ไอคอน SVG แทนอิโมจิ */
+html body #m15eEmpty{padding-top:2px!important;padding-bottom:0!important}
+.m3-g{width:66%;max-width:215px;margin-top:0}
+.m3-c b{font-size:28px}
+.m3-ts{margin-top:4px}
+.m3-t{padding:5px 7px}
+.m3-lv{margin-top:6px;padding:6px 0 5px}
+.ag-verdict svg{width:11px;height:11px;margin-right:3px;vertical-align:-1.5px}
+.ag-htf svg{width:13px;height:13px;margin-right:5px;vertical-align:-2px}
 </style>
 <body>
 
@@ -5814,7 +5824,7 @@ html body #extRiskBox{background:linear-gradient(120deg,rgba(0,200,230,.11),rgba
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.292 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.293 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -9064,7 +9074,7 @@ function updateAgreementSummary(){
 
   const htf=window.htfLockState;
   const htfLocked=!!(htf&&htf.locked);
-  const htfTxt=htfLocked?`🔒 ${htf.bias}`:'⏳ ยังไม่ล็อก';
+  const htfTxt=htfLocked?`${_ico('lock','currentColor')}${htf.bias}`:`${_ico('clock','currentColor')}ยังไม่ล็อก`;
   const htfCol=htfLocked?(htf.bias==='BULLISH'?'var(--green)':'var(--red)'):'var(--amber)';
 
   const agree=h1Dir===m15Dir;
@@ -9075,10 +9085,10 @@ function updateAgreementSummary(){
   const htfAgreesH1=htfLocked&&((h1Dir==='BUY'&&htf.bias==='BULLISH')||(h1Dir==='SELL'&&htf.bias==='BEARISH'));
 
   let verdict,verdictColor;
-  if(!agree){verdict='❌ H1/M15 ขัดกันเอง — รอให้สอดคล้องกันก่อนตัดสินใจ';verdictColor='var(--red)';}
-  else if(!htfLocked){verdict=`🟡 H1/M15 ตรงกัน (${h1Dir}) แต่ HTF Lock ยังไม่ล็อก`;verdictColor='var(--amber)';}
-  else if(htfAgreesH1){verdict='✅ ทุกอย่างตรงกัน — H1/M15/HTF Lock ไปทางเดียวกันหมด';verdictColor='var(--green)';}
-  else{verdict='⚠️ H1/M15 ตรงกัน แต่สวนทาง HTF Lock — ระวังเทรนด์ใหญ่ยังไม่เปลี่ยน';verdictColor='var(--orange)';}
+  if(!agree){verdict=_ico('xc','#ff5d7e')+'H1/M15 ขัดกันเอง — รอให้สอดคล้องกันก่อนตัดสินใจ';verdictColor='var(--red)';}
+  else if(!htfLocked){verdict=`${_ico('clock','#ffcf6b')}H1/M15 ตรงกัน (${h1Dir}) แต่ HTF Lock ยังไม่ล็อก`;verdictColor='var(--amber)';}
+  else if(htfAgreesH1){verdict=_ico('check','#3ee08a')+'ทุกอย่างตรงกัน — H1/M15/HTF Lock ไปทางเดียวกันหมด';verdictColor='var(--green)';}
+  else{verdict=_ico('warn','#ffa03a')+'H1/M15 ตรงกัน แต่สวนทาง HTF Lock — ระวังเทรนด์ใหญ่ยังไม่เปลี่ยน';verdictColor='var(--orange)';}
 
   const tile=(lbl,dir,sc)=>`<div class="ag-tile ${dir==='BUY'?'ag-b':'ag-s'}"><div class="ag-l">${lbl}</div><div class="ag-d">${dir} <span>${sc.toFixed(1)}/10</span></div><div class="ag-bar"><i style="width:${Math.max(4,Math.min(100,sc*10)).toFixed(0)}%"></i></div></div>`;
   const vk=!agree?'bad':!htfLocked?'mid':htfAgreesH1?'ok':'warn';
