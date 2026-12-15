@@ -4057,7 +4057,6 @@ html body .ss-hero .ss-chip{font-size:9.5px;padding:2px 8px}
 .sess-bar-row .sbst.son{border-color:rgba(25,230,90,.55);background:rgba(25,230,90,.14);color:#19e65a}
 .sess-bar-row .sbst{border-color:rgba(255,43,214,.3);background:rgba(255,43,214,.07);color:#d8b8e8}
 .sess-bar-row .sbp.on{color:#fff}
-.sd-card,.section-card:has(#sessList) .sd-wrap{border-color:rgba(255,43,214,.28)}
 
 /* v21.283 — Trading Sessions: สีจากภาพแผ่นซ้อน (ม่วง · ชมพู · ส้ม · เหลือง · น้ำเงิน) ไม่มีขอบรุ้ง */
 .n12{background:linear-gradient(180deg,rgba(120,70,200,.16),rgba(30,26,80,.3));border:1px solid rgba(160,120,240,.28)}
@@ -4127,9 +4126,6 @@ html body .ss-tr{background:linear-gradient(160deg,rgba(230,110,40,.17),rgba(80,
 html body .ss-cx{background:linear-gradient(100deg,rgba(120,60,210,.26),rgba(50,25,90,.2) 65%,rgba(200,100,50,.08))!important;box-shadow:none!important}
 
 /* v21.290 — Sessions: กล่อง London Open/นาฬิกาเข้าโทนม่วงของการ์ด · Kill Zone: hero ตามสีชื่อ · แบนเนอร์ล่างลด glow */
-html body .sess-next{border:1px solid rgba(160,120,240,.4)!important;background:linear-gradient(180deg,rgba(120,70,200,.16),rgba(30,26,80,.3))!important;box-shadow:none!important}
-html body .sess-next-v{background:linear-gradient(90deg,#7f95ff,#b565f5 60%,#d88cf0)!important;-webkit-background-clip:text!important;background-clip:text!important}
-html body .sd-wrap{background:linear-gradient(180deg,rgba(120,70,200,.16),rgba(30,26,80,.3))!important;border:1px solid rgba(160,120,240,.28)!important}
 html body .kz-hero{--h0:#5ef0b0;--h1:#4fd8ff;border:1px solid color-mix(in srgb,var(--h0) 45%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--h0) 15%,transparent),color-mix(in srgb,var(--h1) 8%,transparent) 60%,rgba(10,16,24,.25))}
 html body .kzh-r svg{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--h0) 40%,transparent))}
 html body #overlapAdvice.ov-neon{border:1px solid transparent!important;background:linear-gradient(rgba(10,26,40,.94),rgba(10,26,40,.94)) padding-box,linear-gradient(115deg,rgba(74,222,128,.5),rgba(34,211,238,.5)) border-box!important;box-shadow:none!important}
@@ -4178,6 +4174,37 @@ html body #m15eEmpty{padding-top:2px!important;padding-bottom:0!important}
 html body .m2-pill{top:0!important;box-shadow:0 0 6px rgba(255,63,120,.28),inset 0 0 6px rgba(255,63,120,.12)}
 html body .m2-pill.buy{box-shadow:0 0 6px rgba(34,211,160,.28),inset 0 0 6px rgba(34,211,160,.1)}
 html body .m2-h{padding-top:4px;margin-bottom:2px}
+
+/* v21.295 — Trading Sessions: แผง UTC NOW + แถวแบบจุด (แบนเนอร์/นาฬิกากลับเป็นเวอร์ชันเดิม) */
+.sess-tl{position:relative}
+.un{border-radius:20px;padding:12px 12px 8px;margin:4px 0 12px;background:linear-gradient(180deg,rgba(38,44,110,.34),rgba(16,18,50,.55));border:1px solid rgba(110,120,230,.22)}
+.un-top{display:flex;justify-content:space-between;align-items:flex-start}
+.un-l{font-size:9.5px;font-weight:800;letter-spacing:1.6px;color:#8f95b8}
+.un-t{font-family:var(--sans);font-size:32px;font-weight:800;line-height:1.05;color:#fff;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.un-t i{font-style:normal;margin:0 1px}
+.un-r{text-align:right;padding-top:3px}
+.un-r strong{font-size:14px;font-weight:800;margin-right:7px;vertical-align:middle}
+.un-op{display:inline-block;font-size:10px;font-weight:800;padding:2px 9px;border-radius:9px;color:#34e08a;background:rgba(30,160,90,.2);border:1px solid rgba(40,220,130,.5);vertical-align:middle}
+.un-r small{display:block;margin-top:4px;font-size:10px;color:#8f95b8}
+.un-ln{position:relative;height:38px;margin:12px 0 6px}
+.un-b{position:absolute;height:5px;border-radius:3px;opacity:.7}
+.un-b.on{opacity:1}
+.un-rl{position:relative}
+.un-tk{display:flex;justify-content:space-between;align-items:flex-end;height:22px}
+.un-tk i{width:1.5px;height:9px;border-radius:1px;background:rgba(150,160,230,.35)}
+.un-tk i.md{height:12px;background:rgba(150,160,230,.5)}
+.un-tk i.mj{height:22px;width:2px;background:rgba(235,238,255,.85)}
+.un-lb{display:flex;justify-content:space-between;margin-top:3px;font-family:var(--mono);font-size:10px;color:#8f95b8}
+.un-cur{position:absolute;top:-52px;bottom:14px;width:2.5px;margin-left:-1px;border-radius:2px;background:#fff;box-shadow:0 0 8px #fff,0 0 14px rgba(180,190,255,.8);text-decoration:none}
+.sess-bar-row .sbb{display:none!important}
+.sess-bar-row{margin-bottom:9px}
+.sess-bar-row .sbn{flex:1;width:auto;font-size:14px;display:flex;align-items:center;gap:10px}
+.sess-bar-row .sbn::before{content:"";width:11px;height:11px;border-radius:50%;background:currentColor;flex:none}
+.sess-bar-row .sbst{font-size:11.5px;padding:4px 13px}
+
+/* v21.295 — Markets & Events: พื้นหลัง 7 กล่อง = เหมือนกล่องกลาง (External Risk Score) */
+html body #mkEvCard .mk-grid>.dr{background:linear-gradient(120deg,rgba(0,200,230,.11),rgba(40,30,90,.06) 50%,rgba(255,43,214,.09) 100%),rgba(6,8,20,.74)!important}
+html body .sess-bar-row .sbst.son{border-color:rgba(40,220,130,.5)!important;background:rgba(30,160,90,.2)!important;color:#34e08a!important}
 </style>
 <body>
 
@@ -5829,7 +5856,7 @@ html body .m2-h{padding-top:4px;margin-bottom:2px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.294 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.295 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -8842,19 +8869,21 @@ function renderTRHud(cur){
 // ── Trading Sessions: ไทม์ไลน์ 24 ชม. (UTC) พร้อมเส้นเวลาปัจจุบัน ──
 let _tlKey='';
 function renderSessTL(){
+  // v21.295 — แผง "UTC NOW": เวลา UTC ใหญ่ + session ปัจจุบัน + เลน 24 ชม. + ไม้บรรทัด
   const host=document.getElementById('sessList');if(!host)return;
   let el=document.getElementById('sessTL');
   if(!el){el=document.createElement('div');el.id='sessTL';el.className='sess-tl';host.parentNode.insertBefore(el,host);}
-  const n=new Date(),hf=n.getUTCHours()+n.getUTCMinutes()/60;
-  const key=SESS.map(s=>s.o+'-'+s.c).join()+'|'+Math.floor(hf*4);
+  const n=new Date(),hf=n.getUTCHours()+n.getUTCMinutes()/60,uh=n.getUTCHours(),p2=x=>String(x).padStart(2,'0');
+  const key=SESS.map(s=>s.o+'-'+s.c).join()+'|'+Math.floor(hf*60);
   if(key===_tlKey)return;_tlKey=key;
-  const h0=n.getUTCHours(),ORD=['London','Tokyo','New York','Sydney'];
-  const cols=Array.from({length:12},(_,k)=>{
-    const h=(h0+k)%24,th=(h+7)%24,p2=x=>String(x).padStart(2,'0');
-    const dots=ORD.map(nm=>SESS.find(x=>x.n===nm)).filter(se=>se&&isOpen(se,h)).map(se=>`<b style="background:${sessUiCol(se)};box-shadow:0 0 7px ${sessUiCol(se)}99"></b>`).join('');
-    return `<div class="n12-c${k===0?' now':''}"><span class="n12-u">${p2(h)}</span><div class="n12-d">${dots}</div><span class="n12-t">${p2(th)}</span></div>`;
-  }).join('');
-  el.innerHTML=`<div class="n12"><div class="n12-h"><span>NEXT 12H · UTC</span><span>ไทย ▾</span></div><div class="n12-g">${cols}</div></div>`;
+  const op=SESS.filter(se=>isOpen(se,uh)),cur=op.length?op[op.length-1]:null;
+  const seg=se=>se.c>se.o?[[se.o,se.c]]:[[se.o,24],[0,se.c]];
+  const lanes=SESS.map((se,i)=>{const o=isOpen(se,uh),c=sessUiCol(se);
+    return seg(se).map(([a,b])=>`<i class="un-b${o?' on':''}" style="top:${i*10}px;left:${a/24*100}%;width:${(b-a)/24*100}%;background:${c};${o?`box-shadow:0 0 9px ${c}aa`:''}"></i>`).join('');}).join('');
+  let tk='';for(let i=0;i<=48;i++){tk+=`<i class="${i%12===0?'mj':i%2===0?'md':''}"></i>`;}
+  const info=cur?`<strong style="color:${sessUiCol(cur)}">${cur.n}</strong><span class="un-op">OPEN</span>`:`<strong style="color:#8f95b8">Off-hours</strong>`;
+  const sub=cur?`${Math.round(prog(cur,uh))}% · ${p2((cur.o+7)%24)}:00–${p2((cur.c+7)%24)}:00 ไทย`:'ไม่มี session เปิดอยู่';
+  el.innerHTML=`<div class="un"><div class="un-top"><div><div class="un-l">UTC NOW</div><div class="un-t">${p2(uh)}<i>:</i>${p2(n.getUTCMinutes())}</div></div><div class="un-r"><div>${info}</div><small>${sub}</small></div></div><div class="un-ln">${lanes}</div><div class="un-rl"><div class="un-tk">${tk}</div><div class="un-lb"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div><u class="un-cur" style="left:${hf/24*100}%"></u></div></div>`;
 }
 
 // ── Risk: แถบช่องแบบน้ำดื่ม (1 ช่อง = 0.5% ของพอร์ต) ──
