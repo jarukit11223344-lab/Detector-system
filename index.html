@@ -4125,6 +4125,15 @@ html body .ss-br{background:linear-gradient(90deg,#c02cf5,#ff2bc4 55%,#ff6aa8);b
 html body .ss-tg{background:linear-gradient(160deg,rgba(130,70,230,.2),rgba(40,20,80,.1) 70%)!important;box-shadow:0 0 10px -5px rgba(130,80,255,.6)!important}
 html body .ss-tr{background:linear-gradient(160deg,rgba(230,110,40,.17),rgba(80,30,40,.1) 70%)!important;box-shadow:0 0 10px -5px rgba(255,60,190,.55)!important}
 html body .ss-cx{background:linear-gradient(100deg,rgba(120,60,210,.26),rgba(50,25,90,.2) 65%,rgba(200,100,50,.08))!important;box-shadow:none!important}
+
+/* v21.290 — Sessions: กล่อง London Open/นาฬิกาเข้าโทนม่วงของการ์ด · Kill Zone: hero ตามสีชื่อ · แบนเนอร์ล่างลด glow */
+html body .sess-next{border:1px solid rgba(160,120,240,.4)!important;background:linear-gradient(180deg,rgba(120,70,200,.16),rgba(30,26,80,.3))!important;box-shadow:none!important}
+html body .sess-next-v{background:linear-gradient(90deg,#7f95ff,#b565f5 60%,#d88cf0)!important;-webkit-background-clip:text!important;background-clip:text!important}
+html body .sd-wrap{background:linear-gradient(180deg,rgba(120,70,200,.16),rgba(30,26,80,.3))!important;border:1px solid rgba(160,120,240,.28)!important}
+html body .kz-hero{--h0:#5ef0b0;--h1:#4fd8ff;border:1px solid color-mix(in srgb,var(--h0) 45%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--h0) 15%,transparent),color-mix(in srgb,var(--h1) 8%,transparent) 60%,rgba(10,16,24,.25))}
+html body .kzh-r svg{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--h0) 40%,transparent))}
+html body #overlapAdvice.ov-neon{border:1px solid transparent!important;background:linear-gradient(rgba(10,26,40,.94),rgba(10,26,40,.94)) padding-box,linear-gradient(115deg,rgba(74,222,128,.5),rgba(34,211,238,.5)) border-box!important;box-shadow:none!important}
+html body #kzAdvice{border:1px solid transparent!important;background:linear-gradient(rgba(26,18,18,.94),rgba(26,18,18,.94)) padding-box,linear-gradient(115deg,rgba(255,176,46,.5),rgba(255,138,58,.5) 60%,rgba(255,90,106,.5)) border-box!important;box-shadow:none!important}
 </style>
 <body>
 
@@ -5776,7 +5785,7 @@ html body .ss-cx{background:linear-gradient(100deg,rgba(120,60,210,.26),rgba(50,
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.289 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.290 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -16944,7 +16953,7 @@ function updateKillZones(){
     const p2=x=>String(x).padStart(2,'0');
     const sub=activeKZ?`Kill Zone · ${activeKZ.n} กำลังทำงาน`:'Kill Zone · ยังไม่เปิดตอนนี้';
     const hhtml=`<div class="kzh-r"><svg viewBox="0 0 64 64"><defs><linearGradient id="kzhg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${gc[1]}"/><stop offset="1" stop-color="${gc[0]}"/></linearGradient></defs><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="url(#kzhg)" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="${(fr*100).toFixed(1)} 200" transform="rotate(-90 32 32)"/></svg><div>${hh>0?`<b>${hh}h</b><small>${p2(mm)}m</small>`:`<b>${mm}m</b>`}</div></div><div class="kzh-t"><small>NEXT · UTC ${p2(nx.open)}:00</small><b style="background-image:linear-gradient(90deg,${gc[1]},${gc[0]})">${nx.n}</b><span>${sub}</span></div>`;
-    if(hero.innerHTML!==hhtml)hero.innerHTML=hhtml;
+    if(hero.innerHTML!==hhtml)hero.innerHTML=hhtml;hero.style.setProperty('--h0',gc[1]);hero.style.setProperty('--h1',gc[0]);
   }catch(e){}
   if(activeKZ){
     badge.textContent=`${activeKZ.n} ACTIVE`;badge.style.color=activeKZ.col;
