@@ -4421,6 +4421,47 @@ html body .sess-next-v{font-size:12px!important}
 .un-tk i{height:8px}.un-tk i.md{height:12px}.un-tk i.mj{height:22px}
 .un-lb{font-size:9.5px;margin-top:3px}
 .un-cur{top:-64px;bottom:15px}
+
+/* v21.309 */
+html body #toast .t-ic{display:inline-flex;vertical-align:-3px;margin-right:7px;color:#a9b8ff}
+html body #tgStatusBadge{box-shadow:0 0 4px rgba(139,92,246,.12)!important;text-shadow:none!important;filter:none!important}
+html body .sw-empty{border:1px solid rgba(150,140,255,.28)!important}
+html body #sweepAdvice:empty,html body #patternAdvice:empty{display:none!important}
+html body .sd-wrap{padding:10px 12px!important;gap:18px!important}
+html body .sd-svg{width:140px!important;max-width:140px!important}
+
+/* v21.310 Fibonacci: φ = ปุ่มคำนวณ · สีจากภาพ (cyan / magenta / orange) */
+html body .fb-h::before{background:linear-gradient(90deg,#19e6ff,rgba(25,230,255,0))!important}
+html body .fb-l::before{background:linear-gradient(90deg,#ff6a2a,rgba(255,106,42,0))!important}
+html body .fb-h .clbl{color:#3fe8ff!important}
+html body .fb-l .clbl{color:#ff8a4a!important}
+html body .fb-phi{cursor:pointer;z-index:2;width:42px;height:42px;margin:-21px 0 0 -21px;padding:0;font-size:19px;font-weight:600;color:#fff;border:2px solid transparent;background:linear-gradient(#10122c,#10122c) padding-box,linear-gradient(135deg,#19e6ff,#ff2fd0 55%,#ff7a2a) border-box;box-shadow:0 0 10px rgba(255,47,208,.28),0 0 16px rgba(25,230,255,.16);transition:transform .15s}
+html body .fb-phi:active{transform:scale(.92)}
+/* v21.310 Confluence Score: สีจากภาพ (magenta / orange / violet-blue) */
+body{--g1:#6a4cff;--g2:#ff2d8a;--g3:#ffa040;--cfp:#ff9a3a;--cfw:#ff2d8a;--cff:#6a5cff;--cftp:#ffc27a;--cftw:#ff8cc4;--cftf:#9a96ff}
+html body #csAction{color:#ffd2a0!important}
+html body #csVerdict{color:#ffc9e2!important;background:rgba(255,45,138,.14)!important;border-color:rgba(255,90,160,.45)!important;box-shadow:0 0 8px rgba(255,45,138,.18)!important}
+html body #csSegLbl{color:#ffb070!important}
+html body #csGlow{background:#ff2d8a!important}
+html body #csSegNum{background:linear-gradient(90deg,#ff9a3a,#ff2d8a 55%,#8a7cff)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 0 7px rgba(255,45,138,.35))!important}
+html body #csGauge,html body svg:has(#csNeedle) path[stroke="url(#csGrad)"]{filter:drop-shadow(0 0 6px rgba(255,45,138,.45))}
+html body svg:has(#csNeedle) text:nth-of-type(1){fill:#8a7cff}
+html body svg:has(#csNeedle) text:nth-of-type(2){fill:#ff6aa8}
+html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ffa040}
+html body:not(.light-mode) .cf-seg i.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 8px color-mix(in srgb,var(--fc) 55%,transparent)}
+html body .fb-row .fb-l{padding-left:28px!important}html body .fb-row .fb-h{padding-right:28px!important}
+
+/* v21.311 Confluence Score: สีจากโปสเตอร์ (indigo / purple / magenta) */
+body{--g1:#4a4dff;--g2:#a63cff;--g3:#ff3cc0;--cfp:#ff3cc0;--cfw:#a63cff;--cff:#4a4dff;--cftp:#ff9ae0;--cftw:#cf93ff;--cftf:#8f93ff}
+html body #csAction{color:#e9d6ff!important}
+html body #csVerdict{color:#e3c9ff!important;background:rgba(166,60,255,.16)!important;border-color:rgba(190,110,255,.5)!important;box-shadow:0 0 8px rgba(166,60,255,.2)!important}
+html body #csSegLbl{color:#d9a8ff!important}
+html body #csGlow{background:#8a2cff!important}
+html body #csSegNum{background:linear-gradient(90deg,#7a7dff,#c04dff 55%,#ff5ccc)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 0 7px rgba(166,60,255,.4))!important}
+html body #csGauge,html body svg:has(#csNeedle) path[stroke="url(#csGrad)"]{filter:drop-shadow(0 0 6px rgba(166,60,255,.5))}
+html body svg:has(#csNeedle) text:nth-of-type(1){fill:#7a7dff}
+html body svg:has(#csNeedle) text:nth-of-type(2){fill:#c04dff}
+html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
 </style>
 <body>
 
@@ -5486,7 +5527,7 @@ html body .sess-next-v{font-size:12px!important}
 <!-- ── LIQUIDITY SWEEP DETECTOR ── -->
 <div class="section-card" style="border-color:rgba(244,63,94,.18);">
   <div class="sh">
-    <div><div class="sh-title">Sweep Detector</div><div class="sh-sub">BSL / SSL sweep real-time</div></div>
+    <div><div class="sh-title">Sweep Detector</div><div class="sh-sub sub-collapsed-only">BSL / SSL sweep real-time</div></div>
     <span class="sh-badge" id="sweepDetBadge" style="font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;background:rgba(120,110,255,.08);color:#a9b4ff;border:1px solid rgba(139,124,255,.5);">WATCHING</span>
   </div>
   <!-- Live sweep alert -->
@@ -5495,7 +5536,7 @@ html body .sess-next-v{font-size:12px!important}
   <div style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;">Recent Sweeps</div>
   <div id="sweepHistory" style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px;"></div>
   <div class="hdiv"></div>
-  <div style="font-size:10.5px;color:var(--t2);line-height:1.6;" id="sweepAdvice">กำลังติดตาม liquidity levels...</div>
+  <div style="font-size:10.5px;color:var(--t2);line-height:1.6;" id="sweepAdvice"></div>
 </div>
 
 <!-- ── HTF BIAS LOCK ── -->
@@ -5686,7 +5727,7 @@ html body .sess-next-v{font-size:12px!important}
 <!-- ── CANDLE PATTERN RECOGNITION ── -->
 <div class="section-card" style="border-color:rgba(167,139,250,.18);">
   <div class="sh sh-hist sh-nw">
-    <div><div class="sh-title">Pattern Recognition</div><div class="sh-sub">จาก candle จริง · H1 TF</div></div>
+    <div><div class="sh-title">Pattern Recognition</div><div class="sh-sub sub-collapsed-only">จาก candle จริง · H1 TF</div></div>
     <span class="sh-badge sb-v" id="patternCount">Scanning</span>
   </div>
   <div id="patternList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;"></div>
@@ -5926,9 +5967,8 @@ html body .sess-next-v{font-size:12px!important}
   <div class="fb-row">
     <div class="fb-t fb-h"><div class="clbl">Swing High</div><input class="cinp" type="number" id="fibHigh" placeholder="e.g. 4320"/></div>
     <div class="fb-t fb-l"><div class="clbl">Swing Low</div><input class="cinp" type="number" id="fibLow" placeholder="e.g. 4260"/></div>
-    <div class="fb-phi">φ</div>
+    <button type="button" class="fb-phi" onclick="calcFib()" aria-label="Calculate Fibonacci" title="Calculate Fibonacci">φ</button>
   </div>
-  <button class="sig-btn btn-indigo fb-btn" onclick="calcFib()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c0-1.5 1.5-2 2.5-1.2 1.4 1.1.9 3.2-.8 3.9-2.3.9-4.6-.7-4.9-3.1-.4-3 2.2-5.4 5.2-5 3.7.5 5.7 4.4 4.3 7.8-1.6 3.8-6.2 5.4-10 3.6"/></svg>Calculate Fibonacci</button>
   <div id="fibList" style="display:flex;flex-direction:column;gap:4px;"></div>
 </div>
 </div><!-- /desk-grid-3: eco+fib+pivot -->
@@ -6079,7 +6119,7 @@ html body .sess-next-v{font-size:12px!important}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.308 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.311 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -9051,7 +9091,7 @@ function renderTRHud(cur){
   const seg=document.getElementById('csSeg');
   if(seg){
     seg.innerHTML=Array.from({length:20},()=>'<i></i>').join('');
-    const segCol=i=>{const t=i/19,lt=document.body.classList.contains('light-mode'),A=lt?[76,29,149]:[88,38,205],B=lt?[139,92,246]:[200,166,255];return 'rgb('+A.map((a,k)=>Math.round(a+(B[k]-a)*t)).join(',')+')';}; // v20.92 ม่วง→น้ำเงิน
+    const segCol=i=>{const t=i/19,lt=document.body.classList.contains('light-mode');if(!lt){const S=[[74,77,255],[166,60,255],[255,60,192]],u=t*2,n=u<1?0:1,f=u<1?u:u-1,A=S[n],B=S[n+1];return 'rgb('+A.map((a,k)=>Math.round(a+(B[k]-a)*f)).join(',')+')';}const A=[76,29,149],B=[139,92,246];return 'rgb('+A.map((a,k)=>Math.round(a+(B[k]-a)*t)).join(',')+')';}; // v20.92 ม่วง→น้ำเงิน
     watch(document.getElementById('csScoreText'),()=>{
       const t=document.getElementById('csScoreText').textContent,v=parseFloat(t);
       const num=document.getElementById('csSegNum'),lb=document.getElementById('csSegLbl');
@@ -16676,10 +16716,10 @@ function initSectionCollapse(){
       const isCol=card.classList.toggle('collapsed');
       if(isCol){
         if(!collapsedSections.includes(id))collapsedSections.push(id);
-        showToast('🙈 ซ่อนแล้ว · กด ▼ เพื่อแสดง');
+        showToast('ซ่อนแล้ว · กด ▼ เพื่อแสดง',2500,'off');
       }else{
         collapsedSections=collapsedSections.filter(s=>s!==id);
-        showToast('👁 แสดงแล้ว');
+        showToast('แสดงแล้ว',2500,'eye');
       }
       localStorage.setItem(COLLAPSE_KEY,JSON.stringify(collapsedSections));
     });
@@ -17350,7 +17390,7 @@ function detectSweep(price,chg){
     const lastSell=sweepLog.find(s=>s.dir==='SELL');
     if(lastBuy)advEl.innerHTML=`💡 <strong style="color:var(--green);">SSL Swept ล่าสุด</strong> — Smart Money อาจกำลัง accumulate ก่อน move ขึ้น รอ CHoCH confirm`;
     else if(lastSell)advEl.innerHTML=`💡 <strong style="color:var(--red);">BSL Swept ล่าสุด</strong> — Smart Money อาจกำลัง distribute ก่อน move ลง รอ CHoCH confirm`;
-    else advEl.textContent='กำลังติดตาม BSL/SSL · จะแจ้งเตือนทันทีเมื่อ sweep เกิดขึ้น';
+    else advEl.textContent='';
   }
 }
 
@@ -18417,7 +18457,7 @@ function detectCandlePatterns(price,chg){
     if(strong.length>0){
       const p=strong[0];
       const pc=SC[p.signal]||Y;advEl.className='pt-adv';advEl.style.setProperty('--pc',pc);advEl.innerHTML=`${_ico('bulb',pc)}<strong style="color:${pc};">${p.name}</strong> — ${p.signal==='BUY'?'หา entry BUY พร้อม SL ใต้ low ล่าสุด':p.signal==='SELL'?'หา entry SELL พร้อม SL เหนือ high ล่าสุด':'รอ confirmation ก่อน'}`;
-    }else{advEl.className='';advEl.textContent='ยังไม่มี pattern ที่แข็งแกร่งพอ — รอ setup ที่ชัดกว่านี้';}
+    }else{advEl.className='';advEl.textContent='';}
   }
 }
 
@@ -18729,10 +18769,12 @@ const _smcOrigRefresh=typeof refreshRealTA==='function'?refreshRealTA:null;
 // (interval สำหรับ updateSMC ถูกตั้งไว้แล้วครั้งเดียวใน DOMContentLoaded init — เอาตัวซ้ำที่นี่ออกเพื่อลดโหลด CPU)
 
 // ═══ TOAST ═══
-function showToast(msg, duration=2500){
+const _TOAST_ICO={eye:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',off:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.1 4M6.6 6.7C3.6 8.6 2 12 2 12s3.6 7 10 7c1.7 0 3.2-.4 4.5-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>'};
+function showToast(msg, duration=2500, ico){
   const t=document.getElementById('toast');
   if(!t)return;
-  t.textContent=msg;
+  if(ico&&_TOAST_ICO[ico]){t.innerHTML='<span class="t-ic">'+_TOAST_ICO[ico]+'</span>';const sp=document.createElement('span');sp.textContent=msg;t.appendChild(sp);}
+  else t.textContent=msg;
   t.classList.add('show');
   clearTimeout(t._tid);
   t._tid=setTimeout(()=>t.classList.remove('show'),duration);
