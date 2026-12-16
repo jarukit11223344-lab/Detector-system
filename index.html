@@ -6119,7 +6119,7 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.311 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.312 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -13423,7 +13423,7 @@ async function runThresholdSweep(){
 // เลือกเกณฑ์เลย) รันแยกกันคนละรอบ ให้เห็นทั้งคู่พร้อมกัน — เกณฑ์ไหนที่ train/holdout ให้ผลไปทางเดียวกัน (win rate
 // ไม่ต่างกันเกิน 20pp) น่าเชื่อถือกว่าเกณฑ์ที่ train ดูดีแต่ holdout แย่ลงชัดเจน (สัญญาณของ overfit)
 // htf bundle ใช้ตัวเดียวกันทั้ง train/holdout ได้ปลอดภัย เพราะ lookup ผ่าน timestamp ไม่ใช่ index (ไม่มี lookahead ข้ามสไลซ์)
-function computeSweepRowsWalkForward(data,htf,tf){
+function computeSweepRowsWalkForward(data,htf,tf,simOpts){ // v21.312 — simOpts (optional): ส่งต่อให้ simulateBacktestTrades ตัวที่ 13 · ไม่ส่ง = พฤติกรรมเดิมเป๊ะ
   const{c,h,l,o,t:ts,v}=data;
   const splitIdx=Math.floor(c.length*0.7);
   const sliceOf=(arr)=>arr?{train:arr.slice(0,splitIdx),holdout:arr.slice(splitIdx)}:{train:null,holdout:null};
@@ -13440,7 +13440,7 @@ function computeSweepRowsWalkForward(data,htf,tf){
       // เสมอ ไม่ว่าจะตั้ง M15_ADX_MIN ไว้เป็นอะไรก็ตาม (จาก M15 ADX Sweep) — ทำให้ M15 Threshold Sweep กับ
       // M15 Entry Signal สด (evalM15EntrySignal อ่าน M15_ADX_MIN ตรงๆ) ใช้ ADX คนละค่ากันโดยไม่มีใครรู้ตัว —
       // ส่งเข้าไปเฉพาะตอน tf==='M15' (H1 ไม่มี ADX threshold ที่ปรับได้แยก ยังคงพฤติกรรมเดิมคือ hardcode 18)
-      const trades=simulateBacktestTrades(cc,hh,ll,tt,series,threshold,htf,smcSeries,tf,vv,undefined,tf==='M15'?M15_ADX_MIN:undefined);
+      const trades=simulateBacktestTrades(cc,hh,ll,tt,series,threshold,htf,smcSeries,tf,vv,undefined,tf==='M15'?M15_ADX_MIN:undefined,simOpts);
       if(threshold===SWEEP_THRESHOLDS[0])_lowTrades=trades;
       if(trades.length===0)return{threshold,trades:0,winRate:null,totalR:0,signalsPerDay:0};
       const wins=trades.filter(x=>x.r>0).length;
@@ -13585,7 +13585,7 @@ async function runM15ThresholdSweep(){
   const btn=document.getElementById('sweepM15Btn');
   const resultEl=document.getElementById('sweepM15Result');
   if(btn){btn.disabled=true;btn.textContent='⏳ กำลังดึงข้อมูล M15 ~60 วันย้อนหลัง...';}
-  if(resultEl)resultEl.innerHTML='<div style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">⏳ กำลังทำงาน อาจใช้เวลา 20-50 วินาที (M15 มีจำนวนแท่งเยอะกว่า H1 มาก คูณ 6 เกณฑ์ คูณ train/holdout)...</div>';
+  if(resultEl)resultEl.innerHTML='<div style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">⏳ กำลังทำงาน อาจใช้เวลา 40-100 วินาที เพราะรัน 2 โหมด (M15 มีจำนวนแท่งเยอะกว่า H1 มาก คูณ 6 เกณฑ์ คูณ train/holdout)...</div>';
   try{
     const[data,htf]=await Promise.all([fetchBacktestCandles('M15'),fetchBacktestHTFBundle()]);
     if(!data){
@@ -13593,16 +13593,20 @@ async function runM15ThresholdSweep(){
       if(btn){btn.disabled=false;btn.textContent='🔬 Run M15 Threshold Sweep';}
       return;
     }
-    const rows=computeSweepRowsWalkForward(data,htf,'M15'); // ═══ walk-forward guard เดียวกับ H1 sweep ═══
+    const rowsOpt=computeSweepRowsWalkForward(data,htf,'M15'); // โหมดเดิม (มองโลกในแง่ดี) ใช้เก็บประวัติต่อเนื่อง
+    // v21.312 — รันซ้ำแบบสมจริง: แท่งกำกวม=แพ้ · หักต้นทุน $0.5/ไม้ · เข้าช้า 1 แท่ง (จำลอง cron)
+    const rows=computeSweepRowsWalkForward(data,htf,'M15',{conservative:true,costPts:0.5,entryLag:1});
+    window._lastSweepM15Opt=rowsOpt;
     window._lastSweepM15Rows=rows;
-    saveM15SweepHistory(rows); // ═══ item — บันทึกผลรอบนี้เข้าประวัติ ก่อน render กันพลาด (ให้รอบนี้นับรวมในสถิติของตัวเองด้วย) ═══
-    renderM15ThresholdSweepResult(rows);
+    saveM15SweepHistory(rowsOpt); // ═══ item — บันทึกผลรอบนี้เข้าประวัติ ก่อน render กันพลาด (ให้รอบนี้นับรวมในสถิติของตัวเองด้วย) ═══
+    renderM15ThresholdSweepResult(rows,rowsOpt);
   }catch(e){
     if(resultEl)resultEl.innerHTML=`<div style="font-size:11px;color:var(--red);text-align:center;padding:14px 0;">❌ เกิดข้อผิดพลาด: ${_escH(String(e).slice(0,120))}</div>`;
   }
   if(btn){btn.disabled=false;btn.textContent='🔬 Run M15 Threshold Sweep';}
 }
-function renderM15ThresholdSweepResult(rows){
+function renderM15ThresholdSweepResult(rows,optRows){
+  optRows=optRows||window._lastSweepM15Opt||null;
   const resultEl=document.getElementById('sweepM15Result');
   if(!resultEl)return;
   const rowsHtml=rows.map(r=>{
@@ -13615,7 +13619,11 @@ function renderM15ThresholdSweepResult(rows){
     // ═══ item — stability badge จากประวัติหลายรอบ (ไม่ใช่แค่ผลรันครั้งนี้ครั้งเดียว) ═══
     const stab=getM15ThresholdStability(r.threshold);
     let stabHtml='';
-    if(stab.total>=2){
+    const _o=optRows?optRows.find(x=>Math.abs(x.threshold-r.threshold)<0.01):null;
+    if(_o&&_o.train&&_o.train.trades>0){
+      const ot=_o.train;
+      stabHtml=`<span style="color:var(--t3);">แบบเดิม (ไม่หักต้นทุน/เข้าทันที): ${ot.winRate}% · ${(ot.totalR>=0?'+':'')+ot.totalR.toFixed(1)}R</span>`;
+    }else if(stab.total>=2){
       const allClean=stab.clean===stab.total;
       const stabCol=allClean?'var(--green)':(stab.clean===0?'var(--red)':'var(--amber)');
       stabHtml=`<span style="color:${stabCol};font-weight:700;">📈 ผ่านสะอาด ${stab.clean}/${stab.total} ครั้งล่าสุด</span>`;
@@ -13635,6 +13643,7 @@ function renderM15ThresholdSweepResult(rows){
     </div>`;
   }).join('');
   resultEl.innerHTML=_btFactorWarnHTML()+`
+    <div style="font-size:9.5px;color:var(--amber);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:7px 9px;margin-bottom:6px;line-height:1.5;">โหมดสมจริง: แท่งที่แตะทั้ง SL และ TP1 นับเป็นแพ้ · หักต้นทุน $0.5 ต่อไม้ · เข้าช้า 1 แท่ง (จำลองรอบ cron) — ใกล้ของจริงกว่าโหมดเดิม · บรรทัดเล็กใต้แต่ละแถวคือผลโหมดเดิมให้เทียบ</div>
     <div style="font-size:9px;color:var(--t3);margin-bottom:6px;">📊 Train 70% แรกตามเวลา (~42 วัน — ใช้เลือกเกณฑ์) · Holdout 30% ล่าสุด (~18 วัน — ยืนยันว่ายังดีจริง)</div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1.2fr 1fr 1fr;gap:4px;padding:0 8px;margin-bottom:6px;font-size:8.5px;color:var(--t3);font-weight:700;">
       <div>เกณฑ์</div><div>Win Rate</div><div>สัญญาณ/วัน</div><div>Total R</div><div></div>
