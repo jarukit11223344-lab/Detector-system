@@ -4382,6 +4382,45 @@ html body .ai-hero{background:radial-gradient(ellipse at 50% 118%,rgba(255,59,18
 .ps-ac{flex:1;min-width:0}
 .ps-cap{font-size:10px;color:#a0a6c4;margin:0 0 5px 4px}
 .ps-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:999px!important;border:0!important;margin:0!important;padding:12px 12px!important;font-size:13.5px!important;font-weight:800;color:#04271d!important;background:linear-gradient(90deg,#1fcf8a,#3fe8b8)!important;box-shadow:0 0 18px -2px rgba(47,227,168,.55)!important}
+
+/* v21.307 — Trading Sessions: ลดขนาดตัวอักษร/ความยาวกลับเท่าเวอร์ชันก่อน (v21.296) — กล่องบนยังใหญ่กว่ากล่องล่าง */
+.un{padding:9px 11px 6px;margin:2px 0 8px;border-radius:16px}
+.un-l{font-size:8.5px}
+.un-t{font-size:25px}
+.un-r strong{font-size:12px}
+.un-op{font-size:9px;padding:1px 8px}
+.un-r small{font-size:9px;margin-top:3px}
+.un-ln{height:32px;margin:8px 0 4px}
+.un-b{height:4px}
+.un-tk{height:16px}
+.un-tk i{height:6px}.un-tk i.md{height:9px}.un-tk i.mj{height:16px}
+.un-lb{font-size:9px;margin-top:2px}
+.un-cur{top:-38px;bottom:12px}
+.sess-bar-row{margin-bottom:5px}
+.sess-bar-row .sbn{font-size:12px;gap:8px}
+.sess-bar-row .sbn::before{width:9px;height:9px}
+.sess-bar-row .sbst{font-size:10px!important;padding:2px 10px!important;border-radius:10px!important}
+.sess-bar-row .sbp{font-size:11px;width:30px}
+html body .sess-next{padding-top:5px!important;padding-bottom:5px!important;border-radius:11px!important}
+html body .sess-next-v{font-size:12px!important}
+.sd-wrap{padding:6px 10px!important;gap:16px!important}
+.sd-svg{width:100px!important;max-width:100px!important}
+.sd-legend{gap:5px;font-size:11px}
+.sd-lg em{font-size:9px}
+
+/* v21.308 — UTC NOW panel: สูงขึ้นแบบภาพต้นฉบับ (เลนห่างขึ้น ไม้บรรทัดสูงขึ้น) */
+.un{--lg:15px;padding:12px 12px 8px}
+.un-t{font-size:28px}
+.un-l{font-size:9px}
+.un-r strong{font-size:13px}
+.un-op{font-size:9.5px}
+.un-r small{font-size:9.5px;margin-top:4px}
+.un-ln{height:56px;margin:14px 0 8px}
+.un-b{height:5px}
+.un-tk{height:22px}
+.un-tk i{height:8px}.un-tk i.md{height:12px}.un-tk i.mj{height:22px}
+.un-lb{font-size:9.5px;margin-top:3px}
+.un-cur{top:-64px;bottom:15px}
 </style>
 <body>
 
@@ -6040,7 +6079,7 @@ html body .ai-hero{background:radial-gradient(ellipse at 50% 118%,rgba(255,59,18
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.306 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.308 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -9063,7 +9102,7 @@ function renderSessTL(){
   const op=SESS.filter(se=>isOpen(se,uh)),cur=op.length?op[op.length-1]:null;
   const seg=se=>se.c>se.o?[[se.o,se.c]]:[[se.o,24],[0,se.c]];
   const lanes=SESS.map((se,i)=>{const o=isOpen(se,uh),c=sessUiCol(se);
-    return seg(se).map(([a,b])=>`<i class="un-b${o?' on':''}" style="top:${i*10}px;left:${a/24*100}%;width:${(b-a)/24*100}%;background:${c};${o?`box-shadow:0 0 9px ${c}aa`:''}"></i>`).join('');}).join('');
+    return seg(se).map(([a,b])=>`<i class="un-b${o?' on':''}" style="top:calc(var(--lg,10px)*${i});left:${a/24*100}%;width:${(b-a)/24*100}%;background:${c};${o?`box-shadow:0 0 9px ${c}aa`:''}"></i>`).join('');}).join('');
   let tk='';for(let i=0;i<=48;i++){tk+=`<i class="${i%12===0?'mj':i%2===0?'md':''}"></i>`;}
   const info=cur?`<strong style="color:${sessUiCol(cur)}">${cur.n}</strong><span class="un-op">OPEN</span>`:`<strong style="color:#8f95b8">Off-hours</strong>`;
   const sub=cur?`${Math.round(prog(cur,uh))}% · ${p2((cur.o+7)%24)}:00–${p2((cur.c+7)%24)}:00 ไทย`:'ไม่มี session เปิดอยู่';
