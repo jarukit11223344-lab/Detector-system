@@ -4205,6 +4205,85 @@ html body .m2-h{padding-top:4px;margin-bottom:2px}
 /* v21.295 — Markets & Events: พื้นหลัง 7 กล่อง = เหมือนกล่องกลาง (External Risk Score) */
 html body #mkEvCard .mk-grid>.dr{background:linear-gradient(120deg,rgba(0,200,230,.11),rgba(40,30,90,.06) 50%,rgba(255,43,214,.09) 100%),rgba(6,8,20,.74)!important}
 html body .sess-bar-row .sbst.son{border-color:rgba(40,220,130,.5)!important;background:rgba(30,160,90,.2)!important;color:#34e08a!important}
+
+
+/* v21.297 — Trading Sessions: ตามภาพ (กล่องบนใหญ่กว่ากล่องล่าง · แบนเนอร์/ขอบเดิม) ปรับตัวอักษร/ตัวเลขให้สมดุล */
+.un{padding:11px 12px 7px;margin:2px 0 9px;border-radius:18px}
+.un-l{font-size:9px}
+.un-t{font-size:30px}
+.un-r strong{font-size:13px}
+.un-op{font-size:9.5px;padding:2px 9px}
+.un-r small{font-size:9.5px;margin-top:4px}
+.un-ln{height:36px;margin:10px 0 6px}
+.un-b{height:5px}
+.un-tk{height:20px}
+.un-tk i{height:7px}.un-tk i.md{height:10px}.un-tk i.mj{height:20px}
+.un-lb{font-size:9.5px;margin-top:2px}
+.un-cur{top:-46px;bottom:13px}
+.sess-bar-row{margin-bottom:7px}
+.sess-bar-row .sbn{font-size:13px;gap:9px}
+.sess-bar-row .sbn::before{width:10px;height:10px}
+.sess-bar-row .sbst{font-size:10.5px!important;padding:3px 11px!important;border-radius:11px!important}
+.sess-bar-row .sbp{font-size:11.5px;width:32px}
+html body .sess-next{padding-top:7px!important;padding-bottom:7px!important}
+html body .sess-next-v{font-size:13px!important}
+.sd-wrap{padding:6px 12px;gap:10px;justify-content:flex-start}
+.sd-svg{flex:none;width:96px;max-width:96px}
+.sd-legend{gap:4px;font-size:12px;min-width:0}
+.sd-lg em{font-size:9.5px;margin-top:0}
+
+/* v21.298 — Markets & Events: พื้นหลัง 7 กล่องสว่างขึ้น */
+html body #mkEvCard .mk-grid>.dr{background:linear-gradient(120deg,rgba(0,200,230,.14),rgba(60,50,140,.1) 50%,rgba(255,43,214,.12) 100%),rgba(26,30,74,.6)!important}
+
+/* v21.299 — Markets & Events: พื้นหลัง 7 กล่องแบบภาพตัวอย่าง (เทาน้ำเงินเข้ม โปร่ง ไม่มีสีอมฟ้า/ชมพู) */
+html body #mkEvCard .mk-grid>.dr{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.028)),rgba(14,16,34,.55)!important}
+
+/* v21.300 — แบนเนอร์ Next Open เข้าโทนการ์ด (น้ำเงิน→ม่วง) */
+html body .sess-next{border:1px solid transparent!important;background:linear-gradient(rgba(18,20,54,.95),rgba(18,20,54,.95)) padding-box,linear-gradient(100deg,#4f6bff,#8a5cf5 60%,#b565f5) border-box!important;box-shadow:none!important}
+html body .sess-next-v{background:linear-gradient(90deg,#8aa4ff,#b98cff 60%,#d9a0f5)!important;-webkit-background-clip:text!important;background-clip:text!important}
+
+/* v21.301 — Risk Calculator: ลดขนาด/ความยาวอีก + สีจากภาพ (แมเจนต้า–ส้ม–ม่วงนีออน) */
+.rc-grid{gap:7px;margin-bottom:7px}
+.rc-t{padding:8px 11px;border-radius:15px}
+.rc-t .clbl{font-size:8.5px;margin-bottom:2px;letter-spacing:.8px}
+.rc-acc{padding-top:8px;padding-bottom:8px}
+.rc-acc .cinp,.rc-rsk .cinp{font-size:19px}
+.rc-acc .cinp{margin-top:5px}
+.rc-ent .cinp,.rc-stp .cinp{font-size:14.5px}
+.rc-ent,.rc-stp{padding-top:7px;padding-bottom:7px;border-left-width:2.5px}
+.rc-cap{font-size:9px;margin-top:2px}
+.section-card:has(#cAcc) .rc-src{padding:3px;margin:2px 0 8px}
+.section-card:has(#cAcc) .rc-src button{font-size:10.5px;padding:5px 6px}
+.section-card:has(#cAcc) .rc-src-l{font-size:9.5px}
+.section-card:has(#cAcc) .risk-pills{padding:8px 11px;margin-bottom:7px;border-radius:15px}
+.section-card:has(#cAcc) .risk-pills .rp-t{font-size:10px;margin-bottom:5px}
+.section-card:has(#cAcc) .risk-pills .rp-t span:first-child b{font-size:15px}
+.section-card:has(#cAcc) .risk-pills .rp-t span:last-child{font-size:9px}
+.section-card:has(#cAcc) .risk-pills .rp-r{height:30px;gap:3px}
+.section-card:has(#cAcc) .risk-pills .rp-r i:nth-child(n){height:calc(var(--n,1)*.66px)}
+#kellyHint{padding:7px 11px;gap:9px;margin-bottom:8px!important;border-radius:15px;font-size:9.5px!important}
+#kellyHint .kl-ring{width:36px;height:36px;-webkit-mask:radial-gradient(circle,transparent 0 13px,#000 14px);mask:radial-gradient(circle,transparent 0 13px,#000 14px)}
+#kellyHint .kl-ring b{font-size:12px}
+#kellyHint .kl-tx{gap:1px;line-height:1.35}
+#kellyHint .kl-tx strong{font-size:11px}
+.rc-calc{font-size:12.5px!important;padding:10px 12px!important}
+.rc-ring{width:44px;height:44px}
+.rc-ring span{font-size:11px}
+.rc-act{gap:9px;margin-top:2px}
+.rc-refresh{margin-top:8px;padding:9px;font-size:12.5px}
+/* สี */
+.section-card:has(#cAcc) .rc-src button.on{background:linear-gradient(135deg,#ff3d8a,#ff7a2a);box-shadow:0 0 14px rgba(255,90,100,.5)}
+.rc-rsk{background:linear-gradient(150deg,rgba(255,60,140,.17),rgba(70,20,50,.26) 70%)}
+.rc-rsk .cinp{color:#ffb25a;text-shadow:0 0 14px rgba(255,140,50,.45)}
+.rc-ent{border-left-color:#ffb040}
+.rc-stp{border-left-color:#ff3d8a}
+.rc-stp .cinp{color:#ff6aa8}
+.section-card:has(#cAcc) .risk-pills .rp-r i::after{background:linear-gradient(180deg,#ff7a2a,#ff2d8a)!important;box-shadow:0 0 9px -1px rgba(255,70,130,.7)!important}
+.section-card:has(#cAcc) .risk-pills .rp-t span:last-child{color:#ffb25a!important}
+#kellyHint .kl-ring{background:conic-gradient(#ff3d8a,#ff9a3a calc(var(--p)*360deg),rgba(255,255,255,.08) 0)!important}
+.rc-calc{background:linear-gradient(90deg,#ff2d8a,#ff6a3a 55%,#ffb040)!important;box-shadow:0 0 16px -2px rgba(255,100,70,.6)!important}
+.rc-ring .cd-fill{background:conic-gradient(#ff8a2a calc(var(--p,1)*360deg),rgba(255,255,255,.07) 0)!important}
+.rc-refresh{border-color:rgba(255,90,150,.4);background:linear-gradient(180deg,#2a1232,#1a0e2a);color:#ff9ac8}
 </style>
 <body>
 
@@ -5856,7 +5935,7 @@ html body .sess-bar-row .sbst.son{border-color:rgba(40,220,130,.5)!important;bac
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.295 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.301 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
