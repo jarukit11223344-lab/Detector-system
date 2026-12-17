@@ -6129,7 +6129,7 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.316 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.317 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -19070,6 +19070,15 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
       +'<div style="font-size:10px;color:var(--t2);">หลังวันเริ่ม: <b>'+n+'/50</b> ไม้ · R เฉลี่ย <b style="color:'+col+';">'+(n?fmt(a.avg):'—')+band+'</b></div>'
       +'<div style="font-size:9.5px;color:var(--t3);margin-top:2px;">ทั้งหมดที่เคยบันทึก: '+st.all.n+' ไม้ · '+(st.all.n?fmt(st.all.avg):'—')+'</div></div>';
   }
+  function swRow(){
+    var sw=null;try{if(typeof _pmServer!=='undefined'&&_pmServer&&_pmServer.shadowWide)sw=_pmServer.shadowWide;}catch(e){}
+    var name='SL 2.0×ATR (shadow, เซิร์ฟเวอร์)';
+    if(!sw)return '<div style="padding:9px 10px;margin-bottom:6px;border-radius:10px;border:1px dashed var(--border);"><b style="color:var(--t1);font-size:12px;">'+name+'</b><div style="font-size:10px;color:var(--t3);margin-top:4px;">ยังไม่มีข้อมูล — ต้องอัปเดต Worker เวอร์ชันใหม่ก่อน (หรือรอโหลด Performance Monitor)</div></div>';
+    var n=+sw.n||0,avg=+sw.avgR||0,se=sw.se==null?0:+sw.se,open=+sw.open||0;
+    var st={since:{n:n,avg:avg,se:se},all:{n:n,avg:avg,se:se}};
+    var h=row(name,st);
+    return h.replace(/<div style="font-size:9.5px;color:var\(--t3\);margin-top:2px;">ทั้งหมดที่เคยบันทึก[^<]*<\/div>/,'<div style="font-size:9.5px;color:var(--t3);margin-top:2px;">กำลังเปิดอยู่ '+open+' ไม้ · เปรียบเทียบกับแถว H1 ด้านบน (SL 1.5×ATR) ไม่เปิด Telegram/ไม่กระทบไม้จริง</div>');
+  }
   window.edgeWatchRender=async function(){
     var el=document.getElementById('ewBody');if(!el)return;
     try{
@@ -19077,7 +19086,7 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
       try{h1=(typeof loadSignalHistory==='function')?loadSignalHistory():[];}catch(e){}
       try{var sv=(typeof fetchM15ServerHistory==='function')?await fetchM15ServerHistory():null;m15=(sv!==null&&sv!==undefined)?sv:((typeof loadM15EntryHistory==='function')?loadM15EntryHistory():[]);}catch(e){try{m15=loadM15EntryHistory();}catch(e2){}}
       var d=new Date(t0);
-      el.innerHTML='<div style="font-size:9.5px;color:var(--t3);margin-bottom:6px;">เริ่มนับ: '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+'</div>'+row('H1 Quick Signal',stats(h1,t0))+row('M15 Entry (paper)',stats(m15,t0));
+      el.innerHTML='<div style="font-size:9.5px;color:var(--t3);margin-bottom:6px;">เริ่มนับ: '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+'</div>'+row('H1 Quick Signal',stats(h1,t0))+row('M15 Entry (paper)',stats(m15,t0))+swRow();
     }catch(e){el.textContent='คำนวณไม่สำเร็จ';}
   };
   window.edgeWatchReset=function(){
