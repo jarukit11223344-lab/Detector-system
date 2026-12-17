@@ -6119,7 +6119,7 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.312 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.313 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -12884,7 +12884,7 @@ function simulateBacktestTrades(c,h,l,t,series,threshold,htf,smc,tf,v,weights,ad
   //   conservative: ถ้าแท่งเดียวแตะทั้ง SL และ TP1 → นับ SL ก่อน (เดิม: นับ TP1 ก่อน แล้วมักจบด้วย BE +0.75R ทั้งที่ไม่รู้ลำดับจริง = มองโลกในแง่ดี)
   //   costPts: ต้นทุนต่อไม้เป็น "จุดราคา" (spread/slippage) หักออกเป็น R = costPts ÷ ระยะ SL
   //   maxExtAtr: ข้ามถ้าราคาวิ่งไปในทิศของไม้ห่างจาก EMA20 เกินกี่เท่าของ ATR (กันไล่ราคา) · threshold/adxMin: override เกณฑ์ · cooldown: จำนวนแท่งพักหลังเข้าไม้
-  const O=Object.assign({slMult:1.2,tp1R:1.5,tp2R:2.5,conservative:false,costPts:0,maxExtAtr:null,cooldown:null,threshold:null,adxMin:null},opts||{});
+  const O=Object.assign({slMult:1.2,tp1R:1.5,tp2R:2.5,conservative:false,costPts:0,maxExtAtr:null,cooldown:null,threshold:null,adxMin:null,htfCompleted:false},opts||{});
   if(O.threshold!=null)threshold=O.threshold;
   if(O.adxMin!=null)adxMin=O.adxMin;
   const BE_R=0.5*O.tp1R,WIN_PARTIAL_R=0.5*O.tp1R+0.5*O.tp2R; // ค่าเดิม: 0.75 และ 2.0
@@ -12906,6 +12906,8 @@ function simulateBacktestTrades(c,h,l,t,series,threshold,htf,smc,tf,v,weights,ad
     return h4Aligned?1:0.5;
   }
   let d1Ptr=0,h4Ptr=0,dxyPtr=0,yPtr=0,vixPtr=0,silverPtr=0;
+  // v21.313 — htfCompleted: ใช้เฉพาะแท่ง HTF ที่ "ปิดแล้ว" ณ เวลาแท่งปัจจุบัน (ถอยตัวชี้ 1 แท่ง) · ค่าเดิม (false) อ่านแท่ง D1/H4 ที่ยังวิ่งอยู่ด้วยราคาปิดสุดท้ายของมัน = มองเห็นอนาคต
+  const _hl=O.htfCompleted?1:0,_at=(a,p)=>(a&&p>=0)?a[p]:null;
   // v20.4 — H4 OB/FVG zone cache สำหรับ Multi-TF SMC ใน backtest — h4Ptr เปลี่ยนแค่ทุกๆ 4 แท่ง H1 ถ้า recompute
   // zone ทุกบาร์ H1 จะช้าโดยไม่จำเป็น (ทำงานซ้ำ 4 รอบต่อค่าที่เหมือนเดิม) cache ไว้ตาม h4Ptr แทน — ประกาศเป็น local
   // variable ในฟังก์ชันนี้ (ไม่ใช่ module-level) เพราะ simulateBacktestTrades ถูกเรียกซ้ำหลายรอบ (sweep/auto-tune)
@@ -12913,12 +12915,13 @@ function simulateBacktestTrades(c,h,l,t,series,threshold,htf,smc,tf,v,weights,ad
   let h4ZoneCache={ptr:-1,ob:null,fvg:null};
   function getH4Zones(price){
     if(!htf?.h4?.c||!htf.h4.h||!htf.h4.l)return{ob:null,fvg:null};
-    if(h4ZoneCache.ptr===h4Ptr)return h4ZoneCache;
-    const start=Math.max(0,h4Ptr-99); // bound 100 แท่ง H4 ล่าสุดเหมือน SMC H1 กันคำนวณช้าเกินไป
-    const closes=htf.h4.c.slice(start,h4Ptr+1),highs=htf.h4.h.slice(start,h4Ptr+1),lows=htf.h4.l.slice(start,h4Ptr+1),opens=(htf.h4.o||[]).slice(start,h4Ptr+1);
+    const hp=h4Ptr-_hl;if(hp<0)return{ob:null,fvg:null};
+    if(h4ZoneCache.ptr===hp)return h4ZoneCache;
+    const start=Math.max(0,hp-99); // bound 100 แท่ง H4 ล่าสุดเหมือน SMC H1 กันคำนวณช้าเกินไป
+    const closes=htf.h4.c.slice(start,hp+1),highs=htf.h4.h.slice(start,hp+1),lows=htf.h4.l.slice(start,hp+1),opens=(htf.h4.o||[]).slice(start,hp+1);
     const obZones=computeOrderBlocksFor({opens,highs,lows,closes},price);
     const fvgZones=computeFVGFor(closes,price).filter(z=>!z.filled);
-    h4ZoneCache={ptr:h4Ptr,ob:obZones[0]||null,fvg:fvgZones.sort((a,b)=>a.proximity-b.proximity)[0]||null};
+    h4ZoneCache={ptr:hp,ob:obZones[0]||null,fvg:fvgZones.sort((a,b)=>a.proximity-b.proximity)[0]||null};
     return h4ZoneCache;
   }
   const hasHtf=!!htf;
@@ -12942,13 +12945,13 @@ function simulateBacktestTrades(c,h,l,t,series,threshold,htf,smc,tf,v,weights,ad
     // item 3: หา D1/H4 bias และ DXY/Real Yield/VIX/Silver chg ณ เวลาของแท่งนี้ (เดินตัวชี้ไปข้างหน้าเท่านั้น)
     let d1Dir=null,h4Dir=null,dxyChg=null,yChg=null,goldChg=null,vixChg=null,silverChg=null;
     if(hasHtf&&barTime){
-      if(htf.d1.t.length){d1Ptr=advanceTFPointer(htf.d1.t,d1Ptr,barTime);d1Dir=htf.d1.bias[d1Ptr];goldChg=htf.d1.chg[d1Ptr];}
-      if(htf.h4.t.length){h4Ptr=advanceTFPointer(htf.h4.t,h4Ptr,barTime);h4Dir=htf.h4.bias[h4Ptr];}
-      if(htf.dxy.t.length){dxyPtr=advanceTFPointer(htf.dxy.t,dxyPtr,barTime);dxyChg=htf.dxy.chg[dxyPtr];}
+      if(htf.d1.t.length){d1Ptr=advanceTFPointer(htf.d1.t,d1Ptr,barTime);d1Dir=_at(htf.d1.bias,d1Ptr-_hl);goldChg=_at(htf.d1.chg,d1Ptr-_hl);}
+      if(htf.h4.t.length){h4Ptr=advanceTFPointer(htf.h4.t,h4Ptr,barTime);h4Dir=_at(htf.h4.bias,h4Ptr-_hl);}
+      if(htf.dxy.t.length){dxyPtr=advanceTFPointer(htf.dxy.t,dxyPtr,barTime);dxyChg=_at(htf.dxy.chg,dxyPtr-_hl);}
       // ═══ item — Real Yield/VIX/Silver อาจเป็น null ทั้งชุด (ดึงล้มเหลว ไม่ block bundle) เช็คก่อนเดิน pointer ═══
-      if(htf.realYield&&htf.realYield.t.length){yPtr=advanceTFPointer(htf.realYield.t,yPtr,barTime);yChg=htf.realYield.chg[yPtr];}
-      if(htf.vix&&htf.vix.t.length){vixPtr=advanceTFPointer(htf.vix.t,vixPtr,barTime);vixChg=htf.vix.chg[vixPtr];}
-      if(htf.silver&&htf.silver.t.length){silverPtr=advanceTFPointer(htf.silver.t,silverPtr,barTime);silverChg=htf.silver.chg[silverPtr];}
+      if(htf.realYield&&htf.realYield.t.length){yPtr=advanceTFPointer(htf.realYield.t,yPtr,barTime);yChg=_at(htf.realYield.chg,yPtr-_hl);}
+      if(htf.vix&&htf.vix.t.length){vixPtr=advanceTFPointer(htf.vix.t,vixPtr,barTime);vixChg=_at(htf.vix.chg,vixPtr-_hl);}
+      if(htf.silver&&htf.silver.t.length){silverPtr=advanceTFPointer(htf.silver.t,silverPtr,barTime);silverChg=_at(htf.silver.chg,silverPtr-_hl);}
     }
     const htfBuyScore=_btHtfD1H4Score(true,d1Dir,h4Dir),htfSellScore=_btHtfD1H4Score(false,d1Dir,h4Dir);
     const dxyBuyScore=_btDxyScore(true,dxyChg),dxySellScore=_btDxyScore(false,dxyChg);
@@ -13595,7 +13598,7 @@ async function runM15ThresholdSweep(){
     }
     const rowsOpt=computeSweepRowsWalkForward(data,htf,'M15'); // โหมดเดิม (มองโลกในแง่ดี) ใช้เก็บประวัติต่อเนื่อง
     // v21.312 — รันซ้ำแบบสมจริง: แท่งกำกวม=แพ้ · หักต้นทุน $0.5/ไม้ · เข้าช้า 1 แท่ง (จำลอง cron)
-    const rows=computeSweepRowsWalkForward(data,htf,'M15',{conservative:true,costPts:0.5,entryLag:1});
+    const rows=computeSweepRowsWalkForward(data,htf,'M15',{conservative:true,costPts:0.5,entryLag:1,htfCompleted:true});
     window._lastSweepM15Opt=rowsOpt;
     window._lastSweepM15Rows=rows;
     saveM15SweepHistory(rowsOpt); // ═══ item — บันทึกผลรอบนี้เข้าประวัติ ก่อน render กันพลาด (ให้รอบนี้นับรวมในสถิติของตัวเองด้วย) ═══
@@ -13643,7 +13646,7 @@ function renderM15ThresholdSweepResult(rows,optRows){
     </div>`;
   }).join('');
   resultEl.innerHTML=_btFactorWarnHTML()+`
-    <div style="font-size:9.5px;color:var(--amber);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:7px 9px;margin-bottom:6px;line-height:1.5;">โหมดสมจริง: แท่งที่แตะทั้ง SL และ TP1 นับเป็นแพ้ · หักต้นทุน $0.5 ต่อไม้ · เข้าช้า 1 แท่ง (จำลองรอบ cron) — ใกล้ของจริงกว่าโหมดเดิม · บรรทัดเล็กใต้แต่ละแถวคือผลโหมดเดิมให้เทียบ</div>
+    <div style="font-size:9.5px;color:var(--amber);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:7px 9px;margin-bottom:6px;line-height:1.5;">โหมดสมจริง: ใช้เฉพาะแท่ง D1/H4/DXY ที่ปิดแล้ว (ไม่แอบเห็นอนาคต) · แท่งที่แตะทั้ง SL และ TP1 นับเป็นแพ้ · หักต้นทุน $0.5 ต่อไม้ · เข้าช้า 1 แท่ง (จำลองรอบ cron) — ใกล้ของจริงกว่าโหมดเดิม · บรรทัดเล็กใต้แต่ละแถวคือผลโหมดเดิมให้เทียบ</div>
     <div style="font-size:9px;color:var(--t3);margin-bottom:6px;">📊 Train 70% แรกตามเวลา (~42 วัน — ใช้เลือกเกณฑ์) · Holdout 30% ล่าสุด (~18 วัน — ยืนยันว่ายังดีจริง)</div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1.2fr 1fr 1fr;gap:4px;padding:0 8px;margin-bottom:6px;font-size:8.5px;color:var(--t3);font-weight:700;">
       <div>เกณฑ์</div><div>Win Rate</div><div>สัญญาณ/วัน</div><div>Total R</div><div></div>
@@ -13871,9 +13874,9 @@ async function runM15ReplayCheck(){
       const{c,h,l,o,t:ts,v}=data;
       const series=computeBacktestSeries(c,h,l);
       const smc=computeSmcSeriesForBacktest(c,h,l,o);
-      const bt=simulateBacktestTrades(c,h,l,ts,series,M15_THRESHOLD,htf,smc,'M15',v,undefined,M15_ADX_MIN).filter(x=>x.t).map(x=>({dir:x.dir,ms:(x.t+900)*1000,r:x.r}));
+      const bt=simulateBacktestTrades(c,h,l,ts,series,M15_THRESHOLD,htf,smc,'M15',v,undefined,M15_ADX_MIN,{htfCompleted:true}).filter(x=>x.t).map(x=>({dir:x.dir,ms:(x.t+900)*1000,r:x.r}));
       // v21.158 — probe: ทุกแท่งที่ "ผ่านเกณฑ์เข้าไม้" (ไม่ขึ้นกับว่าไม้ก่อนหน้าปิดหรือยัง) — ใช้เช็คว่า ณ เวลาที่ไม้จริงเกิด เกณฑ์ใน backtest ผ่านไหม
-      const pr=simulateBacktestTrades(c,h,l,ts,series,M15_THRESHOLD,htf,smc,'M15',v,undefined,M15_ADX_MIN,{probe:true}).filter(x=>x.t).map(x=>({dir:x.dir,ms:(x.t+900)*1000,score:x.score}));
+      const pr=simulateBacktestTrades(c,h,l,ts,series,M15_THRESHOLD,htf,smc,'M15',v,undefined,M15_ADX_MIN,{probe:true,htfCompleted:true}).filter(x=>x.t).map(x=>({dir:x.dir,ms:(x.t+900)*1000,score:x.score}));
       const TOL=60*60000;
       const used=new Set();
       const rows=live.map(s=>{
