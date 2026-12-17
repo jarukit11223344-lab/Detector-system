@@ -6119,7 +6119,7 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.314 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.315 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -13412,9 +13412,12 @@ async function runThresholdSweep(){
       if(btn){btn.disabled=false;btn.textContent='🔬 Run Threshold Sweep';}
       return;
     }
-    const rows=computeSweepRowsWalkForward(data,htf,'H1');
+    const rowsOpt=computeSweepRowsWalkForward(data,htf,'H1'); // ค่าเริ่มต้น (HTF ปิดแล้ว · ไม่หักต้นทุน) ใช้เทียบ
+    // v21.315 — โหมดสมจริง: แท่งกำกวม=แพ้ · หักต้นทุน $0.5/ไม้ (ไม่ใส่ entryLag เพราะ cron ล็อกภายใน ~15 นาที ไม่ใช่ 1 แท่ง H1)
+    const rows=computeSweepRowsWalkForward(data,htf,'H1',{conservative:true,costPts:0.5});
+    window._lastSweepOpt=rowsOpt;
     window._lastSweepRows=rows;
-    renderThresholdSweepResult(rows);
+    renderThresholdSweepResult(rows,rowsOpt);
   }catch(e){
     if(resultEl)resultEl.innerHTML=`<div style="font-size:11px;color:var(--red);text-align:center;padding:14px 0;">❌ เกิดข้อผิดพลาด: ${_escH(String(e).slice(0,120))}</div>`;
   }
@@ -13500,7 +13503,8 @@ function sweepBandsHTML(rows){
     <div style="font-size:9px;color:var(--t3);padding:6px 8px 4px;line-height:1.5;">ดูแนวโน้มว่าคะแนนสูงขึ้นแล้วผลดีขึ้นต่อเนื่องไหม · ไม้ต่อช่วงน้อย ตัวเลขแกว่งง่าย อย่าตัดสินจากช่วงเดียว · คำนวณจากไม้ของ run เกณฑ์ 5.0 (ไม้ที่เปิดค้างบังไม้ใหม่ จึงไม่เท่ากับรันแต่ละเกณฑ์แยก)</div>
   </div>`;
 }
-function renderThresholdSweepResult(rows){
+function renderThresholdSweepResult(rows,optRows){
+  optRows=optRows||window._lastSweepOpt||null;
   const resultEl=document.getElementById('sweepResult');
   if(!resultEl)return;
   const rowsHtml=rows.map(r=>{
@@ -13510,6 +13514,8 @@ function renderThresholdSweepResult(rows){
     const wrCol=noTrain?'var(--t3)':t.winRate>=50?'var(--green)':'var(--red)';
     const isCurrent=Math.abs(r.threshold-QS_THRESHOLD)<0.01;
     const borderCol=r.diverges?'var(--red)':(isCurrent?'rgba(99,102,241,.3)':'var(--border)');
+    const _o=optRows?optRows.find(x=>Math.abs(x.threshold-r.threshold)<0.01):null;
+    const cmp=(_o&&_o.train&&_o.train.trades>0)?`<div style="font-size:9px;color:var(--t3);margin-top:3px;">แบบไม่หักต้นทุน/แท่งกำกวมนับชนะ: ${_o.train.winRate}% · ${(_o.train.totalR>=0?'+':'')+_o.train.totalR.toFixed(1)}R</div>`:'';
     return `<div style="padding:7px 8px;margin-bottom:4px;border-radius:8px;background:${isCurrent?'rgba(99,102,241,.1)':'rgba(255,255,255,.02)'};border:1px solid ${borderCol};">
       <div style="display:grid;grid-template-columns:1fr 1fr 1.2fr 1fr 1fr;gap:4px;align-items:center;font-size:10px;">
         <div style="font-weight:800;color:var(--t1);">${r.threshold.toFixed(1)}${isCurrent?' <span style="font-size:8px;color:var(--indigo);">●ปัจจุบัน</span>':''}</div>
@@ -13519,10 +13525,11 @@ function renderThresholdSweepResult(rows){
         <button onclick="applyThresholdFromSweep(${r.threshold})" ${isCurrent?'disabled':''} style="font-size:9px;padding:5px 6px;border-radius:6px;background:${isCurrent?'transparent':'rgba(99,102,241,.12)'};border:1px solid rgba(99,102,241,.3);color:var(--indigo);font-weight:700;cursor:${isCurrent?'default':'pointer'};opacity:${isCurrent?'0.4':'1'};white-space:nowrap;">${isCurrent?'ใช้อยู่':'ใช้ค่านี้'}</button>
       </div>
       <div style="font-size:9px;color:var(--t3);margin-top:4px;">Holdout (30% ล่าสุด, ไม่เคยใช้ตอนเลือกเกณฑ์): ${noHoldout?'ไม่มีไม้':ho.winRate+'% WR ('+ho.trades+' ไม้, '+(ho.totalR>=0?'+':'')+ho.totalR.toFixed(1)+'R)'}${r.diverges?` <span style="color:var(--red);font-weight:700;">⚠️ ${r.rSignFlips?'กำไร/ขาดทุนสลับขั้วกัน (train กับ holdout คนละทิศ)':'win rate ต่างจาก train เกิน 20pp'} — อาจ overfit</span>`:''}</div>
+      ${cmp}
     </div>`;
   }).join('');
   resultEl.innerHTML=_btFactorWarnHTML()+`
-    <div style="font-size:9.5px;color:var(--amber);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:7px 9px;margin-bottom:6px;line-height:1.5;">v21.314: แบ็กเทสต์ใช้เฉพาะแท่ง D1/H4/DXY ที่ปิดแล้ว (แก้การแอบเห็นอนาคต) — ตัวเลข win rate/R จะต่ำกว่าผลเก่า · ป้าย "ผ่านสะอาด" ที่สะสมจากรอบก่อนหน้าอาจไม่เป็นจริง ควรล้างประวัติแล้วรันซ้ำ</div>
+    <div style="font-size:9.5px;color:var(--amber);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:7px 9px;margin-bottom:6px;line-height:1.5;">v21.315 โหมดสมจริง: ใช้เฉพาะแท่ง D1/H4/DXY ที่ปิดแล้ว · แท่งที่แตะทั้ง SL และ TP1 นับเป็นแพ้ · หักต้นทุน $0.5 ต่อไม้ — ตัวเลขจะต่ำกว่าผลเก่า (บรรทัดเล็กใต้แต่ละแถวคือผลแบบไม่หักต้นทุน) · ป้าย "ผ่านสะอาด" ที่สะสมจากรอบก่อนหน้าอาจไม่เป็นจริง ควรล้างประวัติแล้วรันซ้ำ</div>
     <div style="font-size:9px;color:var(--t3);margin-bottom:6px;">📊 Train 70% แรกตามเวลา (ตัวเลขหลักในตาราง — ใช้เลือกเกณฑ์) · Holdout 30% ล่าสุด (แถวเล็กด้านล่าง — ยืนยันว่ายังดีจริงกับข้อมูลที่ไม่เคยเห็น)</div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1.2fr 1fr 1fr;gap:4px;padding:0 8px;margin-bottom:6px;font-size:8.5px;color:var(--t3);font-weight:700;">
       <div>เกณฑ์</div><div>Win Rate</div><div>สัญญาณ/วัน</div><div>Total R</div><div></div>
