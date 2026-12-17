@@ -6119,7 +6119,7 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.313 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.314 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -12884,7 +12884,7 @@ function simulateBacktestTrades(c,h,l,t,series,threshold,htf,smc,tf,v,weights,ad
   //   conservative: ถ้าแท่งเดียวแตะทั้ง SL และ TP1 → นับ SL ก่อน (เดิม: นับ TP1 ก่อน แล้วมักจบด้วย BE +0.75R ทั้งที่ไม่รู้ลำดับจริง = มองโลกในแง่ดี)
   //   costPts: ต้นทุนต่อไม้เป็น "จุดราคา" (spread/slippage) หักออกเป็น R = costPts ÷ ระยะ SL
   //   maxExtAtr: ข้ามถ้าราคาวิ่งไปในทิศของไม้ห่างจาก EMA20 เกินกี่เท่าของ ATR (กันไล่ราคา) · threshold/adxMin: override เกณฑ์ · cooldown: จำนวนแท่งพักหลังเข้าไม้
-  const O=Object.assign({slMult:1.2,tp1R:1.5,tp2R:2.5,conservative:false,costPts:0,maxExtAtr:null,cooldown:null,threshold:null,adxMin:null,htfCompleted:false},opts||{});
+  const O=Object.assign({slMult:1.2,tp1R:1.5,tp2R:2.5,conservative:false,costPts:0,maxExtAtr:null,cooldown:null,threshold:null,adxMin:null,htfCompleted:true},opts||{});
   if(O.threshold!=null)threshold=O.threshold;
   if(O.adxMin!=null)adxMin=O.adxMin;
   const BE_R=0.5*O.tp1R,WIN_PARTIAL_R=0.5*O.tp1R+0.5*O.tp2R; // ค่าเดิม: 0.75 และ 2.0
@@ -12906,6 +12906,7 @@ function simulateBacktestTrades(c,h,l,t,series,threshold,htf,smc,tf,v,weights,ad
     return h4Aligned?1:0.5;
   }
   let d1Ptr=0,h4Ptr=0,dxyPtr=0,yPtr=0,vixPtr=0,silverPtr=0;
+  // v21.314 — ค่าเริ่มต้นเป็น true ทุก backtest (H1/M15): แก้ look-ahead ของ HTF · ส่ง {htfCompleted:false} เพื่อกลับไปแบบเดิมเพื่อเทียบ
   // v21.313 — htfCompleted: ใช้เฉพาะแท่ง HTF ที่ "ปิดแล้ว" ณ เวลาแท่งปัจจุบัน (ถอยตัวชี้ 1 แท่ง) · ค่าเดิม (false) อ่านแท่ง D1/H4 ที่ยังวิ่งอยู่ด้วยราคาปิดสุดท้ายของมัน = มองเห็นอนาคต
   const _hl=O.htfCompleted?1:0,_at=(a,p)=>(a&&p>=0)?a[p]:null;
   // v20.4 — H4 OB/FVG zone cache สำหรับ Multi-TF SMC ใน backtest — h4Ptr เปลี่ยนแค่ทุกๆ 4 แท่ง H1 ถ้า recompute
@@ -13521,6 +13522,7 @@ function renderThresholdSweepResult(rows){
     </div>`;
   }).join('');
   resultEl.innerHTML=_btFactorWarnHTML()+`
+    <div style="font-size:9.5px;color:var(--amber);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:7px 9px;margin-bottom:6px;line-height:1.5;">v21.314: แบ็กเทสต์ใช้เฉพาะแท่ง D1/H4/DXY ที่ปิดแล้ว (แก้การแอบเห็นอนาคต) — ตัวเลข win rate/R จะต่ำกว่าผลเก่า · ป้าย "ผ่านสะอาด" ที่สะสมจากรอบก่อนหน้าอาจไม่เป็นจริง ควรล้างประวัติแล้วรันซ้ำ</div>
     <div style="font-size:9px;color:var(--t3);margin-bottom:6px;">📊 Train 70% แรกตามเวลา (ตัวเลขหลักในตาราง — ใช้เลือกเกณฑ์) · Holdout 30% ล่าสุด (แถวเล็กด้านล่าง — ยืนยันว่ายังดีจริงกับข้อมูลที่ไม่เคยเห็น)</div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1.2fr 1fr 1fr;gap:4px;padding:0 8px;margin-bottom:6px;font-size:8.5px;color:var(--t3);font-weight:700;">
       <div>เกณฑ์</div><div>Win Rate</div><div>สัญญาณ/วัน</div><div>Total R</div><div></div>
