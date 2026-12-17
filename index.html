@@ -6129,7 +6129,7 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.317 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.318 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -19096,6 +19096,10 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
   };
   setTimeout(window.edgeWatchRender,2500);
   setInterval(window.edgeWatchRender,300000);
+  /* v21.318 — วาดใหม่ทุกครั้งที่ Performance Monitor โหลดข้อมูลเซิร์ฟเวอร์เสร็จ (เดิมแถว shadow รอได้สูงสุด 5 นาที) */
+  (function(){var o=window.renderPerfMonitor||(typeof renderPerfMonitor==='function'?renderPerfMonitor:null);if(!o)return;
+    var w=function(){var r=o.apply(this,arguments);try{window.edgeWatchRender();}catch(e){}return r;};
+    try{renderPerfMonitor=w;}catch(e){}window.renderPerfMonitor=w;})();
 })();
 </script>
 </body>
