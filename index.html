@@ -4462,6 +4462,31 @@ html body #csGauge,html body svg:has(#csNeedle) path[stroke="url(#csGrad)"]{filt
 html body svg:has(#csNeedle) text:nth-of-type(1){fill:#7a7dff}
 html body svg:has(#csNeedle) text:nth-of-type(2){fill:#c04dff}
 html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
+
+/* v21.319 — Edge Watch: 3 ช่องวงแหวน + กติกาเป็นชิปบน 1H Signal History (โทนม่วง/ชมพู/น้ำเงิน) */
+#secEdgeWatch .sh{align-items:flex-start;gap:8px}
+.ew-start{margin-left:auto;margin-right:6px;flex:none;font-size:9.5px;font-weight:700;padding:5px 10px;border-radius:999px;color:#c9b8ff;border:1px solid rgba(166,60,255,.35);background:linear-gradient(135deg,rgba(74,77,255,.14),rgba(255,60,192,.10))}
+.ew-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ew-tile{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 4px 9px;border-radius:20px;border:1px solid rgba(166,60,255,.28);background:linear-gradient(180deg,rgba(74,77,255,.10),rgba(166,60,255,.05) 55%,rgba(255,60,192,.09));box-shadow:inset 0 0 14px rgba(166,60,255,.08),0 0 12px rgba(74,77,255,.10)}
+.ew-tile:nth-child(2){border-color:rgba(255,60,192,.30)}
+.ew-tile:nth-child(3){border-color:rgba(74,77,255,.38)}
+.ew-tile.ew-dim{opacity:.72}
+.ew-name{font-size:11px;font-weight:700;color:var(--t1);line-height:1.25;min-height:28px;display:flex;align-items:center}
+.ew-ring{position:relative;width:64px;height:64px;margin:6px 0 6px}
+.ew-ringt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.ew-ringt b{font:700 12px var(--mono,monospace);color:var(--t1)}
+.ew-ringt span{font-size:8px;color:var(--t3)}
+.ew-v{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;line-height:1.2}
+.ew-v i{width:6px;height:6px;border-radius:50%;flex:none}
+.ew-avg{font-size:10px;color:var(--t2);margin-top:5px}
+.ew-all{font-size:9px;color:var(--t3);margin-top:3px}
+.ew-note{margin-top:10px;padding:1px 0 1px 10px;border-left:3px solid #4a4dff;font-size:10px;line-height:1.6;color:var(--t3)}
+.ew-note b{color:var(--t1);font-size:11px}
+.ew-reset{width:100%;margin-top:10px;font-size:11px;font-weight:600;padding:10px;border-radius:14px;background:transparent;border:1px solid rgba(166,60,255,.28);color:var(--t2);cursor:pointer}
+.ew-rules{display:flex;flex-wrap:wrap;gap:5px;margin:-2px 0 10px}
+.ew-r{display:inline-flex;align-items:center;gap:5px;font-size:8.5px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;color:var(--t2);border:1px solid rgba(166,60,255,.28);background:rgba(166,60,255,.07)}
+.ew-r i{width:5px;height:5px;border-radius:50%;flex:none}
+.ew-w i{background:#fbbf24}.ew-s i{background:#ff3cc0}.ew-n i{background:#4a4dff}
 </style>
 <body>
 
@@ -5021,6 +5046,11 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
     <div><div class="sh-title">1H Signal History</div></div>
     <div style="display:flex;gap:6px;flex-shrink:0;"><button onclick="exportSignalHistoryCSV()" title="ดาวน์โหลดประวัติทั้งหมดเป็นไฟล์ CSV" style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);color:var(--indigo);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px;margin-right:4px"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>CSV</button></div>
   </div>
+  <div class="ew-rules" title="กติกาหยุดที่ตั้งล่วงหน้า (Edge Watch) — ผ่านเกณฑ์ ≠ มี edge (50 ไม้ วัดค่าเฉลี่ยได้ ±0.2R)">
+    <span class="ew-r ew-w"><i></i>≥20 ไม้ · &lt;−0.50R เตือน</span>
+    <span class="ew-r ew-s"><i></i>50 ไม้ · &lt;−0.20R หยุด</span>
+    <span class="ew-r ew-n"><i></i>ผ่าน ≠ มี edge</span>
+  </div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;" id="shStats">
     <div class="ds-stat"><div class="ds-stat-lbl">Win Rate</div><div class="ds-stat-val" style="color:var(--green);">—</div></div>
     <div class="ds-stat"><div class="ds-stat-lbl">Win</div><div class="ds-stat-val" style="color:var(--green);">0</div></div>
@@ -5065,11 +5095,12 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
 <!-- ── EDGE WATCH (v21.316) — ติดตามผลจริงตามกติกาหยุดที่ตั้งไว้ล่วงหน้า ── -->
 <div class="section-card sc-indigo" id="secEdgeWatch">
   <div class="sh">
-    <div><div class="sh-title">Edge Watch</div><div class="sh-sub sub-collapsed-only">ติดตามผลจริงตามกติกาหยุด · ไม่เปลี่ยนค่าใดๆ ในระบบ</div></div>
+    <div><div class="sh-title">Edge Watch</div><div class="sh-sub">นับเฉพาะไม้ที่ปิดแล้วหลังวันเริ่ม</div></div>
+    <span id="ewStart" class="ew-start"></span>
   </div>
   <div id="ewBody" style="font-size:11px;color:var(--t2);">⏳ กำลังคำนวณ...</div>
-  <div style="font-size:9.5px;color:var(--t3);line-height:1.6;margin-top:8px;">กติกา (ตั้งล่วงหน้า): นับเฉพาะไม้ที่ปิดแล้วหลังวันเริ่ม · ครบ 50 ไม้ แล้ว R เฉลี่ยต่ำกว่า -0.20R = หยุดใช้สัญญาณนั้น · ระหว่างทางถ้า ≥20 ไม้ และต่ำกว่า -0.50R = เตือน · ผ่านเกณฑ์นี้ ไม่ได้แปลว่ามี edge แค่ยังไม่ถึงขั้นหยุด (50 ไม้ วัดค่าเฉลี่ยได้ ±0.2R เท่านั้น)</div>
-  <button onclick="edgeWatchReset()" style="margin-top:8px;font-size:9.5px;padding:6px 10px;border-radius:8px;background:transparent;border:1px solid var(--border);color:var(--t3);cursor:pointer;">เริ่มนับใหม่จากตอนนี้</button>
+  <div id="ewNote"></div>
+  <button onclick="edgeWatchReset()" class="ew-reset"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px;margin-right:6px"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg>เริ่มนับใหม่จากตอนนี้</button>
 </div>
 
 <!-- ── VALIDATION LAB (v20.21) — ทดสอบว่าการปรับกลยุทธ์ "ดีขึ้นจริง" ไหม ด้วยข้อมูลย้อนหลังยาว + ตรวจนอกตัวอย่าง ── -->
@@ -6129,7 +6160,7 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.318 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.319 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -18952,6 +18983,7 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
     clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
     sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
     scan:'M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10',
+    edge:'M3 16h18M3 20l5-6 4 3 5-9 4-3M20 4h.01',
     fib:'M3 5h18M3 10h12M3 15h12M3 20h18',
     box:'M4 4h4M10 4h4M16 4h4M4 20h4M10 20h4M16 20h4M4 10v4M20 10v4',
     target:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z',
@@ -18973,7 +19005,7 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
     [/COT Report/,'bank'],[/Trend Analysis/,'compass'],[/M15 Confirmation/,'check'],[/Indicator Summary/,'sliders'],
     [/Auto-tune|ปรับน้ำหนัก/,'sliders'],[/Session Activity/,'clock'],[/Trading Sessions/,'sun'],[/Sweep Detector/,'scan'],
     [/Fibonacci/,'fib'],[/FVG Auto-Detect/,'box'],[/Confluence Score/,'target'],[/Position Size/,'calc'],
-    [/Delta Volume/,'scale'],[/M15 Entry Signal/,'timer'],[/Kill Zone/,'flag'],[/^Pattern Lab/,'candle']
+    [/Delta Volume/,'scale'],[/M15 Entry Signal/,'timer'],[/Kill Zone/,'flag'],[/^Edge Watch/,'edge'],[/^Pattern Lab/,'candle']
   ];
   function apply(){
     document.querySelectorAll('.sh-title,.lab-t,.pl-ttl').forEach(el=>{
@@ -19058,26 +19090,29 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
     return {all:m(all),since:m(since)};
   }
   function fmt(v){return (v>=0?'+':'')+v.toFixed(2)+'R';}
-  function row(name,st){
-    var a=st.since,n=a.n,col='var(--t2)',verdict='เก็บข้อมูลอยู่';
-    if(n>=50){ if(a.avg<-0.2){col='var(--red)';verdict='หยุดใช้สัญญาณนี้ (ตามกติกา)';} else {col='var(--green)';verdict='ยังไม่ถึงเกณฑ์หยุด (ไม่ใช่การพิสูจน์ edge)';} }
-    else if(n>=20&&a.avg<-0.5){col='var(--amber)';verdict='เตือน: ขาดทุนหนักกว่าเกณฑ์ระหว่างทาง';}
-    var pct=Math.min(100,Math.round(n/50*100));
+  var RING=2*Math.PI*21;
+  function tile(name,st,opt){
+    opt=opt||{};var a=st.since,n=a.n,col='#a63cff',verdict='เก็บข้อมูลอยู่';
+    if(opt.empty){col='#6b6f8f';verdict='รอข้อมูล';}
+    else if(n>=50){ if(a.avg<-0.2){col='#ff4d6d';verdict='หยุดใช้';} else {col='#34d399';verdict='ยังไม่ถึงเกณฑ์หยุด';} }
+    else if(n>=20&&a.avg<-0.5){col='#fbbf24';verdict='เตือน';}
+    var pct=Math.min(1,n/50),dash=(RING*pct).toFixed(1);
+    var id='ewg'+Math.random().toString(36).slice(2,7);
     var band=n>=2?' ±'+(1.96*a.se).toFixed(2):'';
-    return '<div style="padding:9px 10px;margin-bottom:6px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.02);">'
-      +'<div style="display:flex;justify-content:space-between;align-items:baseline;"><b style="color:var(--t1);font-size:12px;">'+name+'</b><span style="color:'+col+';font-size:10px;font-weight:700;">'+verdict+'</span></div>'
-      +'<div style="margin:6px 0 4px;height:5px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden;"><div style="width:'+pct+'%;height:100%;background:linear-gradient(90deg,#4a4dff,#a63cff,#ff3cc0);"></div></div>'
-      +'<div style="font-size:10px;color:var(--t2);">หลังวันเริ่ม: <b>'+n+'/50</b> ไม้ · R เฉลี่ย <b style="color:'+col+';">'+(n?fmt(a.avg):'—')+band+'</b></div>'
-      +'<div style="font-size:9.5px;color:var(--t3);margin-top:2px;">ทั้งหมดที่เคยบันทึก: '+st.all.n+' ไม้ · '+(st.all.n?fmt(st.all.avg):'—')+'</div></div>';
+    var avgTxt=n?fmt(a.avg)+band:'—';
+    return '<div class="ew-tile'+(opt.empty?' ew-dim':'')+'">'
+      +'<div class="ew-name">'+name+'</div>'
+      +'<div class="ew-ring"><svg viewBox="0 0 50 50" width="64" height="64"><defs><linearGradient id="'+id+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4a4dff"/><stop offset=".55" stop-color="#a63cff"/><stop offset="1" stop-color="#ff3cc0"/></linearGradient></defs>'
+      +'<circle cx="25" cy="25" r="21" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="4"/>'
+      +'<circle cx="25" cy="25" r="21" fill="none" stroke="url(#'+id+')" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+dash+' '+RING.toFixed(1)+'" transform="rotate(-90 25 25)" style="filter:drop-shadow(0 0 3px rgba(166,60,255,.7))"/></svg>'
+      +'<div class="ew-ringt"><b>'+n+'/50</b><span>ไม้</span></div></div>'
+      +'<div class="ew-v" style="color:'+col+';"><i style="background:'+col+';box-shadow:0 0 6px '+col+';"></i>'+verdict+'</div>'
+      +'<div class="ew-avg">R เฉลี่ย <b style="color:'+(n?col:'var(--t3)')+';">'+avgTxt+'</b></div>'
+      +'<div class="ew-all">ทั้งหมด '+st.all.n+' ไม้ · '+(st.all.n?fmt(st.all.avg):'—')+'</div></div>';
   }
-  function swRow(){
+  function swInfo(){
     var sw=null;try{if(typeof _pmServer!=='undefined'&&_pmServer&&_pmServer.shadowWide)sw=_pmServer.shadowWide;}catch(e){}
-    var name='SL 2.0×ATR (shadow, เซิร์ฟเวอร์)';
-    if(!sw)return '<div style="padding:9px 10px;margin-bottom:6px;border-radius:10px;border:1px dashed var(--border);"><b style="color:var(--t1);font-size:12px;">'+name+'</b><div style="font-size:10px;color:var(--t3);margin-top:4px;">ยังไม่มีข้อมูล — ต้องอัปเดต Worker เวอร์ชันใหม่ก่อน (หรือรอโหลด Performance Monitor)</div></div>';
-    var n=+sw.n||0,avg=+sw.avgR||0,se=sw.se==null?0:+sw.se,open=+sw.open||0;
-    var st={since:{n:n,avg:avg,se:se},all:{n:n,avg:avg,se:se}};
-    var h=row(name,st);
-    return h.replace(/<div style="font-size:9.5px;color:var\(--t3\);margin-top:2px;">ทั้งหมดที่เคยบันทึก[^<]*<\/div>/,'<div style="font-size:9.5px;color:var(--t3);margin-top:2px;">กำลังเปิดอยู่ '+open+' ไม้ · เปรียบเทียบกับแถว H1 ด้านบน (SL 1.5×ATR) ไม่เปิด Telegram/ไม่กระทบไม้จริง</div>');
+    return sw;
   }
   window.edgeWatchRender=async function(){
     var el=document.getElementById('ewBody');if(!el)return;
@@ -19085,8 +19120,13 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
       var t0=startMs(),h1=[],m15=[];
       try{h1=(typeof loadSignalHistory==='function')?loadSignalHistory():[];}catch(e){}
       try{var sv=(typeof fetchM15ServerHistory==='function')?await fetchM15ServerHistory():null;m15=(sv!==null&&sv!==undefined)?sv:((typeof loadM15EntryHistory==='function')?loadM15EntryHistory():[]);}catch(e){try{m15=loadM15EntryHistory();}catch(e2){}}
-      var d=new Date(t0);
-      el.innerHTML='<div style="font-size:9.5px;color:var(--t3);margin-bottom:6px;">เริ่มนับ: '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+'</div>'+row('H1 Quick Signal',stats(h1,t0))+row('M15 Entry (paper)',stats(m15,t0))+swRow();
+      var d=new Date(t0),sw=swInfo(),swSt;
+      if(sw){var n=+sw.n||0,avg=+sw.avgR||0,se=sw.se==null?0:+sw.se;swSt={since:{n:n,avg:avg,se:se},all:{n:n,avg:avg,se:se}};}
+      else swSt={since:{n:0,avg:0,se:0},all:{n:0,avg:0,se:0}};
+      var st=document.getElementById('ewStart');if(st)st.textContent='เริ่มนับ '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
+      el.innerHTML='<div class="ew-grid">'+tile('H1 Quick Signal',stats(h1,t0))+tile('M15 Entry (paper)',stats(m15,t0))+tile('SL 2.0×ATR',swSt,{empty:!sw})+'</div>';
+      var nt=document.getElementById('ewNote');
+      if(nt)nt.innerHTML='<div class="ew-note"><b>SL 2.0×ATR (shadow, เซิร์ฟเวอร์)</b><br>'+(sw?'กำลังเปิดอยู่ '+(+sw.open||0)+' ไม้ · เปรียบเทียบกับแถว H1 (SL 1.5×ATR) · ไม่เปิด Telegram/ไม่กระทบไม้จริง':'ยังไม่มีข้อมูล — ต้องอัปเดต Worker เวอร์ชันใหม่ก่อน (หรือรอโหลด Performance Monitor)')+'</div>';
     }catch(e){el.textContent='คำนวณไม่สำเร็จ';}
   };
   window.edgeWatchReset=function(){
