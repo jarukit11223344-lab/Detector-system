@@ -4483,10 +4483,64 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
 .ew-note{margin-top:10px;padding:1px 0 1px 10px;border-left:3px solid #4a4dff;font-size:10px;line-height:1.6;color:var(--t3)}
 .ew-note b{color:var(--t1);font-size:11px}
 .ew-reset{width:100%;margin-top:10px;font-size:11px;font-weight:600;padding:10px;border-radius:14px;background:transparent;border:1px solid rgba(166,60,255,.28);color:var(--t2);cursor:pointer}
-.ew-rules{display:flex;flex-wrap:wrap;gap:5px;margin:-2px 0 10px}
+.ew-rules{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 0}
 .ew-r{display:inline-flex;align-items:center;gap:5px;font-size:8.5px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;color:var(--t2);border:1px solid rgba(166,60,255,.28);background:rgba(166,60,255,.07)}
 .ew-r i{width:5px;height:5px;border-radius:50%;flex:none}
 .ew-w i{background:#fbbf24}.ew-s i{background:#ff3cc0}.ew-n i{background:#4a4dff}
+
+/* v21.320 — Performance Monitor: ช่องสรุป + วงแหวนจริง/Backtest ตามภาพอ้างอิง */
+#secPerfMonitor .sh-title{font-size:18px}
+.pm-tile{padding:11px 4px 10px!important;border-radius:16px!important;border:1px solid rgba(139,92,246,.38)!important;background:linear-gradient(180deg,rgba(74,77,255,.12),rgba(139,92,246,.06))!important;box-shadow:inset 0 0 12px rgba(139,92,246,.08)}
+.pm-tile .ds-stat-lbl{font-size:10.5px!important;margin-bottom:3px}
+.pm-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:6px 0 2px}
+.pm-ringbox{display:flex;flex-direction:column;align-items:center;padding:10px 4px 9px;border-radius:18px;border:1px solid rgba(139,92,246,.28);background:linear-gradient(180deg,rgba(74,77,255,.08),rgba(255,60,192,.05))}
+.pm-rl{font-size:12px;font-weight:700;color:var(--t1);margin-bottom:5px}
+.pm-ring{position:relative;width:66px;height:66px}
+.pm-ringt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.pm-ringt b{font:700 13px var(--mono,monospace);color:var(--t1)}
+.pm-ringt span{font-size:8px;color:var(--t3)}
+.pm-rn{font-size:11px;color:var(--t2);margin-top:6px}
+.pm-ra{font-size:14px;font-weight:800;margin-top:2px}
+.pm-diff{font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:999px;border:1px solid}
+.pm-dn{color:#ff6b9a;border-color:rgba(255,79,154,.45);background:rgba(255,79,154,.08)}
+.pm-dp{color:#34d399;border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.08)}
+#pmShadow .pm-h{display:none}
+#pmShadow .pm-r{grid-template-columns:58px 36px 1fr 54px;padding:2px 6px}
+#pmShadow .pm-n{border-radius:10px;padding:2px 6px;font-size:13px}
+.pm-star{border-radius:12px}
+
+/* v21.320b — ป้ายเล็ก/ย้ายตำแหน่ง/Risk Calculator กะทัดรัด */
+.ag-htf-h{margin-left:auto;margin-right:6px;flex:none;align-self:center}
+.ag-hp{display:inline-flex;align-items:center;font-size:10px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.ag-hp svg{width:12px;height:12px;margin-right:5px}
+.ag-hp.ul{color:#ffc22e;background:rgba(255,176,0,.18);border:1.5px solid rgba(255,176,0,.6);box-shadow:0 0 10px -2px rgba(255,176,0,.5)}
+.ag-hp.lk{color:#d6b8ff;background:rgba(150,100,255,.16);border:1.5px solid rgba(170,120,255,.5);box-shadow:0 0 10px rgba(150,100,255,.3)}
+html body #agreementSummaryBody .ag-verdict{grid-column:1/-1!important}
+#secRiskCalc .rc-grid{gap:7px}
+#secRiskCalc .rc-t{padding-top:9px!important;padding-bottom:9px!important}
+#secRiskCalc .rc-calc{padding-top:11px!important;padding-bottom:11px!important}
+#secRiskCalc .cres{margin-top:8px}
+
+/* v21.321 — Risk Calculator กะทัดรัดอีกขั้น */
+#secRiskCalc .rc-t{padding:6px 10px!important;border-radius:14px!important}
+#secRiskCalc .rc-t .clbl{font-size:9.5px!important;margin-bottom:1px!important}
+#secRiskCalc .rc-t .cinp{font-size:17px!important;padding:1px 0!important;min-height:0!important;height:24px!important}
+#secRiskCalc .rc-cap{font-size:9px!important;margin-top:0!important}
+#secRiskCalc .rc-grid{gap:6px!important;margin-bottom:6px!important}
+#secRiskCalc .rc-src{margin:0 0 6px!important}
+#secRiskCalc .risk-pills{padding:7px 11px!important;margin:0 0 6px!important;border-radius:14px!important}
+#secRiskCalc .risk-pills .rp-t{margin-bottom:3px!important}
+#secRiskCalc .risk-pills .rp-r i{height:11px!important;border-radius:6px!important}
+#secRiskCalc .sh-sub{margin-top:0!important}
+#secRiskCalc .sh{margin-bottom:6px!important}
+#secRiskCalc #rcExtra{margin-top:4px}
+#secRiskCalc #kellyHint{padding:6px 11px!important;gap:9px!important;margin:0 0 7px!important;border-radius:14px!important}
+#secRiskCalc #kellyHint .kl-ring{width:34px!important;height:34px!important;-webkit-mask:radial-gradient(circle,transparent 0 12px,#000 13px)!important;mask:radial-gradient(circle,transparent 0 12px,#000 13px)!important}
+#secRiskCalc #kellyHint .kl-ring b{font-size:12px!important}
+#secRiskCalc #kellyHint .kl-tx{gap:1px!important;font-size:9.5px!important;line-height:1.35!important}
+#secRiskCalc #kellyHint .kl-tx strong{font-size:11.5px!important}
+#secRiskCalc .rc-ring{width:44px!important;height:44px!important}
+#secRiskCalc .rc-calc{padding-top:9px!important;padding-bottom:9px!important;font-size:13px!important}
 </style>
 <body>
 
@@ -4900,6 +4954,7 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
 <div class="section-card sc-indigo" id="secAgreementSummary">
   <div class="sh">
     <div><div class="sh-title">H1 × M15 Agreement</div><div class="sh-sub sub-collapsed-only">สรุปว่า Quick Signal (H1) กับ M15 Entry Signal เห็นตรงกันไหม + เช็คกับ HTF Lock — ไม่ต้องเลื่อนดูหลายการ์ดเอง</div></div>
+    <span id="agHtfHead" class="ag-htf-h"></span>
   </div>
   <div id="agreementSummaryBody">
     <div style="font-size:11px;color:var(--t3);text-align:center;padding:10px 0;">⏳ รอราคาสด...</div>
@@ -4942,7 +4997,7 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
 <!-- ── item C — M15 ENTRY SIGNAL (แสดงผลอย่างเดียว ไม่ auto-log — สำหรับคนเทรดสไตล์ M15+H1) ── -->
 <div class="section-card sc-indigo" id="secM15Entry">
   <div class="sh">
-    <div><div class="sh-title">M15 Entry Signal <span style="font-size:8.5px;font-weight:800;letter-spacing:.08em;padding:2px 6px;margin-left:6px;border-radius:6px;border:1px solid rgba(255,170,60,.45);color:#ffb85c;background:rgba(255,170,60,.1);vertical-align:2px;">PAPER ONLY</span></div><div class="sh-sub sub-collapsed-only">คำนวณจาก ATR/ADX ของ M15 เอง · บังคับตรงทิศทาง HTF Lock ของ H1 เสมอ · ผ่าน gate เข้มเท่า Quick Signal · 🔒 ล็อกตัวเลขไว้จนถึง TP2/SL</div></div>
+    <div><div class="sh-title" style="white-space:nowrap;">M15 Entry Signal <span style="font-size:7px;font-weight:800;letter-spacing:.04em;padding:1px 4px;margin-left:3px;white-space:nowrap;border-radius:5px;border:1px solid rgba(255,170,60,.45);color:#ffb85c;background:rgba(255,170,60,.1);vertical-align:2px;">PAPER ONLY</span></div><div class="sh-sub sub-collapsed-only">คำนวณจาก ATR/ADX ของ M15 เอง · บังคับตรงทิศทาง HTF Lock ของ H1 เสมอ · ผ่าน gate เข้มเท่า Quick Signal · 🔒 ล็อกตัวเลขไว้จนถึง TP2/SL</div></div>
     <span class="sh-badge sb-y">Display Only</span>
   </div>
   <!-- ⚠️ คำเตือนเดิม (ย้ายมาเก็บเป็น comment ตามที่ขอ — ไม่โชว์ในหน้า UI แล้ว เพราะรกเกินไป แต่ยังเก็บไว้อ่านในโค้ดได้):
@@ -5041,15 +5096,25 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
 
 
 <!-- ── SIGNAL HISTORY / BACKTEST ── -->
-<div class="section-card sc-indigo" id="secSignalHistory">
-  <div class="sh sh-hist">
-    <div><div class="sh-title">1H Signal History</div></div>
-    <div style="display:flex;gap:6px;flex-shrink:0;"><button onclick="exportSignalHistoryCSV()" title="ดาวน์โหลดประวัติทั้งหมดเป็นไฟล์ CSV" style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);color:var(--indigo);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px;margin-right:4px"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>CSV</button></div>
+<div class="section-card sc-indigo" id="secEdgeWatch">
+  <div class="sh">
+    <div><div class="sh-title">Edge Watch</div><div class="sh-sub">นับเฉพาะไม้ที่ปิดแล้วหลังวันเริ่ม</div></div>
+    <span id="ewStart" class="ew-start"></span>
   </div>
+  <div id="ewBody" style="font-size:11px;color:var(--t2);">⏳ กำลังคำนวณ...</div>
+  <div id="ewNote"></div>
   <div class="ew-rules" title="กติกาหยุดที่ตั้งล่วงหน้า (Edge Watch) — ผ่านเกณฑ์ ≠ มี edge (50 ไม้ วัดค่าเฉลี่ยได้ ±0.2R)">
     <span class="ew-r ew-w"><i></i>≥20 ไม้ · &lt;−0.50R เตือน</span>
     <span class="ew-r ew-s"><i></i>50 ไม้ · &lt;−0.20R หยุด</span>
     <span class="ew-r ew-n"><i></i>ผ่าน ≠ มี edge</span>
+  </div>
+  <button onclick="edgeWatchReset()" class="ew-reset"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px;margin-right:6px"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg>เริ่มนับใหม่จากตอนนี้</button>
+</div>
+
+<div class="section-card sc-indigo" id="secSignalHistory">
+  <div class="sh sh-hist">
+    <div><div class="sh-title">1H Signal History</div></div>
+    <div style="display:flex;gap:6px;flex-shrink:0;"><button onclick="exportSignalHistoryCSV()" title="ดาวน์โหลดประวัติทั้งหมดเป็นไฟล์ CSV" style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);color:var(--indigo);border-radius:8px;padding:4px 10px;font-size:9.5px;font-weight:700;cursor:pointer;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px;margin-right:4px"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>CSV</button></div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;" id="shStats">
     <div class="ds-stat"><div class="ds-stat-lbl">Win Rate</div><div class="ds-stat-val" style="color:var(--green);">—</div></div>
@@ -5093,16 +5158,6 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
 </div>
 
 <!-- ── EDGE WATCH (v21.316) — ติดตามผลจริงตามกติกาหยุดที่ตั้งไว้ล่วงหน้า ── -->
-<div class="section-card sc-indigo" id="secEdgeWatch">
-  <div class="sh">
-    <div><div class="sh-title">Edge Watch</div><div class="sh-sub">นับเฉพาะไม้ที่ปิดแล้วหลังวันเริ่ม</div></div>
-    <span id="ewStart" class="ew-start"></span>
-  </div>
-  <div id="ewBody" style="font-size:11px;color:var(--t2);">⏳ กำลังคำนวณ...</div>
-  <div id="ewNote"></div>
-  <button onclick="edgeWatchReset()" class="ew-reset"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px;margin-right:6px"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg>เริ่มนับใหม่จากตอนนี้</button>
-</div>
-
 <!-- ── VALIDATION LAB (v20.21) — ทดสอบว่าการปรับกลยุทธ์ "ดีขึ้นจริง" ไหม ด้วยข้อมูลย้อนหลังยาว + ตรวจนอกตัวอย่าง ── -->
 <div class="section-card sc-indigo" id="secValidationLab">
   <div class="sh">
@@ -5327,11 +5382,6 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
     Generate AI Signal
   </button>
 
-  <div class="ai-row">
-    <input class="ai-inp" id="aiInp" placeholder="ถาม เช่น ทองจะขึ้นไหมวันนี้?"/>
-    <button class="ai-go" onclick="askAI()">ถาม <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
-  </div>
-  <div class="ai-box" id="aiBox"></div>
 </div>
 
 <!-- ── AI CHART ANALYSIS ── -->
@@ -5383,6 +5433,14 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
   </div>
   <!-- ข้อ 2: "I don't have a chart" — เผื่อ user ไม่มีรูปกราฟพร้อม ใช้ข้อมูล indicator สดแทนได้ ไม่บังคับต้องมีรูปเสมอไป -->
   <button id="caNoChartBtn" onclick="toggleNoChartMode()" style="width:100%;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--t2);font-size:11px;font-weight:600;padding:9px;border-radius:9px;cursor:pointer;margin-bottom:12px;position:relative;z-index:1;">ไม่มีรูป Chart ตอนนี้ — ใช้ข้อมูลราคาสด/Indicator แทน</button>
+  <!-- v21.320 — ช่องถามตอบด่วน (ย้ายมาจาก AI Signal Generator) -->
+  <div style="position:relative;z-index:1;margin-bottom:12px;">
+  <div class="ai-row">
+    <input class="ai-inp" id="aiInp" placeholder="ถาม เช่น ทองจะขึ้นไหมวันนี้?"/>
+    <button class="ai-go" onclick="askAI()">ถาม <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+  </div>
+  <div class="ai-box" id="aiBox"></div>
+  </div>
   <!-- ข้อ 3: Additional context พร้อม character counter -->
   <div style="margin-bottom:12px;position:relative;z-index:1;">
     <div class="clbl" style="display:flex;justify-content:space-between;align-items:center;">
@@ -5490,7 +5548,7 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
 </div>
 
 <!-- ── RISK CALCULATOR (Nova card) ── -->
-<div class="section-card sc-indigo">
+<div class="section-card sc-indigo" id="secRiskCalc">
   <div class="sh sh-nw"><div><div class="sh-title">Risk Calculator</div><div class="sh-sub">Auto-fill จาก Signal</div></div><span class="sh-badge sb-i">Smart</span></div>
   <div class="rc-src" id="rcSrcRow"><span class="rc-src-l">ดึงค่าจาก</span><button type="button" data-s="qs" onclick="setRCSrc('qs')">Quick Signal</button><button type="button" data-s="tr" onclick="setRCSrc('tr')">Trend Rider</button></div>
   <div class="rc-grid">
@@ -5509,7 +5567,6 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
     <div class="crb"><div class="crl" id="rProfitL">Profit</div><div class="crv" style="color:var(--green);" id="rProfit">—</div></div>
   </div>
   <div id="rcExtra" class="rc-extra"></div>
-  <button class="rc-refresh" onclick="fetchGoldPrice()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg>Refresh Price</button>
 </div>
 
 <div id="secIndicators"></div>
@@ -6160,7 +6217,7 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.319 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.321 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -9359,7 +9416,7 @@ function updateDailyPlan(){
       }
       const vW=`<div class="dp-w"><div class="dp-rl" style="justify-content:flex-start;gap:6px;white-space:normal;line-height:1.4"><span>${vSub}</span></div></div>`;
       vRow=row('สรุปตอนนี้',vTxt,vCls,vSub?vW:'');
-      try{const vb=document.getElementById('dpVerdict');if(vb){const bc=(vCls==='b')?'34,211,153':(vCls==='s'||vCls==='r')?'244,63,94':'251,191,36';vb.textContent=vTxt;vb.style.display='';vb.style.color=`rgb(${bc})`;vb.style.background=`rgba(${bc},.1)`;vb.style.border=`1px solid rgba(${bc},.5)`;}}catch(e){}
+      try{const vb=document.getElementById('dpVerdict');if(vb){const bc=(vCls==='b')?'34,211,153':(vCls==='s'||vCls==='r')?'244,63,94':'251,191,36';vb.textContent=vTxt;vb.style.display='';vb.style.color=`rgb(${bc})`;vb.style.background=`rgba(${bc},.1)`;vb.style.border=`1px solid rgba(${bc},.5)`;vb.style.boxShadow=`0 0 9px rgba(${bc},.38), inset 0 0 8px rgba(${bc},.12)`;}}catch(e){}
       // ไม้ที่เปิดอยู่ — Quick Signal / M15 Entry / Trend Rider (R = กำไรปัจจุบันเทียบระยะ SL ตั้งต้น)
       const rOf=(t)=>{if(!t||!cur||t.entry==null)return null;const sl0=t.origSl!=null?t.origSl:(t.sl0!=null?t.sl0:t.sl);const rk=Math.abs(t.entry-sl0);if(!(rk>0))return null;return (t.dir==='BUY'?cur-t.entry:t.entry-cur)/rk;};
       const chip=(nm,t)=>{const r=rOf(t);openObjs.push({nm,t,r});return `${nm} <b class="${t.dir==='BUY'?'b':'s'}">${t.dir}</b>${r!=null?` <b class="${r>=0?'b':'s'}">${r>=0?'+':''}${r.toFixed(1)}R</b>`:''}`;};
@@ -9432,9 +9489,9 @@ function updateAgreementSummary(){
   const vk=!agree?'bad':!htfLocked?'mid':htfAgreesH1?'ok':'warn';
   el.innerHTML=`
     <div class="ag-grid">${tile('H1 (Quick Signal)',h1Dir,h1Score)}${tile('M15 (Entry Signal)',m15Dir,m15Score)}</div>
-    <div class="ag-htf ${htfLocked?'lk':'ul'}"><b>${htfTxt}</b></div>
     <div class="ag-verdict ${vk}">${verdict}</div>
   `;
+  const hh=document.getElementById('agHtfHead');if(hh)hh.innerHTML=`<span class="ag-hp ${htfLocked?'lk':'ul'}">${htfTxt}</span>`;
 }
 const M15_ENTRY_LOCK_KEY='gtM15EntryLock';
 // ═══ eval logic ล้วนๆ แยกออกมาจาก generateM15EntrySignal() เดิม (ไม่แก้สูตร/เกณฑ์อะไรเลย ย้ายมาเฉยๆ) เพื่อเอาไป
@@ -15168,6 +15225,12 @@ function _pmRowH(lbl,nn,wr,av,star){
   const rr=av==null?'<span class="pm-dim" style="text-align:right;">—</span>':`<span class="pm-rv ${av>=0?'hg-b':'hg-s'}">${_pmFmtR(av)}</span>`;
   return `<div class="pm-r${star?' pm-star':''}"><span class="pm-l">${lbl}${star?' ⭐':''}</span><span class="pm-n">${nn}</span><span class="pm-w">${bar}</span>${rr}</div>`;
 }
+function _pmRingH(lbl,nn,wr,av,cls){
+  const R=2*Math.PI*21,w=wr==null?0:Math.max(0,Math.min(100,wr)),id='pmg'+cls+Math.random().toString(36).slice(2,6);
+  const st=cls==='pm-rg-b'?['#22d3ee','#4f6cf0','#8b5cf6']:['#8b5cf6','#c13bd8','#ff4f9a'];
+  const rr=av==null?'<span class="pm-dim">—</span>':`<b class="${av>=0?'hg-b':'hg-s'}">${_pmFmtR(av)}</b>`;
+  return `<div class="pm-ringbox"><div class="pm-rl">${lbl}</div><div class="pm-ring"><svg viewBox="0 0 50 50" width="66" height="66"><defs><linearGradient id="${id}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${st[0]}"/><stop offset=".5" stop-color="${st[1]}"/><stop offset="1" stop-color="${st[2]}"/></linearGradient></defs><circle cx="25" cy="25" r="21" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="4"/><circle cx="25" cy="25" r="21" fill="none" stroke="url(#${id})" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(R*w/100).toFixed(1)} ${R.toFixed(1)}" transform="rotate(-90 25 25)"/></svg><div class="pm-ringt"><b>${wr==null?'—':w.toFixed(0)+'%'}</b><span>WIN</span></div></div><div class="pm-rn">${nn==null?'—':nn} ไม้</div><div class="pm-ra">${rr}</div></div>`;
+}
 function _pmTodayHTML(){
   let cb;try{cb=getCircuitBreakerStatus();}catch(e){return '';}
   const lim=CB_MAX_DAILY_LOSS_R,warn=Math.min(PM_WARN_R,lim*0.66);
@@ -15179,8 +15242,8 @@ function _pmTodayHTML(){
   else if(cb.streak>=CB_MAX_CONSECUTIVE_LOSSES-1&&cb.streak>0){col='var(--amber)';lvl=1;msg=`⚠️ แพ้ติด ${cb.streak} ไม้ (เพดาน ${CB_MAX_CONSECUTIVE_LOSSES}) — แพ้อีกไม้ระบบหยุดวันนี้`;}
   const wk=cb.weeklyR,wkCol=cb.weeklyTripped?'var(--red)':(wk<=-CB_MAX_WEEKLY_LOSS_R*0.66?'var(--amber)':'var(--t2)');
   window._pmLevel=lvl;
-  const tile=(l,v,c)=>{const g=c==='var(--green)'?' hg-b':c==='var(--red)'?' hg-s':'';return `<div class="ds-stat" style="padding:5px 2px;"><div class="ds-stat-lbl">${l}</div><div class="ds-stat-val${g}" style="${g?'':'color:'+c+';'}font-size:12px;">${v}</div></div>`;};
-  return `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">${tile('วันนี้',_pmFmtR(r),col)}${tile('ไม้ปิด',cb.todayClosedCount+(cb.streak?` · แพ้ติด ${cb.streak}`:''),'var(--t2)')}${tile('สัปดาห์',_pmFmtR(wk),wkCol)}</div>
+  const tile=(l,v,c)=>{const g=c==='var(--green)'?' hg-b':c==='var(--red)'?' hg-s':'';const big=String(v).length<=7;return `<div class="ds-stat pm-tile"><div class="ds-stat-lbl">${l}</div><div class="ds-stat-val${g}" style="${g?'':'color:'+c+';'}font-size:${big?'18px':'13px'};">${v}</div></div>`;};
+  return `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">${tile('วันนี้',_pmFmtR(r),col)}${tile('ไม้ปิด',cb.todayClosedCount+(cb.streak?` · แพ้ติด ${cb.streak}`:''),'var(--t2)')}${tile('สัปดาห์',_pmFmtR(wk),wkCol)}</div>
   <div class="pm-lim"><span>เพดานขาดทุนวันนี้</span><i class="pm-bar"><b class="${lvl===2?'pm-b':lvl===1?'pm-a':'pm-g'}" style="width:${Math.max(pct,loss>0?3:0).toFixed(0)}%"></b></i><em>${loss.toFixed(1)} / ${lim}R</em></div>
   ${msg?`<div style="font-size:10.5px;color:${col};line-height:1.5;margin-top:6px;">${msg}</div>`:''}`;
 }
@@ -15203,7 +15266,7 @@ function _pmLiveHTML(){
     else verdict=`<span style="color:var(--amber);">ไม้จริงดีกว่า Backtest (+${dAvg.toFixed(2)}R) — อาจแค่ตลาดเอื้อ</span>`;
   }
   return `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;"><span style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;">ไม้จริง vs Backtest</span>${sel}</div>
-  <div class="pm-t">${_pmHeadH()}${row('จริง',n,wr,avg)}${row('Backtest',bt?bt.n:'—',bt?bt.winRate:null,bt?bt.avgR:null)}</div>
+  <div class="pm-vs">${_pmRingH('จริง',n,wr,avg,'pm-rg-a')}${(bt&&avg!=null)?`<span class="pm-diff ${avg-bt.avgR>=0?'pm-dp':'pm-dn'}">${_pmFmtR(avg-bt.avgR)}</span>`:'<span></span>'}${_pmRingH('Backtest',bt?bt.n:null,bt?bt.winRate:null,bt?bt.avgR:null,'pm-rg-b')}</div>
   <div style="font-size:10.5px;line-height:1.5;margin-top:5px;">${verdict}</div>`;
 }
 function _pmShadowHTML(){
