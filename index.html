@@ -4720,6 +4720,22 @@ html body .ew-tile,html body .ew-tile:nth-child(2),html body .ew-tile:nth-child(
 .ew-avg{font-size:10.5px!important;margin-top:7px!important}
 .ew-all{margin-top:4px!important}
 html body .ew-tile:nth-child(3){background:radial-gradient(120% 55% at 50% 108%,rgba(var(--c2r),.19),rgba(var(--acr),.06) 55%,transparent 80%) padding-box,linear-gradient(180deg,rgba(var(--c0r),.10) 0%,rgba(var(--c0r),.02) 50%,rgba(var(--acr),.04) 100%) padding-box,linear-gradient(#0a0c22,#0a0c22) padding-box,linear-gradient(145deg,rgba(var(--c0r),.65),rgba(var(--acr),.35) 50%,rgba(var(--c2r),.65)) border-box!important;box-shadow:0 0 14px -6px rgba(var(--acr),.45)!important}
+
+/* v21.335 — ป้ายวันเริ่ม/ปุ่มรีเซ็ตเท่าปุ่มหุบการ์ด อยู่แนวเดียวกัน + กล่องเล็กลง */
+html body #secEdgeWatch .ew-start{align-self:flex-start!important;height:23px!important;padding:0 10px!important;font-size:10px!important;display:inline-flex!important;align-items:center;margin-right:5px!important;border-radius:9px!important;box-sizing:border-box}
+html body #secEdgeWatch .ew-rb{align-self:flex-start!important;width:23px!important;height:23px!important;border-radius:8px!important;margin-right:5px!important;padding:0!important}
+html body .ew-tile,html body .ew-tile:nth-child(2),html body .ew-tile:nth-child(3){padding:9px 4px 8px!important;border-radius:22px!important}
+.ew-ring{width:80px!important;height:80px!important;margin:0 0 5px!important}
+.ew-name{font-size:10.5px!important;min-height:22px!important}
+.ew-ringt b{font-size:13px!important}
+.ew-ringt span{font-size:8.5px!important}
+.ew-v{padding:3px 9px!important;font-size:10px!important}
+.ew-avg{font-size:10px!important;margin-top:6px!important}
+.ew-all{font-size:8.5px!important;margin-top:3px!important}
+
+/* v21.336 — Risk $ / Profit สีกลมกลืนกับการ์ด (ชมพู→ส้ม / มิ้นต์→ฟ้า) */
+#secRiskCalc .cres .crb:nth-child(2) .crv{background:linear-gradient(90deg,#ff5fa8,#ff9a6a);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 8px rgba(255,95,168,.4))}
+#secRiskCalc .cres .crb:nth-child(3) .crv{background:linear-gradient(90deg,#3de8c8,#5aa8ff);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 8px rgba(61,232,200,.38))}
 </style>
 <body>
 
@@ -5279,7 +5295,7 @@ html body .ew-tile:nth-child(3){background:radial-gradient(120% 55% at 50% 108%,
   <div class="sh">
     <div><div class="sh-title">Edge Watch</div><div class="sh-sub">นับเฉพาะไม้ที่ปิดหลังวันเริ่ม</div></div>
     <span id="ewStart" class="ew-start"></span>
-    <button type="button" class="ew-rb" onclick="edgeWatchReset()" title="เริ่มนับใหม่จากตอนนี้" aria-label="เริ่มนับใหม่จากตอนนี้"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg></button>
+    <button type="button" class="ew-rb" onclick="edgeWatchReset()" title="เริ่มนับใหม่จากตอนนี้" aria-label="เริ่มนับใหม่จากตอนนี้"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg></button>
   </div>
   <div id="ewBody" style="font-size:11px;color:var(--t2);">⏳ กำลังคำนวณ...</div>
   <div id="ewNote"></div>
@@ -6399,7 +6415,7 @@ html body .ew-tile:nth-child(3){background:radial-gradient(120% 55% at 50% 108%,
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.334 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.336 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -6453,6 +6469,17 @@ function getClaudeText(d){
   if(!d || !Array.isArray(d.content)) return '';
   const block = d.content.find(b=>b.type==='text');
   return block ? block.text : '';
+}
+// v21.336 — บางครั้งคำตอบมีแต่ block "thinking" (โมเดลใช้โควตา token หมดกับการคิดก่อนเขียนคำตอบ → ไม่มี text)
+// ถ้าเจอแบบนี้ ลองส่งซ้ำ 1 ครั้งด้วย max_tokens มากขึ้น แทนที่จะแสดง error ทันที
+async function claudeCall(body){
+  const post=async b=>{const r=await fetch(CLAUDE_API,{method:'POST',headers:{'Content-Type':'application/json','X-Auth-Key':WORKER_AUTH_KEY},body:JSON.stringify(b)});return await r.json();};
+  let d=await post(body);
+  if(d && !d.error && !getClaudeText(d)){
+    try{console.warn('[claudeCall] ไม่มี text block (stop_reason='+d.stop_reason+') — ลองใหม่ด้วย max_tokens มากขึ้น');}catch(e){}
+    d=await post(Object.assign({},body,{max_tokens:Math.min(8000,(body.max_tokens||1024)*4)}));
+  }
+  return d;
 }
 
 
@@ -11154,8 +11181,7 @@ async function generateSignal(){
   const us10yTxt=macroData.us10y?`${macroData.us10y.cur.toFixed(2)}% (${macroData.us10y.chg>=0?'+':''}${macroData.us10y.chg.toFixed(2)}%)`:'N/A (ไม่มีข้อมูลสด)' /* v20.25 — เดิมส่งเลขเดา 4.28% ให้ AI */;
   const prompt=`คุณเป็น Senior Gold Trader ผู้เชี่ยวชาญ วิเคราะห์ XAUUSD\n\nข้อมูลตลาดล่าสุด:\n- ราคา: ${cur.toFixed(2)} USD/oz\n- เปลี่ยนแปลง: ${chg}\n- High/Low: ${hi}/${lo}\n- Sessions: ${sess}\n- DXY: ${dxyTxt}\n- US10Y: ${us10yTxt}\n\nตอบ JSON เท่านั้น:\n{"direction":"BUY หรือ SELL","confidence":0-100,"entry":ราคา,"sl":ราคา,"tp1":ราคา,"tp2":ราคา,"rr":"1:X","reason":"2-3 ประโยคภาษาไทย"}`;
   try{
-    const r=await fetch(CLAUDE_API,{method:'POST',headers:{'Content-Type':'application/json','X-Auth-Key':WORKER_AUTH_KEY},body:JSON.stringify({model:'claude-sonnet-5',max_tokens:1024,messages:[{role:'user',content:prompt}]})});
-    const d=await r.json();if(d.error)throw new Error(d.error.message||'Claude API error');const txt=getClaudeText(d);const m=txt.match(/\{[\s\S]*\}/);if(!m)throw new Error('ไม่พบ JSON ในคำตอบ: '+(txt||JSON.stringify(d)).slice(0,200));
+    const d=await claudeCall({model:'claude-sonnet-5',max_tokens:2048,messages:[{role:'user',content:prompt}]});if(d.error)throw new Error(d.error.message||'Claude API error');const txt=getClaudeText(d);const m=txt.match(/\{[\s\S]*\}/);if(!m)throw new Error(txt?('ไม่พบ JSON ในคำตอบ: '+txt.slice(0,200)):('AI ไม่ส่งข้อความกลับมา (stop_reason: '+(d.stop_reason||'?')+') — กดลองใหม่อีกครั้ง'));
     const sig=JSON.parse(m[0]);const isBuy=(sig.direction||'').toUpperCase().includes('BUY');
     res.style.display='block';res.className='sig-res '+(isBuy?'sig-buy-r':'sig-sell-r');
     document.getElementById('srDir').textContent=sig.direction||'—';document.getElementById('srDir').className='sr-dir '+(isBuy?'sr-buy':'sr-sell');
@@ -11202,11 +11228,9 @@ async function askAI(){
   }
   box.textContent='🤖 กำลังวิเคราะห์...';
   try{
-    const r=await fetch(CLAUDE_API,{method:'POST',headers:{'Content-Type':'application/json','X-Auth-Key':WORKER_AUTH_KEY},
-      body:JSON.stringify({model:'claude-sonnet-5',max_tokens:500,
+    const d=await claudeCall({model:'claude-sonnet-5',max_tokens:1500,
         system:`คุณเป็น Gold analyst ราคา XAUUSD ปัจจุบัน ${(livePrice||4300).toFixed(2)} USD. ตอบภาษาไทย กระชับ 2-3 ประโยค ไม่มี disclaimer`,
-        messages:[{role:'user',content:q}]})});
-    const d=await r.json();if(d.error){box.textContent='⚠️ '+d.error.message;return;}box.textContent=getClaudeText(d)||'เชื่อมต่อไม่ได้';
+        messages:[{role:'user',content:q}]});if(d.error){box.textContent='⚠️ '+d.error.message;return;}box.textContent=getClaudeText(d)||'เชื่อมต่อไม่ได้';
   }catch(e){box.textContent='⚠️ '+e.message;}
 }
 
@@ -17423,17 +17447,11 @@ ${liveDataBlock}${userCtx ? `\nบริบทเพิ่มเติมจา�
           { type: 'image', source: { type: 'base64', media_type: caImageType, data: caImageBase64 } },
           { type: 'text', text: prompt }
         ];
-    const resp = await fetch(CLAUDE_API, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Auth-Key': WORKER_AUTH_KEY },
-      body: JSON.stringify({
+    const data = await claudeCall({
         model: 'claude-sonnet-5',
-        max_tokens: 2000,
+        max_tokens: 4000,
         messages: [{ role: 'user', content }]
-      })
-    });
-
-    const data = await resp.json();
+      });
     if (data.error) throw new Error(data.error.message || 'Claude API error');
     const text = getClaudeText(data) || 'ไม่สามารถวิเคราะห์ได้';
 
@@ -19355,7 +19373,7 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
     var avgTxt=n?fmt(a.avg)+(band?'<small style="display:block;font-size:9px;font-weight:500;color:var(--t3);margin-top:1px;">'+band.trim()+'</small>':''):'—';
     return '<div class="ew-tile" style="--ac:'+P.c+';--acr:'+P.r+';--c0r:'+P.r0+';--c2r:'+P.r2+';">'
       +'<div class="ew-name" style="color:'+P.l+';">'+name+'</div>'
-      +'<div class="ew-ring"><svg viewBox="0 0 92 92" width="92" height="92" style="overflow:visible"><defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="16" y1="76" x2="76" y2="16"><stop offset="0" stop-color="'+gc(0)+'"/><stop offset=".5" stop-color="'+gc(.5)+'"/><stop offset="1" stop-color="'+gc(1,.15)+'"/></linearGradient><filter id="'+id+'f" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+      +'<div class="ew-ring"><svg viewBox="0 0 92 92" width="80" height="80" style="overflow:visible"><defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="16" y1="76" x2="76" y2="16"><stop offset="0" stop-color="'+gc(0)+'"/><stop offset=".5" stop-color="'+gc(.5)+'"/><stop offset="1" stop-color="'+gc(1,.15)+'"/></linearGradient><filter id="'+id+'f" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
       +'<g filter="url(#'+id+'f)">'+tk+'</g>'
       +'<circle cx="46" cy="46" r="29.5" fill="rgba(6,8,22,.78)" stroke="url(#'+id+')" stroke-opacity=".6" stroke-width="1.2"/>'
       +'<circle cx="46" cy="46" r="27" fill="none" stroke="rgba('+P.r+',.16)" stroke-width="3"/>'
