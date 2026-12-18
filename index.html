@@ -4736,6 +4736,129 @@ html body .ew-tile,html body .ew-tile:nth-child(2),html body .ew-tile:nth-child(
 /* v21.336 — Risk $ / Profit สีกลมกลืนกับการ์ด (ชมพู→ส้ม / มิ้นต์→ฟ้า) */
 #secRiskCalc .cres .crb:nth-child(2) .crv{background:linear-gradient(90deg,#ff5fa8,#ff9a6a);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 8px rgba(255,95,168,.4))}
 #secRiskCalc .cres .crb:nth-child(3) .crv{background:linear-gradient(90deg,#3de8c8,#5aa8ff);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 8px rgba(61,232,200,.38))}
+
+/* v21.337 — AI Signal result: ปรับสัดส่วนให้พอดีกับการ์ด */
+#sigRes{padding:11px 12px!important;border-radius:18px!important}
+#sigRes .sr-lbl{font-size:9.5px!important}
+#sigRes .rr{font-size:10.5px!important;padding:3px 8px!important;border-radius:9px!important}
+#sigRes .sr-dir{font-size:32px!important;margin:0 0 8px!important}
+#sigRes .sr-grid{gap:8px!important;margin-bottom:9px!important}
+#sigRes .sr-card{padding:8px 10px 7px!important;border-radius:14px!important;gap:4px!important}
+#sigRes .sr-ch{font-size:10px!important}
+#sigRes .sr-bl{font-size:8.5px!important}
+#sigRes .sr-bv{font-size:16.5px!important}
+#sigRes .sr-bar{height:7px!important}
+#sigRes .sr-barl{font-size:9.5px!important;margin:3px 2px 8px!important}
+#sigRes .sr-txt{font-size:11.5px!important;line-height:1.6!important;padding:9px 12px!important;border-radius:12px!important}
+
+/* v21.338 — Confluence Score: เรดาร์ + ชิป ตามภาพตัวอย่าง */
+#csCard{padding-bottom:14px}
+#csCard .sh{margin-bottom:8px}
+.cs-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.cs-tfg{display:flex;gap:2px;padding:3px;border-radius:14px;border:1px solid rgba(150,130,255,.22);background:rgba(255,255,255,.04)}
+#csCard .cs-tf-btn{font-size:11.5px;font-weight:800;padding:6px 13px;border-radius:11px;letter-spacing:.2px}
+#csCard .cs-tf-active{background:linear-gradient(135deg,rgba(99,80,230,.55),rgba(74,77,255,.28))!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(170,150,255,.35)}
+html body #csVerdict{font-size:11.5px!important;padding:8px 14px!important;border-radius:999px!important;gap:7px;letter-spacing:.1px}
+#csVerdict svg{width:9px;height:9px}
+.cs-act{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:6px}
+html body #csAction{font-size:14px;font-weight:800;line-height:1.35;color:#fff!important;flex:1;min-width:0;padding-bottom:4px}
+#csAction svg{width:15px;height:15px;vertical-align:-3px;margin-right:5px;color:#ffd23f;stroke:#ffd23f}
+#csBig{font-size:40px;line-height:1;font-weight:900;letter-spacing:-1px;flex:none;background:linear-gradient(180deg,#d8c8ff,#8f7bff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(143,123,255,.45))}
+#csBig small{font-size:14px;letter-spacing:0;font-weight:700;-webkit-text-fill-color:#8f86c9;margin-left:1px}
+html body #csReason{font-size:11.5px!important;line-height:1.55;color:var(--t2);margin-bottom:6px}
+#csSegWrap{display:none!important}
+#csFactors{gap:0!important}
+.cf-radar{display:block;margin:0 auto;max-height:300px;overflow:visible}
+.cf-zl{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:9.5px;color:var(--t3);margin:2px 0 10px}
+.cf-zl i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.cf-cnt{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--t2);margin-bottom:10px}
+.cf-cnt u{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;text-decoration:none}
+.cf-cnt b{color:var(--t1);font-size:14px;font-family:var(--mono);margin-left:2px}
+.cf-cnt em{margin-left:auto;font-style:normal;font-size:10px;color:var(--t3)}
+.cf-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cf-chip{font-size:10.5px;font-weight:800;padding:5px 11px;border-radius:999px;border:1px solid;line-height:1.2}
+.cf-chip.cw{color:#d8b8ff;background:rgba(166,60,255,.14);border-color:rgba(166,60,255,.4)}
+.cf-chip.cf{color:#a9b0ff;background:rgba(74,77,255,.14);border-color:rgba(100,110,255,.42)}
+.cf-chip.cp{color:#ffa6e6;background:rgba(255,60,192,.12);border-color:rgba(255,60,192,.38)}
+.cf-more{font-size:10.5px;color:var(--t3);margin-top:9px}
+
+
+/* v21.341 — Pattern Recognition (ไม่พบ pattern): แถบแท่งเทียนจริง */
+.pt-empty{padding:9px 12px 10px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
+.pt-eh{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--t2);margin-bottom:8px}
+.pt-eh u{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#c77dff,#8b4dff);box-shadow:0 0 0 3px rgba(166,60,255,.2),0 0 9px rgba(166,60,255,.5);flex:none}
+.pt-eh span{flex:1}.pt-eh em{font-style:normal;font-size:10.5px;color:var(--t3);font-family:var(--mono)}
+.pt-strip{display:flex;align-items:center;justify-content:space-between;gap:3px;height:34px}
+.pt-strip i{flex:1;max-width:11px;border-radius:3px;background:rgba(255,255,255,.12);align-self:center}
+.pt-strip i.sc{background:linear-gradient(180deg,#8b6cff,#5a7bff);box-shadow:0 0 7px rgba(110,110,255,.5)}
+.pt-strip i.sc:nth-last-child(-n+3){background:linear-gradient(180deg,#d47bff,#a05cff);box-shadow:0 0 7px rgba(190,100,255,.5)}
+#patternList:has(.pt-empty){margin-bottom:0!important}
+.section-card:has(.pt-empty) #patternAdvice{display:none}
+/* v21.341 — Risk Calculator: ตัวอักษร/ตัวเลขเล็กลงอีกหน่อย */
+html body #secRiskCalc .rc-t .clbl{font-size:8.5px!important}
+html body #secRiskCalc .rc-t .cinp{font-size:15px!important;height:22px!important}
+html body #secRiskCalc .rc-cap{font-size:8px!important}
+html body #secRiskCalc .rc-src button{font-size:10.5px!important}
+html body #secRiskCalc .rc-src-l{font-size:9.5px!important}
+html body #secRiskCalc .rc-calc{font-size:12.5px!important}
+html body #secRiskCalc .cres .crl{font-size:9px!important}
+html body #secRiskCalc .cres .crv{font-size:16px!important}
+html body #secRiskCalc .cres .crb:first-child .crv{font-size:17px!important}
+html body #secRiskCalc .cres .crb:first-child .crl{font-size:8px!important}
+html body #secRiskCalc .risk-pills .rp-t{font-size:10px!important}
+html body #secRiskCalc .risk-pills .rp-t span:first-child b{font-size:15px!important}
+html body #secRiskCalc #kellyHint .kl-tx strong{font-size:11px!important}
+html body #secRiskCalc #kellyHint .kl-tx{font-size:9px!important}
+html body #secRiskCalc #kellyHint .kl-ring b{font-size:10px!important}
+
+/* v21.342 — Confluence History: ฟอนต์ตัวเลขสวยขึ้น (Inter · tabular · น้ำหนักพอดี) */
+#cshHud .seg-head b{font-family:var(--sans);font-weight:800;font-size:34px;letter-spacing:-1px;font-variant-numeric:tabular-nums;line-height:1}
+#cshHud .seg-head b small{font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:0;margin-left:2px}
+#cshHud .seg-head>span{font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.2px;font-variant-numeric:tabular-nums}
+.csh-t b{font-family:var(--sans)!important;font-weight:800!important;font-size:19px!important;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.csh-t small{font-size:9.5px!important;font-weight:600;letter-spacing:.2px!important}
+.csh-ring b{font-family:var(--sans)!important;font-weight:800!important;font-size:13px!important;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.csh-ring span{font-family:var(--sans)!important;font-size:9.5px!important;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* v21.343 — Edge Watch กลับเป็น 3 ช่อง + แถบ AI Generator เล็กๆ ด้านล่าง */
+.ew-ai{margin-top:10px;padding:9px 12px 8px;border-radius:14px;border:1px solid rgba(46,230,166,.3);background:linear-gradient(135deg,rgba(16,185,129,.10),rgba(255,255,255,.02))}
+.ew-ai-h{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#a8f5d8;margin-bottom:7px}
+.ew-ai-h b{font-weight:800}.ew-ai-h small{font-weight:600;color:var(--t3);font-size:10px}
+.ew-ai-h span{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700}
+.ew-ai-h span i{width:6px;height:6px;border-radius:50%;box-shadow:0 0 6px currentColor}
+.ew-ai-bar{height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.ew-ai-bar u{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#10b981,#2ee6a6,#5eead4);box-shadow:0 0 8px rgba(46,230,166,.5);min-width:2px;text-decoration:none}
+.ew-ai-f{display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-top:6px;font-variant-numeric:tabular-nums}
+.ew-ai-f b{font-weight:800}
+
+/* v21.344 — แถบ AI Generator: บรรทัดเดียว สั้นลง ~70% */
+.ew-ai{display:flex;align-items:center;gap:8px;margin-top:8px;padding:0 11px;height:22px;border-radius:11px;font-size:10px}
+.ew-ai b{font-size:10.5px;font-weight:800;color:#a8f5d8;white-space:nowrap}.ew-ai b small{font-size:9px;font-weight:600;color:var(--t3)}
+.ew-ai-d{width:6px;height:6px;border-radius:50%;flex:none;box-shadow:0 0 6px currentColor}
+.ew-ai .ew-ai-bar{flex:1;height:4px}
+.ew-ai span{color:var(--t3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ew-ai em{font-style:normal;font-weight:800;min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* v21.346 — Agreement badge เล็กลง · ตัวเลขชิป AI ใช้ Inter */
+html body .ag-hp{font-size:9px!important;padding:3px 8px!important;border-width:1px!important;box-shadow:none}
+html body .ag-hp svg{width:10px!important;height:10px!important;margin-right:4px!important}
+html body .ai-chip{font-family:var(--sans)!important;font-weight:800!important;font-size:13px!important;letter-spacing:.2px;font-variant-numeric:tabular-nums}
+html body .ai-c-s{letter-spacing:0}
+
+/* v21.347 — Telegram: พาเลตต์จากภาพ (หนังน้ำตาลเข้ม · เขียวนีออน · ฟ้า) */
+#secTelegram strong{color:#a6ffc2!important}
+#secTelegram strong[style*="indigo"]{color:#6fd3ff!important}
+#secTelegram code{background:rgba(92,72,48,.45)!important;color:#9dffbf!important;border:1px solid rgba(255,255,255,.07)}
+#secTelegram .clbl{color:#b9a98c!important;letter-spacing:.8px}
+#secTelegram input.cinp{background:rgba(44,35,26,.55)!important;border:1px solid rgba(60,255,120,.22)!important;color:#eafff0!important}
+#secTelegram input.cinp:focus{border-color:#3dff7e!important;box-shadow:0 0 0 3px rgba(45,255,114,.16),0 0 14px rgba(45,255,114,.25)!important;outline:none}
+#secTelegram input.cinp::placeholder{color:#7d6f5a!important}
+#secTelegram button[onclick^="fetchTelegram"]{background:rgba(92,72,48,.5)!important;border:1px solid rgba(255,255,255,.14)!important;color:#e8d9bd!important}
+#secTelegram button[onclick^="saveTelegram"]{background:linear-gradient(100deg,#2f6bff,#3fd0ff 48%,#2dff72)!important;color:#04210f!important;font-weight:800!important;box-shadow:0 0 16px rgba(61,255,126,.35)}
+#secTelegram button[onclick^="testTelegram"]{background:linear-gradient(135deg,rgba(5,56,28,.9),rgba(8,90,44,.55))!important;border:1px solid rgba(45,255,114,.5)!important;color:#7dffa6!important;box-shadow:0 0 12px rgba(45,255,114,.18)}
+#secTelegram #tgHint{color:#9c8f78!important}
+#secTelegram #tgHint+div{background:linear-gradient(135deg,rgba(5,56,28,.7),rgba(10,40,26,.35))!important;border:1px solid rgba(45,255,114,.28)!important;color:#7dffa6!important}
+#secTelegram #tgHint+div code{color:#bfffd3!important}
 </style>
 <body>
 
@@ -5293,7 +5416,7 @@ html body .ew-tile,html body .ew-tile:nth-child(2),html body .ew-tile:nth-child(
 <!-- ── SIGNAL HISTORY / BACKTEST ── -->
 <div class="section-card sc-indigo" id="secEdgeWatch">
   <div class="sh">
-    <div><div class="sh-title">Edge Watch</div><div class="sh-sub">นับเฉพาะไม้ที่ปิดหลังวันเริ่ม</div></div>
+    <div><div class="sh-title">Edge Watch</div><div class="sh-sub sub-collapsed-only">นับเฉพาะไม้ที่ปิดหลังวันเริ่ม</div></div>
     <span id="ewStart" class="ew-start"></span>
     <button type="button" class="ew-rb" onclick="edgeWatchReset()" title="เริ่มนับใหม่จากตอนนี้" aria-label="เริ่มนับใหม่จากตอนนี้"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg></button>
   </div>
@@ -5532,7 +5655,7 @@ html body .ew-tile,html body .ew-tile:nth-child(2),html body .ew-tile:nth-child(
 <!-- ── AI SIGNAL (Platform Connections style) ── -->
 <div class="section-card sc-violet">
   <div class="sh">
-    <div><div class="sh-title">AI Signal Generator</div><div class="sh-sub">วิเคราะห์โดย Claude AI จากราคาจริง</div></div>
+    <div><div class="sh-title">AI Signal Generator</div><div class="sh-sub sub-collapsed-only">Claude วิเคราะห์ H1 · SL/TP จาก ATR</div></div>
     <span class="sh-badge sb-v">Claude AI</span>
   </div>
 
@@ -5639,14 +5762,6 @@ html body .ew-tile,html body .ew-tile:nth-child(2),html body .ew-tile:nth-child(
   </div>
   <div class="ai-box" id="aiBox"></div>
   </div>
-  <!-- ข้อ 3: Additional context พร้อม character counter -->
-  <div style="margin-bottom:12px;position:relative;z-index:1;">
-    <div class="clbl" style="display:flex;justify-content:space-between;align-items:center;">
-      <span>บริบทเพิ่มเติม (ถ้ามี)</span>
-      <span id="caCtxCounter" style="font-size:9.5px;color:var(--t3);font-weight:400;">0 / 3600</span>
-    </div>
-    <textarea id="caContext" class="cinp" rows="2" maxlength="3600" placeholder="เช่น เพิ่งเห็น sweep ที่แนวนี้, กำลังคิดจะเข้า SELL, ระวังข่าว CPI เย็นนี้..." style="resize:vertical;min-height:44px;" oninput="document.getElementById('caCtxCounter').textContent=this.value.length+' / 3600'"></textarea>
-  </div>
   <!-- ข้อ 1: Progress Stepper — โชว์ระหว่างรอ AI วิเคราะห์ แทน badge "Analyzing..." เฉยๆ -->
   <div id="caStepper" style="display:none;margin-bottom:12px;position:relative;z-index:1;">
     <div id="caStepDots" style="display:flex;gap:4px;margin-bottom:8px;"></div>
@@ -5682,8 +5797,8 @@ html body .ew-tile,html body .ew-tile:nth-child(2),html body .ew-tile:nth-child(
 <path id="trendRing" d="M30.3 89.7A42 42 0 1 1 89.7 89.7" fill="none" stroke="url(#tdv)" stroke-width="15" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" style="filter:drop-shadow(0 0 5px rgba(170,90,255,.45))"/>
 <circle cx="30.3" cy="89.7" r="8.5" fill="#241d52" stroke="#0b0d1c" stroke-width="2.5"/><path d="M30.3 93v-6.4M27.6 89l2.7-2.7 2.7 2.7" fill="none" stroke="#b9a7ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <circle id="tdnK1" cx="30.3" cy="89.7" r="8.5" fill="#fff" stroke="#8b6cff" stroke-width="3" style="filter:drop-shadow(0 0 5px rgba(160,110,255,.8))"/>
-<text x="60" y="64" text-anchor="middle" font-size="25" font-weight="700" fill="#fff" font-family="Inter" id="ringTxt">—</text>
-<text x="60" y="79" text-anchor="middle" font-size="8.5" fill="#9aa4c4" font-family="Inter">Confidence</text></svg>
+<text x="60" y="64" text-anchor="middle" font-size="21" font-weight="800" fill="#fff" font-family="Inter" id="ringTxt">—</text>
+<text x="60" y="79" text-anchor="middle" font-size="8.5" fill="#9aa4c4" font-family="Inter" id="ringLbl">ปัจจัยผ่าน</text></svg>
   </div>
   <!-- Structure badges — เดิมเป็น "CHoCH H1 / BOS ✓ / SSL Sweep" ตายตัว ไม่เคยเปลี่ยน ตอนนี้ดึงจากสถานะจริง -->
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;" id="aiTrendTags"></div>
@@ -5697,7 +5812,7 @@ html body .ew-tile,html body .ew-tile:nth-child(2),html body .ew-tile:nth-child(
 <!-- ── MARKET DATA + EVENTS (merged) ── -->
 <div class="section-card" id="mkEvCard">
   <div class="sh">
-    <div><div class="sh-title">Markets & Events</div><div class="sh-sub">Correlated assets · Upcoming news</div></div>
+    <div><div class="sh-title">Markets & Events</div><div class="sh-sub sub-collapsed-only">Correlated assets · Upcoming news</div></div>
     <span class="sh-badge sb-i">Live</span>
   </div>
   <div class="mk-lbl">GOLD DRIVERS</div><div class="mk-grid g2">
@@ -5738,7 +5853,7 @@ html body .ew-tile,html body .ew-tile:nth-child(2),html body .ew-tile:nth-child(
 
 <!-- ── SESSIONS (Nova Progress-bar style) ── -->
 <div class="section-card">
-  <div class="sh sh-nw"><div><div class="sh-title">Trading Sessions</div><div class="sh-sub">UTC · Real-time status</div></div></div>
+  <div class="sh sh-nw"><div><div class="sh-title">Trading Sessions</div><div class="sh-sub sub-collapsed-only">UTC · Real-time status</div></div></div>
   <div id="sessList"></div>
   <div class="hdiv"></div>
   <div class="sess-next"><div class="sess-next-k">Next high-vol window</div><div class="sess-next-v" id="nextWin">—</div></div>
@@ -5829,7 +5944,7 @@ html body .ew-tile,html body .ew-tile:nth-child(2),html body .ew-tile:nth-child(
   <!-- Live sweep alert -->
   <div id="sweepAlert" style="display:none;padding:12px 14px;border-radius:12px;margin-bottom:10px;"></div>
   <!-- Sweep history -->
-  <div style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;">Recent Sweeps</div>
+  
   <div id="sweepHistory" style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px;"></div>
   <div class="hdiv"></div>
   <div style="font-size:10.5px;color:var(--t2);line-height:1.6;" id="sweepAdvice"></div>
@@ -6052,18 +6167,16 @@ html body .ew-tile,html body .ew-tile:nth-child(2),html body .ew-tile:nth-child(
   <div id="csGlow" style="position:absolute;inset:0;opacity:.06;pointer-events:none;transition:background .8s;border-radius:inherit;"></div>
   <div class="sh" style="position:relative;z-index:1;">
     <div><div class="sh-title">Confluence Score</div><div class="sh-sub" id="csSubtitle">Entry Readiness · H1 · Real-time</div></div>
-    <div style="display:flex;align-items:center;gap:6px;">
-      <!-- TF Selector — M15/H4 คำนวณจาก candle จริงของ TF นั้นๆ แล้ว (M15: interval=15m, H4: resample จาก 60m) ไม่ใช่แค่ label ทับ H1 อีกต่อไป -->
-      <div style="display:flex;gap:3px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:8px;padding:3px;" title="เลือก timeframe ที่จะคำนวณ Confluence Score">
+  </div>
+  <div class="cs-bar" style="position:relative;z-index:1;">
+    <div class="cs-tfg" title="เลือก timeframe ที่จะคำนวณ Confluence Score">
         <button id="csTF-M15" onclick="setCsTF('M15')" class="cs-tf-btn">M15</button>
         <button id="csTF-H1"  onclick="setCsTF('H1')"  class="cs-tf-btn cs-tf-active">H1</button>
         <button id="csTF-H4"  onclick="setCsTF('H4')"  class="cs-tf-btn">H4</button>
       </div>
-      <span class="sh-badge" id="csVerdict" style="font-size:10px;font-weight:800;padding:4px 11px;border-radius:8px;">—</span>
-    </div>
+    <span class="sh-badge" id="csVerdict" style="font-size:10px;font-weight:800;padding:4px 11px;border-radius:8px;">—</span>
   </div>
-  <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;position:relative;z-index:1;">
-    <div style="position:relative;flex-shrink:0;">
+  <div style="display:none"><div style="position:relative;flex-shrink:0;">
       <svg width="110" height="66" viewBox="0 0 110 66" style="overflow:visible;">
         <defs>
           <linearGradient id="csGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -6081,12 +6194,12 @@ html body .ew-tile,html body .ew-tile:nth-child(2),html body .ew-tile:nth-child(
         <text x="98" y="72" font-size="8" fill="#d4bcff" font-family="JetBrains Mono" text-anchor="end">10</text>
         <text id="csScoreText" x="55" y="56" font-size="18" font-weight="900" text-anchor="middle" font-family="Inter" fill="white">—</text>
       </svg>
-    </div>
-    <div style="flex:1;">
-      <div style="font-size:14px;font-weight:800;color:var(--t1);margin-bottom:4px;line-height:1.4;" id="csAction">กำลังวิเคราะห์...</div>
-      <div style="font-size:10.5px;color:var(--t2);line-height:1.55;" id="csReason"></div>
-    </div>
+    </div></div>
+  <div class="cs-act" style="position:relative;z-index:1;">
+    <div id="csAction">กำลังวิเคราะห์...</div>
+    <b id="csBig">—<small>/10</small></b>
   </div>
+  <div id="csReason" style="position:relative;z-index:1;"></div>
   <div id="csSegWrap" style="position:relative;z-index:1;"><div class="seg-head"><b id="csSegNum">—<small>/10</small></b><span id="csSegLbl"></span></div><div class="seg-meter" id="csSeg"></div><div class="seg-scale"><span>0</span><span>2.5</span><span>5</span><span>7.5</span><span>10</span></div></div>
   <div style="display:flex;flex-direction:column;gap:5px;position:relative;z-index:1;" id="csFactors"></div>
   <div class="hdiv" style="position:relative;z-index:1;"></div>
@@ -6100,7 +6213,7 @@ html body .ew-tile,html body .ew-tile:nth-child(2),html body .ew-tile:nth-child(
      ส่วนนี้คือคะแนน Confluence ดิบทุกช่วงเวลา ไม่ว่าจะออกสัญญาณจริงหรือไม่ก็ตาม) ═══ -->
 <div class="section-card" style="border-color:rgba(129,140,248,.2);">
   <div class="sh">
-    <div><div class="sh-title">Confluence History</div><div class="sh-sub">คะแนนย้อนหลัง 24 ชม. · เก็บทุก ~5 นาที</div></div>
+    <div><div class="sh-title">Confluence History</div><div class="sh-sub sub-collapsed-only">คะแนนย้อนหลัง 24 ชม. · เก็บทุก ~5 นาที</div></div>
 
   </div>
   <div id="cshEmpty" style="font-size:10.5px;color:var(--t3);text-align:center;padding:16px 0;">ยังไม่มีข้อมูลพอ — รอสัก 5-10 นาทีให้ระบบเก็บคะแนนสะสมก่อน</div>
@@ -6415,7 +6528,7 @@ html body .ew-tile,html body .ew-tile:nth-child(2),html body .ew-tile:nth-child(
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.336 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.348 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -11160,6 +11273,44 @@ function showAIInputDetail(kind){
   }
 }
 
+
+// ═══ v21.340 — ไม้ของ AI Signal Generator (paper) · เก็บแยกจาก gtSignalHistory เพื่อไม่ปนสถิติ Quick Signal / Half-Kelly
+// เก็บในเบราว์เซอร์นี้เท่านั้น (ไม่ขึ้นเซิร์ฟเวอร์) · ตรวจผลด้วยกติกาเดียวกับ Quick Signal (TP1 ครึ่งไม้ → BE, TP2, SL, หมดเวลา 48 ชม.ตลาดเปิด)
+// ต่างจากของจริงตรงที่ไม่มี trailing stop หลัง TP1 (ใช้ breakeven คงที่) และยืนยันราคา 3 ครั้งติดกันเหมือนกัน
+function aiLoad(){try{return JSON.parse(localStorage.getItem('gtAiSignals')||'[]');}catch(e){return [];}}
+function aiSave(a){try{localStorage.setItem('gtAiSignals',JSON.stringify(a.slice(-200)));}catch(e){}}
+function aiLog(sig){
+  const a=aiLoad();
+  if(a.some(x=>SIG_OPEN_STATUSES.includes(x.status)))return false; // มีไม้ AI ค้างอยู่ — ไม่ซ้อนไม้ (กันสถิติซ้ำซ้อนกัน)
+  a.push({id:Date.now()+Math.random().toString(36).slice(2,7),time:new Date().toISOString(),dir:sig.dir,entry:sig.entry,sl:sig.sl,tp1:sig.tp1,tp2:sig.tp2,confidence:sig.confidence,status:'PENDING',closedAt:null,closedPrice:null,src:'ai'});
+  aiSave(a);try{window.edgeWatchRender&&window.edgeWatchRender();}catch(e){}return true;
+}
+function aiCheckOutcomes(price){
+  if(!price||isMarketClosed())return;
+  const a=aiLoad();if(!a.some(x=>SIG_OPEN_STATUSES.includes(x.status)))return;
+  const now=Date.now(),spread=loadSpreadPref();let ch=false;
+  a.forEach(s=>{
+    if(!SIG_OPEN_STATUSES.includes(s.status))return;
+    const part=s.status==='PARTIAL_TP1',age=getMarketOpenElapsedMs(new Date(s.time).getTime(),now),sl=part?s.entry:s.sl;
+    let c=null;
+    if(s.dir==='BUY'){if(price>=s.tp2+spread)c='WIN_TP2';else if(!part&&price>=s.tp1+spread)c='PARTIAL_TP1';else if(price<=sl+spread)c=part?'BE_STOP':'LOSS';}
+    else{if(price<=s.tp2-spread)c='WIN_TP2';else if(!part&&price<=s.tp1-spread)c='PARTIAL_TP1';else if(price>=sl-spread)c=part?'BE_STOP':'LOSS';}
+    if(!c&&age>48*3600000){c=part?'WIN_TP2_TIMEOUT':'EXPIRED';s.status=c;s.closedAt=new Date().toISOString();s.closedPrice=price;delete s.pendingOutcome;ch=true;return;}
+    if(c){
+      if(s.pendingOutcome&&s.pendingOutcome.type===c){
+        const n=(s.pendingOutcome.count||1)+1;
+        if(n>=3){
+          if(c==='PARTIAL_TP1'){s.status='PARTIAL_TP1';s.partialAt=new Date().toISOString();s.partialPrice=price;s.beSl=s.entry;}
+          else{s.status=c;s.closedAt=new Date().toISOString();s.closedPrice=(c==='BE_STOP')?s.entry:price;}
+          delete s.pendingOutcome;
+        }else s.pendingOutcome={type:c,count:n};
+      }else s.pendingOutcome={type:c,count:1};
+      ch=true;
+    }else if(s.pendingOutcome){delete s.pendingOutcome;ch=true;}
+  });
+  if(ch){aiSave(a);try{window.edgeWatchRender&&window.edgeWatchRender();}catch(e){}}
+}
+(function(){const o=checkSignalOutcomes;checkSignalOutcomes=function(p){try{aiCheckOutcomes(p);}catch(e){}return o.apply(this,arguments);};})();
 async function generateSignal(){
   const btn=document.getElementById('sigBtn'),res=document.getElementById('sigRes');
   if(!AI_BACKEND_READY){
@@ -11179,10 +11330,39 @@ async function generateSignal(){
   const hi=livePriceData.dayHigh?.toFixed(2)||'N/A',lo=livePriceData.dayLow?.toFixed(2)||'N/A',chg=livePriceData.chgPct!=null?livePriceData.chgPct.toFixed(2)+'%':'N/A (ไม่มีข้อมูลรายวัน)'; // v20.25 — เดิม null ถูกแปลงเป็น 0.00 แล้วส่งให้ AI เหมือนเป็นค่าจริง
   const dxyTxt=macroData.dxy?`${macroData.dxy.cur.toFixed(2)} (${macroData.dxy.chg>=0?'+':''}${macroData.dxy.chg.toFixed(2)}%)`:'N/A (ไม่มีข้อมูลสด)' /* v20.25 — เดิมส่งเลขเดา 103.42 ให้ AI (ตลาดจริงต่างไปแล้ว) */;
   const us10yTxt=macroData.us10y?`${macroData.us10y.cur.toFixed(2)}% (${macroData.us10y.chg>=0?'+':''}${macroData.us10y.chg.toFixed(2)}%)`:'N/A (ไม่มีข้อมูลสด)' /* v20.25 — เดิมส่งเลขเดา 4.28% ให้ AI */;
-  const prompt=`คุณเป็น Senior Gold Trader ผู้เชี่ยวชาญ วิเคราะห์ XAUUSD\n\nข้อมูลตลาดล่าสุด:\n- ราคา: ${cur.toFixed(2)} USD/oz\n- เปลี่ยนแปลง: ${chg}\n- High/Low: ${hi}/${lo}\n- Sessions: ${sess}\n- DXY: ${dxyTxt}\n- US10Y: ${us10yTxt}\n\nตอบ JSON เท่านั้น:\n{"direction":"BUY หรือ SELL","confidence":0-100,"entry":ราคา,"sl":ราคา,"tp1":ราคา,"tp2":ราคา,"rr":"1:X","reason":"2-3 ประโยคภาษาไทย"}`;
+  // v21.339 — ป้อนข้อมูล H1 จริง: แท่งเทียน, indicator, Confluence, HTF Lock, swing · SL/TP คำนวณจาก ATR ในโค้ด (AI ตอบแค่ทิศ/ความมั่นใจ/เหตุผล)
+  const ta=realTA;
+  if(!ta||!ta.closes||ta.closes.length<40||!ta.atr){btn.disabled=false;btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Generate AI Signal';alert('ข้อมูล H1 ยังโหลดไม่ครบ (ต้องมี ATR) — รอสักครู่แล้วลองใหม่');return;}
+  const f2=v=>(v==null||!isFinite(v))?'N/A':(+v).toFixed(2);
+  const nC=Math.min(24,ta.closes.length),off=ta.closes.length-nC;
+  const candleTxt=Array.from({length:nC},(_,k)=>{const j=off+k;return `${f2(ta.opens?ta.opens[j]:null)}/${f2(ta.highs[j])}/${f2(ta.lows[j])}/${f2(ta.closes[j])}`;}).join('\n');
+  let swTxt='N/A';try{const sp=findSwingPoints(ta.highs,ta.lows,3).slice(-6);swTxt=sp.map(p=>`${p.type==='H'?'High':'Low'} ${p.price.toFixed(2)} (${ta.closes.length-1-p.idx} แท่งก่อน)`).join(' · ')||'N/A';}catch(e){}
+  const cf=window._lastConfluence;
+  const cfTxt=cf&&cf.factors?`คะแนนรวม ${cf.score.toFixed(1)}/10\n`+cf.factors.map(f=>`  - ${(typeof CS_WEIGHT_LABELS!=='undefined'&&CS_WEIGHT_LABELS[f.id])||f.id}: ${f.lbl||''} (${(f.score||0).toFixed(1)}/2)`).join('\n'):'N/A';
+  const htf=window.htfLockState;
+  const htfTxt=htf&&htf.locked&&htf.bias?`ล็อกทิศ ${htf.bias==='BULLISH'?'BUY เท่านั้น (ขาขึ้น)':'SELL เท่านั้น (ขาลง)'}`:'ยังไม่ล็อก (D1/H4/H1 ไม่ตรงกัน)';
+  const macdTxt=ta.macd?`${ta.macd.bullish?'bullish':'bearish'} (hist ${ta.macd.hist.toFixed(2)})`:'N/A';
+  const prompt=`คุณเป็น Senior Gold Trader วิเคราะห์ XAUUSD กรอบเวลา H1 (สไตล์ intraday/swing สั้น)\n\nข้อมูลตลาดล่าสุด:\n- ราคา: ${cur.toFixed(2)} USD/oz · เปลี่ยนแปลงรายวัน: ${chg} · High/Low วัน: ${hi}/${lo}\n- Sessions: ${sess}\n- DXY: ${dxyTxt} · US10Y: ${us10yTxt}\n\nอินดิเคเตอร์ H1:\n- RSI14 ${f2(ta.rsi)} · MACD ${macdTxt}\n- EMA20 ${f2(ta.ema20)} · EMA50 ${f2(ta.ema50)}\n- ADX ${f2(ta.adx)} (ต่ำกว่า 18 = sideways) · ATR14 ${f2(ta.atr)}\n- Bollinger: ${ta.bb?`บน ${f2(ta.bb.upper)} / ล่าง ${f2(ta.bb.lower)}`:'N/A'}\n\nโครงสร้าง (swing H1 ล่าสุด): ${swTxt}\n\nHTF Bias Lock: ${htfTxt}\n\nConfluence Score (ระบบคำนวณจากข้อมูลจริง): ${cfTxt}\n\nแท่งเทียน H1 ล่าสุด ${nC} แท่ง (เก่า→ใหม่, open/high/low/close):\n${candleTxt}\n\nกติกา: ตัดสินทิศทางจากข้อมูลข้างบนเท่านั้น ห้ามสวน HTF Bias Lock ที่ล็อกอยู่ · ถ้าไม่มี setup ชัด (sideways, สัญญาณขัดกัน, ใกล้ข่าว) ให้ตอบ WAIT · ไม่ต้องระบุราคา entry/SL/TP (ระบบคำนวณจาก ATR เอง) · reason ภาษาไทย 2-3 ประโยค อ้างตัวเลขจากข้อมูลจริง\n\nตอบ JSON เท่านั้น:\n{"direction":"BUY หรือ SELL หรือ WAIT","confidence":ตัวเลข 0-100,"reason":"เหตุผล"}`;
   try{
     const d=await claudeCall({model:'claude-sonnet-5',max_tokens:2048,messages:[{role:'user',content:prompt}]});if(d.error)throw new Error(d.error.message||'Claude API error');const txt=getClaudeText(d);const m=txt.match(/\{[\s\S]*\}/);if(!m)throw new Error(txt?('ไม่พบ JSON ในคำตอบ: '+txt.slice(0,200)):('AI ไม่ส่งข้อความกลับมา (stop_reason: '+(d.stop_reason||'?')+') — กดลองใหม่อีกครั้ง'));
-    const sig=JSON.parse(m[0]);const isBuy=(sig.direction||'').toUpperCase().includes('BUY');
+    const sig=JSON.parse(m[0]);
+    // v21.339 — ตรวจผล + คำนวณ SL/TP จาก ATR เอง (SL=ATR×1.2, TP1=×1.8, TP2=×3.0 เหมือน Quick Signal · ขั้นต่ำตาม MIN_SL_FLOOR)
+    let dirU=String(sig.direction||'').toUpperCase();dirU=dirU.includes('BUY')?'BUY':dirU.includes('SELL')?'SELL':'WAIT';
+    let gateNote='';
+    if(dirU!=='WAIT'&&htf&&htf.locked&&htf.bias&&((dirU==='BUY'&&htf.bias==='BEARISH')||(dirU==='SELL'&&htf.bias==='BULLISH'))){gateNote='ถูกบล็อก: AI เสนอ '+dirU+' แต่สวน HTF Bias Lock ('+htf.bias+') · ';dirU='WAIT';}
+    if(dirU==='WAIT'){
+      res.style.display='block';res.className='sig-res sig-sell-r';
+      document.getElementById('srDir').textContent='WAIT';document.getElementById('srDir').className='sr-dir';
+      document.getElementById('srTime').textContent=new Date().toLocaleTimeString('th-TH');
+      ['srEntry','srSL','srTP1','srTP2'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='—';});
+      const rW=document.getElementById('srRR');if(rW){rW.textContent='ไม่เข้า';rW.className='rr';}
+      document.getElementById('srReason').textContent=gateNote+String(sig.reason||'ไม่มี setup ชัดเจนตอนนี้');
+      return;
+    }
+    {let sd=ta.atr*1.2;const fl=Math.max(cur*0.0012,1.5);let k=1;if(sd<fl)k=fl/sd;sd*=k;const dd=dirU==='BUY'?1:-1;
+      sig.direction=dirU;sig.entry=cur;sig.sl=cur-dd*sd;sig.tp1=cur+dd*sd*1.5;sig.tp2=cur+dd*sd*2.5;sig.rr='1:1.5';}
+    try{const lg=aiLog({dir:dirU,entry:+sig.entry.toFixed(2),sl:+sig.sl.toFixed(2),tp1:+sig.tp1.toFixed(2),tp2:+sig.tp2.toFixed(2),confidence:sig.confidence});if(!lg&&typeof showToast==='function')showToast('ℹ️ ไม่บันทึกเข้า Edge Watch — มีไม้ AI ที่ยังเปิดอยู่',4000);}catch(e){}
+    const isBuy=dirU==='BUY';
     res.style.display='block';res.className='sig-res '+(isBuy?'sig-buy-r':'sig-sell-r');
     document.getElementById('srDir').textContent=sig.direction||'—';document.getElementById('srDir').className='sr-dir '+(isBuy?'sr-buy':'sr-sell');
     document.getElementById('srTime').textContent=new Date().toLocaleTimeString('th-TH');
@@ -11198,8 +11378,7 @@ async function generateSignal(){
     if(sig.sl)document.getElementById('cStop').value=parseFloat(sig.sl).toFixed(2);calcPos();
     const conf=Math.min(100,Math.max(0,sig.confidence||78));
     document.getElementById('confNum').textContent=conf;document.getElementById('kpiConf').textContent=conf+'%';
-    document.getElementById('confFill').style.width=conf+'%';document.getElementById('ringTxt').textContent=conf+'%';
-    setTrendDonut(conf);
+    document.getElementById('confFill').style.width=conf+'%';
     document.getElementById('confLabel').textContent=conf>=75?'Great Setup!':conf>=60?'Good Setup':'Moderate';
   }catch(e){
     res.style.display='block';res.className='sig-res sig-sell-r';
@@ -16590,7 +16769,7 @@ function renderCSHistoryChart(arr){
   const W=6,sma=sc.map((_,i)=>{const sl=sc.slice(Math.max(0,i-W+1),i+1);return sl.reduce((x,y)=>x+y,0)/sl.length;});
   const zones={id:'cshZones',beforeDatasetsDraw(c){const a=c.chartArea,y=c.scales.y,x=c.ctx;if(!a)return;x.save();
     const ty=y.getPixelForValue(thr);x.setLineDash([4,4]);x.strokeStyle=lt?'rgba(30,40,80,.35)':'rgba(255,255,255,.32)';x.lineWidth=1;x.beginPath();x.moveTo(a.left,ty);x.lineTo(a.right,ty);x.stroke();
-    x.setLineDash([]);x.fillStyle=lt?'rgba(30,40,80,.6)':'rgba(255,255,255,.55)';x.font='9px monospace';x.textAlign='right';x.fillText('เกณฑ์ '+thr.toFixed(1),a.right-2,ty-3);x.restore();}};
+    x.setLineDash([]);x.fillStyle=lt?'rgba(30,40,80,.6)':'rgba(255,255,255,.55)';x.font='700 9.5px Inter,sans-serif';x.textAlign='right';x.fillText('เกณฑ์ '+thr.toFixed(1),a.right-2,ty-3);x.restore();}};
   const dot={id:'cshDot',afterDatasetsDraw(c){const m=c.getDatasetMeta(0).data,p=m[m.length-1];if(!p)return;const x=c.ctx;x.save();
     x.shadowColor=rgb(C2);x.shadowBlur=14;x.fillStyle=lt?'#fff':'#fff';x.strokeStyle=rgb(C2);x.lineWidth=2;x.beginPath();x.arc(p.x,p.y,4.5,0,6.283);x.fill();x.stroke();x.restore();}};
   const gridC=lt?'rgba(30,40,80,.08)':'rgba(255,255,255,.07)';
@@ -16611,10 +16790,10 @@ function renderCSHistoryChart(arr){
     },
     options:{
       responsive:true,maintainAspectRatio:false,layout:{padding:{right:6,top:4}},
-      plugins:{legend:{display:true,position:'top',align:'start',labels:{usePointStyle:true,pointStyle:'circle',boxWidth:6,boxHeight:6,color:lt?'#5b6280':'#8a8fa3',font:{size:9},padding:10}},tooltip:{callbacks:{label:(c)=>`${c.dataset.label} ${c.parsed.y.toFixed(1)}/10`}}},
+      plugins:{legend:{display:true,position:'top',align:'start',labels:{usePointStyle:true,pointStyle:'circle',boxWidth:6,boxHeight:6,color:lt?'#5b6280':'#a8aec6',font:{size:10,family:'Inter',weight:600},padding:10}},tooltip:{callbacks:{label:(c)=>`${c.dataset.label} ${c.parsed.y.toFixed(1)}/10`}}},
       scales:{
-        x:{grid:{color:gridC,drawTicks:false},border:{display:false},ticks:{color:'#8a8fa3',font:{size:9},maxTicksLimit:5,maxRotation:0,autoSkipPadding:18,padding:6}},
-        y:{min:0,max:10,grid:{color:gridC},border:{display:false},ticks:{color:'#8a8fa3',font:{size:9},stepSize:2}},
+        x:{grid:{color:gridC,drawTicks:false},border:{display:false},ticks:{color:'#8a8fa3',font:{size:9.5,family:'Inter',weight:600},maxTicksLimit:5,maxRotation:0,autoSkipPadding:18,padding:6}},
+        y:{min:0,max:10,grid:{color:gridC},border:{display:false},ticks:{color:'#9aa0b8',font:{size:10,family:'Inter',weight:600},stepSize:2}},
       }
     }
   });
@@ -16720,6 +16899,7 @@ function updateConfluenceScore(price,chg){
   if(needle)needle.style.transform=`rotate(${angle}deg)`;
   const scoreText=document.getElementById('csScoreText');
   if(scoreText)scoreText.textContent=score.toFixed(1);
+  const bigEl=document.getElementById('csBig');if(bigEl)bigEl.innerHTML=score.toFixed(1)+'<small>/10</small>';
 
   // Verdict
   let verdict,verdictCol,action,reason,tipText,glowCol;
@@ -16774,9 +16954,30 @@ function updateConfluenceScore(price,chg){
       </div>`;
     }).join('');
     const nT=Math.max(1,nP+nW+nF);
-    const sumHtml=`<div class="cf-sum"><div class="cf-stack"><i style="width:${nP/nT*100}%;background:var(--cfp)"></i><i style="width:${nW/nT*100}%;background:var(--cfw)"></i><i style="width:${nF/nT*100}%;background:var(--cff)"></i></div>
-      <div class="cf-leg"><span><u style="background:var(--cfp)"></u>ผ่าน <b>${nP}</b></span><span><u style="background:var(--cfw)"></u>ระวัง <b>${nW}</b></span><span><u style="background:var(--cff)"></u>ไม่ผ่าน <b>${nF}</b></span><em>จาก ${nT} ปัจจัย</em></div></div>`;
-    factEl.innerHTML=sumHtml+rowsHtml;
+    const SH={rsi:'RSI',macd:'MACD',ema:'EMA',mtf:'MTF',session:'SESS',atr:'ATR',bb:'BB',news:'NEWS',htfD1H4:'D1+H4',sweep:'SWEEP',fvg:'FVG',dxy:'DXY',adx:'ADX',corrDiv:'CORR',deltaVol:'DELTA',ob:'OB',cot:'COT',vix:'VIX',silverCorr:'SILVER'};
+    const N=factors.length,CX=170,CY=150,RR=102,pt=(i,k)=>{const a=-Math.PI/2+i*2*Math.PI/N;return[CX+Math.cos(a)*RR*k,CY+Math.sin(a)*RR*k,a];};
+    const poly=k=>factors.map((_,i)=>pt(i,k).slice(0,2).map(v=>v.toFixed(1)).join(',')).join(' ');
+    const vals=factors.map((f,i)=>{const sc=Math.max(0,Math.min(2,f.score||0));return pt(i,Math.max(.07,sc/2));});
+    const tkOf=f=>{const sc=f.score||0;return sc>=1.5?'p':sc>=0.5?'w':'f';};
+    const spokes=factors.map((_,i)=>{const p=pt(i,1);return `<line x1="${CX}" y1="${CY}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="rgba(190,170,255,.13)" stroke-width="1"/>`;}).join('');
+    const dots=factors.map((f,i)=>`<circle cx="${vals[i][0].toFixed(1)}" cy="${vals[i][1].toFixed(1)}" r="4.3" fill="var(--cf${tkOf(f)})" stroke="#1b1148" stroke-width="1.6"/>`).join('');
+    const labs=factors.map((f,i)=>{const p=pt(i,1.0),a=p[2],lx=CX+Math.cos(a)*(RR+11),ly=CY+Math.sin(a)*(RR+11),c=Math.cos(a),sn=Math.sin(a);
+      const an=c>.3?'start':c<-.3?'end':'middle';const dy=sn<-.8?-2:sn>.8?9:3.5;
+      return `<text x="${lx.toFixed(1)}" y="${(ly+dy).toFixed(1)}" text-anchor="${an}" font-size="9.5" font-weight="800" fill="var(--cft${tkOf(f)})" font-family="Inter">${SH[f.id]||f.id}</text>`;}).join('');
+    const radar=`<svg class="cf-radar" viewBox="0 0 340 300" width="100%"><defs><linearGradient id="cfRg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5ccc" stop-opacity=".62"/><stop offset="1" stop-color="#a63cff" stop-opacity=".42"/></linearGradient><filter id="cfRf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>
+      <polygon points="${poly(1)}" fill="rgba(255,60,192,.06)" stroke="rgba(190,120,255,.30)" stroke-width="1"/>
+      <polygon points="${poly(.75)}" fill="rgba(130,70,255,.09)" stroke="rgba(190,150,255,.32)" stroke-width="1" stroke-dasharray="3 3"/>
+      <polygon points="${poly(.25)}" fill="rgba(74,77,255,.20)" stroke="rgba(120,130,255,.4)" stroke-width="1" stroke-dasharray="3 3"/>${spokes}
+      <polygon points="${vals.map(v=>v[0].toFixed(1)+','+v[1].toFixed(1)).join(' ')}" fill="#ff3cc0" opacity=".45" filter="url(#cfRf)"/>
+      <polygon points="${vals.map(v=>v[0].toFixed(1)+','+v[1].toFixed(1)).join(' ')}" fill="url(#cfRg)" stroke="#ff7ad8" stroke-width="1.6" stroke-linejoin="round"/>${dots}${labs}</svg>`;
+    const zl=`<div class="cf-zl"><span><i style="background:rgba(255,60,192,.4)"></i>≥1.5 แข็งแรง</span><span><i style="background:rgba(130,70,255,.4)"></i>0.5–1.5 กลาง</span><span><i style="background:rgba(74,77,255,.45)"></i>&lt;0.5 อ่อน</span></div>`;
+    const cnt=`<div class="cf-cnt"><span><u style="background:var(--cfp)"></u>ผ่าน <b>${nP}</b></span><span><u style="background:var(--cfw)"></u>ระวัง <b>${nW}</b></span><span><u style="background:var(--cff)"></u>ไม่ผ่าน <b>${nF}</b></span><em>จาก ${nT} ปัจจัย</em></div>`;
+    const weak=factors.filter(f=>tkOf(f)!=='p').sort((x,y)=>(x.score||0)-(y.score||0));
+    const shown=weak.slice(0,6),rest=factors.filter(f=>!shown.includes(f));
+    const rp=rest.filter(f=>tkOf(f)==='p').length,rw=rest.filter(f=>tkOf(f)==='w').length,rf=rest.filter(f=>tkOf(f)==='f').length;
+    const chips=shown.map(f=>`<span class="cf-chip c${tkOf(f)}">${CS_WEIGHT_LABELS[f.id]||f.id}</span>`).join('');
+    const more=rest.length?`<div class="cf-more">+${rest.length} ปัจจัยอื่น${rp?` · ผ่าน ${rp}`:''}${rw?` · ระวัง ${rw}`:''}${rf?` · ไม่ผ่าน ${rf}`:''}</div>`:'';
+    factEl.innerHTML=radar+zl+cnt+(chips?`<div class="cf-chips">${chips}</div>`:'')+more;
   }
 
   // เก็บผลลัพธ์ล่าสุดไว้ใน global ให้ Smart Summary เอาไปใช้ต่อ (ไม่ต้องคำนวณ evalConfluence ซ้ำสองรอบ)
@@ -16796,8 +16997,11 @@ function updateAITrendCard(){
     const conf=Math.round(cf.score*10); // Confluence Score (0-10) → Confidence % (0-100) ตรงๆ ไม่มีการปรับแต่งเพิ่ม
     if(confNumEl)confNumEl.textContent=conf;
     if(confFillEl)confFillEl.style.width=conf+'%';
-    setTrendDonut(conf);
-    if(ringTxtEl)ringTxtEl.textContent=conf+'%';
+    { /* v21.346 — วงกลมแสดงจำนวนปัจจัยที่ "ผ่าน" จาก Confluence (แทน Confidence ที่ซ้ำกับเลขใหญ่ด้านซ้าย) */
+      const fs=cf.factors||[],tot=fs.length,np=fs.filter(f=>(f.score||0)>=1.5).length,lblEl=document.getElementById('ringLbl');
+      if(tot){setTrendDonut(np/tot*100);if(ringTxtEl)ringTxtEl.textContent=np+'/'+tot;if(lblEl)lblEl.textContent='ปัจจัยผ่าน';}
+      else{setTrendDonut(0);if(ringTxtEl)ringTxtEl.textContent='—';if(lblEl)lblEl.textContent='ปัจจัยผ่าน';}
+    }
     if(confLabelEl){
       confLabelEl.textContent=conf>=65?'Great Setup!':conf>=40?'Moderate Setup':'Weak Setup';
       confLabelEl.style.color=conf>=65?'#b79bff':conf>=40?'#e060f0':'#ff6ab8';
@@ -17371,7 +17575,7 @@ async function analyzeChart() {
   const tf = document.getElementById('caTF').value;
   const focus = document.getElementById('caFocus').value;
   const price = livePrice ? livePrice.toFixed(2) : '—';
-  const userCtx = (document.getElementById('caContext').value || '').trim(); // ข้อ 3: บริบทเพิ่มเติมจาก user
+  const userCtx = ((document.getElementById('caContext')||{}).value || '').trim(); // ข้อ 3: บริบทเพิ่มเติมจาก user
 
   const focusMap = {
     overall:  'วิเคราะห์ภาพรวมและให้คำแนะนำชัดเจนว่า BUY, SELL หรือ WAIT พร้อมเหตุผล',
@@ -18778,7 +18982,15 @@ function detectCandlePatterns(price,chg){
   const rest=patterns.filter(p=>p!==top);
   const heroHtml=top?(()=>{const c=SC[top.signal]||Y;return `<div class="pt-hero" style="--pc:${c}"><div class="pt-hh"><span>TOP SIGNAL</span><span class="pt-str">${sIco(top)}${top.strength}</span></div><div class="pt-hb">${art(top,92,76)}<div class="pt-ht"><b style="color:${c}">${top.signal}</b><em>${top.name}</em>${pips(top,c)}</div></div><div class="pt-hd">${top.desc}</div></div>`;})():'';
   const tiles=rest.map(p=>{const c=SC[p.signal]||Y;return `<div class="pt-tile" style="--pc:${c}"><div class="pt-th"><b>${p.name}</b><span style="color:${c};background:${c}22">${p.signal}</span></div><div class="pt-ta">${art(p,50,48)}</div>${pips(p,p.strength==='Weak'?'#cfd2e0':'#ffc83a')}<div class="pt-td">${p.desc}</div></div>`;}).join('');
-  if(el)el.innerHTML=(heroHtml+(tiles?`<div class="pt-grid">${tiles}</div>`:''))||'<div style="font-size:11px;color:var(--t3);text-align:center;padding:12px 0;">ไม่พบ pattern ชัดเจน</div>';
+  if(el)el.innerHTML=(heroHtml+(tiles?`<div class="pt-grid">${tiles}</div>`:''))||(()=>{
+    /* v21.341 — สถานะไม่พบ pattern: จุดสถานะ + นับ 0/N + แถบแท่งเทียน H1 จริง (5 แท่งล่าสุดที่ถูกสแกนเน้นสี) */
+    const ta=realTA,NB=21;let bars='';
+    if(ta&&ta.highs&&ta.lows&&ta.highs.length>=NB){
+      const H=ta.highs.slice(-NB),L=ta.lows.slice(-NB),rg=H.map((h,i)=>h-L[i]),mx=Math.max(...rg)||1;
+      bars=rg.map((r,i)=>`<i class="${i>=NB-5?'sc':''}" style="height:${Math.round(22+r/mx*78)}%"></i>`).join('');
+    }
+    return `<div class="pt-empty"><div class="pt-eh"><u></u><span>ไม่พบ pattern ชัดเจน</span><em>0 / 4</em></div>${bars?`<div class="pt-strip">${bars}</div>`:''}</div>`;
+  })();
   if(advEl){
     const strong=patterns.filter(p=>p.strength==='Strong');
     if(strong.length>0){
@@ -19343,12 +19555,20 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
 (function(){
   var KEY='gtEdgeWatchStart';
   function startMs(){try{var v=localStorage.getItem(KEY);if(!v){v=String(Date.now());localStorage.setItem(KEY,v);}return +v;}catch(e){return Date.now();}}
-  function stats(list,t0){
+  function stats(list,t0,kind){
     var all=[],since=[];
     (list||[]).forEach(function(x){
-      if(!x||x.R==null||x.R===''||isNaN(+x.R))return;
+      if(!x)return;
       var st=String(x.status||'');if(!st||/^(PENDING|OPEN|ACTIVE|EXPIRED|CANCEL)/i.test(st))return;
-      var r=+x.R,t=new Date(x.closedAt||x.lockedAt||x.time||0).getTime();
+      var r=x.R;
+      if(r==null||r===''||isNaN(+r)){ /* v21.340 — record จริงไม่มีฟิลด์ R (มีแค่ตอน export CSV) → คำนวณด้วยสูตรเดียวกับระบบ */
+        try{
+          if(kind==='m15'){if(M15E_CLOSED_STATUSES.indexOf(st)<0||x.origSl==null)return;r=computeM15EntryRMultiple(x);}
+          else{if(SIG_CLOSED_STATUSES.indexOf(st)<0)return;r=computeRMultiple(x);}
+        }catch(e){return;}
+      }
+      if(r==null||isNaN(+r))return;
+      r=+r;var t=new Date(x.closedAt||x.lockedAt||x.time||0).getTime();
       all.push(r);if(t>=t0)since.push(r);
     });
     function m(a){var n=a.length;if(!n)return{n:0,avg:0,se:0};var s=a.reduce(function(p,c){return p+c},0)/n,v=a.reduce(function(p,c){return p+(c-s)*(c-s)},0)/Math.max(1,n-1);return{n:n,avg:s,se:Math.sqrt(v/n)};}
@@ -19357,8 +19577,8 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
   function fmt(v){return (v>=0?'+':'')+v.toFixed(2)+'R';}
   var RING=2*Math.PI*21;
   function tile(name,st,opt){
-    opt=opt||{};var a=st.since,n=a.n,ai=/^H1/.test(name)?0:/^M15/.test(name)?1:2;
-    var P=[{c:'#38a8ff',l:'#9fe8ff',r:'56,168,255',g:[[74,109,255],[56,168,255],[53,224,240]],r0:'74,109,255',r2:'53,224,240'},{c:'#d64cf0',l:'#ffa6ec',r:'214,76,240',g:[[155,77,255],[214,76,240],[255,79,216]],r0:'155,77,255',r2:'255,79,216'},{c:'#ff8c3c',l:'#ffd29a',r:'255,140,60',g:[[255,98,60],[255,140,60],[255,184,72]],r0:'255,98,60',r2:'255,184,72'}][ai];
+    opt=opt||{};var a=st.since,n=a.n,ai=/^H1/.test(name)?0:/^M15/.test(name)?1:/^AI/.test(name)?3:2;
+    var P=[{c:'#38a8ff',l:'#9fe8ff',r:'56,168,255',g:[[74,109,255],[56,168,255],[53,224,240]],r0:'74,109,255',r2:'53,224,240'},{c:'#d64cf0',l:'#ffa6ec',r:'214,76,240',g:[[155,77,255],[214,76,240],[255,79,216]],r0:'155,77,255',r2:'255,79,216'},{c:'#ff8c3c',l:'#ffd29a',r:'255,140,60',g:[[255,98,60],[255,140,60],[255,184,72]],r0:'255,98,60',r2:'255,184,72'},{c:'#2ee6a6',l:'#a8f5d8',r:'46,230,166',g:[[16,185,129],[46,230,166],[94,234,212]],r0:'16,185,129',r2:'94,234,212'}][ai];
     function gc(t,w){var G=P.g,q=t<.5?[G[0],G[1],t*2]:[G[1],G[2],(t-.5)*2],o=[0,1,2].map(function(i){return Math.round(q[0][i]+(q[1][i]-q[0][i])*q[2]);});if(w)o=o.map(function(v){return Math.round(v+(255-v)*w);});return 'rgb('+o.join(',')+')';}
     var col=P.c,verdict='เก็บข้อมูลอยู่';
     if(opt.empty){col='#9aa0b8';verdict='รอข้อมูล';}
@@ -19384,6 +19604,14 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
       +'<div class="ew-avg">R เฉลี่ย <b style="color:'+(n?col:'var(--t1)')+';">'+avgTxt+'</b></div>'
       +'<div class="ew-all">ทั้งหมด '+st.all.n+' ไม้ · '+(st.all.n?fmt(st.all.avg):'—')+'</div></div>';
   }
+  /* v21.343 — AI Generator (paper): แถบเล็กใต้ 3 ช่อง */
+  function aiBar(st){
+    var a=st.since,n=a.n,pct=Math.min(100,n/50*100),col='#2ee6a6',v='เก็บข้อมูลอยู่';
+    if(n>=50){if(a.avg<-0.2){col='#ff4d6d';v='หยุดใช้';}else{col='#34d399';v='ยังไม่ถึงเกณฑ์หยุด';}}
+    else if(n>=20&&a.avg<-0.5){col='#fbbf24';v='เตือน';}
+    var open=0;try{open=aiLoad().filter(function(x){return SIG_OPEN_STATUSES.indexOf(x.status)>=0;}).length;}catch(e){}
+    return '<div class="ew-ai" title="'+v+'"><b>AI <small>(paper)</small></b><i class="ew-ai-d" style="background:'+col+';color:'+col+'"></i><div class="ew-ai-bar"><u style="width:'+pct.toFixed(1)+'%"></u></div><span>'+n+'/50'+(open?' · เปิด '+open:'')+'</span><em style="color:'+(n?col:'var(--t3)')+'">'+(n?fmt(a.avg):'—')+'</em></div>';
+  }
   function swInfo(){
     var sw=null;try{if(typeof _pmServer!=='undefined'&&_pmServer&&_pmServer.shadowWide)sw=_pmServer.shadowWide;}catch(e){}
     return sw;
@@ -19394,11 +19622,12 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
       var t0=startMs(),h1=[],m15=[];
       try{h1=(typeof loadSignalHistory==='function')?loadSignalHistory():[];}catch(e){}
       try{var sv=(typeof fetchM15ServerHistory==='function')?await fetchM15ServerHistory():null;m15=(sv!==null&&sv!==undefined)?sv:((typeof loadM15EntryHistory==='function')?loadM15EntryHistory():[]);}catch(e){try{m15=loadM15EntryHistory();}catch(e2){}}
+      var ai=[];try{ai=aiLoad();}catch(e){}
       var d=new Date(t0),sw=swInfo(),swSt;
       if(sw){var n=+sw.n||0,avg=+sw.avgR||0,se=sw.se==null?0:+sw.se;swSt={since:{n:n,avg:avg,se:se},all:{n:n,avg:avg,se:se}};}
       else swSt={since:{n:0,avg:0,se:0},all:{n:0,avg:0,se:0}};
       var st=document.getElementById('ewStart');if(st)st.textContent='เริ่ม '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short'});
-      el.innerHTML='<div class="ew-grid">'+tile('H1 Quick Signal',stats(h1,t0))+tile('M15 Entry (paper)',stats(m15,t0))+tile('SL 2.0×ATR',swSt,{empty:!sw})+'</div>';
+      el.innerHTML='<div class="ew-grid">'+tile('H1 Quick Signal',stats(h1,t0,'h1'))+tile('M15 Entry (paper)',stats(m15,t0,'m15'))+tile('SL 2.0×ATR',swSt,{empty:!sw})+'</div>'+aiBar(stats(ai,t0,'h1'));
       var nt=document.getElementById('ewNote');
       if(nt)nt.innerHTML='<div class="ew-note"><b>SL 2.0×ATR (shadow, เซิร์ฟเวอร์)</b><br>'+(sw?'กำลังเปิดอยู่ '+(+sw.open||0)+' ไม้ · เปรียบเทียบกับแถว H1 (SL 1.5×ATR) · ไม่เปิด Telegram/ไม่กระทบไม้จริง':'ยังไม่มีข้อมูล — ต้องอัปเดต Worker เวอร์ชันใหม่ก่อน (หรือรอโหลด Performance Monitor)')+'</div>';
     }catch(e){el.textContent='คำนวณไม่สำเร็จ';}
