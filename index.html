@@ -4470,7 +4470,7 @@ html body svg:has(#csNeedle) text:nth-of-type(3){fill:#ff5ccc}
 .ew-tile{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 4px 9px;border-radius:20px;border:1px solid rgba(166,60,255,.28);background:linear-gradient(180deg,rgba(74,77,255,.10),rgba(166,60,255,.05) 55%,rgba(255,60,192,.09));box-shadow:inset 0 0 14px rgba(166,60,255,.08),0 0 12px rgba(74,77,255,.10)}
 .ew-tile:nth-child(2){border-color:rgba(255,60,192,.30)}
 .ew-tile:nth-child(3){border-color:rgba(74,77,255,.38)}
-.ew-tile.ew-dim{opacity:.72}
+.ew-tile.ew-dim{opacity:1}
 .ew-name{font-size:11px;font-weight:700;color:var(--t1);line-height:1.25;min-height:28px;display:flex;align-items:center}
 .ew-ring{position:relative;width:64px;height:64px;margin:6px 0 6px}
 .ew-ringt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
@@ -4686,6 +4686,40 @@ html body .un-cur{top:-88px;bottom:20px}
 .section-card:has(#psBalance) .ps-cap{font-size:9.5px;margin:0 0 4px 4px}
 .section-card:has(#psBalance) .ps-btn{padding:9px 12px!important;font-size:12.5px!important;gap:7px}
 .section-card:has(#psBalance) .sh{margin-bottom:6px}
+
+/* v21.330 — Edge Watch: ช่องสีประจำตัว (ฟ้า/ชมพู/ส้ม) + วงหน้าปัดเต็ม ตามภาพอ้างอิง */
+html body .ew-tile,html body .ew-tile:nth-child(2),html body .ew-tile:nth-child(3){padding:12px 4px 11px!important;border-radius:26px!important;border:1.5px solid rgba(var(--acr),.62)!important;background:linear-gradient(180deg,rgba(var(--acr),.15),rgba(var(--acr),.04) 70%)!important;box-shadow:0 0 18px -5px rgba(var(--acr),.65),inset 0 0 16px rgba(var(--acr),.10)!important}
+.ew-name{font-size:11.5px!important;font-weight:800;min-height:26px!important;white-space:nowrap;text-shadow:0 0 10px rgba(var(--acr),.45)}
+.ew-ring{width:100px!important;height:100px!important;margin:2px 0 8px!important}
+.ew-ringt b{font-size:15.5px!important;font-weight:800;color:#fff;text-shadow:0 0 8px rgba(var(--acr),.5)!important}
+.ew-ringt span{font-size:9.5px!important;color:rgba(255,255,255,.75)!important}
+.ew-v{padding:6px 12px!important;font-size:11px!important;margin-top:0}
+.ew-avg{font-size:11.5px!important;margin-top:9px!important;color:var(--t2)}
+.ew-avg b{font-weight:800}
+.ew-all{font-size:9px!important;margin-top:5px!important;white-space:nowrap}
+.ew-note{border-left:3px solid #f5a524!important}
+.ew-r{font-size:9px!important;padding:5px 8px!important;white-space:nowrap}
+.ew-rules{gap:5px!important;flex-wrap:nowrap!important}
+.ew-w{border-color:rgba(245,165,36,.55)!important;background:rgba(245,165,36,.10)!important}
+.ew-s{border-color:rgba(255,79,109,.55)!important;background:rgba(255,79,109,.10)!important}
+.ew-n{border-color:rgba(99,102,241,.6)!important;background:rgba(99,102,241,.12)!important}
+.ew-rb{width:38px!important;height:38px!important;border-radius:13px!important}
+.ew-start{font-size:11px!important;padding:7px 12px!important}
+
+/* v21.331 — สี/การไล่สีตามภาพอ้างอิง: ขอบ+พื้นไล่สีทแยง, ขีดไล่สีตามตำแหน่ง */
+html body .ew-tile,html body .ew-tile:nth-child(2),html body .ew-tile:nth-child(3){border:1.5px solid transparent!important;background:radial-gradient(120% 55% at 50% 108%,rgba(var(--c2r),.27),rgba(var(--acr),.08) 55%,transparent 80%) padding-box,linear-gradient(180deg,rgba(var(--c0r),.14) 0%,rgba(var(--c0r),.03) 50%,rgba(var(--acr),.06) 100%) padding-box,linear-gradient(#0a0c22,#0a0c22) padding-box,linear-gradient(145deg,rgba(var(--c0r),.78),rgba(var(--acr),.4) 50%,rgba(var(--c2r),.78)) border-box!important;box-shadow:0 0 16px -6px rgba(var(--acr),.55),inset 0 0 18px rgba(var(--acr),.08)!important}
+.ew-v{background:linear-gradient(90deg,rgba(var(--c0r),.22),rgba(var(--c2r),.22))!important;border-color:rgba(var(--acr),.6)!important}
+
+/* v21.332 — ขนาด Edge Watch กลับเท่าเดิม */
+html body .ew-tile,html body .ew-tile:nth-child(2),html body .ew-tile:nth-child(3){padding:11px 4px 9px!important}
+.ew-ring{width:92px!important;height:92px!important;margin:2px 0 6px!important}
+.ew-name{font-size:11px!important;min-height:24px!important}
+.ew-ringt b{font-size:14px!important}
+.ew-ringt span{font-size:9px!important}
+.ew-v{padding:4px 10px!important;font-size:10.5px!important}
+.ew-avg{font-size:10.5px!important;margin-top:7px!important}
+.ew-all{margin-top:4px!important}
+html body .ew-tile:nth-child(3){background:radial-gradient(120% 55% at 50% 108%,rgba(var(--c2r),.19),rgba(var(--acr),.06) 55%,transparent 80%) padding-box,linear-gradient(180deg,rgba(var(--c0r),.10) 0%,rgba(var(--c0r),.02) 50%,rgba(var(--acr),.04) 100%) padding-box,linear-gradient(#0a0c22,#0a0c22) padding-box,linear-gradient(145deg,rgba(var(--c0r),.65),rgba(var(--acr),.35) 50%,rgba(var(--c2r),.65)) border-box!important;box-shadow:0 0 14px -6px rgba(var(--acr),.45)!important}
 </style>
 <body>
 
@@ -6365,7 +6399,7 @@ html body .un-cur{top:-88px;bottom:20px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.329 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.334 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -19305,26 +19339,31 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
   function fmt(v){return (v>=0?'+':'')+v.toFixed(2)+'R';}
   var RING=2*Math.PI*21;
   function tile(name,st,opt){
-    opt=opt||{};var a=st.since,n=a.n,col='#a63cff',verdict='เก็บข้อมูลอยู่';
-    if(opt.empty){col='#6b6f8f';verdict='รอข้อมูล';}
+    opt=opt||{};var a=st.since,n=a.n,ai=/^H1/.test(name)?0:/^M15/.test(name)?1:2;
+    var P=[{c:'#38a8ff',l:'#9fe8ff',r:'56,168,255',g:[[74,109,255],[56,168,255],[53,224,240]],r0:'74,109,255',r2:'53,224,240'},{c:'#d64cf0',l:'#ffa6ec',r:'214,76,240',g:[[155,77,255],[214,76,240],[255,79,216]],r0:'155,77,255',r2:'255,79,216'},{c:'#ff8c3c',l:'#ffd29a',r:'255,140,60',g:[[255,98,60],[255,140,60],[255,184,72]],r0:'255,98,60',r2:'255,184,72'}][ai];
+    function gc(t,w){var G=P.g,q=t<.5?[G[0],G[1],t*2]:[G[1],G[2],(t-.5)*2],o=[0,1,2].map(function(i){return Math.round(q[0][i]+(q[1][i]-q[0][i])*q[2]);});if(w)o=o.map(function(v){return Math.round(v+(255-v)*w);});return 'rgb('+o.join(',')+')';}
+    var col=P.c,verdict='เก็บข้อมูลอยู่';
+    if(opt.empty){col='#9aa0b8';verdict='รอข้อมูล';}
     else if(n>=50){ if(a.avg<-0.2){col='#ff4d6d';verdict='หยุดใช้';} else {col='#34d399';verdict='ยังไม่ถึงเกณฑ์หยุด';} }
     else if(n>=20&&a.avg<-0.5){col='#fbbf24';verdict='เตือน';}
     var pct=Math.min(1,n/50),RI=2*Math.PI*27,dash=(RI*pct).toFixed(1);
-    var id='ewg'+Math.random().toString(36).slice(2,7),NT=41,C=[[74,77,255],[166,60,255],[255,60,192]],tk='';
-    function cc(t){var p=t<.5?[C[0],C[1],t*2]:[C[1],C[2],(t-.5)*2];return 'rgb('+[0,1,2].map(function(q){return Math.round(p[0][q]+(p[1][q]-p[0][q])*p[2]);}).join(',')+')';}
-    for(var k=0;k<NT;k++){var f=k/(NT-1),an=(135+f*270)*Math.PI/180,long=k%5===0,r1=long?34:36,r2=40.5,lit=n>0&&f<=pct+1e-9,sx=Math.cos(an),cy=Math.sin(an);
-      tk+='<line x1="'+(42+sx*r1).toFixed(1)+'" y1="'+(42+cy*r1).toFixed(1)+'" x2="'+(42+sx*r2).toFixed(1)+'" y2="'+(42+cy*r2).toFixed(1)+'" stroke="'+cc(f)+'" stroke-opacity="'+(lit?1:(long?.6:.4))+'" stroke-width="'+(long?2:1.4)+'" stroke-linecap="round"/>';}
+    var id='ewg'+Math.random().toString(36).slice(2,7),NT=60,tk='';
+    for(var k=0;k<NT;k++){var f=k/NT,an=(f*360-90)*Math.PI/180,long=k%10===0,lit=n>0&&f<pct,r1=long?33:35.5,r2=41,sx=Math.cos(an),cy=Math.sin(an);
+      var tt=Math.max(0,Math.min(1,((sx-cy)/Math.SQRT2+1)/2));
+      tk+='<line x1="'+(46+sx*r1).toFixed(1)+'" y1="'+(46+cy*r1).toFixed(1)+'" x2="'+(46+sx*r2).toFixed(1)+'" y2="'+(46+cy*r2).toFixed(1)+'" stroke="'+gc(tt,long?.35:(lit?.18:0))+'" stroke-opacity="'+(lit||long?1:.85)+'" stroke-width="'+(long?2.4:1.7)+'" stroke-linecap="round"/>';}
     var band=n>=2?' ±'+(1.96*a.se).toFixed(2):'';
-    var avgTxt=n?fmt(a.avg)+band:'—';
-    return '<div class="ew-tile'+(opt.empty?' ew-dim':'')+'">'
-      +'<div class="ew-name">'+name+'</div>'
-      +'<div class="ew-ring"><svg viewBox="0 0 84 84" width="92" height="92" style="overflow:visible"><defs><linearGradient id="'+id+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4a4dff"/><stop offset=".55" stop-color="#a63cff"/><stop offset="1" stop-color="#ff3cc0"/></linearGradient><filter id="'+id+'f" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+    var avgTxt=n?fmt(a.avg)+(band?'<small style="display:block;font-size:9px;font-weight:500;color:var(--t3);margin-top:1px;">'+band.trim()+'</small>':''):'—';
+    return '<div class="ew-tile" style="--ac:'+P.c+';--acr:'+P.r+';--c0r:'+P.r0+';--c2r:'+P.r2+';">'
+      +'<div class="ew-name" style="color:'+P.l+';">'+name+'</div>'
+      +'<div class="ew-ring"><svg viewBox="0 0 92 92" width="92" height="92" style="overflow:visible"><defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="16" y1="76" x2="76" y2="16"><stop offset="0" stop-color="'+gc(0)+'"/><stop offset=".5" stop-color="'+gc(.5)+'"/><stop offset="1" stop-color="'+gc(1,.15)+'"/></linearGradient><filter id="'+id+'f" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
       +'<g filter="url(#'+id+'f)">'+tk+'</g>'
-      +'<circle cx="42" cy="42" r="27" fill="rgba(10,8,30,.35)" stroke="rgba(255,255,255,.09)" stroke-width="5"/>'
-      +(n>0?'<circle cx="42" cy="42" r="27" fill="none" stroke="url(#'+id+')" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+dash+' '+RI.toFixed(1)+'" transform="rotate(-90 42 42)" style="filter:drop-shadow(0 0 3px rgba(166,60,255,.7))"/>':'')+'</svg>'
+      +'<circle cx="46" cy="46" r="29.5" fill="rgba(6,8,22,.78)" stroke="url(#'+id+')" stroke-opacity=".6" stroke-width="1.2"/>'
+      +'<circle cx="46" cy="46" r="27" fill="none" stroke="rgba('+P.r+',.16)" stroke-width="3"/>'
+      +(n>0?'<circle cx="46" cy="46" r="27" fill="none" stroke="url(#'+id+')" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="'+dash+' '+RI.toFixed(1)+'" transform="rotate(-90 46 46)" filter="url(#'+id+'f)"/>':'')
+      +'</svg>'
       +'<div class="ew-ringt"><b>'+n+'/50</b><span>ไม้</span></div></div>'
-      +'<div class="ew-v" style="color:'+col+';border-color:'+col+'55;background:'+col+'1f;"><i style="background:'+col+';box-shadow:0 0 6px '+col+';"></i>'+verdict+'</div>'
-      +'<div class="ew-avg">R เฉลี่ย <b style="color:'+(n?col:'var(--t3)')+';">'+avgTxt+'</b></div>'
+      +'<div class="ew-v" style="color:'+col+';border-color:'+col+'88;background:'+col+'22;"><i style="background:'+col+';box-shadow:0 0 6px '+col+';"></i>'+verdict+'</div>'
+      +'<div class="ew-avg">R เฉลี่ย <b style="color:'+(n?col:'var(--t1)')+';">'+avgTxt+'</b></div>'
       +'<div class="ew-all">ทั้งหมด '+st.all.n+' ไม้ · '+(st.all.n?fmt(st.all.avg):'—')+'</div></div>';
   }
   function swInfo(){
