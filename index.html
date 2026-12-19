@@ -4859,6 +4859,167 @@ html body .ai-c-s{letter-spacing:0}
 #secTelegram #tgHint{color:#9c8f78!important}
 #secTelegram #tgHint+div{background:linear-gradient(135deg,rgba(5,56,28,.7),rgba(10,40,26,.35))!important;border:1px solid rgba(45,255,114,.28)!important;color:#7dffa6!important}
 #secTelegram #tgHint+div code{color:#bfffd3!important}
+
+/* v21.349 */
+/* Trading Sessions / Markets & Events: ชิดหัวการ์ดเหมือนการ์ดอื่น */
+#sessList,#sessTL{margin-top:0!important}
+.sess-dial{margin-top:10px}
+#mkEvCard .mk-lbl{margin-top:0!important}
+/* Pattern Recognition (ไม่พบ): เล็กลง */
+.pt-empty{padding:7px 10px 8px;border-radius:14px}
+.pt-eh{font-size:11px;gap:7px;margin-bottom:6px}
+.pt-eh u{width:12px;height:12px;box-shadow:0 0 0 2px rgba(166,60,255,.2),0 0 7px rgba(166,60,255,.45)}
+.pt-eh em{font-size:9.5px}
+.pt-strip{height:24px;gap:2.5px}
+.pt-strip i{max-width:8px;border-radius:2.5px}
+.section-card:has(.pt-empty) .hdiv{display:none}
+#patternList:has(.pt-empty){margin-bottom:0!important}
+/* Confluence: ปุ่ม TF กลับไปอยู่หน้าปุ่มยุบการ์ด */
+#csCard .sh .cs-tfg{margin-left:auto;margin-right:8px;align-self:flex-start;padding:2px;border-radius:11px}
+#csCard .sh .cs-tf-btn{font-size:10.5px;padding:4px 9px;border-radius:9px}
+.cs-bar{justify-content:flex-start}
+/* Daily Summary: ตัวเลขฟอนต์ใหม่ */
+.dsp-l b{font-family:var(--sans)!important;font-weight:800!important;font-size:15.5px!important;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+/* Sweep Detector: กล่องเล็กลง · ลบเส้นจาง/ที่ว่างด้านล่าง */
+.sw-empty{padding:8px 12px!important;gap:12px!important;border-radius:14px!important}
+.sw-rd{width:46px!important;height:46px!important}
+.sw-empty b,.sw-empty .sw-t{font-size:13px!important}
+.sw-lg{margin-top:3px!important}.sw-lg em{font-size:10px!important}
+.section-card:has(.sw-empty) .hdiv{display:none}
+#sweepHistory:has(.sw-empty){margin-bottom:0!important}
+
+/* v21.350 */
+#sessTL .un{margin-top:0!important}
+html body #secRiskCalc #rcSrcRow{margin-top:10px!important}
+
+/* v21.351 — TPO Profile: สไตล์เดียวกับแถบ "ระดับราคาที่คึกคักที่สุด" (ไล่ฟ้า→ม่วง→ชมพู→ส้ม ตามความถี่) */
+html body #volProfile{gap:5px!important;margin-bottom:8px!important}
+html body #volProfile .tp-row{display:grid;grid-template-columns:44px 1fr 22px;align-items:center;gap:8px;padding:0!important;background:none!important;border-radius:0!important}
+html body #volProfile .tp-px{font-family:var(--sans)!important;font-size:12px!important;font-weight:700!important;color:var(--t2)!important;font-variant-numeric:tabular-nums;text-align:left!important;width:auto!important}
+html body #volProfile .tp-row.poc .tp-px,html body #volProfile .tp-row.here .tp-px{color:#ffd84a!important;font-weight:800!important}
+html body #volProfile .tp-track{position:relative;height:12px!important;border-radius:7px!important;background:rgba(255,255,255,.06)!important;overflow:visible!important}
+html body #volProfile .tp-fill,html body #volProfile .tp-fill.a,html body #volProfile .tp-fill.b,html body #volProfile .tp-fill.p{height:100%!important;border-radius:7px!important;background:linear-gradient(90deg,#3f5bff,#8b5cf6 33%,#ff4a8a 68%,#ff9a3d)!important;box-shadow:none!important;background-repeat:no-repeat}
+html body #volProfile .tp-row.poc .tp-fill{box-shadow:0 0 10px rgba(255,150,70,.55)!important}
+html body #volProfile .tp-pk{position:absolute;right:0;top:-17px;font-size:9px;font-weight:800;color:#2a1a00;background:#ffd84a;padding:1px 7px;border-radius:9px;line-height:1.35;box-shadow:0 0 8px rgba(255,216,74,.45)}
+html body #volProfile .tp-now{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:800;color:#ffd84a!important;text-shadow:0 0 6px rgba(0,0,0,.6);z-index:2}
+html body #volProfile .tp-n{font-family:var(--sans)!important;font-size:10px!important;font-weight:700;color:var(--t3)!important;text-align:right;font-variant-numeric:tabular-nums}
+html body #volProfile .tp-row.poc{margin-top:8px}
+.tp-leg{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:10px;color:var(--t3);font-weight:600}
+.tp-leg i{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,#3f5bff,#8b5cf6 33%,#ff4a8a 68%,#ff9a3d)}
+html body .section-card #vahVal,html body .section-card #pocVal,html body .section-card #valVal,html body .section-card #vwapVal{font-family:var(--sans)!important;font-size:13px!important;font-weight:800!important;font-variant-numeric:tabular-nums}
+
+/* v21.352 — TPO Profile: กราฟแท่งแนวตั้ง + แถบความถี่ ตามภาพตัวอย่าง */
+html body #volProfile{display:block!important;margin-bottom:6px!important}
+.tpx-cap{font-size:11px;font-weight:600;letter-spacing:.6px;color:var(--t3);margin-bottom:8px}
+.tpx-ch{display:flex;align-items:flex-end;gap:4px;height:80px;padding-top:22px;box-sizing:content-box}
+.tpx-c{flex:1;position:relative;display:flex;align-items:flex-end;justify-content:center;height:100%}
+.tpx-c i{display:block;width:100%;border-radius:6px 6px 4px 4px;background:var(--cc)}
+.tpx-c i.zb{--cc:linear-gradient(180deg,#5b6bff,#3d45c9)}
+.tpx-c i.zv{--cc:linear-gradient(180deg,#f0cf4a,#c9a02a)}
+.tpx-c i.za{--cc:linear-gradient(180deg,#3fe0b8,#2a9aa8)}
+.tpx-c i.zp{--cc:linear-gradient(180deg,#ffb04a,#ff7a2a);box-shadow:0 0 14px rgba(255,140,60,.6)}
+.tpx-c i.here{outline:2px solid rgba(255,255,255,.8);outline-offset:1px}
+.tpx-pk{position:absolute;top:-4px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;color:#2a1a00;background:#ffd84a;padding:2px 9px;border-radius:10px;white-space:nowrap;box-shadow:0 0 10px rgba(255,216,74,.45);display:none}
+.tpx-ch{position:relative}
+.tpx-ax{display:flex;justify-content:space-between;font-size:10.5px;color:var(--t3);margin:6px 0 8px;font-variant-numeric:tabular-nums}
+.tpx-sgs{display:flex;gap:6px}
+.tpx-sg{text-align:center;min-width:0}
+.tpx-sg u{display:block;height:2px;border-radius:2px;margin-bottom:5px;background:var(--sc)}
+.tpx-sg b{font-size:10.5px;font-weight:800;color:var(--sc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.tpx-sg.zb{--sc:#7f8cff}.tpx-sg.zv{--sc:#e9c43d}.tpx-sg.za{--sc:#4fe3c0}.tpx-sg.zp{--sc:#ff9a3d}
+.tpx-rs{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+.tpx-r{display:grid;grid-template-columns:50px 1fr 62px;align-items:center;gap:10px}
+.tpx-r em{font-style:normal;font-size:13px;font-weight:700;color:var(--t2);font-variant-numeric:tabular-nums}
+.tpx-r.here em{color:#ffd84a;font-weight:800}
+.tpx-r span{font-size:11px;font-weight:800;color:#ffd84a;white-space:nowrap}
+.tpx-t{height:12px;border-radius:7px;background:rgba(255,255,255,.06)}
+.tpx-t i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#3f5bff,#8b5cf6 40%,#ff4a8a 75%,#ff9a3d);background-repeat:no-repeat}
+.tpx-lg{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--t3)}
+.tpx-lg i{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,#3f3fc9,#3f7bff 22%,#2fd1b0 45%,#e3d03b 65%,#ff9a3d 82%,#ff4a8a)}
+.tpx-inf{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.07);font-size:11px;color:var(--t2)}
+#tpoRange{display:none!important}
+.tpx-c:has(i.zp) .tpx-pk{display:block}
+
+/* v21.353 — แท่งบาง 24 แท่งตามภาพตัวอย่าง */
+.tpx-ch{gap:2.5px!important}
+.tpx-c i{border-radius:3px 3px 2px 2px!important}
+.tpx-c i.here{outline-width:1.5px!important;outline-offset:1px!important;border-radius:4px!important}
+.tpx-pk{top:-10px!important}
+
+/* v21.354 — TPO: สี/ขนาดตามภาพตัวอย่างทุกส่วน */
+.tpx-cap{font-size:12px!important;font-weight:500!important;letter-spacing:.9px!important;color:#6f7596!important;margin-bottom:10px!important}
+.tpx-ch{gap:4px!important;height:92px!important;padding-top:26px!important}
+.tpx-c i{border-radius:5px!important}
+.tpx-c i.zb{--cc:linear-gradient(180deg,#4f5bd9,#3a3fb4)!important}
+.tpx-c i.zv{--cc:linear-gradient(180deg,#e7c74e,#c9a22c)!important}
+.tpx-c i.za{--cc:linear-gradient(180deg,#36d0bc,#2a8aa6)!important}
+.tpx-c i.zp{--cc:linear-gradient(180deg,#ff9f4d,#e8742a)!important;box-shadow:0 0 16px 2px rgba(255,110,90,.55)!important}
+.tpx-c i.here{outline:1.5px solid rgba(235,240,255,.9)!important;outline-offset:1.5px!important}
+.tpx-pk{top:-6px!important;font-size:11px!important;padding:3px 11px!important;background:#ffd84a!important;box-shadow:none!important}
+.tpx-ax{font-size:11px!important;color:#7a7f9f!important;margin:8px 0 10px!important;padding:0 2px}
+.tpx-sg u{height:2.5px!important}
+.tpx-sg b{font-size:11.5px!important}
+.tpx-sgs{gap:8px!important}
+.tpx-rs{gap:10px!important}
+.tpx-r{grid-template-columns:52px 1fr 66px!important}
+.tpx-r em{font-size:14px!important;color:#aeb3cf!important}
+.tpx-r.here em{color:#ffd84a!important}
+.tpx-t{height:12px!important;background:rgba(255,255,255,.045)!important}
+.tpx-t i{box-shadow:none!important}
+.tpx-r span{font-size:11.5px!important;display:flex;align-items:center;gap:5px}
+.tpx-tri{display:inline-block;width:0;height:0;border-style:solid;border-width:5px 8px 5px 0;border-color:transparent #ffd84a transparent transparent;text-decoration:none}
+.tpx-lg{font-size:12px!important;color:#7a7f9f!important;gap:12px!important;margin-top:2px}
+.tpx-lg i{height:8px!important;background:linear-gradient(90deg,#4a3fd0,#3f7bff 20%,#2fd1b0 40%,#86d94a 55%,#f0d040 70%,#ff9a3d 85%,#ff4a8a)!important}
+.tpx-inf{font-size:11.5px!important}
+html body .tp-now{font-size:0}
+
+/* v21.355 — TPO: สีรายแท่งตามภาพวงกลม · กระชับการ์ด */
+.tpx-c i{border-radius:6px 6px 5px 5px!important;background:var(--cc)}
+.tpx-c i.t1{--cc:linear-gradient(180deg,#4a57d8,#323ca8)}
+.tpx-c i.t2{--cc:linear-gradient(180deg,#3d78d2,#2c5a9e)}
+.tpx-c i.t3{--cc:linear-gradient(180deg,#2fd0bd,#228f9f)}
+.tpx-c i.t4{--cc:linear-gradient(180deg,#4fe08c,#2aa862)}
+.tpx-c i.t5{--cc:linear-gradient(180deg,#eccd50,#c9a02a)}
+.tpx-c i.t6{--cc:linear-gradient(180deg,#ffa550,#ee7a2c);box-shadow:0 0 16px 2px rgba(255,100,90,.55)}
+.tpx-ch{gap:5px!important;height:80px!important;padding-top:24px!important}
+.tpx-sg.zb{--sc:#8a8cf0}.tpx-sg.zv{--sc:#46d9a8}.tpx-sg.za{--sc:#a58be8}.tpx-sg.zp{--sc:#ff9a3d}
+.tpx-sg b{overflow:visible!important;text-overflow:clip!important}
+.tpx-cap{margin-bottom:6px!important}
+.tpx-ax{margin:6px 0 7px!important}
+.tpx-rs{gap:7px!important;margin-bottom:9px!important}
+.tpx-t{height:11px!important}
+.tpx-r em{font-size:13px!important}
+.tpx-inf{margin-top:8px!important;padding-top:7px!important}
+html body #volProfile{margin-bottom:2px!important}
+html body .section-card:has(#volProfile) .hdiv{margin:6px 0!important}
+
+/* v21.356 — TPO: สั้นลง ~20% */
+.tpx-ch{height:58px!important;padding-top:20px!important}
+.tpx-cap{font-size:11px!important;margin-bottom:4px!important}
+.tpx-ax{margin:4px 0 5px!important;font-size:10.5px!important}
+.tpx-sg b{font-size:11px!important}
+.tpx-sg u{margin-bottom:3px!important}
+.tpx-rs{gap:5px!important;margin-bottom:6px!important}
+.tpx-t{height:9px!important}
+.tpx-r em{font-size:12.5px!important}
+.tpx-lg{font-size:11px!important}
+.tpx-lg i{height:6px!important}
+.tpx-inf{margin-top:6px!important;padding-top:5px!important;font-size:11px!important}
+html body .section-card:has(#volProfile) .hdiv{margin:4px 0!important}
+
+/* v21.357 — TPO: พาเลตต์จากภาพ 2 (ม่วง-ชมพู-ส้ม-เหลือง-น้ำเงิน) */
+.tpx-c i.t1{--cc:linear-gradient(180deg,#4a63ff,#2c3cc0)}
+.tpx-c i.t2{--cc:linear-gradient(180deg,#8a5cf0,#5b3fc4)}
+.tpx-c i.t3{--cc:linear-gradient(180deg,#c456e8,#8f3fc0)}
+.tpx-c i.t4{--cc:linear-gradient(180deg,#ff5f93,#d83a78)}
+.tpx-c i.t5{--cc:linear-gradient(180deg,#ff9a45,#e8672e)}
+.tpx-c i.t6{--cc:linear-gradient(180deg,#ffd152,#ff9a3d);box-shadow:0 0 16px 2px rgba(255,120,70,.6)}
+.tpx-c i.zp{--cc:linear-gradient(180deg,#ffd152,#ff9a3d)}
+.tpx-sg.zb{--sc:#5f7bff}.tpx-sg.zv{--sc:#c26bff}.tpx-sg.za{--sc:#ff6a9a}.tpx-sg.zp{--sc:#ffb347}
+.tpx-t i{background:linear-gradient(90deg,#3f55ff,#7a55e6 25%,#b24fe0 45%,#ff4f8b 68%,#ff8a3d 85%,#ffc247)!important;background-repeat:no-repeat}
+.tpx-lg i{background:linear-gradient(90deg,#3f55ff,#7a55e6 25%,#b24fe0 45%,#ff4f8b 68%,#ff8a3d 85%,#ffc247)!important}
+.tpx-pk{background:#ffc247!important}
+html body #volProfile .tp-fill{background:linear-gradient(90deg,#3f55ff,#7a55e6 25%,#b24fe0 45%,#ff4f8b 68%,#ff8a3d 85%,#ffc247)!important}
 </style>
 <body>
 
@@ -6151,7 +6312,7 @@ html body .ai-c-s{letter-spacing:0}
 <!-- ── DAILY SUMMARY CARD ── -->
 <div class="section-card sc-indigo">
   <div class="sh sh-hist sh-nw">
-    <div><div class="sh-title">Daily Summary</div><div class="sh-sub" id="dsDate">—</div></div>
+    <div><div class="sh-title">Daily Summary</div><div class="sh-sub sub-collapsed-only" id="dsDate">—</div></div>
     <span class="sh-badge sb-i" id="dsBiasChange">—</span>
   </div>
   <div id="dsHeadline" style="font-size:13px;font-weight:700;color:var(--t1);line-height:1.5;margin-bottom:10px;">กำลังประมวลผลสรุปวันนี้...</div>
@@ -6167,13 +6328,13 @@ html body .ai-c-s{letter-spacing:0}
   <div id="csGlow" style="position:absolute;inset:0;opacity:.06;pointer-events:none;transition:background .8s;border-radius:inherit;"></div>
   <div class="sh" style="position:relative;z-index:1;">
     <div><div class="sh-title">Confluence Score</div><div class="sh-sub" id="csSubtitle">Entry Readiness · H1 · Real-time</div></div>
-  </div>
-  <div class="cs-bar" style="position:relative;z-index:1;">
     <div class="cs-tfg" title="เลือก timeframe ที่จะคำนวณ Confluence Score">
         <button id="csTF-M15" onclick="setCsTF('M15')" class="cs-tf-btn">M15</button>
         <button id="csTF-H1"  onclick="setCsTF('H1')"  class="cs-tf-btn cs-tf-active">H1</button>
         <button id="csTF-H4"  onclick="setCsTF('H4')"  class="cs-tf-btn">H4</button>
       </div>
+  </div>
+  <div class="cs-bar" style="position:relative;z-index:1;">
     <span class="sh-badge" id="csVerdict" style="font-size:10px;font-weight:800;padding:4px 11px;border-radius:8px;">—</span>
   </div>
   <div style="display:none"><div style="position:relative;flex-shrink:0;">
@@ -6286,7 +6447,7 @@ html body .ai-c-s{letter-spacing:0}
 <!-- ── VOLUME PROFILE MINI ── -->
 <div class="section-card sc-green">
   <div class="sh">
-    <div><div class="sh-title">TPO Profile (Price × Time)</div><div class="sh-sub">นับจากราคาปิดจริง H1 ~24 แท่งล่าสุด <span style="color:var(--amber);">(ไม่ใช่ volume จริง — Forex spot ไม่มีรายงาน volume)</span></div></div>
+    <div><div class="sh-title">TPO Profile (Price × Time)</div><div class="sh-sub sub-collapsed-only">นับจากช่วงราคา High–Low ของ H1 ~24 แท่งล่าสุด <span style="color:var(--amber);">(ไม่ใช่ volume จริง — Forex spot ไม่มีรายงาน volume)</span></div></div>
     <span class="sh-badge sb-g">Session</span>
   </div>
   <div style="display:flex;flex-direction:column;gap:2.5px;margin-bottom:10px;" id="volProfile"></div>
@@ -6297,7 +6458,7 @@ html body .ai-c-s{letter-spacing:0}
     <div><div style="font-size:9px;color:var(--t3);">VAL</div><div style="font-family:var(--mono);font-size:11px;font-weight:700;color:#8f9bff;" id="valVal">—</div></div>
     <div><div style="font-size:9px;color:#ff7ae0;font-weight:700;">VWAP*</div><div style="font-family:var(--mono);font-size:11px;font-weight:700;color:#ff7ae0;" id="vwapVal">—</div></div>
   </div>
-  <div style="font-size:8.5px;color:var(--t3);margin-top:6px;">* VWAP คำนวณจาก candle H1 จริงย้อนหลัง ~24 ชม. แบบ time-weighted (TWAP) เพราะ retail forex ไม่มี tick volume จริงให้ถ่วงน้ำหนัก</div>
+  <div style="font-size:8.5px;color:var(--t3);margin-top:6px;">* VWAP = TWAP จาก H1 ~24 ชม. (forex ไม่มี tick volume)</div>
 </div>
 
 </div><!-- /desk-grid-3: session+atr+vol -->
@@ -6528,7 +6689,7 @@ html body .ai-c-s{letter-spacing:0}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.348 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.358 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -11344,7 +11505,10 @@ async function generateSignal(){
   const macdTxt=ta.macd?`${ta.macd.bullish?'bullish':'bearish'} (hist ${ta.macd.hist.toFixed(2)})`:'N/A';
   const prompt=`คุณเป็น Senior Gold Trader วิเคราะห์ XAUUSD กรอบเวลา H1 (สไตล์ intraday/swing สั้น)\n\nข้อมูลตลาดล่าสุด:\n- ราคา: ${cur.toFixed(2)} USD/oz · เปลี่ยนแปลงรายวัน: ${chg} · High/Low วัน: ${hi}/${lo}\n- Sessions: ${sess}\n- DXY: ${dxyTxt} · US10Y: ${us10yTxt}\n\nอินดิเคเตอร์ H1:\n- RSI14 ${f2(ta.rsi)} · MACD ${macdTxt}\n- EMA20 ${f2(ta.ema20)} · EMA50 ${f2(ta.ema50)}\n- ADX ${f2(ta.adx)} (ต่ำกว่า 18 = sideways) · ATR14 ${f2(ta.atr)}\n- Bollinger: ${ta.bb?`บน ${f2(ta.bb.upper)} / ล่าง ${f2(ta.bb.lower)}`:'N/A'}\n\nโครงสร้าง (swing H1 ล่าสุด): ${swTxt}\n\nHTF Bias Lock: ${htfTxt}\n\nConfluence Score (ระบบคำนวณจากข้อมูลจริง): ${cfTxt}\n\nแท่งเทียน H1 ล่าสุด ${nC} แท่ง (เก่า→ใหม่, open/high/low/close):\n${candleTxt}\n\nกติกา: ตัดสินทิศทางจากข้อมูลข้างบนเท่านั้น ห้ามสวน HTF Bias Lock ที่ล็อกอยู่ · ถ้าไม่มี setup ชัด (sideways, สัญญาณขัดกัน, ใกล้ข่าว) ให้ตอบ WAIT · ไม่ต้องระบุราคา entry/SL/TP (ระบบคำนวณจาก ATR เอง) · reason ภาษาไทย 2-3 ประโยค อ้างตัวเลขจากข้อมูลจริง\n\nตอบ JSON เท่านั้น:\n{"direction":"BUY หรือ SELL หรือ WAIT","confidence":ตัวเลข 0-100,"reason":"เหตุผล"}`;
   try{
-    const d=await claudeCall({model:'claude-sonnet-5',max_tokens:2048,messages:[{role:'user',content:prompt}]});if(d.error)throw new Error(d.error.message||'Claude API error');const txt=getClaudeText(d);const m=txt.match(/\{[\s\S]*\}/);if(!m)throw new Error(txt?('ไม่พบ JSON ในคำตอบ: '+txt.slice(0,200)):('AI ไม่ส่งข้อความกลับมา (stop_reason: '+(d.stop_reason||'?')+') — กดลองใหม่อีกครั้ง'));
+    const d=await claudeCall({model:'claude-sonnet-5',max_tokens:4096,messages:[{role:'user',content:prompt}]});if(d.error)throw new Error(d.error.message||'Claude API error');const txt=getClaudeText(d);let m=txt.match(/\{[\s\S]*\}/);
+    /* v21.358 — คำตอบถูกตัดกลางคัน (ไม่มี } ปิด) → กู้ direction/confidence/reason จากข้อความที่ได้มา */
+    if(!m){const dm=txt.match(/"direction"\s*:\s*"(BUY|SELL|WAIT)"/i);if(dm){const cm=txt.match(/"confidence"\s*:\s*(\d+)/),rm=txt.match(/"reason"\s*:\s*"([\s\S]*)$/);const rs=(rm?rm[1]:'').replace(/\\n/g,' ').replace(/"\s*\}?\s*$/,'').trim();m=[JSON.stringify({direction:dm[1].toUpperCase(),confidence:cm?+cm[1]:null,reason:rs?rs+(d.stop_reason==='max_tokens'?' …':''):''})];}}
+    if(!m)throw new Error(txt?('ไม่พบ JSON ในคำตอบ: '+txt.slice(0,200)):('AI ไม่ส่งข้อความกลับมา (stop_reason: '+(d.stop_reason||'?')+') — กดลองใหม่อีกครั้ง'));
     const sig=JSON.parse(m[0]);
     // v21.339 — ตรวจผล + คำนวณ SL/TP จาก ATR เอง (SL=ATR×1.2, TP1=×1.8, TP2=×3.0 เหมือน Quick Signal · ขั้นต่ำตาม MIN_SL_FLOOR)
     let dirU=String(sig.direction||'').toUpperCase();dirU=dirU.includes('BUY')?'BUY':dirU.includes('SELL')?'SELL':'WAIT';
@@ -12496,11 +12660,16 @@ function updateVolProfile(price,chg){
   // ใช้แท่ง H1 จริงล่าสุด ~24 แท่ง (ประมาณ 1 วันเทรด) นับความถี่ที่ราคาปิดอยู่ในแต่ละช่วง
   const recentCloses=(realTA&&realTA.closes&&realTA.closes.length>=10)?realTA.closes.slice(-24):null;
   const hasRealData=!!recentCloses;
+  /* v21.353 — TPO จริง: แต่ละแท่ง H1 นับทุกระดับราคาที่ช่วง High–Low ผ่าน (ถ้าไม่มี high/low ใช้ราคาปิด) */
+  const rH=(realTA&&realTA.highs&&realTA.highs.length>=10&&recentCloses)?realTA.highs.slice(-24):null;
+  const rL=(realTA&&realTA.lows&&realTA.lows.length>=10&&recentCloses)?realTA.lows.slice(-24):null;
+  const useRange=!!(rH&&rL&&rH.length===rL.length);
+  const cntBin=(bLo,bHi,last)=>useRange?rH.reduce((n,h,k)=>n+((rL[k]<(last?bHi+1e-9:bHi))&&h>=bLo?1:0),0):recentCloses.filter(c=>c>=bLo&&(last?c<=bHi:c<bHi)).length;
   const profile=Array.from({length:BARS},(_,i)=>{
     const binLo=lo+step*i,binHi=lo+step*(i+1),midPrice=lo+step*(i+0.5);
     let touches;
     if(hasRealData){
-      touches=recentCloses.filter(c=>c>=binLo&&(i===BARS-1?c<=binHi:c<binHi)).length;
+      touches=cntBin(binLo,binHi,i===BARS-1);
     }else{
       // ไม่มีข้อมูล candle จริงตอนนี้ — ประมาณจากระยะห่างราคาปัจจุบันแทน (ไม่สุ่มแล้ว แค่เป็นค่าประมาณตรงไปตรงมา)
       const dist=Math.abs(midPrice-price)/range;
@@ -12514,19 +12683,30 @@ function updateVolProfile(price,chg){
   const vahSrc=sortedByVol.slice(0,7).sort((a,b)=>b.midPrice-a.midPrice)[0];
   const valSrc=sortedByVol.slice(0,7).sort((a,b)=>a.midPrice-b.midPrice)[0];
   const el=document.getElementById('volProfile');
-  if(el)el.innerHTML=profile.map(b=>{
-    const pct=(b.vol/maxVol*100).toFixed(0);
-    const isPoc=b===poc;
-    const isAbove=b.midPrice>price;
-    const barCol=isPoc?'var(--amber)':isAbove?'rgba(244,63,94,.55)':'rgba(34,211,153,.55)';
-    const inVA=vahSrc&&valSrc&&b.midPrice<=vahSrc.midPrice&&b.midPrice>=valSrc.midPrice;
-    const here=price>=b.lo&&price<b.hi;
-    return `<div class="tp-row${inVA?' va':''}${isPoc?' poc':''}">
-      <div class="tp-px">${b.hi.toFixed(1)}</div>
-      <div class="tp-track"><div class="tp-fill ${isPoc?'p':isAbove?'a':'b'}" style="width:${pct}%"></div>${here?'<span class="tp-now">◀ ราคา</span>':''}</div>
-      <div class="tp-n">${b.vol}${hasRealData?'x':'~'}</div>
-    </div>`;
-  }).join('');
+  if(el){
+    /* v21.352 — TPO แบบกราฟแท่งแนวตั้ง + แถบระดับราคาที่ถูกแตะบ่อย (ตามภาพตัวอย่าง) */
+    const NF=24,fs=range/NF,fine=Array.from({length:NF},(_,i)=>{const fl=lo+fs*i,fh=fl+fs,mid=fl+fs/2;return{lo:fl,hi:fh,mid,c:hasRealData?cntBin(fl,fh,i===NF-1):Math.max(0,Math.round((1-Math.abs(mid-price)/range*1.2)*8))};});
+    const fmax=Math.max(1,...fine.map(f=>f.c));
+    const inPoc=fine.filter(f=>f.mid>=poc.lo&&f.mid<poc.hi),pocF=inPoc.length?inPoc.reduce((x,y)=>y.c>x.c?y:x):null;
+    const zoneF=f=>(f===pocF||f.c>=fmax*0.9)?'p':(vahSrc&&f.mid>vahSrc.hi)?'a':(valSrc&&f.mid<valSrc.lo)?'b':'v';
+    const zn={p:'POC',v:'Value Area',a:'เหนือ',b:'ใต้ VA'};
+    const cols=fine.map(f=>{const z=zoneF(f),here=price>=f.lo&&price<f.hi,rt=f.c/fmax,h=Math.round(14+rt*66),tier=z==='p'?'t6':rt<.25?'t1':rt<.45?'t2':rt<.6?'t3':rt<.75?'t4':'t5';
+      return `<div class="tpx-c"><i class="${tier}${here?' here':''}" style="height:${h}px"></i>${f===pocF?'<span class="tpx-pk">▼ POC</span>':''}</div>`;}).join('');
+    const axis=[0,4,8,12,16,20,24].map(k=>`<span>${(lo+fs*k).toFixed(0)}</span>`).join('');
+    const runs=[];fine.forEach(f=>{const z=zoneF(f);if(runs.length&&runs[runs.length-1].z===z)runs[runs.length-1].n++;else runs.push({z,n:1});});
+    for(let i=runs.length-1;i>=0;i--){if(runs[i].z==='p'&&runs[i].n<3){runs[i].z='v';}}
+    for(let i=runs.length-1;i>0;i--){if(runs[i].z===runs[i-1].z){runs[i-1].n+=runs[i].n;runs.splice(i,1);}}
+    const segs=runs.map(r=>`<div class="tpx-sg z${r.z}" style="flex:${r.n}"><u></u><b>${zn[r.z]}</b></div>`).join('');
+    const hereB=profile.find(b=>price>=b.lo&&price<b.hi);
+    const top=[...(hereB?[hereB]:[]),...[...profile].sort((x,y)=>y.vol-x.vol).filter(b=>b!==hereB)].slice(0,3);
+    const rows=top.map(b=>{const pct=Math.max(8,b.vol/maxVol*100),here=b===hereB,ri=[...top].sort((x,y)=>y.vol-x.vol).indexOf(b),ends=['#ec5b8f','#f27a72','#f2955a','#e9b94a'];
+      return `<div class="tpx-r${here?' here':''}"><em>${b.hi.toFixed(1)}</em><div class="tpx-t"><i style="width:${pct.toFixed(0)}%;background:linear-gradient(90deg,#4457d6,#8a4fcf 50%,${ends[ri]||ends[3]})"></i></div>${here?'<span><s class="tpx-tri"></s>ตอนนี้</span>':'<span></span>'}</div>`;}).join('');
+    const pd=poc.hi-price,pdTxt=poc===hereB?'ราคาอยู่ที่ระดับ POC':`POC ${poc.hi.toFixed(1)} ${pd>0?'เหนือ':'ใต้'}ราคา ${Math.abs(pd).toFixed(1)}`;
+    el.innerHTML=`<div class="tpx-cap">ACTIVITY ต่อระดับราคา</div><div class="tpx-ch">${cols}</div><div class="tpx-ax">${axis}</div><div class="tpx-sgs">${segs}</div>
+      <div class="tpx-cap" style="margin-top:8px">ระดับราคาที่ถูกแตะบ่อยที่สุด</div><div class="tpx-rs">${rows}</div>
+      <div class="tpx-lg"><span>Low</span><i></i><span>High</span></div>
+      <div class="tpx-inf">📍 ${pdTxt} · ${hasRealData?(useRange?'High–Low H1 (ไม่ใช่ volume)':'นับจากราคาปิด H1 (ไม่ใช่ volume)'):'ค่าประมาณ'}</div>`;
+  }
   const pocEl=document.getElementById('pocVal'),vahEl=document.getElementById('vahVal'),valEl=document.getElementById('valVal');
   if(pocEl)pocEl.textContent=poc.hi.toFixed(2);
   if(vahEl)vahEl.textContent=vahSrc?.hi.toFixed(2)||'—';
