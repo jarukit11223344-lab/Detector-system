@@ -5199,6 +5199,26 @@ html body .tpx-r em{color:#a9c4de!important}
 html body .tpx-lg{color:#7f9bb8!important}
 html body .tpx-inf{color:#9fc0d8!important;border-top-color:rgba(60,150,200,.18)!important}
 html body .tpx-t{background:rgba(60,150,200,.08)!important}
+
+/* v21.373 — Trend Rider: ลบเส้นคั่นใต้กล่องสรุป · M15 กล่องความพร้อมเข้มขึ้นเล็กน้อย */
+html body .trn-hd{border-top:0!important;padding-top:0!important;margin-top:0!important}
+html body #trm15Body .mw{background:linear-gradient(rgba(0,0,0,.16),rgba(0,0,0,.16)),rgba(255,255,255,.03)!important}
+
+/* v21.374 — Trend Rider: ลบบรรทัด Kill Zone */
+html body .tr2-kz{display:none!important}
+
+/* v21.376 — Watchlist: จัดคอลัมน์ให้ตรงกัน (ชื่อ · ราคาชิดขวา · %) */
+html body .wl-row{display:grid!important;grid-template-columns:84px 1fr 74px;column-gap:10px;align-items:center}
+html body .wl-row .wl-price{justify-self:end;font-variant-numeric:tabular-nums;margin-right:6px}
+html body .wl-row .wl-chg{text-align:center;justify-self:end;width:74px;box-sizing:border-box;font-variant-numeric:tabular-nums}
+
+/* v21.377 — Trend Rider: ไทม์ไลน์ Session สีจากภาพ (น้ำเงิน–เทอร์ควอยซ์–ส้ม–แดงส้ม) */
+html body .tr2-tl .sg{border-radius:3px}
+html body .tr2-tl .bar{background-image:repeating-linear-gradient(90deg,rgba(90,160,220,.35) 0 1px,transparent 1px 5px)!important}
+html body .tr2-tl .ax{color:#7f9bb8!important}
+html body .tr2-tl .h span{color:#8fb0cc!important}
+html body .tr2-tl .now{background:#fff!important;box-shadow:0 0 0 2px #ff9a20,0 0 8px #ff9a20!important}
+html body .tr2-tl{border-color:rgba(60,140,210,.4)!important}
 </style>
 <body>
 
@@ -6683,7 +6703,7 @@ html body .tpx-t{background:rgba(60,150,200,.08)!important}
 <!-- VOLUME HEATMAP -->
 <div class="section-card" style="border-color:rgba(99,102,241,.18);">
   <div class="sh">
-    <div><div class="sh-title">Session Activity Pattern</div><div class="sh-sub">รูปแบบกิจกรรมตามช่วงตลาด (ธรรมเนียมตลาด) <span style="color:var(--amber);">— ไม่ใช่ volume จริงวันนี้</span></div></div>
+    <div><div class="sh-title">Session Activity Pattern</div><div class="sh-sub sub-collapsed-only">รูปแบบกิจกรรมตามช่วงตลาด (ธรรมเนียมตลาด) <span style="color:var(--amber);">— ไม่ใช่ volume จริงวันนี้</span></div></div>
     <span class="sh-badge sb-i">24h</span>
   </div>
   <div style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;">Price × Time Intensity</div>
@@ -6864,7 +6884,7 @@ html body .tpx-t{background:rgba(60,150,200,.08)!important}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.372 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.377 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -18451,7 +18471,7 @@ function trSessMini(){ // v21.215 — มินิไทม์ไลน์ 24 �
     const dp=th<5||th>=21?'Night Time':th<12?'Morning':th<17?'Afternoon':'Evening';
     let segs='';
     SESS.forEach(se=>{const a=(se.o+7)%24,b=(se.c+7)%24,on=isOpen(se,n.getUTCHours());
-      const add=(x,y)=>{segs+=`<i class="sg" style="left:${x/24*100}%;width:${(y-x)/24*100}%;background:${se.col};opacity:${on?1:.35}"></i>`;};
+      const add=(x,y)=>{segs+=`<i class="sg" style="left:${x/24*100}%;width:${(y-x)/24*100}%;background:${{Sydney:'#3b5bff',Tokyo:'#ff9a20',London:'#18a8c4',"New York":'#ff4a1c'}[se.n]||se.col};opacity:${on?1:.4};box-shadow:0 0 6px ${{Sydney:'#3b5bff',Tokyo:'#ff9a20',London:'#18a8c4',"New York":'#ff4a1c'}[se.n]||se.col}"></i>`;};
       if(b>a)add(a,b);else{add(a,24);add(0,b);}});
     return `<div class="tr2-tl"><div class="h"><b>${open.length?open.join(' + '):'Off-hours'}</b><span>${dp}</span></div><div class="bar">${segs}<i class="now" style="left:${th/24*100}%"></i></div><div class="ax"><span>00:00</span><span>${p2(Math.floor(th))}:${p2(Math.floor(th%1*60))}</span><span>24:00</span></div></div>`;
   }catch(e){return '';}
@@ -19537,9 +19557,10 @@ function updateVolumeHeatmap(price){
     const peakH=hourAct.indexOf(Math.max(...hourAct));
     const peakLbl=_isLonOpen(peakH)?'London Open':_isOverlap(peakH)?'London/NY Overlap':`${peakH}:00 UTC`;
     const curAct=hourAct[curH];
-    const lvl=curAct>0.7?'สูงมาก 🔥':curAct>0.45?'ปานกลาง':'ต่ำ 💤';
+    const _ic=(p,c)=>`<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px;margin-left:3px">${p}</svg>`;
+    const lvl=curAct>0.7?'สูงมาก'+_ic('<path d="M3 11.5 6 8l2.4 2.4L13 4.6"/><path d="M9.6 4.6H13v3.4"/>','#ff5a6e'):curAct>0.45?'ปานกลาง'+_ic('<path d="M2.5 8h2.4l1.6-3.4 3 6.8L11.1 8h2.4"/>','#ffc107'):'ต่ำ'+_ic('<path d="M12.6 9.6A5.2 5.2 0 0 1 6.4 3.4a5.2 5.2 0 1 0 6.2 6.2z"/>','#8b93b0');
     const lvlCol=curAct>0.7?'var(--red)':curAct>0.45?'var(--amber)':'var(--t3)';
-    advEl.innerHTML=`⏰ ตอนนี้ activity <strong style="color:${lvlCol};">${lvl}</strong> · Peak: <strong style="color:var(--gold);">${peakLbl}</strong> · สีชมพูแดง = ช่วงตลาดคึกคักตามธรรมเนียม (ไม่ใช่ volume จริงวันนี้)`;
+    advEl.innerHTML=`<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><circle cx="8" cy="8" r="6"/><path d="M8 4.6V8l2.4 1.6"/></svg>ตอนนี้ activity <strong style="color:${lvlCol};">${lvl}</strong> · Peak: <strong style="color:var(--gold);">${peakLbl}</strong> · สีชมพูแดง = ช่วงตลาดคึกคักตามธรรมเนียม (ไม่ใช่ volume จริงวันนี้)`;
   }
 }
 
