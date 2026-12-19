@@ -4354,7 +4354,6 @@ html body .ai-hero{background:radial-gradient(ellipse at 50% 118%,rgba(255,59,18
 .ai-inp{border-color:rgba(160,110,255,.22)!important;background:rgba(40,24,80,.35)!important}
 
 /* v21.305 — Trade Journal: สีจากภาพ (น้ำเงิน–ฟ้าเทอร์ควอยซ์–เขียวนีออน) */
-.section-card:has(#jDir){border-color:rgba(40,200,220,.28)}
 .section-card:has(#jDir) .sh-badge{background:rgba(34,224,96,.1)!important;color:#38e87a!important;border-color:rgba(34,224,96,.34)!important}
 .jv{background:linear-gradient(180deg,rgba(20,60,110,.28),rgba(0,0,0,.4));border-color:rgba(60,150,255,.22)}
 .section-card:has(#jDir) .clbl{color:#7fb3d8}
@@ -5052,6 +5051,94 @@ html body .cr3-p.n{color:#ff8a5c;background:rgba(255,100,70,.1);border-color:rgb
 html body .cr3-p.s1{opacity:.75}
 html body .cr3-p.s3.p{box-shadow:0 0 10px rgba(25,230,255,.45);background:rgba(25,230,255,.16)}
 html body .cr3-p.s3.n{box-shadow:0 0 10px rgba(255,110,80,.45);background:rgba(255,100,70,.16)}
+
+/* v21.361 — Trade Journal: ขอบ/เส้นแสงบนการ์ดเหมือนการ์ดอื่น (อินดิโก) ทุกโหมด */
+.section-card.sc-green:has(#jDir){border-color:rgba(124,108,240,.15)}
+.section-card.sc-green:has(#jDir)::before{background:linear-gradient(90deg,transparent,rgba(124,108,240,.28),transparent)}
+
+/* v21.362 — Trend Rider (ส่วนล่าง): พาเลตต์ภาพ 2 (น้ำเงินอินดิโก–ม่วง–แมกเจนต้า–ชมพู) */
+html body .tr2-track .ln{background:linear-gradient(90deg,#ff3fa8,#e23cf0 28%,#a050ff 55%,#6a6cff 80%,#4f8dff)!important;box-shadow:0 0 14px rgba(160,80,255,.4)!important}
+html body .tr2-track .nd-sl{border-color:#ff3fa8!important;box-shadow:0 0 9px rgba(255,63,168,.65)!important}
+html body .tr2-track .nd-en{border-color:#e0b8ff!important;box-shadow:0 0 0 4px rgba(200,140,255,.22),0 0 12px rgba(200,140,255,.6)!important}
+html body .tr2-track .nd-t1{border-color:#a050ff!important;box-shadow:0 0 9px rgba(160,80,255,.65)!important}
+html body .tr2-track .nd-t2{border-color:#5a8dff!important;box-shadow:0 0 9px rgba(90,141,255,.65)!important}
+html body .tr2-cols .sl i,html body .tr2-cols .sl b{color:#ff5ab8!important}
+html body .tr2-cols .en i{color:#e0b8ff!important}
+html body .tr2-cols .t1 i,html body .tr2-cols .t1 b{color:#b66cff!important}
+html body .tr2-cols .t2 i,html body .tr2-cols .t2 b{color:#6f9bff!important}
+html body .tr2-sum .en{border-color:rgba(200,140,255,.45)!important;color:#ecd6ff!important}html body .tr2-sum .en em{background:rgba(200,140,255,.22)!important;color:#e0b8ff!important}
+html body .tr2-sum .sl{border-color:rgba(255,63,168,.5)!important;color:#ffc2e3!important}html body .tr2-sum .sl em{background:rgba(255,63,168,.22)!important;color:#ff7ac4!important}
+html body .tr2-sum .t1{border-color:rgba(160,80,255,.5)!important;color:#dcc2ff!important}html body .tr2-sum .t1 em{background:rgba(160,80,255,.24)!important;color:#c08cff!important}
+html body .tr2-sum .t2{border-color:rgba(90,141,255,.5)!important;color:#c2d4ff!important}html body .tr2-sum .t2 em{background:rgba(90,141,255,.24)!important;color:#8fb0ff!important}
+html body .tr2-pill.up{color:#b890ff!important;border-color:rgba(160,100,255,.65)!important;background:rgba(130,70,255,.14)!important;box-shadow:0 0 12px rgba(140,80,255,.3)!important}
+html body .tr2-pill.dn{color:#ff5ab8!important;border-color:rgba(255,63,168,.65)!important;background:rgba(255,63,168,.12)!important;box-shadow:0 0 10px rgba(255,63,168,.22)!important}
+html body .tr2-pill.ck{color:#e08cff!important;border-color:rgba(226,60,240,.55)!important;background:rgba(226,60,240,.1)!important}
+html body .tr2-pill.bl{color:#9fb4ff!important;border-color:rgba(100,130,255,.65)!important;background:rgba(80,100,255,.14)!important}
+html body .tr2-pill.bl b{color:#7fa0ff!important}
+html body .tr2-pill.bad{color:#ff7ac4!important;border-color:rgba(255,63,168,.55)!important}
+html body .tr2-tl{border-color:rgba(160,100,255,.4)!important;background:rgba(110,60,255,.07)!important;box-shadow:0 0 10px rgba(140,80,255,.18)}
+html body .tr2-tl .now{border-color:#e23cf0!important;box-shadow:0 0 8px #e23cf0!important}
+html body .tr2-tl .h b{color:#e8d8ff!important}
+html body .tr2-kz{color:#b9a6e6!important}
+html body .tr2-sum .en em{border-color:rgba(200,140,255,.55)!important;color:#e0b8ff!important;background:rgba(200,140,255,.14)!important}
+html body .tr2-sum .sl em{border-color:rgba(255,63,168,.55)!important;color:#ff7ac4!important;background:rgba(255,63,168,.14)!important}
+html body .tr2-sum .t1 em{border-color:rgba(160,80,255,.55)!important;color:#c08cff!important;background:rgba(160,80,255,.16)!important}
+html body .tr2-sum .t2 em{border-color:rgba(90,141,255,.55)!important;color:#8fb0ff!important;background:rgba(90,141,255,.16)!important}
+html body .tr2-sum .en u{color:#c9b0f0!important}
+
+/* v21.363 — Watchlist: พื้นหลังแถวอ่อนลง */
+html body .wl-row.wl-up,html body .wl-row.wl-dn{background:linear-gradient(100deg,color-mix(in srgb,var(--w1) 12%,transparent),color-mix(in srgb,var(--w2) 4%,transparent) 55%,transparent 85%),rgba(255,255,255,.02)!important;border-color:color-mix(in srgb,var(--wm) 30%,transparent)}
+html body .wl-up .wl-chg{background:rgba(40,120,255,.14)!important}
+html body .wl-dn .wl-chg{background:rgba(255,60,40,.14)!important}
+
+/* v21.364 — TPO ส่วนล่าง: พาเลตต์ภาพ 2 (ม่วง–แมกเจนต้า–แดงชมพู–ส้ม–อำพัน) · Fibonacci placeholder เล็ก/อ่อน · Correlation ป้ายเล็กลง */
+.tpx-t i{background:linear-gradient(90deg,#6a5cff,#a23cf0 30%,#e0306e 62%,#ff7a2a 82%,#ffb84a)!important;background-repeat:no-repeat}
+.tpx-lg i{background:linear-gradient(90deg,#6a5cff,#a23cf0 30%,#e0306e 62%,#ff7a2a 82%,#ffb84a)!important}
+.tpx-r.here em,.tpx-r span{color:#ffb84a!important}
+.tpx-tri{border-color:transparent #ffb84a transparent transparent!important}
+.tpx-r em{color:#c9b8e8!important}
+.tpx-lg{color:#8d7fb0!important}
+.tpx-inf{color:#c4b0e0!important;border-top-color:rgba(200,120,255,.14)!important}
+.tpx-t{background:rgba(190,110,255,.08)!important}
+html body #fibHigh::placeholder,html body #fibLow::placeholder{font-size:11px!important;color:rgba(138,150,185,.4)!important;font-weight:500!important}
+html body .cr3-p{font-size:8px!important;padding:1px 7px!important;letter-spacing:.2px}
+html body .cr3-p.p{color:#5fd8e8;background:rgba(25,230,255,.06);border-color:rgba(25,230,255,.3)}
+html body .cr3-p.n{color:#ff9a78;background:rgba(255,100,70,.06);border-color:rgba(255,110,80,.3)}
+html body .cr3-p.s3.p{box-shadow:none;background:rgba(25,230,255,.09)}
+html body .cr3-p.s3.n{box-shadow:none;background:rgba(255,100,70,.09)}
+
+/* v21.365 — Pattern Recognition: พาเลตต์ภาพ 2 (แมกเจนต้า–แดง–ส้ม–เหลือง–เขียว–ฟ้า–ม่วง) */
+html body .pt-hero{position:relative;background:linear-gradient(135deg,rgba(255,47,208,.07),rgba(255,122,26,.06) 55%,rgba(25,214,255,.05)),rgba(255,255,255,.02)!important;border:0!important}
+html body .pt-hero::before,html body .pt-tile::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;background:linear-gradient(135deg,#ff2fd0,#ff2a5a 22%,#ff7a1a 42%,#ffd21f 58%,#19d46a 78%,#19d6ff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.85}
+html body .pt-hero::before{filter:drop-shadow(0 0 4px rgba(255,90,140,.35))}
+html body .pt-tile{position:relative;border:0!important}
+html body .pt-hh{color:#c9a8e6}
+html body .pt-pips i{background:rgba(255,255,255,.1)}
+html body .pt-hero .pt-pips i[style*=background]{background:linear-gradient(90deg,#ff2fd0,#ff7a1a)!important}
+html body .pt-hd{color:#c0b4d8}
+html body .pt-ht em{color:#fff}
+html body #patternAdvice.pt-adv{background:linear-gradient(90deg,rgba(255,47,208,.08),rgba(255,122,26,.06));border-color:rgba(255,90,160,.4)}
+
+/* v21.366 — Pattern Recognition: ไม่มีขอบรุ้ง · แต่ละ pattern ไล่เฉดโทนสีเดียวกันของตัวเอง (BUY เขียวเข้ม→มิ้นต์ · SELL แดงเข้ม→คอรัล · WAIT อำพัน) */
+html body .pt-hero::before,html body .pt-tile::before{display:none!important}
+.pt-buy{--d:15,110,70;--m:25,212,106;--l:94,232,168}
+.pt-sell{--d:130,16,50;--m:255,42,90;--l:255,122,90}
+.pt-wait{--d:125,90,8;--m:255,196,35;--l:255,226,122}
+html body .pt-hero,html body .pt-tile{background:linear-gradient(135deg,rgba(var(--d),.5),rgba(var(--m),.1) 62%,rgba(var(--l),.03)),rgba(255,255,255,.02)!important;border:1px solid rgba(var(--m),.38)!important}
+html body .pt-hero{box-shadow:0 0 16px -6px rgba(var(--m),.45)}
+html body .pt-hero .pt-pips i[style*=background]{background:linear-gradient(90deg,rgb(var(--m)),rgb(var(--l)))!important}
+html body .pt-hh{color:rgb(var(--l))!important;opacity:.85}
+html body .pt-hd{color:#d4dcd8}
+html body #patternAdvice.pt-adv{background:linear-gradient(90deg,rgba(var(--d),.4),rgba(var(--m),.06))!important;border-color:rgba(var(--m),.4)!important}
+
+/* v21.367 — Pattern Recognition: สีตัวอักษร/ขีด/ขอบตามภาพ (เขียวนีออน–ฟ้าน้ำเงิน) · พื้นหลังไล่เฉดแบบเวอร์ชั่นเดิม */
+.pt-buy{--d:10,106,42;--m:34,226,90;--l:112,190,255}
+html body .pt-hero,html body .pt-tile{background:linear-gradient(135deg,transparent 35%,color-mix(in srgb,var(--pc) 14%,transparent)),rgba(255,255,255,.03)!important;border:1px solid rgba(var(--m),.3)!important}
+html body .pt-hero{box-shadow:none}
+html body .pt-buy .pt-ht b{color:#2cf06a!important;text-shadow:0 0 14px rgba(34,240,90,.5)}
+html body .pt-buy .pt-hh{color:#7fd0ff!important}
+html body .pt-hero .pt-pips i[style*=background]{background:linear-gradient(90deg,rgb(var(--m)),rgb(var(--l)))!important}
+html body #patternAdvice.pt-adv{background:color-mix(in srgb,var(--pc) 8%,transparent)!important;border-color:rgba(var(--m),.35)!important}
 </style>
 <body>
 
@@ -6721,7 +6808,7 @@ html body .cr3-p.s3.n{box-shadow:0 0 10px rgba(255,110,80,.45);background:rgba(2
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.360 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.367 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -19192,8 +19279,8 @@ function detectCandlePatterns(price,chg){
   const sIco=p=>p.strength==='Strong'?_ico('star','#ffc83a'):p.strength==='Moderate'?_ico('bolt','#ffc83a'):'';
   const top=patterns.find(p=>p.strength==='Strong')||patterns[0];
   const rest=patterns.filter(p=>p!==top);
-  const heroHtml=top?(()=>{const c=SC[top.signal]||Y;return `<div class="pt-hero" style="--pc:${c}"><div class="pt-hh"><span>TOP SIGNAL</span><span class="pt-str">${sIco(top)}${top.strength}</span></div><div class="pt-hb">${art(top,92,76)}<div class="pt-ht"><b style="color:${c}">${top.signal}</b><em>${top.name}</em>${pips(top,c)}</div></div><div class="pt-hd">${top.desc}</div></div>`;})():'';
-  const tiles=rest.map(p=>{const c=SC[p.signal]||Y;return `<div class="pt-tile" style="--pc:${c}"><div class="pt-th"><b>${p.name}</b><span style="color:${c};background:${c}22">${p.signal}</span></div><div class="pt-ta">${art(p,50,48)}</div>${pips(p,p.strength==='Weak'?'#cfd2e0':'#ffc83a')}<div class="pt-td">${p.desc}</div></div>`;}).join('');
+  const heroHtml=top?(()=>{const c=SC[top.signal]||Y;return `<div class="pt-hero pt-${top.signal.toLowerCase()}" style="--pc:${c}"><div class="pt-hh"><span>TOP SIGNAL</span><span class="pt-str">${sIco(top)}${top.strength}</span></div><div class="pt-hb">${art(top,92,76)}<div class="pt-ht"><b style="color:${c}">${top.signal}</b><em>${top.name}</em>${pips(top,c)}</div></div><div class="pt-hd">${top.desc}</div></div>`;})():'';
+  const tiles=rest.map(p=>{const c=SC[p.signal]||Y;return `<div class="pt-tile pt-${p.signal.toLowerCase()}" style="--pc:${c}"><div class="pt-th"><b>${p.name}</b><span style="color:${c};background:${c}22">${p.signal}</span></div><div class="pt-ta">${art(p,50,48)}</div>${pips(p,p.strength==='Weak'?'#cfd2e0':'#ffc83a')}<div class="pt-td">${p.desc}</div></div>`;}).join('');
   if(el)el.innerHTML=(heroHtml+(tiles?`<div class="pt-grid">${tiles}</div>`:''))||(()=>{
     /* v21.341 — สถานะไม่พบ pattern: จุดสถานะ + นับ 0/N + แถบแท่งเทียน H1 จริง (5 แท่งล่าสุดที่ถูกสแกนเน้นสี) */
     const ta=realTA,NB=21;let bars='';
