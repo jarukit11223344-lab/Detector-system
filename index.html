@@ -5219,6 +5219,27 @@ html body .tr2-tl .ax{color:#7f9bb8!important}
 html body .tr2-tl .h span{color:#8fb0cc!important}
 html body .tr2-tl .now{background:#fff!important;box-shadow:0 0 0 2px #ff9a20,0 0 8px #ff9a20!important}
 html body .tr2-tl{border-color:rgba(60,140,210,.4)!important}
+
+/* v21.378 — Session timeline ในพาเลตต์ภาพ 2 (อินดิโก–ม่วง–แมกเจนต้า–ชมพู) */
+html body .tr2-tl .bar{background-image:repeating-linear-gradient(90deg,rgba(170,140,255,.4) 0 1px,transparent 1px 5px)!important}
+html body .tr2-tl .now{box-shadow:0 0 0 2px #e23cd0,0 0 9px #e23cd0!important}
+html body .tr2-tl .ax,html body .tr2-tl .h span{color:#a99ad0!important}
+html body .tr2-tl{border-color:rgba(160,100,255,.42)!important}
+
+/* v21.379 — ไทม์ไลน์ Session: ลดความสว่างทั้งแท่ง */
+html body .tr2-tl .sg{box-shadow:none!important;filter:brightness(.68) saturate(.8)}
+html body .tr2-tl .bar{background-image:repeating-linear-gradient(90deg,rgba(170,140,255,.26) 0 1px,transparent 1px 5px)!important}
+html body .tr2-tl .now{box-shadow:0 0 0 2px rgba(226,60,208,.7),0 0 5px rgba(226,60,208,.5)!important;background:#e8e0ff!important}
+
+/* v21.380 — Edge Watch: แผง Gate-Miss */
+.ew-gm{margin-top:8px;padding:8px 11px 7px;border-radius:14px;border:1px solid rgba(148,163,184,.18);background:rgba(255,255,255,.02)}
+.ew-gm-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:5px}
+.ew-gm-h b{font-size:10.5px;font-weight:800;color:var(--t1)}.ew-gm-h b small{font-size:9px;font-weight:600;color:var(--t3)}
+.ew-gm-h span{font-size:9px;color:var(--t3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ew-gm-r{display:grid;grid-template-columns:78px 1fr auto 46px 58px;gap:6px;align-items:center;font-size:9.5px;padding:3px 0;border-top:1px solid rgba(148,163,184,.1);font-variant-numeric:tabular-nums}
+.ew-gm-r b{font-weight:700;color:var(--t1)}.ew-gm-r span{color:var(--t3)}.ew-gm-r em{font-style:normal;font-weight:800;text-align:right}
+.ew-gm-r i{font-style:normal;font-size:8.5px;font-weight:700;text-align:center;border:1px solid;border-radius:8px;padding:0 4px}
+.ew-gm-e,.ew-gm-n{font-size:9.5px;color:var(--t3);line-height:1.5}.ew-gm-n{margin-top:4px;font-size:8.5px}
 </style>
 <body>
 
@@ -6884,7 +6905,7 @@ html body .tr2-tl{border-color:rgba(60,140,210,.4)!important}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.377 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.380 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -8748,6 +8769,14 @@ async function generateQuickSignal(manual=false){
     if(!signalLocked){
       if(score<QS_THRESHOLD||adxBlocked||volBlocked||m15Blocked||newsBlocked||cbBlocked||htfBlocked||confirmBlocked){
         dir='WAIT';
+        try{ // v21.380 — Gate-Miss Tracker: Confluence ถึงเกณฑ์แต่ถูกด่านอื่นกัน
+          if(score>=QS_THRESHOLD){
+            const _g=[];
+            if(cbBlocked)_g.push('Circuit');if(htfBlocked)_g.push('HTF Lock');if(newsBlocked)_g.push('ข่าว');
+            if(adxBlocked)_g.push('ADX<18');if(volBlocked)_g.push('Vol อัดตัว');if(confirmBlocked)_g.push('แท่งยืนยัน');if(m15Blocked)_g.push('M15 สวน');
+            gmLog({dir:pickDir,entry,sl,score,gates:_g});
+          }
+        }catch(e){}
         const reasons=[];
         if(cbBlocked){
           reasons.push(`🛑 Circuit Breaker: ${cbStatus.todayR<=-CB_MAX_DAILY_LOSS_R?`ขาดทุนสะสมวันนี้ ${cbStatus.todayR.toFixed(1)}R`:`แพ้ติดกัน ${cbStatus.streak} ไม้`} — หยุดออกสัญญาณใหม่ วันนี้`);
@@ -11667,6 +11696,37 @@ function aiCheckOutcomes(price){
   if(ch){aiSave(a);try{window.edgeWatchRender&&window.edgeWatchRender();}catch(e){}}
 }
 (function(){const o=checkSignalOutcomes;checkSignalOutcomes=function(p){try{aiCheckOutcomes(p);}catch(e){}return o.apply(this,arguments);};})();
+
+// ═══ v21.380 — Gate-Miss Tracker · เก็บทุกครั้งที่ Confluence ถึงเกณฑ์ (≥ QS_THRESHOLD) แต่ถูกด่านอื่นกัน แล้วตามดูราคา 8 ชม.ตลาดเปิด
+// เพื่อตัดสินด้วยตัวเลขว่าด่านไหนกันถูก/กันพลาด · ผลสมมติแบบง่าย: แตะ +1.5R ก่อน = WIN(+1.5) · แตะ −1R ก่อน = LOSS(−1) · ไม่แตะทั้งคู่ = FLAT (R ปลาย ถูกบีบในช่วง −1..+1.5)
+// เก็บในเบราว์เซอร์นี้เท่านั้น ไม่กระทบการออกสัญญาณ/สถิติอื่น · R = ระยะ SL ที่สัญญาณคำนวณไว้ตอนถูกกัน
+const GM_HORIZON_MS=8*3600000,GM_TP_R=1.5,GM_SL_R=-1;
+function gmLoad(){try{return JSON.parse(localStorage.getItem('gtGateMiss')||'[]');}catch(e){return [];}}
+function gmSave(a){try{localStorage.setItem('gtGateMiss',JSON.stringify(a.slice(-300)));}catch(e){}}
+function gmLog(o){
+  if(!o||!o.entry||!o.sl||!(o.gates&&o.gates.length))return;
+  const rDist=Math.abs(o.entry-o.sl);if(!(rDist>0))return;
+  const a=gmLoad(),now=Date.now();
+  if(a.some(x=>x.dir===o.dir&&now-x.t<3600000))return; // หนึ่งรายการต่อทิศต่อชั่วโมง
+  a.push({id:now+Math.random().toString(36).slice(2,6),t:now,dir:o.dir,entry:o.entry,rd:rDist,score:+o.score.toFixed(1),gates:o.gates,maxR:0,minR:0,first:null,res:null,r:null});
+  gmSave(a);try{window.edgeWatchRender&&window.edgeWatchRender();}catch(e){}
+}
+function gmCheck(price){
+  if(!price||isMarketClosed())return;
+  const a=gmLoad();if(!a.some(x=>!x.res))return;
+  const now=Date.now();let ch=false;
+  a.forEach(x=>{
+    if(x.res)return;
+    const R=(x.dir==='BUY'?price-x.entry:x.entry-price)/x.rd;
+    if(R>x.maxR){x.maxR=R;ch=true;}if(R<x.minR){x.minR=R;ch=true;}
+    if(!x.first){if(R>=GM_TP_R){x.first='WIN';ch=true;}else if(R<=GM_SL_R){x.first='LOSS';ch=true;}}
+    if(x.first==='WIN'){x.res='WIN';x.r=GM_TP_R;ch=true;return;}
+    if(x.first==='LOSS'){x.res='LOSS';x.r=GM_SL_R;ch=true;return;}
+    if(getMarketOpenElapsedMs(x.t,now)>=GM_HORIZON_MS){x.res='FLAT';x.r=Math.max(GM_SL_R,Math.min(GM_TP_R,R));ch=true;}
+  });
+  if(ch){gmSave(a);try{window.edgeWatchRender&&window.edgeWatchRender();}catch(e){}}
+}
+(function(){const o=checkSignalOutcomes;checkSignalOutcomes=function(p){try{gmCheck(p);}catch(e){}return o.apply(this,arguments);};})();
 async function generateSignal(){
   const btn=document.getElementById('sigBtn'),res=document.getElementById('sigRes');
   if(!AI_BACKEND_READY){
@@ -18462,7 +18522,7 @@ function trLeanHTML(hs,adx,x){
 function trRing2(p,val,lbl,c1,c2,id){
   // v21.215 — วงตามภาพอ้างอิง: วงต่อเนื่อง + วงขีดด้านใน + ตัวเลขสีเดียวกับวง
   const R=40,C=2*Math.PI*R,pp=Math.max(.03,Math.min(1,p));
-  return `<div class="tr2-gi"><svg viewBox="0 0 100 100" class="tr2-svg"><defs><linearGradient id="tr2g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="tr2d${id}"><stop offset="0" stop-color="rgba(0,0,0,.15)"/><stop offset="1" stop-color="rgba(0,0,0,.5)"/></radialGradient></defs><circle cx="50" cy="50" r="33" fill="url(#tr2d${id})"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="${c1}" stroke-opacity=".16" stroke-width="8"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="url(#tr2g${id})" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C*pp).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 3px ${c2}) drop-shadow(0 0 8px ${c1}aa)"/><circle cx="50" cy="50" r="29" fill="none" stroke="${c2}" stroke-width="2" stroke-dasharray="3.4 2.4" stroke-opacity=".75"/><text x="50" y="58" text-anchor="middle" font-size="${String(val).length>3?21:25}" font-weight="700" fill="${c2}" style="filter:drop-shadow(0 0 4px ${c1}88)">${val}</text></svg><div class="tr2-rl">${(()=>{const L=String(lbl).split(' /');return `<b>${L[0]}</b>`+(L[1]!=null?`<span> /${L[1]}</span>`:'');})()}</div></div>`;
+  return `<div class="tr2-gi"><svg viewBox="0 0 100 100" class="tr2-svg"><defs><linearGradient id="tr2g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="tr2d${id}"><stop offset="0" stop-color="rgba(0,0,0,.15)"/><stop offset="1" stop-color="rgba(0,0,0,.5)"/></radialGradient></defs><circle cx="50" cy="50" r="33" fill="url(#tr2d${id})"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="${c1}" stroke-opacity=".16" stroke-width="8"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="url(#tr2g${id})" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C*pp).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 3px ${c2}) drop-shadow(0 0 8px ${c1}aa)"/><circle cx="50" cy="50" r="29" fill="none" stroke="${c2}" stroke-width="2" stroke-dasharray="3.4 2.4" stroke-opacity=".75"/><text x="50" y="58" text-anchor="middle" font-size="${/%$/.test(String(val))&&String(val).length>=3?19:String(val).length>3?21:25}" font-weight="700" fill="${c2}" style="filter:drop-shadow(0 0 4px ${c1}88)">${val}</text></svg><div class="tr2-rl">${(()=>{const L=String(lbl).split(' /');return `<b>${L[0]}</b>`+(L[1]!=null?`<span> /${L[1]}</span>`:'');})()}</div></div>`;
 }
 function trSessMini(){ // v21.215 — มินิไทม์ไลน์ 24 ชม. (เวลาไทย) ของเซสชันที่เปิดอยู่
   try{
@@ -18471,7 +18531,7 @@ function trSessMini(){ // v21.215 — มินิไทม์ไลน์ 24 �
     const dp=th<5||th>=21?'Night Time':th<12?'Morning':th<17?'Afternoon':'Evening';
     let segs='';
     SESS.forEach(se=>{const a=(se.o+7)%24,b=(se.c+7)%24,on=isOpen(se,n.getUTCHours());
-      const add=(x,y)=>{segs+=`<i class="sg" style="left:${x/24*100}%;width:${(y-x)/24*100}%;background:${{Sydney:'#3b5bff',Tokyo:'#ff9a20',London:'#18a8c4',"New York":'#ff4a1c'}[se.n]||se.col};opacity:${on?1:.4};box-shadow:0 0 6px ${{Sydney:'#3b5bff',Tokyo:'#ff9a20',London:'#18a8c4',"New York":'#ff4a1c'}[se.n]||se.col}"></i>`;};
+      const add=(x,y)=>{segs+=`<i class="sg" style="left:${x/24*100}%;width:${(y-x)/24*100}%;background:${{Sydney:'#5a4bff',Tokyo:'#9b3cf5',London:'#e23cd0',"New York":'#ff4f9a'}[se.n]||se.col};opacity:${on?1:.4};box-shadow:0 0 6px ${{Sydney:'#5a4bff',Tokyo:'#9b3cf5',London:'#e23cd0',"New York":'#ff4f9a'}[se.n]||se.col}"></i>`;};
       if(b>a)add(a,b);else{add(a,24);add(0,b);}});
     return `<div class="tr2-tl"><div class="h"><b>${open.length?open.join(' + '):'Off-hours'}</b><span>${dp}</span></div><div class="bar">${segs}<i class="now" style="left:${th/24*100}%"></i></div><div class="ax"><span>00:00</span><span>${p2(Math.floor(th))}:${p2(Math.floor(th%1*60))}</span><span>24:00</span></div></div>`;
   }catch(e){return '';}
@@ -20003,6 +20063,24 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
     var open=0;try{open=aiLoad().filter(function(x){return SIG_OPEN_STATUSES.indexOf(x.status)>=0;}).length;}catch(e){}
     return '<div class="ew-ai" title="'+v+'"><b>AI <small>(paper)</small></b><i class="ew-ai-d" style="background:'+col+';color:'+col+'"></i><div class="ew-ai-bar"><u style="width:'+pct.toFixed(1)+'%"></u></div><span>'+n+'/50'+(open?' · เปิด '+open:'')+'</span><em style="color:'+(n?col:'var(--t3)')+'">'+(n?fmt(a.avg):'—')+'</em></div>';
   }
+
+  /* v21.380 — Gate-Miss: ด่านไหนกันถูก/กันพลาด */
+  function gmPanel(){
+    var a=[];try{a=gmLoad();}catch(e){}
+    var done=a.filter(function(x){return x.res;}),pend=a.length-done.length;
+    var G={};done.forEach(function(x){x.gates.forEach(function(g){var o=G[g]||(G[g]={n:0,w:0,sum:0,sole:0});o.n++;if(x.res==='WIN')o.w++;o.sum+=x.r;if(x.gates.length===1)o.sole++;});});
+    var names=Object.keys(G).sort(function(p,q){return G[q].n-G[p].n;});
+    var f=function(v){return(v>=0?'+':'')+v.toFixed(2)+'R';};
+    var rows=names.map(function(g){
+      var o=G[g],avg=o.sum/o.n,col='var(--t3)',tag='เก็บข้อมูล';
+      if(o.n>=15){if(avg>0.25){col='#fbbf24';tag='กันพลาด?';}else if(avg<0){col='#34d399';tag='กันถูก';}else{col='#94a3b8';tag='กลางๆ';}}
+      return '<div class="ew-gm-r"><b>'+g+'</b><span>'+o.n+' ครั้ง'+(o.sole?' · เดี่ยว '+o.sole:'')+'</span><span>ชนะ '+Math.round(o.w/o.n*100)+'%</span><em style="color:'+col+'">'+f(avg)+'</em><i style="color:'+col+';border-color:'+col+'66">'+tag+'</i></div>';
+    }).join('');
+    var tot=done.length?done.reduce(function(s,x){return s+x.r;},0)/done.length:0;
+    return '<div class="ew-gm"><div class="ew-gm-h"><b>ไม้ที่ถูกด่านกัน <small>(Confluence ≥ เกณฑ์)</small></b><span>'+done.length+' ตัดสินแล้ว'+(pend?' · รอ '+pend:'')+(done.length?' · เฉลี่ย '+f(tot):'')+'</span></div>'
+      +(rows||'<div class="ew-gm-e">ยังไม่มีข้อมูล — จะบันทึกเองเมื่อ Confluence ถึงเกณฑ์แต่ถูกด่านอื่นกัน แล้วตามผล 8 ชม.ตลาดเปิด</div>')
+      +(rows?'<div class="ew-gm-n">R เป็นบวกมาก = ด่านนั้นอาจกันไม้ดี (พิจารณาผ่อน) · R ติดลบ = กันถูก · รอให้ ≥ 15 ครั้งต่อด่านก่อนสรุป</div>':'')+'</div>';
+  }
   function swInfo(){
     var sw=null;try{if(typeof _pmServer!=='undefined'&&_pmServer&&_pmServer.shadowWide)sw=_pmServer.shadowWide;}catch(e){}
     return sw;
@@ -20018,7 +20096,7 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
       if(sw){var n=+sw.n||0,avg=+sw.avgR||0,se=sw.se==null?0:+sw.se;swSt={since:{n:n,avg:avg,se:se},all:{n:n,avg:avg,se:se}};}
       else swSt={since:{n:0,avg:0,se:0},all:{n:0,avg:0,se:0}};
       var st=document.getElementById('ewStart');if(st)st.textContent='เริ่ม '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short'});
-      el.innerHTML='<div class="ew-grid">'+tile('H1 Quick Signal',stats(h1,t0,'h1'))+tile('M15 Entry (paper)',stats(m15,t0,'m15'))+tile('SL 2.0×ATR',swSt,{empty:!sw})+'</div>'+aiBar(stats(ai,t0,'h1'));
+      el.innerHTML='<div class="ew-grid">'+tile('H1 Quick Signal',stats(h1,t0,'h1'))+tile('M15 Entry (paper)',stats(m15,t0,'m15'))+tile('SL 2.0×ATR',swSt,{empty:!sw})+'</div>'+aiBar(stats(ai,t0,'h1'))+gmPanel();
       var nt=document.getElementById('ewNote');
       if(nt)nt.innerHTML='<div class="ew-note"><b>SL 2.0×ATR (shadow, เซิร์ฟเวอร์)</b><br>'+(sw?'กำลังเปิดอยู่ '+(+sw.open||0)+' ไม้ · เปรียบเทียบกับแถว H1 (SL 1.5×ATR) · ไม่เปิด Telegram/ไม่กระทบไม้จริง':'ยังไม่มีข้อมูล — ต้องอัปเดต Worker เวอร์ชันใหม่ก่อน (หรือรอโหลด Performance Monitor)')+'</div>';
     }catch(e){el.textContent='คำนวณไม่สำเร็จ';}
