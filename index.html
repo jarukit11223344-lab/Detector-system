@@ -6907,7 +6907,7 @@ html body .tr2-tl .now{box-shadow:0 0 0 2px rgba(226,60,208,.7),0 0 5px rgba(226
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.382 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.384 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -11296,7 +11296,7 @@ function renderSignalHistory(){
     const delBtn=`<button type="button" class="hr-del" onclick="deleteSignalHistoryEntry('${s.id}')" title="ลบรายการนี้ (เช่น ถ้าผลลัพธ์ผิดเพราะราคาผิดปกติ)" aria-label="ลบ">${HIST_TRASH}</button>`;
     return histRow({kind,dir:s.dir,entry:s.entry,tag:srcTag,meta:timeStr+(s.confluence!=null?' · Confluence '+s.confluence.toFixed(1)+'/10':''),lbl:st.lbl.replace(/^[^A-Za-z]+/,''),r:rVal,note:pendingNote,actions:journalBtn+delBtn});
   }).join('');
-  histPills('shList',HK);
+  histPills('shList',HK,arr.length); // v21.383 — รายการแสดงแค่ 15 ล่าสุด ป้ายบอก "ล่าสุด (15/24)" กันสับสนกับตัวเลข 24 ไม้ด้านบน
   renderSessionStats(arr);
   renderCircuitBreakerBanner();
   renderEquityCurve(arr);
@@ -11326,14 +11326,14 @@ function histRow(o){
     </div>
   </div>`;
 }
-function histPills(listId,rows){
+function histPills(listId,rows,total){
   const list=document.getElementById(listId);if(!list)return;
   let bar=document.getElementById(listId+'Pills');
   if(!bar){bar=document.createElement('div');bar.id=listId+'Pills';bar.className='hf-bar';list.parentNode.insertBefore(bar,list);}
   const cnt={all:rows.length,win:0,loss:0,pend:0};rows.forEach(k=>{if(cnt[k]!=null)cnt[k]++;});
   const cur=list.dataset.f||'all';
-  const defs=[['all','ทั้งหมด'],['win','WIN'],['loss','LOSS'],['pend','PENDING']];
-  bar.innerHTML=defs.map(([k,l])=>`<button type="button" class="hf-pill${cur===k?' on':''}" data-f="${k}" onclick="histFilter('${listId}','${k}')">${l}${k==='all'?' ('+cnt.all+')':cnt[k]?' '+cnt[k]:''}</button>`).join('');
+  const defs=[['all',(total&&total>rows.length)?'ล่าสุด':'ทั้งหมด'],['win','WIN'],['loss','LOSS'],['pend','PENDING']];
+  bar.innerHTML=defs.map(([k,l])=>`<button type="button" class="hf-pill${cur===k?' on':''}" data-f="${k}" onclick="histFilter('${listId}','${k}')">${l}${k==='all'?' ('+cnt.all+((total&&total>rows.length)?'/'+total:'')+')':cnt[k]?' '+cnt[k]:''}</button>`).join('');
   list.dataset.f=cur;
   let col='';try{col=localStorage.getItem('gtHistCol_'+listId)||'';}catch(e){}
   list.dataset.c=col?'1':'';
@@ -11767,6 +11767,7 @@ async function generateSignal(){
     if(!m){const dm=txt.match(/"direction"\s*:\s*"(BUY|SELL|WAIT)"/i);if(dm){const cm=txt.match(/"confidence"\s*:\s*(\d+)/),rm=txt.match(/"reason"\s*:\s*"([\s\S]*)$/);const rs=(rm?rm[1]:'').replace(/\\n/g,' ').replace(/"\s*\}?\s*$/,'').trim();m=[JSON.stringify({direction:dm[1].toUpperCase(),confidence:cm?+cm[1]:null,reason:rs?rs+(d.stop_reason==='max_tokens'?' …':''):''})];}}
     if(!m)throw new Error(txt?('ไม่พบ JSON ในคำตอบ: '+txt.slice(0,200)):('AI ไม่ส่งข้อความกลับมา (stop_reason: '+(d.stop_reason||'?')+') — กดลองใหม่อีกครั้ง'));
     const sig=JSON.parse(m[0]);
+    try{window._aiLast={key:aiTapKey(),t:Date.now()};}catch(e){} // v21.384
     // v21.339 — ตรวจผล + คำนวณ SL/TP จาก ATR เอง (SL=ATR×1.2, TP1=×1.8, TP2=×3.0 เหมือน Quick Signal · ขั้นต่ำตาม MIN_SL_FLOOR)
     let dirU=String(sig.direction||'').toUpperCase();dirU=dirU.includes('BUY')?'BUY':dirU.includes('SELL')?'SELL':'WAIT';
     let gateNote='';
@@ -11811,7 +11812,22 @@ async function generateSignal(){
 }
 
 // v20.61 — ปุ่ม Generate AI Signal เดิมถูกซ่อน: ใช้การ์ด "AI ANALYSIS" เป็นปุ่มแทน (ยังเรียก generateSignal() ตัวเดิม)
-function aiGenTap(){const b=document.getElementById('sigBtn');if(b&&!b.disabled)generateSignal();}
+/* v21.384 — ลดการเรียก Claude เปล่าๆ: (1) แท่ง H1 เดิมที่เพิ่งเรียกไปแล้ว → ถามก่อนเรียกซ้ำ (2) Confluence < เกณฑ์ และ ADX < 18 → ถามก่อน · กด "ตกลง" = เรียกตามปกติ ไม่ได้ปิดกั้น */
+function aiTapKey(){const t=realTA;if(!t||!t.closes||!t.closes.length)return '';const i=t.closes.length-1;return [t.closes.length,t.opens&&t.opens[i],t.highs&&t.highs[i],t.lows&&t.lows[i],t.closes[i]].join('|');}
+function aiGenTap(){
+  const b=document.getElementById('sigBtn');if(!b||b.disabled)return;
+  try{
+    const k=aiTapKey(),L=window._aiLast,sr=document.getElementById('sigRes'),dr=document.getElementById('srDir');
+    if(k&&L&&L.key===k&&sr&&sr.style.display!=='none'&&dr&&dr.textContent&&dr.textContent!=='ERROR'){
+      const hm=new Date(L.t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+      if(!confirm('แท่ง H1 นี้เรียก AI ไปแล้วเมื่อ '+hm+' ข้อมูลยังเหมือนเดิม ผลน่าจะไม่เปลี่ยน\n\nเรียกใหม่ (เสียเหรียญอีกครั้ง) ไหม?'))return;
+    }else{
+      const cf=window._lastConfluence,adx=realTA&&realTA.adx;
+      if(cf&&typeof cf.score==='number'&&typeof adx==='number'&&cf.score<QS_THRESHOLD&&adx<18&&!confirm('ตอนนี้ระบบยังไม่เข้าเกณฑ์ (Confluence '+cf.score.toFixed(1)+' < '+QS_THRESHOLD+' และ ADX '+adx.toFixed(1)+' < 18) AI มักตอบ WAIT\n\nเรียก AI ต่อไหม?'))return;
+    }
+  }catch(e){}
+  generateSignal();
+}
 (function(){
   const b=document.getElementById('sigBtn'),n=document.getElementById('aiGenNode');if(!b||!n)return;
   const lbl=document.getElementById('aiGenLbl'),sub=document.getElementById('aiGenSub');
