@@ -5240,6 +5240,8 @@ html body .tr2-tl .now{box-shadow:0 0 0 2px rgba(226,60,208,.7),0 0 5px rgba(226
 .ew-gm-r b{font-weight:700;color:var(--t1)}.ew-gm-r span{color:var(--t3)}.ew-gm-r em{font-style:normal;font-weight:800;text-align:right}
 .ew-gm-r i{font-style:normal;font-size:8.5px;font-weight:700;text-align:center;border:1px solid;border-radius:8px;padding:0 4px}
 .ew-gm-e,.ew-gm-n{font-size:9.5px;color:var(--t3);line-height:1.5}.ew-gm-n{margin-top:4px;font-size:8.5px}
+/* v21.381 */
+#patternAdvice strong{white-space:nowrap}
 </style>
 <body>
 
@@ -6905,7 +6907,7 @@ html body .tr2-tl .now{box-shadow:0 0 0 2px rgba(226,60,208,.7),0 0 5px rgba(226
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.380 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.381 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -19365,28 +19367,39 @@ function detectFVG(price,chg){
 function detectCandlePatterns(price,chg){
   const closes=realTA?.closes||[];
   const patterns=[];
-  if(closes.length>=3){
-    const c=closes[closes.length-1];
-    const c1=closes[closes.length-2];
-    const c2=closes[closes.length-3];
-    // Engulfing Bullish: c1 red, c bearish/bigger green
-    if(c1<closes[closes.length-2]&&c>c1&&Math.abs(c-c1)>Math.abs(c1-c2)*1.1){
-      patterns.push({name:'Bullish Engulfing',signal:'BUY',strength:'Strong',icon:'🕯️',col:'var(--green)',desc:'แท่งเทียนกลืนกินแท่งก่อน — momentum กลับตัวขึ้น'});
+  const _o=realTA?.opens||[],_h=realTA?.highs||[],_l=realTA?.lows||[];
+  const _n=closes.length;
+  if(_n>=8&&_o.length===_n&&_h.length===_n&&_l.length===_n){
+    /* v21.381 — ตรวจจับจาก OHLC ของแท่ง H1 ที่ "ปิดแล้ว" จริง (เดิมใช้แค่ราคาปิด จึงไม่เห็นไส้/สีแท่ง และ Engulfing ไม่เคยขึ้นเพราะเงื่อนไขเทียบค่าตัวเอง) */
+    const bar=k=>{const i=_n-1-k,o=_o[i],h=_h[i],l=_l[i],c=closes[i];const body=Math.abs(c-o),rg=Math.max(h-l,1e-9);return{o,h,l,c,body,rg,up:c>o,dn:c<o,uw:h-Math.max(o,c),lw:Math.min(o,c)-l};};
+    const b0=bar(0),b1=bar(1),b2=bar(2);
+    let avg=0;for(let k=0;k<14;k++)avg+=bar(k).rg;avg/=14;
+    const pushed=closes[_n-2]-closes[_n-5];            // ทิศทางก่อนแท่งล่าสุด (3 แท่ง)
+    const priorDown=pushed<-avg*0.4,priorUp=pushed>avg*0.4;
+    // Engulfing — ตัวแท่งกลืนตัวแท่งก่อนหน้า สีตรงข้าม และไม่เล็กกว่าปกติ
+    if(b1.dn&&b0.up&&b0.c>=b1.o&&b0.o<=b1.c&&b0.body>=b1.body&&b0.body>=avg*0.45){
+      patterns.push({name:'Bullish Engulfing',signal:'BUY',strength:'Strong',icon:'🕯️',col:'var(--green)',desc:'แท่งเขียวกลืนตัวแท่งแดงก่อนหน้า — momentum กลับตัวขึ้น'});
+    }else if(b1.up&&b0.dn&&b0.c<=b1.o&&b0.o>=b1.c&&b0.body>=b1.body&&b0.body>=avg*0.45){
+      patterns.push({name:'Bearish Engulfing',signal:'SELL',strength:'Strong',icon:'🕯️',col:'var(--red)',desc:'แท่งแดงกลืนตัวแท่งเขียวก่อนหน้า — momentum กลับตัวลง'});
     }
-    // Pin Bar / Hammer
-    const body=Math.abs(c-c1);
-    const totalRange=Math.abs(c-(c2||c));
-    if(totalRange>0&&body/totalRange<0.3){
-      const dir=c>c1?'BUY':'SELL';
-      patterns.push({name:dir==='BUY'?'Hammer (Pin Bar)':'Shooting Star',signal:dir,strength:'Moderate',icon:'📌',col:dir==='BUY'?'var(--green)':'var(--red)',desc:dir==='BUY'?'หาง long ด้านล่าง — rejection ที่ support':'หาง long ด้านบน — rejection ที่ resistance'});
-    }
-    // Doji
-    if(Math.abs(c-c1)<price*0.0005){
-      patterns.push({name:'Doji',signal:'WAIT',strength:'Weak',icon:'🔸',col:'var(--amber)',desc:'ตลาดลังเล — รอ candle ถัดไปยืนยันทิศทาง'});
-    }
-    // Morning/Evening Star
-    if(Math.abs(c1-c2)<price*0.001&&c>c2){
+    // Morning / Evening Star — แท่งใหญ่ → แท่งเล็ก → แท่งสวนทางที่ปิดเลยกึ่งกลางแท่งแรก
+    const mid2=(b2.o+b2.c)/2;
+    if(b2.dn&&b2.body>=avg*0.5&&b1.body<=b2.body*0.4&&b0.up&&b0.body>=avg*0.4&&b0.c>mid2){
       patterns.push({name:'Morning Star',signal:'BUY',strength:'Strong',icon:'⭐',col:'var(--green)',desc:'3-candle reversal pattern — สัญญาณ BUY แรง'});
+    }else if(b2.up&&b2.body>=avg*0.5&&b1.body<=b2.body*0.4&&b0.dn&&b0.body>=avg*0.4&&b0.c<mid2){
+      patterns.push({name:'Evening Star',signal:'SELL',strength:'Strong',icon:'🌙',col:'var(--red)',desc:'3-candle reversal pattern — สัญญาณ SELL แรง'});
+    }
+    // Hammer / Shooting Star — ไส้ยาว ≥2 เท่าตัวแท่ง ตัวแท่งเล็ก และต้องมีเทรนด์นำมาก่อน
+    if(b0.rg>=avg*0.6&&b0.body<=b0.rg*0.4){
+      if(b0.lw>=b0.body*2&&b0.uw<=b0.body+b0.rg*0.1&&priorDown){
+        patterns.push({name:'Hammer (Pin Bar)',signal:'BUY',strength:'Moderate',icon:'📌',col:'var(--green)',desc:'ไส้ล่างยาว หลังขาลง — แรงขายถูกดันกลับ'});
+      }else if(b0.uw>=b0.body*2&&b0.lw<=b0.body+b0.rg*0.1&&priorUp){
+        patterns.push({name:'Shooting Star',signal:'SELL',strength:'Moderate',icon:'📌',col:'var(--red)',desc:'ไส้บนยาว หลังขาขึ้น — แรงซื้อถูกดันกลับ'});
+      }
+    }
+    // Doji — เปิด≈ปิด
+    if(!patterns.some(p=>p.name==='Hammer (Pin Bar)'||p.name==='Shooting Star')&&b0.rg>=avg*0.5&&b0.body<=b0.rg*0.1){
+      patterns.push({name:'Doji',signal:'WAIT',strength:'Weak',icon:'🔸',col:'var(--amber)',desc:'ตลาดลังเล — รอ candle ถัดไปยืนยันทิศทาง'});
     }
   }else{
     // Fallback estimate
@@ -19397,7 +19410,7 @@ function detectCandlePatterns(price,chg){
   const el=document.getElementById('patternList');
   const ct=document.getElementById('patternCount');
   const advEl=document.getElementById('patternAdvice');
-  if(ct)ct.textContent=patterns.length?`${patterns.length} found`:'Scanning';
+  if(ct)ct.textContent=patterns.length?`H1 · ${patterns.length} found`:'H1 · Scanning';
   const SC={BUY:'#2fd86a',SELL:'#ff5a38',WAIT:'#ffd60a'};
   const cdl=(x,w1,w2,b1,b2,col)=>`<line x1="${x}" y1="${w1}" x2="${x}" y2="${w2}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/><rect x="${x-7}" y="${b1}" width="14" height="${b2-b1}" rx="3.5" fill="${col}"/>`;
   const G='#2fd86a',R='#ff5a38',Y='#ffd60a',W='#d3d6e4';
@@ -19405,6 +19418,8 @@ function detectCandlePatterns(price,chg){
     const n=p.name;let g;
     if(n==='Morning Star')g=cdl(20,8,68,14,56,R)+cdl(50,38,72,48,58,W)+cdl(80,12,54,16,48,G);
     else if(n==='Bullish Engulfing')g=cdl(34,30,64,38,56,R)+cdl(68,8,72,14,64,G);
+    else if(n==='Evening Star')g=cdl(20,8,68,14,56,G)+cdl(50,10,44,18,32,W)+cdl(80,12,70,22,64,R);
+    else if(n==='Bearish Engulfing')g=cdl(34,8,72,14,64,G)+cdl(68,30,64,38,56,R);
     else if(n==='Hammer (Pin Bar)')g=cdl(50,8,74,14,32,G);
     else if(n==='Shooting Star')g=cdl(50,6,72,48,66,R);
     else if(n==='Doji'||p.signal==='WAIT')g=`<line x1="50" y1="10" x2="50" y2="70" stroke="${Y}" stroke-width="3.2" stroke-linecap="round"/><rect x="39" y="38" width="22" height="4" rx="2" fill="${Y}"/>`;
@@ -19415,7 +19430,7 @@ function detectCandlePatterns(price,chg){
   const sIco=p=>p.strength==='Strong'?_ico('star','#ffc83a'):p.strength==='Moderate'?_ico('bolt','#ffc83a'):'';
   const top=patterns.find(p=>p.strength==='Strong')||patterns[0];
   const rest=patterns.filter(p=>p!==top);
-  const heroHtml=top?(()=>{const c=SC[top.signal]||Y;return `<div class="pt-hero pt-${top.signal.toLowerCase()}" style="--pc:${c}"><div class="pt-hh"><span>TOP SIGNAL</span><span class="pt-str">${sIco(top)}${top.strength}</span></div><div class="pt-hb">${art(top,92,76)}<div class="pt-ht"><b style="color:${c}">${top.signal}</b><em>${top.name}</em>${pips(top,c)}</div></div><div class="pt-hd">${top.desc}</div></div>`;})():'';
+  const heroHtml=top?(()=>{const c=SC[top.signal]||Y;return `<div class="pt-hero pt-${top.signal.toLowerCase()}" style="--pc:${c}"><div class="pt-hh"><span>TOP SIGNAL · H1</span><span class="pt-str">${sIco(top)}${top.strength}</span></div><div class="pt-hb">${art(top,92,76)}<div class="pt-ht"><b style="color:${c}">${top.signal}</b><em>${top.name}</em>${pips(top,c)}</div></div><div class="pt-hd">${top.desc}</div></div>`;})():'';
   const tiles=rest.map(p=>{const c=SC[p.signal]||Y;return `<div class="pt-tile pt-${p.signal.toLowerCase()}" style="--pc:${c}"><div class="pt-th"><b>${p.name}</b><span style="color:${c};background:${c}22">${p.signal}</span></div><div class="pt-ta">${art(p,50,48)}</div>${pips(p,p.strength==='Weak'?'#cfd2e0':'#ffc83a')}<div class="pt-td">${p.desc}</div></div>`;}).join('');
   if(el)el.innerHTML=(heroHtml+(tiles?`<div class="pt-grid">${tiles}</div>`:''))||(()=>{
     /* v21.341 — สถานะไม่พบ pattern: จุดสถานะ + นับ 0/N + แถบแท่งเทียน H1 จริง (5 แท่งล่าสุดที่ถูกสแกนเน้นสี) */
