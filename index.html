@@ -6907,7 +6907,7 @@ html body .tr2-tl .now{box-shadow:0 0 0 2px rgba(226,60,208,.7),0 0 5px rgba(226
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.381 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.382 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -13700,7 +13700,7 @@ function computeSmcSeriesForBacktest(c,h,l,o){
     sweepDirArr[i]=(i-lastSweepBar<=SMC_SWEEP_STALE_BARS)?lastSweepDir:null;
 
     // ── FVG: computeFVGFor คุมหน้าต่างเองอยู่แล้ว (20 แท่งล่าสุดของอาเรย์ที่ป้อน หลังแก้บั๊กด้านบน) ──
-    const fvgZones=computeFVGFor(c.slice(wStart,i+1),price);
+    const fvgZones=computeFVGFor(c.slice(wStart,i+1),price,{highs:h.slice(wStart,i+1),lows:l.slice(wStart,i+1)});
     fvgNearArr[i]=fvgZones.some(z=>!z.filled&&z.proximity<30); // เกณฑ์ "NEAR" เดียวกับการ์ดสด (proximity<30)
   }
   // ── Order Block: เรียก computeOrderBlocksFor ตรงๆ ด้วย opens จริงจาก Yahoo (ดึงเพิ่มใน fetchBacktestCandles
@@ -13843,7 +13843,7 @@ function simulateBacktestTrades(c,h,l,t,series,threshold,htf,smc,tf,v,weights,ad
     const start=Math.max(0,hp-99); // bound 100 แท่ง H4 ล่าสุดเหมือน SMC H1 กันคำนวณช้าเกินไป
     const closes=htf.h4.c.slice(start,hp+1),highs=htf.h4.h.slice(start,hp+1),lows=htf.h4.l.slice(start,hp+1),opens=(htf.h4.o||[]).slice(start,hp+1);
     const obZones=computeOrderBlocksFor({opens,highs,lows,closes},price);
-    const fvgZones=computeFVGFor(closes,price).filter(z=>!z.filled);
+    const fvgZones=computeFVGFor(closes,price,{highs,lows}).filter(z=>!z.filled);
     h4ZoneCache={ptr:hp,ob:obZones[0]||null,fvg:fvgZones.sort((a,b)=>a.proximity-b.proximity)[0]||null};
     return h4ZoneCache;
   }
@@ -16976,7 +16976,7 @@ function evalConfluence(price,chg,forceDir){
   // Alignment ด้านบน) ยังคง cap คะแนนไว้ที่ 2 เท่าเดิมเป๊ะ (maxRaw = weight*2 ทั้งสูตร ห้ามเกิน ไม่งั้นตัวนี้จะ
   // ได้สัดส่วนคะแนนเกินหน้าตัวอื่นแบบไม่ตั้งใจ) แค่จัดลำดับชั้นใหม่ให้ H4 ยืนยันมีผลจริง
   {
-    const fvgH4Zones=realTA_H4?computeFVGFor(realTA_H4.closes,price).filter(z=>!z.filled):[];
+    const fvgH4Zones=realTA_H4?computeFVGFor(realTA_H4.closes,price,{highs:realTA_H4.highs,lows:realTA_H4.lows}).filter(z=>!z.filled):[];
     const fvgH4Near=fvgH4Zones.sort((a,b)=>a.proximity-b.proximity)[0];
     const fvgH4Aligned=fvgH4Near&&fvgH4Near.proximity<30&&((isBull&&fvgH4Near.type==='Bullish')||(!isBull&&fvgH4Near.type==='Bearish'));
     if(smcBonus.fvgNear&&fvgH4Aligned){
@@ -18911,7 +18911,7 @@ function _trRoomBlocked(h4,i,dir,price,atr){
   const ta={opens:h4.o.slice(w,i+1),highs:h4.h.slice(w,i+1),lows:h4.l.slice(w,i+1),closes:h4.c.slice(w,i+1)};
   const need=atr*TR_CHANDELIER_MULT*TR_ROOM_R;
   let zs=[];
-  try{zs=[...computeOrderBlocksFor(ta,price),...computeFVGFor(ta.closes,price).filter(z=>!z.filled)];}catch(e){return false;}
+  try{zs=[...computeOrderBlocksFor(ta,price),...computeFVGFor(ta.closes,price,{highs:ta.highs,lows:ta.lows}).filter(z=>!z.filled)];}catch(e){return false;}
   return zs.some(z=>dir==='BUY'?(z.type==='Bearish'&&z.bot>price&&z.bot-price<need):(z.type==='Bullish'&&z.top<price&&price-z.top<need));
 }
 function simulateTrendRiderTrades(h4,d1,opts){
@@ -19190,9 +19190,26 @@ function computeOrderBlocksFor(ta,price){
   }
   return obZones.filter(z=>!z.mitigated).sort((a,b)=>a.proximity-b.proximity);
 }
-function computeFVGFor(closes,price){
+function computeFVGFor(closes,price,hl){
   const fvgZones=[];
   if(!closes||closes.length<3||!price)return fvgZones;
+  /* v21.382 — ถ้าส่ง hl={highs,lows} (ยาวเท่า closes) จะหา FVG "ช่องว่างจริง" ระหว่างไส้แท่งที่ 1 กับแท่งที่ 3
+     (Bullish: low[i] > high[i-2] · Bearish: high[i] < low[i-2]) แทนการเทียบราคาปิด — ไม่ส่งมาก็ใช้วิธีเดิม */
+  if(hl&&hl.highs&&hl.lows&&hl.highs.length===closes.length&&hl.lows.length===closes.length){
+    const H=hl.highs,L=hl.lows,n=closes.length;
+    let ra=0,rc=0;for(let k=Math.max(0,n-14);k<n;k++){const r=H[k]-L[k];if(isFinite(r)){ra+=r;rc++;}}
+    ra=rc?ra/rc:0;
+    const gt=ra?ra*0.15:price*0.0003,pd=ra?ra*3:price*0.005;
+    for(let i=Math.max(2,n-20);i<n;i++){
+      let top=null,bot=null,bull=false;
+      if(L[i]>H[i-2]&&L[i]-H[i-2]>gt){bull=true;top=L[i];bot=H[i-2];}
+      else if(H[i]<L[i-2]&&L[i-2]-H[i]>gt){bull=false;top=L[i-2];bot=H[i];}
+      else continue;
+      const mid=(top+bot)/2;
+      fvgZones.push({type:bull?'Bullish':'Bearish',top,bot,mid,gap:top-bot,proximity:(Math.abs(price-mid)/pd)*100,filled:price>=bot&&price<=top,age:n-i});
+    }
+    return fvgZones.sort((a,b)=>a.proximity-b.proximity);
+  }
   // ⚠️ FIX — เหตุผลเดียวกับ computeOrderBlocksFor ด้านบน (threshold เดิมเป็น %คงที่ของราคา ไม่สเกลตาม TF) แต่
   // ฟังก์ชันนี้ signature รับแค่ closes (ไม่มี highs/lows) เลยคำนวณ ATR จริงไม่ได้ — ใช้ค่าเฉลี่ย |close-to-close
   // diff| ย้อนหลัง 14 แท่งแทน (volProxy) เป็น proxy ของความผันผวนที่สเกลถูกต้องตาม TF เหมือนกัน แค่หยาบกว่า ATR
@@ -19260,7 +19277,7 @@ function renderMultiTFSMC(price){
     return;
   }
   const obH4=computeOrderBlocksFor(realTA_H4,price).slice(0,2);
-  const fvgH4=computeFVGFor(realTA_H4.closes,price).filter(z=>!z.filled).slice(0,2);
+  const fvgH4=computeFVGFor(realTA_H4.closes,price,{highs:realTA_H4.highs,lows:realTA_H4.lows}).filter(z=>!z.filled).slice(0,2);
   const zones=[
     ...obH4.map(z=>({...z,kind:'Order Block'})),
     ...fvgH4.map(z=>({...z,kind:'FVG'})),
@@ -19272,7 +19289,7 @@ function renderMultiTFSMC(price){
   }
   // v20.79 — โซน H4 ที่ซ้อนทับโซน H1 (OB/FVG) = confluence สูงสุด → ติดป้าย ⭐
   let h1z=[];
-  try{h1z=[...computeOrderBlocksFor(realTA,price),...computeFVGFor(realTA.closes,price).filter(z=>!z.filled)];}catch(e){}
+  try{h1z=[...computeOrderBlocksFor(realTA,price),...computeFVGFor(realTA.closes,price,{highs:realTA.highs,lows:realTA.lows}).filter(z=>!z.filled)];}catch(e){}
   el.innerHTML=zones.map(z=>{
     const ov=h1z.some(h=>Math.min(+h.top,+z.top)>=Math.max(+h.bot,+z.bot));
     return mtfZoneHtml({...z,overlap:ov},price);
@@ -19339,7 +19356,7 @@ function detectFVG(price,chg){
   let fvgZones=[];
   // Detect from real candle data if available
   if(closes.length>=3){
-    fvgZones=computeFVGFor(closes,price).map(z=>({...z,top:z.top.toFixed(2),bot:z.bot.toFixed(2),mid:z.mid.toFixed(2),gap:z.gap.toFixed(2)}));
+    fvgZones=computeFVGFor(closes,price,{highs:realTA?.highs,lows:realTA?.lows}).map(z=>({...z,top:z.top.toFixed(2),bot:z.bot.toFixed(2),mid:z.mid.toFixed(2),gap:z.gap.toFixed(2)}));
   }else{
     // Fallback: simulate based on recent price action
     const baseGap=price*0.0018;
