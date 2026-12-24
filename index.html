@@ -5242,6 +5242,26 @@ html body .tr2-tl .now{box-shadow:0 0 0 2px rgba(226,60,208,.7),0 0 5px rgba(226
 .ew-gm-e,.ew-gm-n{font-size:9.5px;color:var(--t3);line-height:1.5}.ew-gm-n{margin-top:4px;font-size:8.5px}
 /* v21.381 */
 #patternAdvice strong{white-space:nowrap}
+/* v21.385 — ป้าย "พร้อมถาม AI" */
+.ai-rdy-w{display:flex;justify-content:center;margin-top:8px}
+.ai-rdy{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.2px;padding:3px 11px;border-radius:999px;border:1px solid transparent;line-height:1.5}
+.ai-rdy::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.ai-rdy.go{background:rgba(0,240,160,.08);color:var(--green);border-color:rgba(0,240,160,.18)}
+.ai-rdy.go::before{box-shadow:0 0 6px currentColor}
+.ai-rdy.no{background:rgba(255,255,255,.04);color:var(--t3);border-color:rgba(255,255,255,.1)}
+.ai-rdy.done{background:rgba(180,140,252,.08);color:var(--violet);border-color:rgba(180,140,252,.18)}
+/* v21.386 — Performance Monitor: สัดส่วนสมดุลทั้งการ์ด (กล่อง จริง/Backtest สูงเท่ากัน · แถว Shadow กระชับ ตัวเลขขนาดเดียวกับส่วนบน) */
+#pmCard .pm-rl{height:16px;line-height:16px;display:flex;align-items:center;margin-bottom:4px!important}
+#pmCard .pm-vs{align-items:stretch}
+#pmCard .pm-diff{align-self:center;font-size:10px}
+#pmCard .pm-rn{font-size:10.5px}
+#pmCard .pm-ra{font-size:13.5px}
+#pmShadow .pm-t{gap:3px}
+#pmShadow .pm-r{grid-template-columns:54px 32px 1fr 50px;gap:7px;padding:1px 6px;font-size:11px}
+#pmShadow .pm-n{font-size:12px;padding:1px 0;width:28px;min-width:28px;box-sizing:border-box;border-radius:9px}
+#pmShadow .pm-bar{height:7px}
+#pmShadow .pm-w em{font-size:10.5px;min-width:30px}
+#pmShadow .pm-rv{font-size:12px}
 </style>
 <body>
 
@@ -6058,6 +6078,7 @@ html body .tr2-tl .now{box-shadow:0 0 0 2px rgba(226,60,208,.7),0 0 5px rgba(226
     </div>
     <div class="ai-ttl" id="aiGenLbl">AI ANALYSIS</div>
     <div class="ai-sub" id="aiGenSub">Claude Sonnet · Gold Expert · แตะเพื่อ Generate Signal</div>
+    <div class="ai-rdy-w"><span id="aiReady" class="ai-rdy" style="display:none"></span></div>
   </div>
   <div class="ai-leg">
     <span onclick="showAIInputDetail('price')"><i style="background:#ffd60a"></i>Price</span>
@@ -6907,7 +6928,7 @@ html body .tr2-tl .now{box-shadow:0 0 0 2px rgba(226,60,208,.7),0 0 5px rgba(226
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.384 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.386 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -11767,7 +11788,7 @@ async function generateSignal(){
     if(!m){const dm=txt.match(/"direction"\s*:\s*"(BUY|SELL|WAIT)"/i);if(dm){const cm=txt.match(/"confidence"\s*:\s*(\d+)/),rm=txt.match(/"reason"\s*:\s*"([\s\S]*)$/);const rs=(rm?rm[1]:'').replace(/\\n/g,' ').replace(/"\s*\}?\s*$/,'').trim();m=[JSON.stringify({direction:dm[1].toUpperCase(),confidence:cm?+cm[1]:null,reason:rs?rs+(d.stop_reason==='max_tokens'?' …':''):''})];}}
     if(!m)throw new Error(txt?('ไม่พบ JSON ในคำตอบ: '+txt.slice(0,200)):('AI ไม่ส่งข้อความกลับมา (stop_reason: '+(d.stop_reason||'?')+') — กดลองใหม่อีกครั้ง'));
     const sig=JSON.parse(m[0]);
-    try{window._aiLast={key:aiTapKey(),t:Date.now()};}catch(e){} // v21.384
+    try{window._aiLast={key:aiTapKey(),t:Date.now()};aiReadyUpdate();}catch(e){} // v21.384
     // v21.339 — ตรวจผล + คำนวณ SL/TP จาก ATR เอง (SL=ATR×1.2, TP1=×1.8, TP2=×3.0 เหมือน Quick Signal · ขั้นต่ำตาม MIN_SL_FLOOR)
     let dirU=String(sig.direction||'').toUpperCase();dirU=dirU.includes('BUY')?'BUY':dirU.includes('SELL')?'SELL':'WAIT';
     let gateNote='';
@@ -11813,6 +11834,23 @@ async function generateSignal(){
 
 // v20.61 — ปุ่ม Generate AI Signal เดิมถูกซ่อน: ใช้การ์ด "AI ANALYSIS" เป็นปุ่มแทน (ยังเรียก generateSignal() ตัวเดิม)
 /* v21.384 — ลดการเรียก Claude เปล่าๆ: (1) แท่ง H1 เดิมที่เพิ่งเรียกไปแล้ว → ถามก่อนเรียกซ้ำ (2) Confluence < เกณฑ์ และ ADX < 18 → ถามก่อน · กด "ตกลง" = เรียกตามปกติ ไม่ได้ปิดกั้น */
+/* v21.385 — ป้ายบอกว่าควรกดตอนไหม: ใช้คะแนน H1 เดียวกับ Quick Signal (window._lastBS) ไม่ใช่คะแนนของ TF ที่เลือกดูในการ์ด Confluence */
+function aiH1Score(){try{const b=window._lastBS;if(b&&Date.now()-b.ts<180000)return Math.max(b.h1b,b.h1s);const c=window._lastConfluence;if(typeof csTF!=='undefined'&&csTF==='H1'&&c&&Date.now()-c.ts<180000)return c.score;}catch(e){}return null;}
+function aiReadyUpdate(){
+  const el=document.getElementById('aiReady');if(!el)return;
+  try{
+    const sc=aiH1Score(),adx=realTA&&realTA.adx;
+    if(sc==null||typeof adx!=='number'||!isFinite(adx)||(typeof isMarketClosed==='function'&&isMarketClosed())){el.style.display='none';return;}
+    const thr=QS_THRESHOLD,asked=window._aiLast&&window._aiLast.key&&window._aiLast.key===aiTapKey();
+    let cls,txt;
+    if(sc<thr-0.5){cls='no';txt='ยังไม่ต้องกด · Confluence '+sc.toFixed(1)+'/'+thr;}
+    else if(adx<18){cls='no';txt='ยังไม่ต้องกด · ADX '+adx.toFixed(0)+' < 18';}
+    else if(asked){cls='done';txt='ถามแล้วในแท่งนี้';}
+    else{cls='go';txt='พร้อมถาม AI';}
+    el.className='ai-rdy '+cls;el.textContent=txt;el.style.display='';
+  }catch(e){el.style.display='none';}
+}
+setInterval(aiReadyUpdate,4000);setTimeout(aiReadyUpdate,1500);
 function aiTapKey(){const t=realTA;if(!t||!t.closes||!t.closes.length)return '';const i=t.closes.length-1;return [t.closes.length,t.opens&&t.opens[i],t.highs&&t.highs[i],t.lows&&t.lows[i],t.closes[i]].join('|');}
 function aiGenTap(){
   const b=document.getElementById('sigBtn');if(!b||b.disabled)return;
@@ -11822,8 +11860,8 @@ function aiGenTap(){
       const hm=new Date(L.t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
       if(!confirm('แท่ง H1 นี้เรียก AI ไปแล้วเมื่อ '+hm+' ข้อมูลยังเหมือนเดิม ผลน่าจะไม่เปลี่ยน\n\nเรียกใหม่ (เสียเหรียญอีกครั้ง) ไหม?'))return;
     }else{
-      const cf=window._lastConfluence,adx=realTA&&realTA.adx;
-      if(cf&&typeof cf.score==='number'&&typeof adx==='number'&&cf.score<QS_THRESHOLD&&adx<18&&!confirm('ตอนนี้ระบบยังไม่เข้าเกณฑ์ (Confluence '+cf.score.toFixed(1)+' < '+QS_THRESHOLD+' และ ADX '+adx.toFixed(1)+' < 18) AI มักตอบ WAIT\n\nเรียก AI ต่อไหม?'))return;
+      const h1s=aiH1Score(),adx=realTA&&realTA.adx;
+      if(h1s!=null&&typeof adx==='number'&&h1s<QS_THRESHOLD&&adx<18&&!confirm('ตอนนี้ระบบยังไม่เข้าเกณฑ์ (Confluence '+h1s.toFixed(1)+' < '+QS_THRESHOLD+' และ ADX '+adx.toFixed(1)+' < 18) AI มักตอบ WAIT\n\nเรียก AI ต่อไหม?'))return;
     }
   }catch(e){}
   generateSignal();
