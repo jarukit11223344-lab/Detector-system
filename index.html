@@ -5328,6 +5328,21 @@ html body #secDailyPlan .dp-cd{height:4px}
 .hg.ghost .hg-mid b{color:#8a93b8}
 /* v21.391 — Confluence History: กรอบ 4 ช่องสถิติสีเดียวกับกล่อง NEXT ของ Kill Zone (ม่วง-น้ำเงิน) */
 html body .csh-ring,html body .csh-t{--h0:#a98bff;--h1:#5b7bff;border:1px solid color-mix(in srgb,var(--h0) 45%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--h0) 15%,transparent),color-mix(in srgb,var(--h1) 8%,transparent) 60%,rgba(10,16,24,.25))}
+/* v21.392 — Risk Calculator: สีจากภาพอ้างอิง (น้ำเงิน-ม่วง-แมเจนต้า-ชมพูนีออน) พื้นการ์ดเดิม */
+html body .section-card:has(#cAcc) .rc-src button.on{background:linear-gradient(135deg,#5b4df0,#a63cff 55%,#ff3fc0)!important;box-shadow:0 0 14px rgba(170,70,255,.5)!important}
+html body .rc-rsk{background:linear-gradient(150deg,rgba(150,70,255,.2),rgba(40,20,90,.28) 70%)!important}
+html body .rc-rsk .cinp{color:#e08cff!important;text-shadow:0 0 14px rgba(200,80,255,.45)!important}
+html body .rc-ent{border-left-color:#7a6bff!important}
+html body .rc-stp{border-left-color:#ff3fb4!important}
+html body .rc-stp .cinp{color:#ff7ad0!important}
+html body .section-card:has(#cAcc) .risk-pills .rp-r i::after{background:linear-gradient(180deg,#8b5cff,#ff3fc0)!important;box-shadow:0 0 9px -1px rgba(200,70,255,.65)!important}
+html body .section-card:has(#cAcc) .risk-pills .rp-t span:last-child{color:#d9a8ff!important}
+html body #kellyHint .kl-ring{background:conic-gradient(#6a5cff,#ff3fc0 calc(var(--p)*360deg),rgba(255,255,255,.08) 0)!important}
+html body .rc-calc{background:linear-gradient(90deg,#4f46ff,#9b3cff 50%,#ff3fc0)!important;box-shadow:0 0 16px -2px rgba(160,70,255,.6)!important}
+html body .rc-ring .cd-fill{background:conic-gradient(#b05cff calc(var(--p,1)*360deg),rgba(255,255,255,.07) 0)!important}
+html body .rc-refresh{border-color:rgba(170,110,255,.4)!important;background:linear-gradient(180deg,#1f1238,#150e2a)!important;color:#d9a8ff!important}
+html body #secRiskCalc .cres .crb:nth-child(2) .crv{background:linear-gradient(90deg,#ff3fc0,#ff8ad8)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 0 8px rgba(255,63,192,.4))!important}
+html body #secRiskCalc .cres .crb:nth-child(3) .crv{background:linear-gradient(90deg,#5a8bff,#b08cff)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 0 8px rgba(110,130,255,.4))!important}
 </style>
 <body>
 
@@ -6994,7 +7009,7 @@ html body .csh-ring,html body .csh-t{--h0:#a98bff;--h1:#5b7bff;border:1px solid 
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.391 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.392 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
