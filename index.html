@@ -5323,6 +5323,9 @@ html body #secDailyPlan .dp-cbw{gap:8px}
 html body #secDailyPlan .dp-cb>span,html body #secDailyPlan .dp-cb>em{font-size:8.5px}
 html body #secDailyPlan .dp-cb .dp-caps i{height:5px}
 html body #secDailyPlan .dp-cd{height:4px}
+/* v21.390 */
+.hg.ghost{--c1:#8a93b8;--c2:#5a6288;--c3:#8a93b8;--cg:transparent;opacity:.38;border-style:dashed;border-color:rgba(255,255,255,.16)!important;box-shadow:none;filter:saturate(.4)}
+.hg.ghost .hg-mid b{color:#8a93b8}
 </style>
 <body>
 
@@ -6989,7 +6992,7 @@ html body #secDailyPlan .dp-cd{height:4px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.389 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.390 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -19406,6 +19409,15 @@ function hzHtml(z,price){
   <div class="hg-mid"><em>MID</em><b>${mid.toFixed(2)}</b><span>${dTxt} · กว้าง ${(top-bot).toFixed(1)}</span></div>
   <div class="hg-c">${z.overlap?'<u>ซ้อน H1</u>':''}${near?'<u class="nr">⚡ NEAR</u>':''}</div></div>`;
 }
+/* v21.390 — กล่องที่ 4 แบบจาง (เมื่อพบ 3 โซน) เพื่อให้กริดครบ 2×2 */
+function hzGhost(){
+  const CX=60,CY=60,R=46,A0=200,SW=220,rad=Math.PI/180;
+  const pt=f=>{const g=(A0-SW*f)*rad;return [CX+R*Math.cos(g),CY-R*Math.sin(g)];};
+  const p0=pt(0),p1=pt(1);
+  return `<div class="hg ghost"><div class="hg-h"><div class="hg-t"><b>— H4 ZONE</b><small>รอโซนใหม่</small></div></div>
+  <svg class="hg-g" viewBox="0 6 120 62"><path d="M${p0[0].toFixed(1)} ${p0[1].toFixed(1)}A${R} ${R} 0 1 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9" stroke-linecap="round"/></svg>
+  <div class="hg-mid"><em>MID</em><b>—</b><span>ยังไม่พบโซนที่ active</span></div><div class="hg-c"><u>ว่าง</u></div></div>`;
+}
 function mtfZoneHtml(z,price){try{return hzHtml(z,price);}catch(e){return '';}}
 function renderMultiTFSMC(price){
   const el=document.getElementById('mtfSmcList');
@@ -19433,7 +19445,7 @@ function renderMultiTFSMC(price){
   el.innerHTML=zones.map(z=>{
     const ov=h1z.some(h=>Math.min(+h.top,+z.top)>=Math.max(+h.bot,+z.bot));
     return mtfZoneHtml({...z,overlap:ov},price);
-  }).join('');
+  }).join('')+(zones.length===3?hzGhost():'');
 }
 // v20.68 — การ์ด zone แบบ price-ladder (FVG + Order Block ใช้ร่วมกัน)
 function zoneCardHtml(z,label,price,tf){
