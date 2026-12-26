@@ -5400,6 +5400,60 @@ html body #secDailyPlan .dp-hero.v2{grid-template-columns:minmax(0,1fr) 124px mi
 .dh-cb{display:flex;justify-content:space-between;gap:6px;font-size:8.5px;margin-top:3px;width:100%}
 .dh-cb span{color:#8e94b0}.dh-cb b{font:600 8.5px var(--mono,monospace);color:#e6e8f5;white-space:nowrap}.dh-cb.idle b{color:#7b819c}
 .dp-hero.v2 .dh-c.r .dh-s{width:100%}
+
+/* v21.398 — TPO ส่วนล่าง: พาเลตต์ภาพ neon pills (indigo–violet–magenta–hot pink) */
+html body .tpx-t{background:rgba(120,90,255,.09)!important;box-shadow:inset 0 0 0 1px rgba(150,120,255,.14)}
+html body .tpx-t i{background:linear-gradient(90deg,#3b2bff,#7a3cff 38%,#c93cff 72%,#ff4fb0)!important;background-repeat:no-repeat;box-shadow:0 0 10px rgba(150,70,255,.55),inset 0 0 0 1px rgba(255,255,255,.22)!important}
+html body .tpx-r.here .tpx-t i{background:linear-gradient(90deg,#3b2bff,#a23cff 55%,#ff4fb0)!important}
+html body .tpx-lg i{background:linear-gradient(90deg,#3b2bff,#7a3cff 35%,#c93cff 68%,#ff4fb0)!important;box-shadow:0 0 8px rgba(150,70,255,.45)}
+html body .tpx-r em{color:#c9b8f5!important}
+html body .tpx-r.here em,html body .tpx-r span{color:#ff7ad0!important}
+html body .tpx-r.here em{text-shadow:0 0 10px rgba(255,63,180,.4)}
+html body .tpx-tri{border-color:transparent #ff7ad0 transparent transparent!important}
+html body .tpx-lg{color:#9a8fc4!important}
+html body .tpx-inf{color:#b6a9dd!important;border-top-color:rgba(150,110,255,.22)!important}
+/* v21.399 — Daily Plan: ฮีโร่ (ทิศ | วง | Win/ATR) + แผงแนว/Circuit Breaker คู่กัน + บรรทัดสรุปไม้เปิด/ข่าว */
+html body #secDailyPlan .dp-hero.v3{grid-template-columns:minmax(0,1fr) 128px minmax(0,1fr);gap:4px;align-items:center;border-bottom:0;padding:4px 0 8px}
+.dp-hero.v3 .dh-c{gap:12px}
+.dp-hero.v3 .dh-mid{display:flex;flex-direction:column;align-items:center;gap:5px}
+.dp-hero.v3 .dh-r{width:128px;height:128px}
+.dp-hero.v3 .dh-m{gap:1px}
+.dp-hero.v3 .dh-m b{font-size:21px}
+.dp-hero.v3 .dh-m span{font-size:7px;letter-spacing:1.6px}
+.dp-hero.v3 .dh-s .k{font-size:10px}
+.dp-hero.v3 .dh-s .v{font-size:19px}
+.dp-hero.v3 .dh-c.l .dh-s .v{font-size:24px;font-family:var(--sans);font-weight:800;letter-spacing:0}
+.dp-hero.v3 .dh-s .v.b{color:#22f08a}.dp-hero.v3 .dh-s .v.s{color:#ff5fa8}.dp-hero.v3 .dh-s .v.n{color:#ffd37a;font-size:18px}
+.dp-hero.v3 .dh-s .u{font-size:9px}
+.dp-hero.v3 .dh-tag{font-size:8.5px;padding:2px 9px;margin-top:6px}
+.dp2-pns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.dp2-pn{background:rgba(255,255,255,.035);border-radius:14px;padding:9px 10px 10px;min-width:0;border:1px solid rgba(255,255,255,.035)}
+.dp2-ph{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:700;letter-spacing:.3px;color:#c9cde4;margin-bottom:6px;white-space:nowrap}
+.dp2-ph i{width:6px;height:6px;border-radius:50%;flex:none}
+.dp2-ph i.dw{background:#cfd3f5;box-shadow:0 0 6px #cfd3f5}.dp2-ph i.dg{background:#22f08a;box-shadow:0 0 6px #22f08a}.dp2-ph i.dr{background:#ff3d7a;box-shadow:0 0 6px #ff3d7a}
+.dp2-lv{display:flex;align-items:baseline;gap:5px;font-size:10px;margin-top:3px;white-space:nowrap}
+.dp2-lv span{font-weight:700;font-size:9.5px}.dp2-lv span s{text-decoration:none;font-size:8px;margin-right:3px}
+.dp2-lv span.p{color:#ff7ad0}.dp2-lv span.g{color:#22f08a}
+.dp2-lv b{font:700 11px var(--mono,monospace);color:#fff}
+.dp2-lv small{font-size:8.5px;color:var(--t3)}
+.dp2-rng{position:relative;height:6px;border-radius:4px;margin:9px 4px 2px;background:linear-gradient(90deg,#22f08a,#8b5cf6 50%,#ff4fa8)}
+.dp2-rng i{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 8px rgba(180,150,255,.8)}
+.dp2-cb{display:flex;justify-content:space-between;gap:6px;font-size:9.5px;margin-top:4px}
+.dp2-cb span{color:#9aa0bd}.dp2-cb b{font:600 9.5px var(--mono,monospace);color:#e6e8f5;white-space:nowrap}.dp2-cb.idle b{color:#8a90ab}
+.dp2-ft{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px;padding:0 2px;font-size:10px;color:#8e94b0}
+.dp2-ft b{font-weight:700;color:#fff}.dp2-ft b.g{color:#22f08a}.dp2-ft b.p{color:#ff5fa8}
+.dp2-ft b.nw.a{color:#ffd37a}.dp2-ft b.nw.r{color:#ff7ad0}
+.dp2-ft small{font-size:9px;color:var(--t3)}.dp2-ft em{font-style:normal;opacity:.5}
+
+/* v21.400 — Win / ATR เป็นวงเล็ก + ข้อความข้างวง (แบบภาพอ้างอิง) · บรรทัดไม้เปิด/ข่าวชิดขวา */
+.dp-hero.v3 .dh-c.r{align-items:flex-start;text-align:left;gap:12px}
+.dh-mi{display:flex;align-items:center;gap:7px;min-width:0}
+.dh-mi svg{flex:none}
+.dh-mt{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.dh-mt span{font-size:9px;color:#9aa0bd;white-space:nowrap}
+.dh-mt b{font:700 16px var(--mono,monospace);color:#fff;white-space:nowrap;letter-spacing:-.3px}
+.dh-mt b small{display:block;font:500 8.5px var(--sans);color:var(--t3);letter-spacing:0;margin-top:1px}
+.dp2-ft{justify-content:flex-end;font-size:9.5px;margin-top:8px}
 </style>
 <body>
 
@@ -7066,7 +7120,7 @@ html body #secDailyPlan .dp-hero.v2{grid-template-columns:minmax(0,1fr) 124px mi
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.397 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.400 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -10318,19 +10372,26 @@ function updateDailyPlan(){
     biasS+=`<div class="dh-tag ${htfCls}">HTF · ${htfTxt}</div></div>`;
     const newsShort=newsTxt==='ไม่พบข่าวแรงที่กำลังจะมา'?'ไม่พบข่าวแรง':newsTxt;
     const newsS=`<div class="dh-s"><div class="k"><i class="d2"></i>ข่าวถัดไป</div><div class="u nw ${newsCls}">${newsShort}</div></div>`;
-    const lvRow=(c,nm,cl)=>c?`<div class="dh-lv"><span class="${cl}">${nm}</span><b>${fL(c.level)}</b><small>${c.atrDist!=null?c.atrDist.toFixed(1)+' ATR':'$'+c.dist.toFixed(1)}</small></div>`:'';
-    const lvS=(lvK&&(lvK.res||lvK.sup))?`<div class="dh-s"><div class="k">แนวใกล้สุด<i class="dw"></i></div>${lvRow(lvK.res,'▲ ต้าน','p')}${lvRow(lvK.sup,'▼ รับ','g')}</div>`:'';
+    const lvRow=(c,nm,cl,ic)=>c?`<div class="dp2-lv"><span class="${cl}"><s>${ic}</s>${nm}</span><b>${fL(c.level)}</b><small>${c.atrDist!=null?c.atrDist.toFixed(1)+' ATR':'$'+c.dist.toFixed(1)}</small></div>`:'';
+    let lvS='';
+    if(lvK&&(lvK.res||lvK.sup)){
+      let bar='';
+      if(lvK.res&&lvK.sup&&lvK.res.level>lvK.sup.level&&cur){const pz=Math.max(0,Math.min(100,(cur-lvK.sup.level)/(lvK.res.level-lvK.sup.level)*100));bar=`<div class="dp2-rng"><i style="left:${pz.toFixed(1)}%"></i></div>`;}
+      lvS=`<div class="dp2-pn"><div class="dp2-ph"><i class="dw"></i>แนวใกล้สุด</div>${lvRow(lvK.res,'ต้าน','p','▲')}${lvRow(lvK.sup,'รับ','g','▼')}${bar}</div>`;
+    }
     let cbS='';
-    if(cbO){const kv=(a,b,idle)=>`<div class="dh-cb${idle?' idle':''}"><span>${a}</span><b>${b}</b></div>`;
-      cbS=`<div class="dh-s"><div class="k">Circuit Breaker<i class="${cbO.tripped?'dr':'dg'}"></i></div>${kv('วันนี้',(cbO.todayR>=0?'+':'')+cbO.todayR.toFixed(1)+' / -'+CB_MAX_DAILY_LOSS_R+'R',Math.abs(cbO.todayR)<0.05)}${kv('สัปดาห์',(cbO.weeklyR>=0?'+':'')+cbO.weeklyR.toFixed(1)+' / -'+CB_MAX_WEEKLY_LOSS_R+'R',Math.abs(cbO.weeklyR)<0.05)}${kv('แพ้ติด',cbO.streak+'/'+CB_MAX_CONSECUTIVE_LOSSES,cbO.streak===0)}</div>`;}
-    const ringsW4=`<div class="dp-hero v2">
-      <div class="dh-c l"><div class="dh-s"><div class="k"><i class="d0"></i>ไม้เปิด</div><div class="v">${posV}</div><div class="u">${posU}</div></div>${biasS}${newsS}</div>
+    if(cbO){const kv=(a,b,idle)=>`<div class="dp2-cb${idle?' idle':''}"><span>${a}</span><b>${b}</b></div>`;
+      cbS=`<div class="dp2-pn"><div class="dp2-ph"><i class="${cbO.tripped?'dr':'dg'}"></i>CIRCUIT BREAKER</div>${kv('วันนี้',(cbO.todayR>=0?'+':'')+cbO.todayR.toFixed(1)+' / -'+CB_MAX_DAILY_LOSS_R+'R',Math.abs(cbO.todayR)<0.05)}${kv('สัปดาห์',(cbO.weeklyR>=0?'+':'')+cbO.weeklyR.toFixed(1)+' / -'+CB_MAX_WEEKLY_LOSS_R+'R',Math.abs(cbO.weeklyR)<0.05)}${kv('แพ้ติด',cbO.streak+'/'+CB_MAX_CONSECUTIVE_LOSSES,cbO.streak===0)}</div>`;}
+    const posF=(pri2&&pri2.r!=null)?`<b class="${pri2.r>=0?'g':'p'}">${pri2.r>=0?'+':''}${pri2.r.toFixed(1)}R</b> <small>${posU}</small>`:'<b>–</b>';
+    const ftS=`<div class="dp2-ft"><span>ไม้เปิด ${posF}</span><em>·</em><span>ข่าว <b class="nw ${newsCls}">${newsShort}</b></span></div>`;
+    const mini=(fr,col,lbl,val,sub)=>{const C=94.25,f=fr==null?0:Math.max(0,Math.min(1,fr));return `<div class="dh-mi"><svg viewBox="0 0 40 40" width="38" height="38"><circle cx="20" cy="20" r="15" fill="none" stroke="${col}" stroke-opacity=".16" stroke-width="4.5"/>${f>0?`<circle cx="20" cy="20" r="15" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${(Math.max(.02,f)*C).toFixed(1)} ${C}" transform="rotate(-90 20 20)" style="filter:drop-shadow(0 0 3px ${col})"/>`:''}</svg><div class="dh-mt"><span>${lbl}</span><b>${val}${sub?` <small>${sub}</small>`:''}</b></div></div>`;};
+    const ringsW4=`<div class="dp-hero v3">
+      <div class="dh-c l">${biasS}</div>
       <div class="dh-mid"><div class="dh-r"><svg viewBox="0 0 150 150">${dotRing(32,68,4,atrP,'#8b5cf6','rgba(139,92,246,.22)')}${dotRing(26,52,3.4,wr!=null?wr/100:null,'#22f08a','rgba(34,240,138,.2)')}</svg>
-        <div class="dh-m"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cfd3f5" stroke-width="1.4" stroke-linejoin="round"><path d="M12 2.5 20.5 12 12 21.5 3.5 12z"/><path d="M3.5 12h17M12 2.5v19" opacity=".55"/></svg><b>${csS!=null?csS.toFixed(1):'—'}</b><span>CONFLUENCE</span></div></div>
+        <div class="dh-m"><b>${csS!=null?csS.toFixed(1):'—'}</b><span>CONF</span></div></div>
         <div class="dh-lg h"><div><i class="dp"></i>ATR</div><div><i class="dg"></i>Win</div><div><i class="dw"></i>Conf</div></div></div>
-      <div class="dh-c r"><div class="dh-s"><div class="k">Win ${sessShort}<i class="dg"></i></div><div class="v">${wr!=null?wr+'%':'—'}</div><div class="u">${tot?`${w}W-${l}L`:'ยังไม่มีสถิติ'}${tot&&tot<5?' · ยังน้อย':''}</div></div>
-        <div class="dh-s"><div class="k">ATR 24ชม.<i class="dp"></i></div><div class="v">${atrP!=null?Math.round(atrP*100)+'%':'—'}</div><div class="u">ของ ATR รายวัน</div></div>${lvS}${cbS}</div>
-    </div>`;
+      <div class="dh-c r">${mini(atrP,'#8b5cf6','ATR 24ชม.',atrP!=null?Math.round(atrP*100)+'%':'—','')}${mini(wr!=null?wr/100:null,'#22f08a','Win '+sessShort,wr!=null?wr+'%':'—',tot?`${w}W-${l}L`:'ยังไม่มีสถิติ')}</div>
+    </div>${(lvS||cbS)?`<div class="dp2-pns">${lvS}${cbS}</div>`:''}${ftS}`;
     el.innerHTML=ringsW4;
 
   }catch(e){el.innerHTML='<div class="dp-wait">ข้อมูลยังไม่พอ</div>';}
