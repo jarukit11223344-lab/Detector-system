@@ -5655,6 +5655,19 @@ html body .dv2-hist .dv-hbs{background:linear-gradient(180deg,#3a0606 0%,#e8261c
 html body .dv2-hist .dv-hbb{background:linear-gradient(180deg,#022a1a 0%,#00d868 38%,#00e8c8 70%,#1a6aff 100%)!important;box-shadow:inset 1px 0 0 rgba(130,255,220,.55),inset -1px 0 0 rgba(130,255,220,.55),0 7px 10px -6px rgba(0,232,170,.6)!important}
 html body .dv2-hist .dv-hbs.dv-last{box-shadow:inset 1px 0 0 rgba(255,190,130,.7),inset -1px 0 0 rgba(255,190,130,.7),0 0 14px rgba(232,60,30,.55)!important}
 html body .dv2-hist .dv-hbb.dv-last{box-shadow:inset 1px 0 0 rgba(130,255,220,.7),inset -1px 0 0 rgba(130,255,220,.7),0 0 14px rgba(0,232,170,.5)!important}
+/* v21.419 Performance Monitor สั้นลงใกล้เวอร์ชันเดิม */
+.pm-holo{max-width:252px!important;margin:-6px 0 0!important}
+.pm-dual2{margin:0!important}
+.pm-vz{height:54px!important;margin:1px 0 2px!important}
+.pm-vz u{top:27px!important}
+.pm-vbar.up{bottom:27px!important}
+.pm-vbar.dn{top:27px!important}
+.pm-vc{padding:4px 2px 3px!important}
+.pm-vcols{margin-top:1px!important}
+.pm-vd{margin-top:3px!important}
+.pm-vax{margin-top:0!important}
+/* v21.420 พื้นการ์ดไล่สีอ่อน→เข้ม (เฉพาะ mode ปกติ ไม่ยุ่ง glass3d / light-mode) */
+body:not(.glass3d):not(.light-mode) .section-card,body:not(.glass3d):not(.light-mode) .kpi-card{background:linear-gradient(180deg,rgba(24,20,62,.8) 0%,rgba(12,12,32,.82) 36%,rgba(5,6,15,.92) 100%)!important}
 </style>
 <body>
 
@@ -7301,7 +7314,7 @@ html body .dv2-hist .dv-hbb.dv-last{box-shadow:inset 1px 0 0 rgba(130,255,220,.7
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.418 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.421 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -16551,7 +16564,7 @@ function _pmDualH(n,wr,avg,bt){
     </div></div>`;
 }
 function _pmColV(lbl,nn,wr,av,star){
-  const a=av==null?0:Math.max(-1,Math.min(1,av)),h=av==null?0:Math.max(Math.abs(a)*32,4).toFixed(0);
+  const a=av==null?0:Math.max(-1,Math.min(1,av)),h=av==null?0:Math.max(Math.abs(a)*22,4).toFixed(0);
   const bar=av==null?'':`<i class="pm-vbar ${av<0?'dn':'up'}" style="height:${h}px"></i>`;
   const rr=av==null?'<span class="pm-dim">—</span>':`<span class="${av>=0?'hg-b':'hg-s'}">${_pmFmtR(av)}</span>`;
   return `<div class="pm-vc${star?' star':''}" title="Win ${wr==null?'—':wr.toFixed(0)+'%'}"><div class="pm-vt">${rr}</div><div class="pm-vz"><u></u>${bar}</div><div class="pm-vl">${lbl}${star?' ⭐':''}</div><div class="pm-vn">·${nn}</div></div>`;
