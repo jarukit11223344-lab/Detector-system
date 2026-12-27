@@ -5620,6 +5620,24 @@ html body .dv2-hist .dv-hbb{background:linear-gradient(180deg,#34e0a8,#1fae8a 60
 html body .dv2-hist .dv-hbs.dv-last{box-shadow:0 0 16px rgba(255,150,50,.6),0 7px 10px -6px rgba(255,60,120,.8)}
 html body .dv2-hist .dv-hbb.dv-last{box-shadow:0 0 16px rgba(45,226,200,.6),0 7px 10px -6px rgba(34,230,170,.8)}
 .dv2-adv{font-size:10.5px;color:var(--t2);line-height:1.5;margin-top:8px}
+
+/* v21.413 — 3 pill บน Performance Monitor: ลดแสงเรือง (ขอบ/พื้น/เงา) */
+html body #pmCard #pmToday .pm-tile{background:linear-gradient(150deg,rgba(139,92,246,.07) 0%,rgba(0,0,0,0) 70%) padding-box,linear-gradient(rgba(8,10,28,.94),rgba(8,10,28,.94)) padding-box,linear-gradient(135deg,rgba(59,130,246,.5),rgba(139,92,246,.5)) border-box!important;box-shadow:none!important;filter:none!important}
+html body #pmCard #pmToday .pm-tile .ds-stat-val{text-shadow:none!important;filter:none!important}
+
+/* v21.414 — FVG/OB: การ์ดสั้นลง ชุดโซนขยับเข้าหากัน · Risk Calculator: ลดแสงเรืองปุ่ม Calculate */
+html body .section-card:has(#fvgList) #fvgList,html body .section-card:has(#fvgList) #obList{gap:3px!important}
+html body .section-card:has(#fvgList) #fvgList{margin-bottom:4px!important}
+html body .section-card:has(#fvgList) #obList{margin-bottom:3px!important}
+html body .section-card:has(#fvgList) .zc{padding:6px 10px 5px!important}
+html body .section-card:has(#fvgList) .zc-top{margin-bottom:5px!important}
+html body .section-card:has(#fvgList) .zc-bar{margin-bottom:6px!important}
+html body .section-card:has(#fvgList) .hdiv{margin:5px 0!important}
+html body .section-card:has(#fvgList) #fvgProximity{margin-bottom:4px!important;line-height:1.45!important}
+html body .section-card:has(#fvgList) #obProximity{line-height:1.45!important}
+html body .section-card:has(#fvgList) .sh+div{margin-bottom:5px!important}
+html body #secRiskCalc .rc-calc{box-shadow:0 0 8px -3px rgba(160,70,255,.32)!important}
+html body #secRiskCalc .rc-calc:active{box-shadow:0 0 6px -3px rgba(160,70,255,.3)!important}
 </style>
 <body>
 
@@ -7266,7 +7284,7 @@ html body .dv2-hist .dv-hbb.dv-last{box-shadow:0 0 16px rgba(45,226,200,.6),0 7p
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.412 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.414 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
