@@ -5580,7 +5580,7 @@ html body #pmCard .pm-tile{height:30px!important}
 html body #pmCard #pmToday .pm-tile .ds-stat-val{font-size:12px!important}
 .pm-dc2 b{font-size:21px!important}
 .pm-dc2 span{margin-top:2px!important;font-size:8px!important}
-.pm-holo{max-width:238px!important;margin:-3px 0 3px!important}
+.pm-holo{max-width:296px!important;margin:-3px 0 3px!important}
 .pm-hx{gap:8px}
 .pm-hb{padding:6px 10px 7px!important;border-radius:13px!important}
 .pm-hl{font-size:9.5px!important}
@@ -7301,7 +7301,7 @@ html body .dv2-hist .dv-hbb.dv-last{box-shadow:inset 1px 0 0 rgba(130,255,220,.7
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.416 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.418 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -20115,7 +20115,7 @@ async function updateDeltaVolume(price,chg){
     const cumDelta=deltaHistory.reduce((a,b)=>a+b,0);
     const diverge=(isBull&&chg<-0.2)||(!isBull&&chg>0.2);
     if(diverge)advEl.innerHTML=`⚠️ <span style="color:var(--orange);font-weight:700;">Divergence!</span> ราคากับ Delta ไปคนละทาง — อาจมีการกลับตัว`;
-    else advEl.innerHTML=`💡 ${cumDelta>0?'Buying':'Selling'} pressure สะสม · Delta: ${(delta>0?'+':'')}${delta.toLocaleString()} · ยืนยันทิศทาง${isBull?'ขาขึ้น':'ขาลง'}`;
+    else advEl.innerHTML=`<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="${isBull?'#00e8a0':'#f0a020'}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2.5px;margin-right:5px;filter:drop-shadow(0 0 3px ${isBull?'rgba(0,232,160,.55)':'rgba(240,160,32,.55)'})"><path d="M5.6 11.2c0-.9-.3-1.4-.9-2.1A4.4 4.4 0 1 1 11.3 9c-.6.7-.9 1.2-.9 2.2z"/><path d="M6 13.3h4M6.8 15h2.4"/></svg> ${cumDelta>0?'Buying':'Selling'} pressure สะสม · Delta: ${(delta>0?'+':'')}${delta.toLocaleString()} · ยืนยันทิศทาง${isBull?'ขาขึ้น':'ขาลง'}`;
   }
 }
 
@@ -20163,14 +20163,13 @@ function updateVolumeHeatmap(price){
   const minD=Math.min(...rows.map(r=>r.dist));
   const ints=rows.map(row=>hourAct.map(a=>Math.max(0,Math.min(1,a*(1-row.dist*1.4)))));
   const rowAvg=ints.map(a=>a.reduce((x,y)=>x+y,0)/HOURS),maxAvg=Math.max(...rowAvg,.01);
-  const GC=`grid-template-columns:40px repeat(${HOURS},1fr) 46px;column-gap:2px`;
+  const GC=`grid-template-columns:40px repeat(${HOURS},1fr) 0px;column-gap:2px`;
   let html=`<div style="display:grid;${GC};margin-bottom:4px"><span></span>`+segs.map(g=>`<span style="grid-column:span ${g.n};text-align:center;font-size:${g.n>=5?9:g.n>=4?8:6.8}px;letter-spacing:${g.n>=4?0:-.3}px;font-weight:800;color:${SC_[g.c]};border-bottom:2px solid ${SC_[g.c]};padding-bottom:2px;line-height:1.2;overflow:visible;white-space:nowrap;margin:0 1px;opacity:.95">${g.n>=2?g.c:''}</span>`).join('')+`<span></span></div>`;
   rows.forEach((row,ri)=>{
     const isPOC=row.dist===minD;
     html+=`<div style="display:grid;${GC};margin-bottom:2px;align-items:center"><span style="font-family:var(--mono);font-size:8.5px;color:${isPOC?'#ffd24a':'var(--t3)'};text-align:right;padding-right:5px;font-weight:${isPOC?800:400}">${row.price.toFixed(1)}</span>`;
     for(let h=0;h<HOURS;h++){html+=`<i style="display:block;height:16px;border-radius:4px;background:${_hmCol(ints[ri][h])};${h===curH?'outline:1.5px solid rgba(255,255,255,.55);outline-offset:-1px;':''}"></i>`;}
-    const w=Math.max(8,Math.round(rowAvg[ri]/maxAvg*100)),cc=_hmCol(rowAvg[ri]/maxAvg);
-    html+=`<span style="display:block;height:14px;padding:0 8px 0 4px"><u style="display:block;position:relative;height:14px;text-decoration:none"><b style="position:absolute;left:0;top:5.75px;height:2.5px;width:${w}%;border-radius:2px;background:${cc};box-shadow:0 0 6px ${cc}"></b><b style="position:absolute;top:${isPOC?2:3.5}px;left:${w}%;margin-left:${isPOC?-5:-3.5}px;width:${isPOC?10:7}px;height:${isPOC?10:7}px;border-radius:50%;background:${isPOC?'#fff':cc};${isPOC?'box-shadow:0 0 8px #ff5078;border:2px solid #ff5078;box-sizing:border-box;':''}"></b></u></span></div>`;
+    html+=`<span></span></div>`;
   });
   /* กราฟพื้นที่ 'รวม' */
   const CW=240,CH=46,xs=h=>(h+.5)/HOURS*CW,ys=a=>CH-4-a*(CH-12);
