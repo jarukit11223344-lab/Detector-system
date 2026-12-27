@@ -5532,6 +5532,75 @@ html body #secDailyPlan .dp2-lv span.g{color:#5ab8ff!important}
 html body #secDailyPlan .dp2-lv small{color:#a79ac8}
 html body #secDailyPlan .dp2-rng{background:linear-gradient(90deg,#3b5bff,#a45cff 28%,#e24bd0 52%,#ff5f6e 76%,#ffa030)!important;box-shadow:0 0 9px rgba(190,90,255,.45)!important}
 html body #secDailyPlan .dp2-rng i{box-shadow:0 0 9px rgba(210,120,255,.9)!important}
+
+/* v21.406 — "ทิศตอนนี้": แผ่นหนังน้ำตาลเทา + แถบ neon เฉียง (เขียว–อควา–ฟ้า / แดง–ส้ม–เหลือง) ตามภาพ */
+html body #secDailyPlan .dh-s.bz{position:relative;overflow:hidden;padding:8px 8px 8px 17px;border-radius:14px;border:1px solid rgba(255,255,255,.08);
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .48  0 0 0 0 .38  0 0 0 .5 -.16'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>"),linear-gradient(145deg,#3d382f,#28241f 58%,#201d1a)}
+.dh-s.bz::before{content:"";position:absolute;left:4px;top:-12%;height:124%;width:4px;transform:skewX(-14deg);border-radius:3px;
+  background:linear-gradient(180deg,#5dffa0,#6af0d8 40%,#5ab4ff 70%,#2f55ff);box-shadow:0 0 9px rgba(80,220,200,.6)}
+.dh-s.bz::after{content:"";position:absolute;right:-18px;bottom:-22px;width:80px;height:70px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(20,200,80,.38),transparent 68%)}
+.dh-s.bz>*{position:relative;z-index:1}
+html body #secDailyPlan .dh-s.bz .k{color:#d4cbb8;font-size:9.5px}
+html body #secDailyPlan .dh-c.l .dh-s.bz .k i.d1{background:#5dffa0!important;box-shadow:0 0 7px #2cff6a!important}
+html body #secDailyPlan .dh-s.bz .v{-webkit-text-fill-color:transparent;background-clip:text;-webkit-background-clip:text;text-shadow:none!important;font-size:23px!important;
+  background-image:linear-gradient(180deg,#9dffc4,#2cff6a 48%,#2f9bff);filter:drop-shadow(0 0 8px rgba(44,255,120,.45))}
+html body #secDailyPlan .dh-s.bz .u{font-size:8.5px!important;color:#b8ad98}
+html body #secDailyPlan .dh-c.l .dh-s.bz .u b.b{color:#5af0c0!important}
+html body #secDailyPlan .dh-c.l .dh-s.bz .u b.s{color:#ff8a4a!important}
+html body #secDailyPlan .dh-c.l .dh-s.bz .dh-tag{margin-top:5px!important;background:rgba(0,0,0,.28)!important;border-color:rgba(120,205,255,.55)!important;color:#a6dcff!important}
+/* SELL — ภาพบน: แดงเข้ม → ส้ม → เหลืองอำพัน */
+html body #secDailyPlan .dh-s.bz-s{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .48  0 0 0 0 .38  0 0 0 .5 -.16'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>"),linear-gradient(145deg,#4a2420,#2f1c1c 58%,#221719)}
+.dh-s.bz-s::before{background:linear-gradient(180deg,#ffd27a,#ff8a2a 45%,#e0452a 75%,#9a2a5a);box-shadow:0 0 9px rgba(255,130,40,.65)}
+.dh-s.bz-s::after{background:radial-gradient(circle,rgba(255,110,30,.4),transparent 68%)}
+html body #secDailyPlan .dh-c.l .dh-s.bz-s .k i.d1{background:#ff8a2a!important;box-shadow:0 0 7px #ff6a1a!important}
+html body #secDailyPlan .dh-s.bz-s .v{background-image:linear-gradient(180deg,#ffe3a0,#ff8a2a 48%,#e0302a);filter:drop-shadow(0 0 8px rgba(255,120,40,.5))}
+html body #secDailyPlan .dh-c.l .dh-s.bz-s .dh-tag{border-color:rgba(255,185,100,.6)!important;color:#ffcf8a!important}
+/* กลาง — น้ำตาลเทา + เหลืองอำพัน */
+.dh-s.bz-n::before{background:linear-gradient(180deg,#ffe08a,#ffb040 55%,#d0782a);box-shadow:0 0 8px rgba(255,180,60,.5)}
+.dh-s.bz-n::after{background:radial-gradient(circle,rgba(255,170,50,.28),transparent 68%)}
+html body #secDailyPlan .dh-c.l .dh-s.bz-n .k i.d1{background:#ffc25a!important;box-shadow:0 0 7px #ffb040!important}
+html body #secDailyPlan .dh-s.bz-n .v{background-image:linear-gradient(180deg,#fff0c0,#ffc25a 55%,#e08a30);filter:drop-shadow(0 0 7px rgba(255,190,80,.4))}
+html body #secDailyPlan .dh-c.l .dh-s.bz-n .dh-tag{border-color:rgba(255,200,110,.55)!important;color:#ffd890!important}
+
+/* v21.407 — Performance Monitor: hologram ellipse + กล่องจริง/Backtest + แท่ง Shadow แนวตั้ง + 3 กล่องบนแบบ pill */
+html body #pmCard #pmToday .pm-tile{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:4px;height:34px;padding:0 11px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.1)!important;background:rgba(255,255,255,.045)!important;box-shadow:none!important}
+html body #pmCard #pmToday .pm-tile::before,html body #pmCard #pmToday .pm-tile::after{display:none!important}
+html body #pmCard .pm-tile .ds-stat-lbl{font-size:10px!important;margin:0!important;color:#9aa0bd!important;white-space:nowrap}
+html body #pmCard .pm-tile .ds-stat-val{font-size:12.5px!important;line-height:1!important;font-weight:800;white-space:nowrap}
+html body #pmCard .pm-tile.pm-long .ds-stat-val{font-size:9.5px!important}
+html body #pmCard #pmToday>div:first-child{gap:6px!important}
+html body #pmLive select{appearance:none!important;-webkit-appearance:none!important;font-size:11px!important;font-weight:600!important;color:#cfd3f5!important;background:rgba(255,255,255,.05) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 5l4-4 4 4' fill='none' stroke='%23cfd3f5' stroke-width='1.5' stroke-linecap='round'/></svg>") no-repeat right 9px center;border:1px solid rgba(255,255,255,.18)!important;border-radius:12px!important;padding:6px 28px 6px 13px!important}
+.pm-dual2{display:flex;flex-direction:column;align-items:center;margin:2px 0 0}
+.pm-dc2{text-align:center;line-height:1.1;position:relative;z-index:1}
+.pm-dc2 b{display:block;font:800 26px var(--sans);letter-spacing:-.3px;filter:drop-shadow(0 0 10px rgba(255,79,168,.4))}
+.pm-dc2 b.hg-b{filter:drop-shadow(0 0 10px rgba(120,140,255,.45))}
+.pm-dc2 span{display:block;font-size:8.5px;letter-spacing:1.6px;color:var(--t3);margin-top:3px}
+.pm-holo{width:100%;max-width:340px;height:auto;margin:-4px 0 4px;display:block}
+.pm-hx{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%}
+.pm-hb{border-radius:15px;padding:8px 11px 9px;min-width:0;border:1px solid}
+.pm-hb.a{border-color:rgba(200,90,255,.42);background:linear-gradient(135deg,rgba(176,70,255,.2),rgba(255,79,168,.05) 70%)}
+.pm-hb.b{border-color:rgba(34,211,238,.38);background:linear-gradient(135deg,rgba(34,211,238,.15),rgba(59,130,246,.05) 70%)}
+.pm-hl{font-size:10px;color:var(--t3)}
+.pm-hl em{font-style:normal;font-weight:700}
+.pm-hb.a .pm-hl em{color:#e060ff}.pm-hb.b .pm-hl em{color:#22d3ee}
+.pm-hv{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.pm-hv b{font:800 25px var(--sans);color:#fff;letter-spacing:-.4px}
+.pm-hv span{font-size:11.5px;font-weight:800}
+.pm-vd{text-align:center}
+.pm-vcols{display:flex;gap:6px;margin-top:6px}
+.pm-vc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:7px 2px 6px;border-radius:14px;border:1px solid transparent}
+.pm-vc.star{border-color:rgba(255,196,90,.55);background:rgba(255,196,90,.045)}
+.pm-vt{font-size:11px;font-weight:800;white-space:nowrap;height:14px}
+.pm-vz{position:relative;width:100%;height:112px;margin:4px 0 5px;display:flex;flex-direction:column;align-items:center}
+.pm-vz u{position:absolute;left:4%;right:4%;top:56px;height:1px;background:rgba(255,255,255,.2)}
+.pm-vbar{position:absolute;width:26px;left:50%;margin-left:-13px}
+.pm-vbar.up{bottom:56px;border-radius:13px 13px 3px 3px;background:linear-gradient(180deg,#8b9cff,#5a6cf0);box-shadow:0 0 12px rgba(100,120,255,.5)}
+.pm-vbar.dn{top:56px;border-radius:3px 3px 13px 13px;background:linear-gradient(180deg,#e040fb,#ff4fa8 50%,#ff9a6a);box-shadow:0 0 12px rgba(255,79,168,.45)}
+.pm-vl{font-size:10.5px;color:#d4d7ea;white-space:nowrap}
+.pm-vn{font-size:10px;font-weight:800;color:#fff;margin-top:1px}
+.pm-vax{display:flex;justify-content:space-between;font-size:9.5px;color:var(--t3);padding:0 4px;margin-top:2px}
+html body #pmLive select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 5l4-4 4 4' fill='none' stroke='%23cfd3f5' stroke-width='1.5' stroke-linecap='round'/></svg>")!important;background-repeat:no-repeat!important;background-position:right 10px center!important;background-size:10px 6px!important}
 </style>
 <body>
 
@@ -6705,8 +6774,6 @@ html body #secDailyPlan .dp2-rng i{box-shadow:0 0 9px rgba(210,120,255,.9)!impor
   <div id="pmLive"></div>
   <div class="hdiv" style="margin:8px 0;"></div>
   <div id="pmShadow"><div style="font-size:10.5px;color:var(--t3);">⏳ กำลังดึง Shadow...</div></div>
-  <div class="hdiv" style="margin:8px 0;"></div>
-  <div id="pmLevels"></div>
 </div>
 
 <!-- ── COT REPORT (Commitment of Traders) ── -->
@@ -7198,7 +7265,7 @@ html body #secDailyPlan .dp2-rng i{box-shadow:0 0 9px rgba(210,120,255,.9)!impor
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.405 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.408 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -10442,10 +10509,10 @@ function updateDailyPlan(){
     const sessShort=sess.replace('London+NY Overlap','Overlap');
     /* v21.397 — ย้ายข้อมูลแถวล่าง (ทิศ/ข่าว/แนว/Circuit Breaker) ไปไว้ข้างวงแหวนแบบ Sales Report */
     const fL=v=>Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-    let biasS='<div class="dh-s"><div class="k"><i class="d1"></i>ทิศตอนนี้</div><div class="v n">—</div><div class="u">รอข้อมูล</div>';
+    let biasS='<div class="dh-s bz bz-n"><div class="k"><i class="d1"></i>ทิศตอนนี้</div><div class="v n">—</div><div class="u">รอข้อมูล</div>';
     try{const bs=window._lastBS;
       if(bs&&Date.now()-bs.ts<180000){const d1=bs.h1b-bs.h1s,l1=Math.abs(d1)<0.8?'n':d1>0?'b':'s';
-        biasS=`<div class="dh-s"><div class="k"><i class="d1"></i>ทิศตอนนี้</div><div class="v ${l1}">${l1==='n'?'กลาง':l1==='b'?'BUY':'SELL'}</div><div class="u">H1 <b class="b">B ${bs.h1b.toFixed(1)}</b>·<b class="s">S ${bs.h1s.toFixed(1)}</b><br>M15 <b class="b">B ${bs.m15b.toFixed(1)}</b>·<b class="s">S ${bs.m15s.toFixed(1)}</b></div>`;}
+        biasS=`<div class="dh-s bz bz-${l1}"><div class="k"><i class="d1"></i>ทิศตอนนี้</div><div class="v ${l1}">${l1==='n'?'Wait':l1==='b'?'BUY':'SELL'}</div><div class="u">H1 <b class="b">B ${bs.h1b.toFixed(1)}</b>·<b class="s">S ${bs.h1s.toFixed(1)}</b><br>M15 <b class="b">B ${bs.m15b.toFixed(1)}</b>·<b class="s">S ${bs.m15s.toFixed(1)}</b></div>`;}
     }catch(e){}
     biasS+=`<div class="dh-tag ${htfCls}">HTF · ${htfTxt}</div></div>`;
     const newsShort=newsTxt==='ไม่พบข่าวแรงที่กำลังจะมา'?'ไม่พบข่าวแรง':newsTxt;
@@ -16419,22 +16486,39 @@ function _pmRingH(lbl,nn,wr,av,cls){
 }
 // v21.387 — วงแหวนซ้อน (นอก=Backtest · ใน=ไม้จริง) + แถว Shadow แบบแท่งสองทิศจากศูนย์ (−1R … +1R)
 function _pmDualH(n,wr,avg,bt){
-  const R1=2*Math.PI*52,R2=2*Math.PI*38,id='pmd'+Math.random().toString(36).slice(2,6);
+  const id='pmd'+Math.random().toString(36).slice(2,6);
   const wA=wr==null?0:Math.max(0,Math.min(100,wr)),wB=bt?Math.max(0,Math.min(100,bt.winRate)):0;
-  const ring=(r,C,w,gid,t)=>`<circle cx="60" cy="60" r="${r}" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="9"/>`+(w>0?`<circle cx="60" cy="60" r="${r}" fill="none" stroke="url(#${gid})" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C*w/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/>`:'');
   const hasGap=bt&&avg!=null&&wr!=null;
   const gap=hasGap?avg-bt.avgR:null,wg=hasGap?wr-bt.winRate:null;
   const cMain=hasGap?`<b class="${gap>=0?'hg-b':'hg-s'}">${_pmFmtR(gap)}</b>`:`<b>${wr==null?'—':wA.toFixed(0)+'%'}</b>`;
   const cSub=hasGap?`WIN GAP ${wg>=0?'+':'−'}${Math.abs(wg).toFixed(0)}%`:(bt?'WIN':'ยังไม่มี Backtest');
-  const fR=v=>v==null?'<span class="pm-dim">—</span>':`<span class="${v>=0?'hg-b':'hg-s'}">${_pmFmtR(v)}</span>`;
-  return `<div class="pm-dual"><div class="pm-dring"><svg viewBox="0 0 120 120"><defs>
-    <linearGradient id="${id}b" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#3b82f6"/><stop offset="1" stop-color="#4f6cf0"/></linearGradient>
-    <linearGradient id="${id}a" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#d946ef"/><stop offset="1" stop-color="#ff4fa8"/></linearGradient></defs>
-    ${ring(52,R1,wB,id+'b')}${ring(38,R2,wA,id+'a')}</svg><div class="pm-dc">${cMain}<span>${cSub}</span></div></div>
-    <div class="pm-lg">
-      <div class="pm-lgi a"><div class="pm-lgl">จริง · ${n==null?'—':n} ไม้</div><div class="pm-lgv"><b>${wr==null?'—':wA.toFixed(0)+'%'}</b>${fR(avg)}</div></div>
-      <div class="pm-lgi b"><div class="pm-lgl">Backtest · ${bt?bt.n:'—'} ไม้</div><div class="pm-lgv"><b>${bt?wB.toFixed(0)+'%':'—'}</b>${fR(bt?bt.avgR:null)}</div></div>
+  const fR=(v,c)=>v==null?'<span class="pm-dim">—</span>':`<span class="${v>=0?'hg-b':'hg-s'}">${_pmFmtR(v)}</span>`;
+  const cx=150,cy=72,ell=(rx,ry)=>`M${cx},${cy-ry}A${rx},${ry} 0 1 1 ${cx},${cy+ry}A${rx},${ry} 0 1 1 ${cx},${cy-ry}`;
+  const arc=(rx,ry,w,gid,sw)=>`<path d="${ell(rx,ry)}" pathLength="100" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="${sw}"/>`+(w>0?`<path d="${ell(rx,ry)}" pathLength="100" fill="none" stroke="url(#${gid})" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${Math.max(w,1.5).toFixed(1)} 100" style="filter:drop-shadow(0 0 4px rgba(120,140,255,.7))"/>`:'');
+  return `<div class="pm-dual2"><div class="pm-dc2">${cMain}<span>${cSub}</span></div>
+    <svg class="pm-holo" viewBox="0 0 300 144"><defs>
+      <linearGradient id="${id}o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#4f6cf0"/></linearGradient>
+      <linearGradient id="${id}b" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4f6cf0"/><stop offset=".55" stop-color="#3b9bff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+      <linearGradient id="${id}a" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#d946ef"/><stop offset="1" stop-color="#ff4fa8"/></linearGradient>
+      <linearGradient id="${id}f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#22d3ee" stop-opacity=".34"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient>
+      <radialGradient id="${id}c"><stop offset="0" stop-color="#22d3ee" stop-opacity=".75"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs>
+      <polygon points="${cx-26},4 ${cx+26},4 ${cx+56},${cy} ${cx-56},${cy}" fill="url(#${id}f)"/>
+      <path d="${ell(140,58)}" fill="none" stroke="url(#${id}o)" stroke-width="3.2" style="filter:drop-shadow(0 0 6px rgba(60,170,255,.8))"/>
+      <path d="${ell(124,48)}" fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+      ${arc(112,42,wB,id+'b',7)}${arc(88,32,wA,id+'a',7)}
+      <path d="${ell(64,22)}" fill="none" stroke="rgba(120,190,255,.22)" stroke-width="1" stroke-dasharray="2 3"/>
+      <ellipse cx="${cx}" cy="${cy}" rx="34" ry="12" fill="url(#${id}c)"/><ellipse cx="${cx}" cy="${cy}" rx="30" ry="10" fill="none" stroke="rgba(34,211,238,.55)" stroke-width="1"/>
+    </svg>
+    <div class="pm-hx">
+      <div class="pm-hb a"><div class="pm-hl"><em>จริง</em> · ${n==null?'—':n} ไม้</div><div class="pm-hv"><b>${wr==null?'—':wA.toFixed(0)+'%'}</b>${fR(avg)}</div></div>
+      <div class="pm-hb b"><div class="pm-hl"><em>Backtest</em> · ${bt?bt.n:'—'} ไม้</div><div class="pm-hv"><b>${bt?wB.toFixed(0)+'%':'—'}</b>${fR(bt?bt.avgR:null)}</div></div>
     </div></div>`;
+}
+function _pmColV(lbl,nn,wr,av,star){
+  const a=av==null?0:Math.max(-1,Math.min(1,av)),h=av==null?0:Math.max(Math.abs(a)*50,5).toFixed(0);
+  const bar=av==null?'':`<i class="pm-vbar ${av<0?'dn':'up'}" style="height:${h}px"></i>`;
+  const rr=av==null?'<span class="pm-dim">—</span>':`<span class="${av>=0?'hg-b':'hg-s'}">${_pmFmtR(av)}</span>`;
+  return `<div class="pm-vc${star?' star':''}" title="Win ${wr==null?'—':wr.toFixed(0)+'%'}"><div class="pm-vt">${rr}</div><div class="pm-vz"><u></u>${bar}</div><div class="pm-vl">${lbl}${star?' ⭐':''}</div><div class="pm-vn">·${nn}</div></div>`;
 }
 function _pmRowD(lbl,nn,wr,av,star){
   const a=av==null?0:Math.max(-1,Math.min(1,av)),w=Math.max(Math.abs(a)*50,av==null?0:3.2).toFixed(1);
@@ -16453,7 +16537,7 @@ function _pmTodayHTML(){
   else if(cb.streak>=CB_MAX_CONSECUTIVE_LOSSES-1&&cb.streak>0){col='var(--amber)';lvl=1;msg=`⚠️ แพ้ติด ${cb.streak} ไม้ (เพดาน ${CB_MAX_CONSECUTIVE_LOSSES}) — แพ้อีกไม้ระบบหยุดวันนี้`;}
   const wk=cb.weeklyR,wkCol=cb.weeklyTripped?'var(--red)':(wk<=-CB_MAX_WEEKLY_LOSS_R*0.66?'var(--amber)':'var(--t2)');
   window._pmLevel=lvl;
-  const tile=(l,v,c)=>{const g=c==='var(--green)'?' hg-b':c==='var(--red)'?' hg-s':'';const big=String(v).length<=7;return `<div class="ds-stat pm-tile"><div class="ds-stat-lbl">${l}</div><div class="ds-stat-val${g}" style="${g?'':'color:'+c+';'}font-size:${big?'18px':'13px'};">${v}</div></div>`;};
+  const tile=(l,v,c)=>{const g=c==='var(--green)'?' hg-b':c==='var(--red)'?' hg-s':'';const big=String(v).length<=7;return `<div class="ds-stat pm-tile${big?'':' pm-long'}"><div class="ds-stat-lbl">${l}</div><div class="ds-stat-val${g}" style="${g?'':'color:'+c+';'}font-size:${big?'18px':'13px'};">${v}</div></div>`;};
   return `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">${tile('วันนี้',_pmFmtR(r),col)}${tile('ไม้ปิด',cb.todayClosedCount+(cb.streak?` · แพ้ติด ${cb.streak}`:''),'var(--t2)')}${tile('สัปดาห์',_pmFmtR(wk),wkCol)}</div>
   <div class="pm-lim"><span>เพดานขาดทุนวันนี้</span><i class="pm-bar"><b class="${lvl===2?'pm-b':lvl===1?'pm-a':'pm-g'}" style="width:${Math.max(pct,loss>0?3:0).toFixed(0)}%"></b></i><em>${loss.toFixed(1)} / ${lim}R</em></div>
   ${msg?`<div style="font-size:10.5px;color:${col};line-height:1.5;margin-top:6px;">${msg}</div>`:''}`;
@@ -16478,7 +16562,7 @@ function _pmLiveHTML(){
   }
   return `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;"><span class="pm-sh">ไม้จริง vs Backtest</span>${sel}</div>
   ${_pmDualH(n,wr,avg,bt)}
-  <div style="font-size:10.5px;line-height:1.5;margin-top:5px;">${verdict}</div>`;
+  <div class="pm-vd" style="font-size:10.5px;line-height:1.5;margin-top:7px;">${verdict}</div>`;
 }
 function _pmShadowHTML(){
   if(_pmServerErr&&!_pmServer)return `<div style="font-size:10.5px;color:var(--amber);line-height:1.5;">⚠️ ดึง Shadow ไม่ได้ (${_escH(_pmServerErr)}) — ต้อง deploy cron v20.42 และตั้ง Auth Key</div>`;
@@ -16489,7 +16573,7 @@ function _pmShadowHTML(){
   const shown=bands.filter(b=>b.n>0||(b.lo===6&&b.hi===6.5));
   const rows=shown.map(b=>{
     const lbl=b.lo<=0?'< 5.0':b.hi>=99?'≥ 6.5':`${b.lo.toFixed(1)}–${b.hi.toFixed(1)}`;
-    return _pmRowD(lbl,b.n,b.winRate,b.avgR,b.lo===6&&b.hi===6.5);
+    return _pmColV(lbl,b.n,b.winRate,b.avgR,b.lo===6&&b.hi===6.5);
   }).join('');
   let verdict;
   if(b6.n<PM_MIN_BAND_N)verdict=`<span style="color:var(--t3);">ช่วง 6.0–6.5: ${b6.n}/${PM_MIN_BAND_N} ไม้ — ยังไม่พอตัดสินเรื่องลดเกณฑ์ 6.5</span>`;
@@ -16498,7 +16582,7 @@ function _pmShadowHTML(){
   const open=(sh.openList||[]).map(o=>`${o.dir} ${Number(o.score).toFixed(1)}${o.tp1Hit?'✅':''}`).join(', ');
   const recent=(sh.recent||[]).slice(0,5).map(x=>`<div style="display:flex;justify-content:space-between;font-size:10px;padding:2px 0;color:var(--t2);"><span><b style="color:${x.dir==='BUY'?'var(--green)':'var(--red)'};">${x.dir}</b> · ${Number(x.score).toFixed(1)} · ${new Date(x.closedAt).toLocaleDateString('th-TH',{day:'numeric',month:'short'})}</span><b style="color:${typeof x.exitR!=='number'?'var(--t3)':x.exitR>=0?'var(--green)':'var(--red)'};">${typeof x.exitR==='number'?_pmFmtR(x.exitR):'หมดอายุ'}</b></div>`).join('');
   return stale+`<div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span class="pm-sh">👀 Shadow · Watchlist</span><span style="font-size:9px;color:var(--t3);">ปิด ${sh.all?sh.all.n:0}${sh.open?` · ติดตาม ${_escH(open)}`:''}</span></div>
-  <div class="pm-t">${rows}<div class="pm-r pm-ax"><span></span><span class="pm-axl"><em>−1R</em><em>0</em><em>+1R</em></span><span></span></div></div>
+  <div class="pm-vcols">${rows}</div><div class="pm-vax"><span>▲ +1R</span><span>▼ −1R</span></div>
   <div style="font-size:10.5px;line-height:1.5;margin-top:5px;">${verdict}</div>
   ${recent?`<details style="margin-top:4px;"><summary style="font-size:9.5px;color:var(--t3);cursor:pointer;">ผลล่าสุด</summary>${recent}</details>`:''}`;
 }
@@ -16515,7 +16599,6 @@ function renderPerfMonitor(){
     t.innerHTML=_pmTodayHTML();
     document.getElementById('pmLive').innerHTML=_pmLiveHTML();
     document.getElementById('pmShadow').innerHTML=_pmShadowHTML();
-    document.getElementById('pmLevels').innerHTML=_pmLevelsHTML();
     const b=document.getElementById('pmBadge'),l=window._pmLevel||0;
     if(b){
       b.textContent=l===2?'LIMIT':l===1?'CAUTION':'NORMAL';b.dataset.lv=l;
