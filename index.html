@@ -5701,8 +5701,8 @@ body:not(.glass3d):not(.light-mode) .section-card:has(#trRes) .tr2-pill.bad,body
 body:not(.glass3d):not(.light-mode) .section-card:has(#trRes) .tr2-pg i,body:not(.glass3d):not(.light-mode) .section-card:has(#trm15Body) .tr2-pg i{box-shadow:0 0 10px -2px rgba(190,90,255,.6)}
 body:not(.glass3d):not(.light-mode) .section-card:has(#trRes) .tr2-live,body:not(.glass3d):not(.light-mode) .section-card:has(#trm15Body) .sh-badge{box-shadow:0 0 12px -5px rgba(150,120,255,.65)}
 /* v21.428 ขอบสี All Timeframes / Liquidity Zones, แสง Watchlist, Daily Plan สั้นลง (mode ปกติ) */
-body:not(.glass3d):not(.light-mode) .mtf-cols .mc{border:1px solid color-mix(in srgb,var(--mc) 55%,transparent)!important;box-shadow:0 0 16px -7px var(--mc),inset 0 0 20px -16px var(--mc)!important}
-body:not(.glass3d):not(.light-mode) .mtf-cols .mc.mc-n{border-color:color-mix(in srgb,var(--mc) 42%,transparent)!important}
+body:not(.glass3d):not(.light-mode) .mtf-cols .mc{border:1px solid color-mix(in srgb,var(--mc) 38%,transparent)!important;box-shadow:0 0 9px -7px var(--mc),inset 0 0 14px -14px var(--mc)!important}
+body:not(.glass3d):not(.light-mode) .mtf-cols .mc.mc-n{border-color:color-mix(in srgb,var(--mc) 32%,transparent)!important}
 body:not(.glass3d):not(.light-mode) .liq.lr{border:1px solid rgba(255,95,205,.55)!important;box-shadow:0 0 14px -7px rgba(255,79,200,.65),inset 0 0 18px -14px rgba(255,79,200,.55)!important}
 body:not(.glass3d):not(.light-mode) .liq.ls{border:1px solid rgba(115,155,255,.55)!important;box-shadow:0 0 14px -7px rgba(100,140,255,.65),inset 0 0 18px -14px rgba(100,140,255,.55)!important}
 body:not(.glass3d):not(.light-mode) .wl-row{box-shadow:0 0 18px -8px var(--w1),inset 0 0 22px -16px var(--w1)!important;border-color:color-mix(in srgb,var(--w1) 45%,transparent)!important}
@@ -5712,6 +5712,30 @@ html body #secDailyPlan .dp2-pn{padding:3px 9px 4px!important;line-height:1.2!im
 html body #secDailyPlan .dp2-pn>*{line-height:1.25!important}
 html body #secDailyPlan .dp2-rng{margin:3px 4px 0!important}
 html body #secDailyPlan .dp2-pns{gap:8px!important}
+/* v21.430 การ์ดสัญญาณทุกใบ + Trend Rider: สีจากภาพนีออน (mode ปกติ) */
+body:not(.glass3d):not(.light-mode) .sig-res.sig-sell-r{border:1.5px solid transparent!important;background:linear-gradient(160deg,rgba(18,14,16,.92),rgba(6,5,8,.96)) padding-box,linear-gradient(135deg,#ff2bd6 0%,#ff2a3a 38%,#ff8a1a 70%,#ffd21a 100%) border-box!important;box-shadow:0 0 26px -10px rgba(255,60,80,.6),inset 0 0 40px -28px rgba(255,60,80,.45)!important}
+body:not(.glass3d):not(.light-mode) .sig-res.sig-buy-r{border:1.5px solid transparent!important;background:linear-gradient(160deg,rgba(18,14,16,.92),rgba(6,5,8,.96)) padding-box,linear-gradient(135deg,#1ee6ff 0%,#19e68c 40%,#7dff5a 75%,#ffd21a 100%) border-box!important;box-shadow:0 0 26px -10px rgba(25,230,160,.6),inset 0 0 40px -28px rgba(25,230,160,.45)!important}
+body:not(.glass3d):not(.light-mode) .sig-res.sig-wait-r{border:1.5px solid transparent!important;background:linear-gradient(160deg,rgba(18,14,16,.92),rgba(6,5,8,.96)) padding-box,linear-gradient(135deg,#ffd21a 0%,#ff8a1a 55%,#ff2a3a 100%) border-box!important;box-shadow:0 0 26px -10px rgba(255,170,30,.6),inset 0 0 40px -28px rgba(255,170,30,.45)!important}
+body:not(.glass3d):not(.light-mode) #trRes{border:1.5px solid transparent!important;background:linear-gradient(160deg,rgba(18,14,16,.92),rgba(6,5,8,.96)) padding-box,linear-gradient(135deg,#ffd21a 0%,#ff8a1a 55%,#ff2bd6 100%) border-box!important;box-shadow:0 0 26px -10px rgba(255,170,60,.6),inset 0 0 40px -28px rgba(255,170,60,.45)!important}
+body:not(.glass3d):not(.light-mode) .sig-res.sig-sell-r .sr-dir{background:linear-gradient(90deg,#ff2bd6,#ff2a3a 55%,#ff8a1a);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 10px rgba(255,43,214,.5))}
+body:not(.glass3d):not(.light-mode) .sig-res.sig-sell-r .hud-chip{background:rgba(255,43,214,.07)!important;border:1px solid rgba(255,43,214,.55)!important;box-shadow:0 0 14px -5px rgba(255,43,214,.7)!important}
+body:not(.glass3d):not(.light-mode) .sig-res.sig-sell-r .hud-arrow{border:1.5px solid rgba(255,43,214,.85)!important;box-shadow:0 0 16px -2px rgba(255,43,214,.65),inset 0 0 12px -6px rgba(255,43,214,.6)!important;background:linear-gradient(135deg,rgba(255,43,214,.16),rgba(255,138,26,.06))!important}
+body:not(.glass3d):not(.light-mode) .sig-res.sig-sell-r .rr{border:1px solid rgba(255,43,214,.5)!important;background:linear-gradient(90deg,rgba(255,43,214,.1),rgba(255,138,26,.04))!important;box-shadow:0 0 14px -6px rgba(255,43,214,.6)!important}
+body:not(.glass3d):not(.light-mode) .sig-res.sig-buy-r .sr-dir{background:linear-gradient(90deg,#1ee6ff,#19e68c 55%,#7dff5a);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 10px rgba(25,230,160,.5))}
+body:not(.glass3d):not(.light-mode) .sig-res.sig-buy-r .hud-chip{background:rgba(25,230,160,.07)!important;border:1px solid rgba(25,230,160,.55)!important;box-shadow:0 0 14px -5px rgba(25,230,160,.7)!important}
+body:not(.glass3d):not(.light-mode) .sig-res.sig-buy-r .hud-arrow{border:1.5px solid rgba(25,230,160,.85)!important;box-shadow:0 0 16px -2px rgba(25,230,160,.65),inset 0 0 12px -6px rgba(25,230,160,.6)!important;background:linear-gradient(135deg,rgba(25,230,160,.16),rgba(255,138,26,.06))!important}
+body:not(.glass3d):not(.light-mode) .sig-res.sig-buy-r .rr{border:1px solid rgba(25,230,160,.5)!important;background:linear-gradient(90deg,rgba(25,230,160,.1),rgba(255,138,26,.04))!important;box-shadow:0 0 14px -6px rgba(25,230,160,.6)!important}
+body:not(.glass3d):not(.light-mode) .sig-res.sig-wait-r .sr-dir{background:linear-gradient(90deg,#ffd21a,#ff8a1a 60%,#ff5a2a);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 10px rgba(255,190,30,.5))}
+body:not(.glass3d):not(.light-mode) .sig-res.sig-wait-r .hud-chip{background:rgba(255,190,30,.07)!important;border:1px solid rgba(255,190,30,.55)!important;box-shadow:0 0 14px -5px rgba(255,190,30,.7)!important}
+body:not(.glass3d):not(.light-mode) .sig-res.sig-wait-r .hud-arrow{border:1.5px solid rgba(255,190,30,.85)!important;box-shadow:0 0 16px -2px rgba(255,190,30,.65),inset 0 0 12px -6px rgba(255,190,30,.6)!important;background:linear-gradient(135deg,rgba(255,190,30,.16),rgba(255,138,26,.06))!important}
+body:not(.glass3d):not(.light-mode) .sig-res.sig-wait-r .rr{border:1px solid rgba(255,190,30,.5)!important;background:linear-gradient(90deg,rgba(255,190,30,.1),rgba(255,138,26,.04))!important;box-shadow:0 0 14px -6px rgba(255,190,30,.6)!important}
+body:not(.glass3d):not(.light-mode) .sig-res .sr-grid .sr-box{border:1.5px solid transparent!important}
+body:not(.glass3d):not(.light-mode) .sig-res .sr-grid .sr-box:nth-child(1){background:linear-gradient(rgba(10,9,20,.85),rgba(10,9,20,.85)) padding-box,linear-gradient(135deg,#1ee6ff,#3d6bff 55%,#a040ff) border-box!important;box-shadow:0 0 18px -7px rgba(70,120,255,.75)!important}
+body:not(.glass3d):not(.light-mode) .sig-res .sr-grid .sr-box:nth-child(2){background:linear-gradient(rgba(20,8,10,.85),rgba(20,8,10,.85)) padding-box,linear-gradient(135deg,#ff2bd6,#ff2a3a 55%,#ff8a1a) border-box!important;box-shadow:0 0 18px -7px rgba(255,50,80,.75)!important}
+body:not(.glass3d):not(.light-mode) .sig-res .sr-grid .sr-box:nth-child(n+3){background:linear-gradient(rgba(6,16,12,.85),rgba(6,16,12,.85)) padding-box,linear-gradient(135deg,#19e68c,#1ee6ff 60%,#3d8bff) border-box!important;box-shadow:0 0 18px -7px rgba(25,230,160,.7)!important}
+body:not(.glass3d):not(.light-mode) .sig-res .sr-grid .sr-box:nth-child(1) .sr-bv{background:linear-gradient(90deg,#1ee6ff,#6a8bff,#b060ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important;text-shadow:none}
+body:not(.glass3d):not(.light-mode) .sig-res .sr-grid .sr-box:nth-child(2) .sr-bv{background:linear-gradient(90deg,#ff3fb0,#ff2a3a,#ff8a1a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important;text-shadow:none}
+body:not(.glass3d):not(.light-mode) .sig-res .sr-grid .sr-box:nth-child(n+3) .sr-bv{background:linear-gradient(90deg,#4dff9a,#19e6c8,#1ee6ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important;text-shadow:none}
 </style>
 <body>
 
@@ -7358,7 +7382,7 @@ html body #secDailyPlan .dp2-pns{gap:8px!important}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.429 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.431 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
