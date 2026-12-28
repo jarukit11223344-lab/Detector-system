@@ -5692,14 +5692,26 @@ body:not(.glass3d):not(.light-mode) .sig-res .sr-grid .sr-box:nth-child(2){box-s
 body:not(.glass3d):not(.light-mode) .sig-res .sr-grid .sr-box:nth-child(n+3){box-shadow:0 0 18px -7px rgba(0,240,160,.65),inset 0 0 22px -16px rgba(0,240,160,.55)!important}
 body:not(.glass3d):not(.light-mode) .sig-res .sr-bv{text-shadow:0 0 10px currentColor}
 /* v21.427 แสงเรือง Trend Rider ทั้ง 2 ใบ (mode ปกติเท่านั้น) */
-body:not(.glass3d):not(.light-mode) .section-card:has(#trRes){box-shadow:0 0 26px -12px rgba(244,180,0,.5),inset 0 0 34px -26px rgba(244,180,0,.45)!important;border-color:rgba(244,180,0,.4)!important}
-body:not(.glass3d):not(.light-mode) .section-card:has(#trm15Body){box-shadow:0 0 26px -12px rgba(150,110,255,.6),inset 0 0 34px -26px rgba(150,110,255,.5)!important;border-color:rgba(150,120,255,.45)!important}
+body:not(.glass3d):not(.light-mode) .section-card:has(#trRes){box-shadow:0 0 26px -12px rgba(244,180,0,.5),inset 0 0 34px -26px rgba(244,180,0,.45)!important}
+body:not(.glass3d):not(.light-mode) .section-card:has(#trm15Body){box-shadow:0 0 26px -12px rgba(150,110,255,.6),inset 0 0 34px -26px rgba(150,110,255,.5)!important}
 body:not(.glass3d):not(.light-mode) .section-card:has(#trRes) .tr2-frame,body:not(.glass3d):not(.light-mode) .section-card:has(#trm15Body) .tr2-frame{box-shadow:0 0 22px -8px rgba(180,110,255,.5),inset 0 0 26px -18px rgba(180,110,255,.45)!important;border-color:rgba(170,130,255,.4)!important}
 body:not(.glass3d):not(.light-mode) .section-card:has(#trRes) .tr2-gauges svg,body:not(.glass3d):not(.light-mode) .section-card:has(#trm15Body) .tr2-gauges svg{filter:drop-shadow(0 0 7px rgba(150,120,255,.55))}
 body:not(.glass3d):not(.light-mode) .section-card:has(#trRes) .tr2-pill.ck,body:not(.glass3d):not(.light-mode) .section-card:has(#trm15Body) .tr2-pill.ck{box-shadow:0 0 12px -5px rgba(0,240,160,.6)}
 body:not(.glass3d):not(.light-mode) .section-card:has(#trRes) .tr2-pill.bad,body:not(.glass3d):not(.light-mode) .section-card:has(#trm15Body) .tr2-pill.bad{box-shadow:0 0 12px -5px rgba(255,59,106,.6)}
 body:not(.glass3d):not(.light-mode) .section-card:has(#trRes) .tr2-pg i,body:not(.glass3d):not(.light-mode) .section-card:has(#trm15Body) .tr2-pg i{box-shadow:0 0 10px -2px rgba(190,90,255,.6)}
 body:not(.glass3d):not(.light-mode) .section-card:has(#trRes) .tr2-live,body:not(.glass3d):not(.light-mode) .section-card:has(#trm15Body) .sh-badge{box-shadow:0 0 12px -5px rgba(150,120,255,.65)}
+/* v21.428 ขอบสี All Timeframes / Liquidity Zones, แสง Watchlist, Daily Plan สั้นลง (mode ปกติ) */
+body:not(.glass3d):not(.light-mode) .mtf-cols .mc{border:1px solid color-mix(in srgb,var(--mc) 55%,transparent)!important;box-shadow:0 0 16px -7px var(--mc),inset 0 0 20px -16px var(--mc)!important}
+body:not(.glass3d):not(.light-mode) .mtf-cols .mc.mc-n{border-color:color-mix(in srgb,var(--mc) 42%,transparent)!important}
+body:not(.glass3d):not(.light-mode) .liq.lr{border:1px solid rgba(255,95,205,.55)!important;box-shadow:0 0 14px -7px rgba(255,79,200,.65),inset 0 0 18px -14px rgba(255,79,200,.55)!important}
+body:not(.glass3d):not(.light-mode) .liq.ls{border:1px solid rgba(115,155,255,.55)!important;box-shadow:0 0 14px -7px rgba(100,140,255,.65),inset 0 0 18px -14px rgba(100,140,255,.55)!important}
+body:not(.glass3d):not(.light-mode) .wl-row{box-shadow:0 0 18px -8px var(--w1),inset 0 0 22px -16px var(--w1)!important;border-color:color-mix(in srgb,var(--w1) 45%,transparent)!important}
+body:not(.glass3d):not(.light-mode) .wl-row .wl-bar{box-shadow:0 0 12px color-mix(in srgb,var(--w1) 85%,transparent)!important}
+body:not(.glass3d):not(.light-mode) .wl-row>*:not(.wl-bar){text-shadow:0 0 9px color-mix(in srgb,var(--w1) 35%,transparent)}
+html body #secDailyPlan .dp2-pn{padding:3px 9px 4px!important;line-height:1.2!important}
+html body #secDailyPlan .dp2-pn>*{line-height:1.25!important}
+html body #secDailyPlan .dp2-rng{margin:3px 4px 0!important}
+html body #secDailyPlan .dp2-pns{gap:8px!important}
 </style>
 <body>
 
@@ -7346,7 +7358,7 @@ body:not(.glass3d):not(.light-mode) .section-card:has(#trRes) .tr2-live,body:not
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.427 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.429 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
