@@ -5816,6 +5816,26 @@ html body #trRes .sr-grid .sr-box:nth-child(n+7),html body #trm15Body .sr-grid .
 html body #trRes .hud-pl,html body #trm15Body .hud-pl{display:none!important}
 html body:not(.glass3d):not(.light-mode) #trRes .hud-chip,html body:not(.glass3d):not(.light-mode) #trm15Body .hud-chip{box-shadow:0 0 16px -3px rgba(255,60,130,.5)!important}
 html body:not(.glass3d):not(.light-mode) #trRes .hud-state,html body:not(.glass3d):not(.light-mode) #trm15Body .hud-state{box-shadow:0 0 16px -4px rgba(255,194,60,.5)!important}
+
+/* v21.449 — Trend Rider: ลดขนาดให้สมดุลกับแอพ */
+.trn-id{margin:6px 0 0;gap:5px 8px}
+.trn-pair{font-size:10px;padding:2px 9px}
+.trn-dir{font-size:12px}
+.trn-desc{font-size:10.5px}
+.trn-hero{height:68px;margin:0}
+.trn-wm{font-size:84px;left:-4px;top:-6px;letter-spacing:-2px}
+.trn-r{letter-spacing:-1px}
+.trn-sub{margin:4px 0 0}
+.trn-sub b{font-size:15px}
+.trn-sub span{font-size:9.5px}
+.trn-path{margin:0 -2px}
+.trn-pills{margin:0 0 10px}
+.trn-pill{font-size:10px;padding:5px 9px}
+
+/* v21.450 — Trend Rider: แถว XAUUSD · ▼ SELL · คำอธิบาย อยู่บรรทัดเดียวตามภาพตัวอย่าง */
+.trn-id{flex-wrap:nowrap!important;gap:7px!important}
+.trn-pair,.trn-dir{flex:none}
+.trn-desc{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px!important}
 </style>
 <body>
 
@@ -7465,7 +7485,7 @@ html body:not(.glass3d):not(.light-mode) #trRes .hud-state,html body:not(.glass3
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.448 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.450 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -10480,22 +10500,22 @@ function trHeroHtml(o){
   const xc=X(cur),yc=Y(xc),xe=nodes[0].x,ye=nodes[0].y;
   let g=`<defs><linearGradient id="${id}t" gradientUnits="userSpaceOnUse" x1="${xe.toFixed(1)}" y1="0" x2="${Math.max(xc,xe+1).toFixed(1)}" y2="0"><stop offset="0" stop-color="#5b8cff"/><stop offset=".45" stop-color="#2dd4ff"/><stop offset=".8" stop-color="#2de0a0"/><stop offset="1" stop-color="#ffe27a"/></linearGradient></defs>`;
   [[22,14],[60,34],[96,10],[142,28],[188,12],[228,36],[262,16],[300,30],[322,12],[40,92],[120,100],[210,88],[280,100],[330,70],[8,60]].forEach((q,i)=>{g+=`<circle cx="${q[0]}" cy="${q[1]}" r="${i%3?.8:1.3}" fill="#fff" opacity="${(.2+(i%4)*.1).toFixed(2)}"/>`;});
-  if(hasSl){const xs=X(o.sl),ys=Y(xs);g+=`<rect x="${(xs-13).toFixed(1)}" y="${(ys-22).toFixed(1)}" width="9" height="42" rx="1.5" fill="rgba(255,70,100,.22)"/><rect x="${(xs-2.2).toFixed(1)}" y="${(ys-28).toFixed(1)}" width="3" height="54" rx="1.5" fill="#ff4a6a" style="filter:drop-shadow(0 0 5px rgba(255,74,106,.85))"/><line x1="${Math.min(xs,xe).toFixed(1)}" y1="${((ys+ye)/2).toFixed(1)}" x2="${xe.toFixed(1)}" y2="${ye.toFixed(1)}" stroke="rgba(150,160,220,.3)" stroke-dasharray="1.5 4" stroke-width="1.6"/>`;}
+  if(hasSl){const xs=X(o.sl),ys=Y(xs);g+=`<rect x="${(xs-13).toFixed(1)}" y="${(ys-22).toFixed(1)}" width="8" height="36" rx="1.5" fill="rgba(255,70,100,.22)"/><rect x="${(xs-2.2).toFixed(1)}" y="${(ys-28).toFixed(1)}" width="2.6" height="46" rx="1.5" fill="#ff4a6a" style="filter:drop-shadow(0 0 5px rgba(255,74,106,.85))"/><line x1="${Math.min(xs,xe).toFixed(1)}" y1="${((ys+ye)/2).toFixed(1)}" x2="${xe.toFixed(1)}" y2="${ye.toFixed(1)}" stroke="rgba(150,160,220,.3)" stroke-dasharray="1.5 4" stroke-width="1.6"/>`;}
   const ahead=nodes.filter(n=>n.x>xc+3).sort((a,b)=>a.x-b.x);
   if(ahead.length){let d=`M${xc.toFixed(1)},${yc.toFixed(1)}`;ahead.forEach(n=>{d+=`L${n.x.toFixed(1)},${n.y.toFixed(1)}`;});g+=`<path d="${d}" fill="none" stroke="rgba(160,170,225,.5)" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>`;}
   if(xc>xe+1)g+=`<path d="M${xe.toFixed(1)},${ye.toFixed(1)}Q${((xe+xc)/2).toFixed(1)},${(((ye+yc)/2)+4).toFixed(1)} ${xc.toFixed(1)},${yc.toFixed(1)}" fill="none" stroke="url(#${id}t)" stroke-width="3.6" stroke-linecap="round" style="filter:drop-shadow(0 0 5px rgba(60,200,255,.7))"/>`;
   nodes.forEach(n=>{g+=`<line x1="${n.x.toFixed(1)}" y1="${(n.y+8).toFixed(1)}" x2="${n.x.toFixed(1)}" y2="142" stroke="${n.c}" stroke-opacity=".5" stroke-dasharray="1.6 3.2"/><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="9" fill="${n.c}" fill-opacity=".14"/><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="5.6" fill="${n.c}" stroke="#090a1e" stroke-width="2.4" style="filter:drop-shadow(0 0 5px ${n.c})"/>`;});
   /* ป้ายราคาปัจจุบัน + จรวด */
-  const ptx=f(cur),pw=ptx.length*7.6+18,px0=Math.max(2,Math.min(338-pw,xc-pw/2));
-  g+=`<rect x="${px0.toFixed(1)}" y="${(yc-37).toFixed(1)}" width="${pw.toFixed(1)}" height="21" rx="10.5" fill="rgba(12,12,34,.95)" stroke="rgba(255,255,255,.85)" stroke-width="1.2" style="filter:drop-shadow(0 0 6px rgba(255,255,255,.28))"/><text x="${(px0+pw/2).toFixed(1)}" y="${(yc-22.5).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${ptx}</text>`;
+  const ptx=f(cur),pw=ptx.length*6.8+16,px0=Math.max(2,Math.min(338-pw,xc-pw/2));
+  g+=`<rect x="${px0.toFixed(1)}" y="${(yc-37).toFixed(1)}" width="${pw.toFixed(1)}" height="21" rx="10.5" fill="rgba(12,12,34,.95)" stroke="rgba(255,255,255,.85)" stroke-width="1.2" style="filter:drop-shadow(0 0 6px rgba(255,255,255,.28))"/><text x="${(px0+pw/2).toFixed(1)}" y="${(yc-22.5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${ptx}</text>`;
   g+=`<g transform="translate(${xc.toFixed(1)},${yc.toFixed(1)}) rotate(-14)" style="filter:drop-shadow(0 0 6px rgba(255,255,255,.85))"><path d="M-6,-4.6 -11,-9.4 -9.2,-2.6Z M-6,4.6 -11,9.4 -9.2,2.6Z" fill="#ffc23c"/><path d="M12,0C7,-6.4 -3,-7 -9,-4.2L-5.2,0 -9,4.2C-3,7 7,6.4 12,0Z" fill="#fff" stroke="#ffc23c" stroke-width="1.6" stroke-linejoin="round"/><circle cx="2.4" cy="0" r="2.2" fill="#4a7cff"/></g>`;
-  const lab=(x,y,anc,nm,v,c)=>`<text x="${x.toFixed(1)}" y="${y}" text-anchor="${anc}" font-size="10.5" font-weight="800" fill="${c}">${nm}</text><text x="${x.toFixed(1)}" y="${y+14}" text-anchor="${anc}" font-size="13.5" font-weight="800" fill="#fff">${f(v)}</text>`;
+  const lab=(x,y,anc,nm,v,c)=>`<text x="${x.toFixed(1)}" y="${y}" text-anchor="${anc}" font-size="9.5" font-weight="800" fill="${c}">${nm}</text><text x="${x.toFixed(1)}" y="${y+13}" text-anchor="${anc}" font-size="11.5" font-weight="800" fill="#fff">${f(v)}</text>`;
   nodes.forEach(n=>{g+=lab(Math.max(32,Math.min(308,n.x)),156,'middle',n.k,n.p,n.c);});
   if(hasSl){const xs=X(o.sl);g+=lab(Math.max(6,Math.min(xs,xs>230?334:xs)),186,xs>230?'end':'start',o.slLbl||'SL',o.sl,'#ff5a78');}
-  const svg=`<svg class="trn-svg" viewBox="0 0 340 214" role="img" aria-label="Trend Rider path">${g}</svg>`;
+  const svg=`<svg class="trn-svg" viewBox="0 0 340 204" role="img" aria-label="Trend Rider path">${g}</svg>`;
   const pill=(c,t)=>`<span class="trn-pill" style="--c:${c}">${t}</span>`;
   const pills=pill('#2de0a0',o.tp1Hit?'TP1 ✓ ถึงแล้ว':(p1==null?'→ TP1':`→ TP1 ${p1}%`))+pill('#38bdf8',p2==null?'→ TP2':`→ TP2 ${p2}%`)+pill(pl>=0?'#2de0a0':'#ff5a78',`${pl>=0?'+':''}${pl.toFixed(2)} จากจุดเข้า`);
-  const rs=rTxt.length>6?60:72;
+  const rs=rTxt.length>6?44:52;
   return `<div class="trn-id"><span class="trn-pair">XAUUSD</span><span class="trn-dir ${buy?'b':'s'}">${buy?'▲ BUY':'▼ SELL'}</span><span class="trn-desc">${o.desc}</span></div>
 <div class="trn-hero"><div class="trn-wm ${buy?'b':'s'}">${buy?'BUY':'SELL'}</div><div class="trn-r ${up?'up':'dn'}" style="font-size:${rs}px">${rTxt}</div></div>
 <div class="trn-sub"><b class="${pl>=0?'up':'dn'}">${pl>=0?'+':''}${pl.toFixed(2)} จุด</b><span>FLOATING P/L · จากจุดเข้า</span></div>
@@ -15810,7 +15830,7 @@ function updateTRM15(){
     main=`<div class="sig-res hud ${buy?'hud-buy':'hud-sell'}" style="display:block;margin:0;">
       <div class="sr-lbl hud-top"><span class="hud-chip"><i class="hud-dot"></i>TREND RIDER M15</span><span class="hud-state lk">${TRI_ROCKET}PAPER${p.tp1Hit?' · TP1 ✓':''}</span></div>
       <div class="hud-time">${TRI_CLOCK}เข้าเมื่อ ${tOpen}</div>
-      ${trHeroHtml({id:'trnB',dir:buy?'BUY':'SELL',entry:p.entry,sl:p.sl,tp1:p.tp1,tp2:p.tp2,cur,r:fl,tp1Hit:p.tp1Hit,slLbl:p.tp1Hit?'SL (BE)':'SL',desc:'• เทรนด์ H4 + M15 ย่อแล้วไปต่อ • SL ATR×1.5'})}
+      ${trHeroHtml({id:'trnB',dir:buy?'BUY':'SELL',entry:p.entry,sl:p.sl,tp1:p.tp1,tp2:p.tp2,cur,r:fl,tp1Hit:p.tp1Hit,slLbl:p.tp1Hit?'SL (BE)':'SL',desc:'• H4 + M15 ย่อแล้วไปต่อ • SL ATR×1.5'})}
       <div class="sr-grid">
         <div class="sr-box"><div class="sr-bl">Entry</div><div class="sr-bv" style="color:var(--indigo);">${f2(p.entry)}</div></div>
         <div class="sr-box"><div class="sr-bl">${p.tp1Hit?'SL (BE)':'SL'}</div><div class="sr-bv" style="color:var(--red);">${f2(p.sl)}</div></div>
