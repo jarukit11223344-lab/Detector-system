@@ -5770,6 +5770,10 @@ html body .tpx-lg i{background:linear-gradient(90deg,#4a3cff,#8a52f0 50%,#ff5f9a
 .dv2-sub{margin:2px 0 8px!important}
 .dvp-desc{font-size:11px;color:var(--t2);line-height:1.55;margin:0 0 9px}
 .dv2-cap2{margin:6px 0 5px!important}
+
+/* v21.444 — H1×M15 Agreement: ข้อความสรุปใหญ่ขึ้น */
+html body #agreementSummaryBody .ag-verdict{font-size:12.5px!important;line-height:1.5!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+html body #agreementSummaryBody .ag-verdict svg{width:15px!important;height:15px!important;margin-right:5px!important;vertical-align:-3px!important}
 </style>
 <body>
 
@@ -7238,7 +7242,7 @@ html body .tpx-lg i{background:linear-gradient(90deg,#4a3cff,#8a52f0 50%,#ff5f9a
     <div><div class="sh-title">Session Activity Pattern</div><div class="sh-sub sub-collapsed-only">รูปแบบกิจกรรมตามช่วงตลาด (ธรรมเนียมตลาด) <span style="color:var(--amber);">— ไม่ใช่ volume จริงวันนี้</span></div></div>
     <span class="sh-badge sb-i">24h</span>
   </div>
-  <div style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;">Price × Time Intensity</div>
+  <div class="sub-collapsed-only" style="font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;">Price × Time Intensity</div>
   <!-- Heatmap grid -->
   <div id="volHeatmap" style="display:grid;gap:2px;margin-bottom:10px;"></div>
   <!-- Legend -->
@@ -7416,7 +7420,7 @@ html body .tpx-lg i{background:linear-gradient(90deg,#4a3cff,#8a52f0 50%,#ff5f9a
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.443 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.444 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -9552,9 +9556,9 @@ function generateWatchlistSignal(){
     wlRes.style.display='none';
     wlEmpty.style.display='block';
     if(wlDisagree){wlDisagree.style.display='none';_lastWlDisagreeNotify={key:null};}
-    wlEmpty.textContent=score>=WATCHLIST_MAX_SCORE
-      ? `📈 Confluence แรงพอแล้ว (${score.toFixed(1)}/10) — เช็คการ์ด Quick Signal ด้านบนแทน`
-      : `ยังไม่มีสัญญาณเฝ้าดูตอนนี้ (Confluence สูงสุดตอนนี้ ${score.toFixed(1)}/10 ต่ำกว่าเกณฑ์ขั้นต่ำ ${WATCHLIST_MIN_SCORE.toFixed(1)}/10)`;
+    const _tu='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="url(#wlTg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3.5px;margin-right:7px;filter:drop-shadow(0 0 4px rgba(30,230,180,.45))"><defs><linearGradient id="wlTg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#19e68c"/><stop offset="1" stop-color="#1ee6ff"/></linearGradient></defs><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>';
+    if(score>=WATCHLIST_MAX_SCORE)wlEmpty.innerHTML=`${_tu}Confluence แรงพอแล้ว (${score.toFixed(1)}/10) — เช็คการ์ด Quick Signal ด้านบนแทน`;
+    else wlEmpty.textContent=`ยังไม่มีสัญญาณเฝ้าดูตอนนี้ (Confluence สูงสุดตอนนี้ ${score.toFixed(1)}/10 ต่ำกว่าเกณฑ์ขั้นต่ำ ${WATCHLIST_MIN_SCORE.toFixed(1)}/10)`;
     return;
   }
 
@@ -16746,9 +16750,10 @@ function _pmShadowHTML(){
   if(b6.n<PM_MIN_BAND_N)verdict=`<span style="color:var(--t3);">ช่วง 6.0–6.5: ${b6.n}/${PM_MIN_BAND_N} ไม้ — ยังไม่พอตัดสินเรื่องลดเกณฑ์ 6.5</span>`;
   else if(b6.avgR>0.1)verdict=`<span style="color:var(--green);">ช่วง 6.0–6.5 เป็นบวก (${b6.n} ไม้ · ${_pmFmtR(b6.avgR)}) — เข้าข่ายลดเป็น 6.0 แต่ยืนยันด้วย Sweep ก่อน</span>`;
   else verdict=`<span style="color:var(--red);">ช่วง 6.0–6.5 ไม่คุ้ม (${b6.n} ไม้ · ${_pmFmtR(b6.avgR)}) — คงเกณฑ์ 6.5</span>`;
-  const open=(sh.openList||[]).map(o=>`${o.dir} ${Number(o.score).toFixed(1)}${o.tp1Hit?'✅':''}`).join(', ');
+  const _ck='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#3ee08a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-left:3px;filter:drop-shadow(0 0 3px rgba(62,224,138,.5))"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16 9.5"/></svg>';
+  const open=(sh.openList||[]).map(o=>`${_escH(o.dir+' '+Number(o.score).toFixed(1))}${o.tp1Hit?_ck:''}`).join(', ');
   const recent=(sh.recent||[]).slice(0,5).map(x=>`<div style="display:flex;justify-content:space-between;font-size:10px;padding:2px 0;color:var(--t2);"><span><b style="color:${x.dir==='BUY'?'var(--green)':'var(--red)'};">${x.dir}</b> · ${Number(x.score).toFixed(1)} · ${new Date(x.closedAt).toLocaleDateString('th-TH',{day:'numeric',month:'short'})}</span><b style="color:${typeof x.exitR!=='number'?'var(--t3)':x.exitR>=0?'var(--green)':'var(--red)'};">${typeof x.exitR==='number'?_pmFmtR(x.exitR):'หมดอายุ'}</b></div>`).join('');
-  return stale+`<div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span class="pm-sh">👀 Shadow · Watchlist</span><span style="font-size:9px;color:var(--t3);">ปิด ${sh.all?sh.all.n:0}${sh.open?` · ติดตาม ${_escH(open)}`:''}</span></div>
+  return stale+`<div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span class="pm-sh"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="url(#pmEg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px;filter:drop-shadow(0 0 3px rgba(190,120,255,.5))"><defs><linearGradient id="pmEg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#ff7ac0"/></linearGradient></defs><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="url(#pmEg)"/></svg>Shadow · Watchlist</span><span style="font-size:9px;color:var(--t3);">ปิด ${sh.all?sh.all.n:0}${sh.open?` · ติดตาม ${open}`:''}</span></div>
   <div class="pm-vcols">${rows}</div><div class="pm-vax"><span>▲ +1R</span><span>▼ −1R</span></div>
   <div style="font-size:10.5px;line-height:1.5;margin-top:5px;">${verdict}</div>
   ${recent?`<details class="pm-rec" style="margin-top:4px;"><summary style="font-size:9.5px;color:var(--t3);cursor:pointer;">ผลล่าสุด</summary>${recent}</details>`:''}`;
