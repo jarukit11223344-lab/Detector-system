@@ -5787,6 +5787,10 @@ html body:not(.glass3d):not(.light-mode) .sig-res.hud .sr-grid .sr-box:nth-child
 html body:not(.glass3d):not(.light-mode) .sig-res.hud .sr-grid .sr-box:nth-child(5) .sr-bv{color:#ffc23c!important;-webkit-text-fill-color:#ffc23c!important;background:none!important}
 html body:not(.glass3d):not(.light-mode) .sig-res.hud .sr-grid .sr-box:nth-child(6) .sr-bv{color:#6f9bff!important;-webkit-text-fill-color:#6f9bff!important;background:none!important}
 html body:not(.glass3d):not(.light-mode) #mkEvCard #extRiskBox{background:linear-gradient(160deg,rgba(34,30,84,.6),rgba(12,12,34,.74))!important;border:1px solid rgba(130,112,255,.3)!important;box-shadow:none!important}
+
+/* v21.446 — Trading Sessions: พื้นกล่องนาฬิกาเข้ากับการ์ด (mode ปกติ) · Delta Volume: กราฟแท่ง 10 แท่งต่อจากคำอธิบาย */
+html body:not(.glass3d):not(.light-mode) .sd-wrap{background:linear-gradient(160deg,rgba(34,30,84,.55),rgba(12,12,34,.7))!important;border:1px solid rgba(130,112,255,.22)!important}
+.dv2-hist{margin:0 0 6px!important;padding:0 2px 4px}
 </style>
 <body>
 
@@ -7248,6 +7252,7 @@ html body:not(.glass3d):not(.light-mode) #mkEvCard #extRiskBox{background:linear
   <div id="buyVolBar" style="display:none"></div>
   <div class="dv2-cap2">Delta ย้อนหลัง 10 แท่ง</div>
   <div id="deltaHistory" class="dvp-desc"></div>
+  <div id="deltaBars" class="dv2-hist"></div>
   <div class="dv2-adv" id="deltaAdvice"></div>
 </div>
 
@@ -7435,7 +7440,7 @@ html body:not(.glass3d):not(.light-mode) #mkEvCard #extRiskBox{background:linear
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.445 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.447 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -16688,11 +16693,12 @@ function _pmWilson(w,n){if(!n)return null;const z=1.96,p=w/n,d=1+z*z/n,c=p+z*z/(
 const _pmFmtR=v=>v==null||!isFinite(v)?'—':(v>=0?'+':'')+v.toFixed(2)+'R';
 // v21.28 — แถวตาราง Performance Monitor: แคปซูลจำนวนไม้ + แท่ง Win% ไล่สี + Avg R ไล่สี
 function _pmHeadH(){return '<div class="pm-r pm-h"><span></span><span>ไม้</span><span>WIN</span><span style="text-align:right;">AVG R</span></div>';}
+const PM_STAR='<svg viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-2px;margin-left:3px;filter:drop-shadow(0 0 3px rgba(255,190,50,.6))"><defs><linearGradient id="pmStG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ff9a2a"/></linearGradient></defs><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="url(#pmStG)" stroke="#ffd25a" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 function _pmRowH(lbl,nn,wr,av,star){
   const good=wr!=null&&wr>=50,w=wr==null?0:Math.max(0,Math.min(100,wr));
   const bar=wr==null?'<i class="pm-bar"><b style="width:0"></b></i><em class="pm-dim">—</em>':`<i class="pm-bar"><b class="${good?'pm-g':'pm-b'}" style="width:${Math.max(w,3).toFixed(0)}%"></b></i><em class="${good?'hg-b':'hg-s'}">${w.toFixed(0)}%</em>`;
   const rr=av==null?'<span class="pm-dim" style="text-align:right;">—</span>':`<span class="pm-rv ${av>=0?'hg-b':'hg-s'}">${_pmFmtR(av)}</span>`;
-  return `<div class="pm-r${star?' pm-star':''}"><span class="pm-l">${lbl}${star?' ⭐':''}</span><span class="pm-n">${nn}</span><span class="pm-w">${bar}</span>${rr}</div>`;
+  return `<div class="pm-r${star?' pm-star':''}"><span class="pm-l">${lbl}${star?PM_STAR:''}</span><span class="pm-n">${nn}</span><span class="pm-w">${bar}</span>${rr}</div>`;
 }
 function _pmRingH(lbl,nn,wr,av,cls){
   const R=2*Math.PI*21,w=wr==null?0:Math.max(0,Math.min(100,wr)),id='pmg'+cls+Math.random().toString(36).slice(2,6);
@@ -16734,13 +16740,13 @@ function _pmColV(lbl,nn,wr,av,star){
   const a=av==null?0:Math.max(-1,Math.min(1,av)),h=av==null?0:Math.max(Math.abs(a)*22,4).toFixed(0);
   const bar=av==null?'':`<i class="pm-vbar ${av<0?'dn':'up'}" style="height:${h}px"></i>`;
   const rr=av==null?'<span class="pm-dim">—</span>':`<span class="${av>=0?'hg-b':'hg-s'}">${_pmFmtR(av)}</span>`;
-  return `<div class="pm-vc${star?' star':''}" title="Win ${wr==null?'—':wr.toFixed(0)+'%'}"><div class="pm-vt">${rr}</div><div class="pm-vz"><u></u>${bar}</div><div class="pm-vl">${lbl}${star?' ⭐':''}</div><div class="pm-vn">·${nn}</div></div>`;
+  return `<div class="pm-vc${star?' star':''}" title="Win ${wr==null?'—':wr.toFixed(0)+'%'}"><div class="pm-vt">${rr}</div><div class="pm-vz"><u></u>${bar}</div><div class="pm-vl">${lbl}${star?PM_STAR:''}</div><div class="pm-vn">·${nn}</div></div>`;
 }
 function _pmRowD(lbl,nn,wr,av,star){
   const a=av==null?0:Math.max(-1,Math.min(1,av)),w=Math.max(Math.abs(a)*50,av==null?0:3.2).toFixed(1);
   const bar=av==null?'':(av<0?`<b class="pm-bn" style="width:${w}%"></b>`:`<b class="pm-bp" style="width:${w}%"></b>`);
   const rr=av==null?'<span class="pm-dim" style="text-align:right;">—</span>':`<span class="pm-rv ${av>=0?'hg-b':'hg-s'}">${_pmFmtR(av)}</span>`;
-  return `<div class="pm-r pm-d${star?' pm-star':''}" title="Win ${wr==null?'—':wr.toFixed(0)+'%'}"><span class="pm-l">${lbl}${star?' ⭐':''}<i class="pm-c">·${nn}</i></span><span class="pm-dv"><i class="pm-z"></i>${bar}</span>${rr}</div>`;
+  return `<div class="pm-r pm-d${star?' pm-star':''}" title="Win ${wr==null?'—':wr.toFixed(0)+'%'}"><span class="pm-l">${lbl}${star?PM_STAR:''}<i class="pm-c">·${nn}</i></span><span class="pm-dv"><i class="pm-z"></i>${bar}</span>${rr}</div>`;
 }
 function _pmTodayHTML(){
   let cb;try{cb=getCircuitBreakerStatus();}catch(e){return '';}
@@ -16773,7 +16779,7 @@ function _pmLiveHTML(){
   else{
     const ci=_pmWilson(w,n),inCi=ci&&bt.winRate>=ci.lo&&bt.winRate<=ci.hi,dAvg=avg-bt.avgR;
     if(inCi&&Math.abs(dAvg)<=0.25)verdict=`<span style="color:var(--green);">✅ สอดคล้อง Backtest</span>`;
-    else if(wr<bt.winRate-(inCi?0:1)&&dAvg<0)verdict=`<span style="color:var(--red);">⚠️ ไม้จริงแย่กว่า Backtest (${dAvg.toFixed(2)}R) — Backtest อาจเกินจริง</span>`;
+    else if(wr<bt.winRate-(inCi?0:1)&&dAvg<0)verdict=`<span style="color:var(--red);"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ff5d7e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2.5px;margin-right:5px;filter:drop-shadow(0 0 3px rgba(255,93,126,.5))"><path d="M12 3.5 2.8 19.5h18.4L12 3.5Z"/><path d="M12 10v4.2M12 17v.1"/></svg>ไม้จริงแย่กว่า Backtest (${dAvg.toFixed(2)}R) — Backtest อาจเกินจริง</span>`;
     else verdict=`<span style="color:var(--amber);">ไม้จริงดีกว่า Backtest (+${dAvg.toFixed(2)}R) — อาจแค่ตลาดเอื้อ</span>`;
   }
   return `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;"><span class="pm-sh">ไม้จริง vs Backtest</span>${sel}</div>
@@ -20299,6 +20305,14 @@ async function updateDeltaVolume(price,chg){
   const histEl=document.getElementById('deltaHistory');
   if(histEl&&deltaHistory.length>0){
     histEl.className='dvp-desc';histEl.textContent=`ดวงจันทร์รอบดาว ${isBull?'BUY':'SELL'} = เดลต้า ${deltaHistory.length} แท่ง (ใหญ่ = แรง${isBull?'ซื้อ':'ขาย'}มาก · ขาว = แท่งล่าสุด)`;
+  }
+  const barsEl=document.getElementById('deltaBars');
+  if(barsEl&&deltaHistory.length>0){
+    const maxAbs=Math.max(...deltaHistory.map(Math.abs),1);
+    barsEl.innerHTML=deltaHistory.map((d,i)=>{
+      const h=Math.round((Math.abs(d)/maxAbs)*50)+8,last=i===deltaHistory.length-1;
+      return `<div class="dv-hb ${d>=0?'dv-hbb':'dv-hbs'}${last?' dv-last':''}" style="height:${h}px;opacity:${last?1:0.45+(i/deltaHistory.length)*0.5};"></div>`;
+    }).join('');
   }
   if(false&&histEl){
     const maxAbs=Math.max(...deltaHistory.map(Math.abs),1);
