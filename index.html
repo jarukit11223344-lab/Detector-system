@@ -5774,6 +5774,19 @@ html body .tpx-lg i{background:linear-gradient(90deg,#4a3cff,#8a52f0 50%,#ff5f9a
 /* v21.444 — H1×M15 Agreement: ข้อความสรุปใหญ่ขึ้น */
 html body #agreementSummaryBody .ag-verdict{font-size:12.5px!important;line-height:1.5!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 html body #agreementSummaryBody .ag-verdict svg{width:15px!important;height:15px!important;margin-right:5px!important;vertical-align:-3px!important}
+
+/* v21.445 — Trend Rider (ตอนมีสัญญาณ): ภาพวงแหวน 3 มิติ + กล่องสรุป 3 ใบ · Markets & Events: กล่อง External Risk Score สีเข้ากับการ์ด */
+.trh-box{margin:4px 0 10px}
+.trh-svg{display:block;width:100%;max-width:372px;height:auto;margin:0 auto;overflow:visible}
+html body #trRes .sr-grid,html body #trm15Body .sr-grid{grid-template-columns:repeat(3,1fr)!important}
+html body #trRes .sr-grid .sr-box:nth-child(-n+4),html body #trm15Body .sr-grid .sr-box:nth-child(-n+4){display:none!important}
+html body #trProg,html body #trm15Prog{display:none!important}
+html body:not(.glass3d):not(.light-mode) .sig-res.hud .sr-grid .sr-box:nth-child(5){border:1.5px solid transparent!important;background:linear-gradient(#17130e,#17130e) padding-box,linear-gradient(135deg,rgba(255,194,60,.6),rgba(120,92,30,.35)) border-box!important}
+html body:not(.glass3d):not(.light-mode) .sig-res.hud .sr-grid .sr-box:nth-child(6){border:1.5px solid transparent!important;background:linear-gradient(#0e1230,#0e1230) padding-box,linear-gradient(135deg,rgba(91,140,255,.65),rgba(70,70,190,.35)) border-box!important}
+html body:not(.glass3d):not(.light-mode) .sig-res.hud .sr-grid .sr-box:nth-child(7){border:1.5px solid transparent!important;background:linear-gradient(#0a2024,#0a2024) padding-box,linear-gradient(135deg,rgba(45,224,160,.6),rgba(30,120,110,.35)) border-box!important}
+html body:not(.glass3d):not(.light-mode) .sig-res.hud .sr-grid .sr-box:nth-child(5) .sr-bv{color:#ffc23c!important;-webkit-text-fill-color:#ffc23c!important;background:none!important}
+html body:not(.glass3d):not(.light-mode) .sig-res.hud .sr-grid .sr-box:nth-child(6) .sr-bv{color:#6f9bff!important;-webkit-text-fill-color:#6f9bff!important;background:none!important}
+html body:not(.glass3d):not(.light-mode) #mkEvCard #extRiskBox{background:linear-gradient(160deg,rgba(34,30,84,.6),rgba(12,12,34,.74))!important;border:1px solid rgba(130,112,255,.3)!important;box-shadow:none!important}
 </style>
 <body>
 
@@ -6900,6 +6913,7 @@ html body #agreementSummaryBody .ag-verdict svg{width:15px!important;height:15px
   <div id="trRes" class="sig-res hud" style="display:none;">
     <div id="trHud"></div>
     <div id="trDir" class="sr-dir" style="display:none;"></div>
+    <div id="trHolo" class="trh-box"></div>
     <div class="sr-grid">
       <div class="sr-box"><div class="sr-bl">Entry</div><div class="sr-bv" id="trEntry" style="color:var(--indigo);">—</div></div>
       <div class="sr-box"><div class="sr-bl">SL (Trailing)</div><div class="sr-bv" id="trSL" style="color:var(--red);">—</div></div>
@@ -6907,6 +6921,7 @@ html body #agreementSummaryBody .ag-verdict svg{width:15px!important;height:15px
       <div class="sr-box"><div class="sr-bl">TP2 (2R)</div><div class="sr-bv" id="trTP2" style="color:var(--green);">—</div></div>
       <div class="sr-box"><div class="sr-bl">จุดสูงสุด/ต่ำสุด</div><div class="sr-bv" id="trExtreme" style="color:var(--green);">—</div></div>
       <div class="sr-box"><div class="sr-bl">ถืออยู่</div><div class="sr-bv" id="trDays" style="color:var(--t2);">—</div></div>
+      <div class="sr-box"><div class="sr-bl">จากจุดเข้า</div><div class="sr-bv" id="trFromEntry">—</div></div>
     </div>
     <div id="trProg" style="margin:10px 0;"></div>
     <div class="hud-pl"><div class="hud-pl-l">Floating P/L</div><div style="font-size:19px;font-weight:800;" id="trPL">—</div></div>
@@ -7420,7 +7435,7 @@ html body #agreementSummaryBody .ag-verdict svg{width:15px!important;height:15px
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.444 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.445 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -10385,6 +10400,34 @@ function renderSignalProgressBar(containerId,sig,cur){
 })();
 
 // Trend Rider — หัวการ์ด HUD (อ่านจาก lock จริง ไม่แตะ logic)
+
+/* v21.445 — Trend Rider: ภาพวงแหวน 3 มิติ (SL / ENTRY / TP1 / TP2 + ราคาปัจจุบัน) แสดงอย่างเดียว ไม่แตะ logic */
+function trHoloSvg(o){
+  const f=n=>Number(n).toFixed(2),id=o.id||'trh';
+  const lv=[{p:o.sl,c:'#ff5a78',n:o.slLbl||'SL',side:'L'},{p:o.entry,c:'#5b8cff',n:'ENTRY',side:'R'},{p:o.tp1,c:'#2de0a0',n:'TP1 (1R)',side:'R'},{p:o.tp2,c:'#22d3ee',n:'TP2 (2R)',side:'R'}].filter(l=>l.p!=null&&isFinite(l.p));
+  if(lv.length<2)return '';
+  const hasC=o.cur!=null&&isFinite(o.cur),ps=lv.map(l=>l.p).concat(hasC?[o.cur]:[]);
+  const hi=Math.max(...ps),lo=Math.min(...ps),span=Math.max(1e-6,hi-lo),Y0=30,Y1=224;
+  const yOf=v=>Y0+(hi-v)/span*(Y1-Y0);
+  lv.forEach(l=>{l.y=yOf(l.p);});
+  const so=[...lv].sort((a,b)=>a.y-b.y);for(let i=1;i<so.length;i++)so[i].y=Math.max(so[i].y,so[i-1].y+25);
+  const bot=so[so.length-1].y,top=so[0].y,tt=y=>Math.max(0,Math.min(1,(y-Y0)/(Y1-Y0)));
+  const rx=y=>50+tt(y)*40,CX=170;
+  const yc=hasC?Math.max(Y0-8,Math.min(Y1+8,yOf(o.cur))):null;
+  let g=`<defs><linearGradient id="${id}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5cff" stop-opacity=".3"/><stop offset="1" stop-color="#5b4bd8" stop-opacity=".03"/></linearGradient><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ad8ff" stop-opacity=".1"/><stop offset=".5" stop-color="#3ad8ff" stop-opacity=".32"/><stop offset="1" stop-color="#3ad8ff" stop-opacity=".1"/></linearGradient><radialGradient id="${id}p"><stop offset="0" stop-color="#8a5cff" stop-opacity=".28"/><stop offset="1" stop-color="#8a5cff" stop-opacity="0"/></radialGradient></defs>`;
+  g+=`<path d="M${CX-rx(top)},${top}L${CX+rx(top)},${top}L${CX+rx(bot)+6},${bot}L${CX-rx(bot)-6},${bot}Z" fill="url(#${id}c)"/>`;
+  g+=`<rect x="${CX-12}" y="${top}" width="24" height="${(bot-top).toFixed(1)}" fill="url(#${id}b)"/>`;
+  const rb=rx(bot),cyp=bot+8;
+  g+=`<ellipse cx="${CX}" cy="${cyp}" rx="${rb*1.5}" ry="${rb*.3}" fill="url(#${id}p)"/>`;
+  [1.35,1.05,.72].forEach(k=>{g+=`<ellipse cx="${CX}" cy="${cyp}" rx="${(rb*k).toFixed(1)}" ry="${(rb*k*.21).toFixed(1)}" fill="none" stroke="rgba(160,120,255,.34)"/>`;});
+  for(let a=0;a<8;a++){const t=a*Math.PI/4;g+=`<line x1="${CX}" y1="${cyp}" x2="${(CX+rb*1.35*Math.cos(t)).toFixed(1)}" y2="${(cyp+rb*1.35*.21*Math.sin(t)).toFixed(1)}" stroke="rgba(160,120,255,.2)"/>`;}
+  lv.sort((a,b)=>a.y-b.y).forEach(l=>{const r=rx(l.y);g+=`<ellipse cx="${CX}" cy="${l.y.toFixed(1)}" rx="${r.toFixed(1)}" ry="${(r*.2).toFixed(1)}" fill="${l.c}" fill-opacity=".07" stroke="${l.c}" stroke-width="2.3" style="filter:drop-shadow(0 0 3px ${l.c}99)"/>`;});
+  if(hasC){const r=rx(yc)*.93;g+=`<ellipse cx="${CX}" cy="${yc.toFixed(1)}" rx="${r.toFixed(1)}" ry="${(r*.2).toFixed(1)}" fill="none" stroke="rgba(255,255,255,.5)" stroke-dasharray="3 3"/><circle cx="${CX}" cy="${yc.toFixed(1)}" r="12" fill="rgba(255,255,255,.14)"/><circle cx="${CX}" cy="${yc.toFixed(1)}" r="5.2" fill="#fff" style="filter:drop-shadow(0 0 5px #fff)"/>`;}
+  const lab=(x,y,anc,name,val,col)=>`<text x="${x.toFixed(1)}" y="${(y-2).toFixed(1)}" text-anchor="${anc}" font-size="10" font-weight="800" letter-spacing=".3" fill="${col}">${name}</text><text x="${x.toFixed(1)}" y="${(y+12).toFixed(1)}" text-anchor="${anc}" font-size="14.5" font-weight="800" fill="#fff">${val}</text>`;
+  lv.forEach(l=>{const r=rx(l.y);g+=l.side==='L'?lab(CX-r-9,l.y,'end',l.n,f(l.p),l.c):lab(CX+r+9,l.y,'start',l.n,f(l.p),l.c);});
+  if(hasC){const sl=lv.find(l=>l.side==='L');let ly=yc;if(sl&&Math.abs(ly-sl.y)<28)ly=sl.y+28;g+=lab(CX-rx(yc)-9,ly,'end','ราคาปัจจุบัน',f(o.cur),'#fff');}
+  return `<svg class="trh-svg" viewBox="0 0 340 ${Math.round(bot+8+rb*.29+16)}" role="img" aria-label="Trend Rider levels">${g}</svg>`;
+}
 function renderTRHud(cur){
   const res=document.getElementById('trRes'),el=document.getElementById('trHud');
   if(!res||!el||res.style.display==='none')return;
@@ -15695,6 +15738,7 @@ function updateTRM15(){
       <div class="sr-lbl hud-top"><span class="hud-chip"><i class="hud-dot"></i>TREND RIDER M15</span><span class="hud-state lk">📈 PAPER${p.tp1Hit?' · TP1 ✅':''}</span></div>
       <div class="hud-time">🕒 เข้าเมื่อ ${tOpen}</div>
       <div class="hud-main"><div class="hud-who"><div class="hud-arrow">${buy?'↑':'↓'}</div><div class="hud-dw"><div class="hud-dirline"><div class="sr-dir">${buy?'BUY':'SELL'}</div><span class="hud-pair">XAUUSD</span></div><div class="hud-desc">เทรนด์ H4 + M15 ย่อแล้วไปต่อ • SL ATR×1.5</div></div></div>${ring}</div>
+      <div class="trh-box">${trHoloSvg({id:'trhB',dir:buy?'BUY':'SELL',entry:p.entry,sl:p.sl,tp1:p.tp1,tp2:p.tp2,cur,slLbl:p.tp1Hit?'SL (BE)':'SL'})}</div>
       <div class="sr-grid">
         <div class="sr-box"><div class="sr-bl">Entry</div><div class="sr-bv" style="color:var(--indigo);">${f2(p.entry)}</div></div>
         <div class="sr-box"><div class="sr-bl">${p.tp1Hit?'SL (BE)':'SL'}</div><div class="sr-bv" style="color:var(--red);">${f2(p.sl)}</div></div>
@@ -15702,6 +15746,7 @@ function updateTRM15(){
         <div class="sr-box"><div class="sr-bl">TP2 (2R)</div><div class="sr-bv" style="color:var(--green);">${f2(p.tp2)}</div></div>
         <div class="sr-box"><div class="sr-bl">ADX H4 ตอนเข้า</div><div class="sr-bv" style="color:var(--t2);">${p.adx!=null?Number(p.adx).toFixed(1):'—'}</div></div>
         <div class="sr-box"><div class="sr-bl">ถืออยู่</div><div class="sr-bv" style="color:var(--t2);">${holdTxt}</div></div>
+        <div class="sr-box"><div class="sr-bl">จากจุดเข้า</div><div class="sr-bv" style="color:${plPts>=0?'var(--green)':'var(--red)'};">${plPts>=0?'+':''}${plPts.toFixed(2)}</div></div>
       </div>
       <div id="trm15Prog" style="margin:10px 0;"></div>
       <div class="hud-pl"><div class="hud-pl-l">Floating P/L</div><div style="font-size:19px;font-weight:800;color:${plPts>=0?'var(--green)':'var(--red)'};text-shadow:0 0 14px color-mix(in srgb,currentColor 45%,transparent);">${plPts>=0?'+':''}${plPts.toFixed(2)} จุด (${fl>=0?'+':''}${fl.toFixed(2)}R)</div></div>
@@ -19485,6 +19530,8 @@ function _generateTrendRiderCore(cur){
   document.getElementById('trExtreme').textContent=locked.extreme.toFixed(2);
   const days=(Date.now()-locked.lockedAt)/86400000;
   document.getElementById('trDays').textContent=days<1?`${Math.round(days*24)} ชม.`:`${days.toFixed(1)} วัน`;
+  try{const _hb=document.getElementById('trHolo');if(_hb)_hb.innerHTML=trHoloSvg({id:'trhA',dir:locked.dir,entry:locked.entry,sl:locked.sl,tp1:locked.tp1,tp2:locked.tp2,cur,slLbl:'SL (TRAILING)'});
+    const _fe=document.getElementById('trFromEntry');if(_fe){const _p=locked.dir==='BUY'?cur-locked.entry:locked.entry-cur;_fe.textContent=(_p>=0?'+':'')+_p.toFixed(2);_fe.style.color=_p>=0?'var(--green)':'var(--red)';}}catch(e){}
   const pl=locked.dir==='BUY'?cur-locked.entry:locked.entry-cur;
   const risk=Math.abs(locked.entry-(locked.dir==='BUY'?locked.entry-locked.atr*TR_CHANDELIER_MULT:locked.entry+locked.atr*TR_CHANDELIER_MULT));
   const rMultiple=risk>0?pl/risk:0;
