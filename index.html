@@ -5859,6 +5859,13 @@ body:not(.glass3d):not(.light-mode) #structList .sb3{box-shadow:0 0 12px -3px rg
 body:not(.glass3d):not(.light-mode) .lq-b{box-shadow:0 0 13px -2px rgba(139,92,246,.65)}
 body:not(.glass3d):not(.light-mode) .lq-b i{box-shadow:0 0 0 3px rgba(20,16,50,.9),0 0 11px rgba(214,184,255,.95)}
 body:not(.glass3d):not(.light-mode) #overallBias{text-shadow:0 0 12px currentColor}
+
+/* v21.455 — Trend Rider: SELL เป็นโทนแดงชมพู (R + จุด) · Confluence radar เล็กลงนิดหน่อย */
+.trn-r.up.s{background-image:linear-gradient(90deg,#ff4fb0,#ff2a4a);filter:drop-shadow(0 0 16px rgba(255,60,120,.5))}
+.trn-r.dn.s{background-image:linear-gradient(90deg,#c0143c,#ff4a4a);filter:drop-shadow(0 0 14px rgba(255,50,60,.45))}
+.trn-sub b.up.s{color:#ff5f9a;text-shadow:0 0 12px rgba(255,70,140,.5)}
+.trn-sub b.dn.s{color:#ff4a5a;text-shadow:0 0 12px rgba(255,60,70,.45)}
+html body .cf-radar{width:82%!important;height:auto}
 </style>
 <body>
 
@@ -7508,7 +7515,7 @@ body:not(.glass3d):not(.light-mode) #overallBias{text-shadow:0 0 12px currentCol
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.454 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.455 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -10540,8 +10547,8 @@ function trHeroHtml(o){
   const pills=pill('#2de0a0',o.tp1Hit?'TP1 ✓ ถึงแล้ว':(p1==null?'→ TP1':`→ TP1 ${p1}%`))+pill('#38bdf8',p2==null?'→ TP2':`→ TP2 ${p2}%`)+pill(pl>=0?'#2de0a0':'#ff5a78',`${pl>=0?'+':''}${pl.toFixed(2)} จากจุดเข้า`);
   const rs=rTxt.length>6?44:52;
   return `<div class="trn-id"><span class="trn-pair">XAUUSD</span><span class="trn-dir ${buy?'b':'s'}">${buy?'▲ BUY':'▼ SELL'}</span><span class="trn-desc">${o.desc}</span></div>
-<div class="trn-hero"><div class="trn-wm ${buy?'b':'s'}">${buy?'BUY':'SELL'}</div><div class="trn-r ${up?'up':'dn'}" style="font-size:${rs}px">${rTxt}</div></div>
-<div class="trn-sub"><b class="${pl>=0?'up':'dn'}">${pl>=0?'+':''}${pl.toFixed(2)} จุด</b><span>FLOATING P/L · จากจุดเข้า</span></div>
+<div class="trn-hero"><div class="trn-wm ${buy?'b':'s'}">${buy?'BUY':'SELL'}</div><div class="trn-r ${up?'up':'dn'} ${buy?'b':'s'}" style="font-size:${rs}px">${rTxt}</div></div>
+<div class="trn-sub"><b class="${pl>=0?'up':'dn'} ${buy?'b':'s'}">${pl>=0?'+':''}${pl.toFixed(2)} จุด</b><span>FLOATING P/L · จากจุดเข้า</span></div>
 <div class="trn-path">${svg}</div><div class="trn-pills">${pills}</div>`;
 }
 function renderTRHud(cur){
