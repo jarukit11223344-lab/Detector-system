@@ -5791,6 +5791,31 @@ html body:not(.glass3d):not(.light-mode) #mkEvCard #extRiskBox{background:linear
 /* v21.446 — Trading Sessions: พื้นกล่องนาฬิกาเข้ากับการ์ด (mode ปกติ) · Delta Volume: กราฟแท่ง 10 แท่งต่อจากคำอธิบาย */
 html body:not(.glass3d):not(.light-mode) .sd-wrap{background:linear-gradient(160deg,rgba(34,30,84,.55),rgba(12,12,34,.7))!important;border:1px solid rgba(130,112,255,.22)!important}
 .dv2-hist{margin:0 0 6px!important;padding:0 2px 4px}
+
+/* v21.448 — Trend Rider (ตอนมีสัญญาณ): เส้นทางราคา + R ตัวใหญ่ ตามภาพตัวอย่าง (แสงเรืองเท่าภาพ) */
+.trn-id{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;margin:8px 0 0;font-size:11.5px}
+.trn-pair{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.8px;color:#b4bbd6;padding:3px 11px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.03)}
+.trn-dir{font-size:13px;font-weight:800}.trn-dir.s{color:#ff5a9a;text-shadow:0 0 8px rgba(255,70,140,.5)}.trn-dir.b{color:#2de0a0;text-shadow:0 0 8px rgba(45,224,160,.5)}
+.trn-desc{color:var(--t2);font-size:11.5px}
+.trn-hero{position:relative;height:98px;margin:0 0 -2px;overflow:visible}
+.trn-wm{position:absolute;left:-6px;top:-8px;font-size:118px;line-height:1;font-weight:900;letter-spacing:-3px;color:transparent;pointer-events:none;user-select:none}
+.trn-wm.s{-webkit-text-stroke:1.3px rgba(255,70,130,.34)}.trn-wm.b{-webkit-text-stroke:1.3px rgba(45,224,160,.32)}
+.trn-r{position:absolute;left:0;bottom:0;line-height:1;font-weight:800;letter-spacing:-1.5px;white-space:nowrap;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.trn-r.up{background-image:linear-gradient(90deg,#2de0a0,#22d3ee);filter:drop-shadow(0 0 16px rgba(45,224,200,.5))}
+.trn-r.dn{background-image:linear-gradient(90deg,#ff4a6a,#ff9a3c);filter:drop-shadow(0 0 16px rgba(255,90,80,.5))}
+.trn-sub{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:6px 0 0}
+.trn-sub b{font-size:19px;font-weight:800}.trn-sub b.up{color:#2de0a0;text-shadow:0 0 12px rgba(45,224,160,.45)}.trn-sub b.dn{color:#ff5a78;text-shadow:0 0 12px rgba(255,90,120,.45)}
+.trn-sub span{font-size:10.5px;color:var(--t3);letter-spacing:.3px}
+.trn-path{margin:4px -2px 0}
+.trn-svg{display:block;width:100%;height:auto;overflow:visible}
+.trn-pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 12px}
+.trn-pill{font-size:10.5px;font-weight:800;padding:6px 9px;white-space:nowrap;border-radius:14px;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 11%,rgba(8,9,26,.6));box-shadow:0 0 14px -4px color-mix(in srgb,var(--c) 70%,transparent)}
+#trHolo,.trh-box{display:none!important}
+html body #trRes .sr-grid,html body #trm15Body .sr-grid{grid-template-columns:repeat(2,1fr)!important}
+html body #trRes .sr-grid .sr-box:nth-child(n+7),html body #trm15Body .sr-grid .sr-box:nth-child(n+7){display:none!important}
+html body #trRes .hud-pl,html body #trm15Body .hud-pl{display:none!important}
+html body:not(.glass3d):not(.light-mode) #trRes .hud-chip,html body:not(.glass3d):not(.light-mode) #trm15Body .hud-chip{box-shadow:0 0 16px -3px rgba(255,60,130,.5)!important}
+html body:not(.glass3d):not(.light-mode) #trRes .hud-state,html body:not(.glass3d):not(.light-mode) #trm15Body .hud-state{box-shadow:0 0 16px -4px rgba(255,194,60,.5)!important}
 </style>
 <body>
 
@@ -7440,7 +7465,7 @@ html body:not(.glass3d):not(.light-mode) .sd-wrap{background:linear-gradient(160
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.447 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.448 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -10433,6 +10458,49 @@ function trHoloSvg(o){
   if(hasC){const sl=lv.find(l=>l.side==='L');let ly=yc;if(sl&&Math.abs(ly-sl.y)<28)ly=sl.y+28;g+=lab(CX-rx(yc)-9,ly,'end','ราคาปัจจุบัน',f(o.cur),'#fff');}
   return `<svg class="trh-svg" viewBox="0 0 340 ${Math.round(bot+8+rb*.29+16)}" role="img" aria-label="Trend Rider levels">${g}</svg>`;
 }
+
+/* v21.448 — Trend Rider: การ์ดแบบเส้นทางราคา (R ตัวใหญ่ + จรวดวิ่งจาก ENTRY ไป TP1/TP2) แสดงอย่างเดียว ไม่แตะ logic */
+const TRI_ROCKET='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ffc23c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2.5px;margin-right:5px;filter:drop-shadow(0 0 3px rgba(255,194,60,.5))"><path d="M14.5 4.5c3.2.4 5 2.2 5.4 5.4-1.6 3.4-4.4 6.1-7.9 7.6l-5.6-5.6c1.5-3.5 4.2-6.3 8.1-7.4Z"/><circle cx="14.6" cy="9.4" r="1.6"/><path d="m8 15-3 .9.9-3M9.4 17.6l-.9 3 3-.9"/></svg>';
+const TRI_CLOCK='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#8a90b8" stroke-width="2" stroke-linecap="round" style="vertical-align:-2.5px;margin-right:5px"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+function trHeroHtml(o){
+  const buy=o.dir==='BUY',has=o.cur!=null&&isFinite(o.cur),id=o.id||'trn';
+  const cur=has?o.cur:o.entry,pl=buy?cur-o.entry:o.entry-cur;
+  const f=n=>Number(n).toFixed(2),u=v=>buy?v-o.entry:o.entry-v;
+  const rv=(has&&o.r!=null&&isFinite(o.r))?o.r:null;
+  const rTxt=rv==null?'—':(rv>=0?'+':'')+rv.toFixed(2)+'R',up=rv==null||rv>=0;
+  const d1=o.tp1!=null?Math.abs(o.tp1-o.entry):0,d2=o.tp2!=null?Math.abs(o.tp2-o.entry):0;
+  const pct=d=>d>0?Math.max(0,Math.min(100,Math.round(pl/d*100))):null,p1=pct(d1),p2=pct(d2);
+  /* เส้นทาง */
+  const nodes=[{k:'ENTRY',p:o.entry,c:'#5b8cff'},{k:'TP1 (1R)',p:o.tp1,c:'#2de0a0'},{k:'TP2 (2R)',p:o.tp2,c:'#22d3ee'}].filter(n=>n.p!=null&&isFinite(n.p));
+  const hasSl=o.sl!=null&&isFinite(o.sl);
+  const us=nodes.map(n=>u(n.p)).concat([u(cur)],hasSl?[u(o.sl)]:[]);
+  const umax=Math.max(1e-6,...us,0),umin=Math.min(0,...us,-umax*.08);
+  const X=v=>14+(u(v)-umin)/(umax-umin)*292,Y=x=>124-(x-14)/292*66;
+  nodes.forEach(n=>{n.x=X(n.p);n.y=Y(n.x);});
+  const xc=X(cur),yc=Y(xc),xe=nodes[0].x,ye=nodes[0].y;
+  let g=`<defs><linearGradient id="${id}t" gradientUnits="userSpaceOnUse" x1="${xe.toFixed(1)}" y1="0" x2="${Math.max(xc,xe+1).toFixed(1)}" y2="0"><stop offset="0" stop-color="#5b8cff"/><stop offset=".45" stop-color="#2dd4ff"/><stop offset=".8" stop-color="#2de0a0"/><stop offset="1" stop-color="#ffe27a"/></linearGradient></defs>`;
+  [[22,14],[60,34],[96,10],[142,28],[188,12],[228,36],[262,16],[300,30],[322,12],[40,92],[120,100],[210,88],[280,100],[330,70],[8,60]].forEach((q,i)=>{g+=`<circle cx="${q[0]}" cy="${q[1]}" r="${i%3?.8:1.3}" fill="#fff" opacity="${(.2+(i%4)*.1).toFixed(2)}"/>`;});
+  if(hasSl){const xs=X(o.sl),ys=Y(xs);g+=`<rect x="${(xs-13).toFixed(1)}" y="${(ys-22).toFixed(1)}" width="9" height="42" rx="1.5" fill="rgba(255,70,100,.22)"/><rect x="${(xs-2.2).toFixed(1)}" y="${(ys-28).toFixed(1)}" width="3" height="54" rx="1.5" fill="#ff4a6a" style="filter:drop-shadow(0 0 5px rgba(255,74,106,.85))"/><line x1="${Math.min(xs,xe).toFixed(1)}" y1="${((ys+ye)/2).toFixed(1)}" x2="${xe.toFixed(1)}" y2="${ye.toFixed(1)}" stroke="rgba(150,160,220,.3)" stroke-dasharray="1.5 4" stroke-width="1.6"/>`;}
+  const ahead=nodes.filter(n=>n.x>xc+3).sort((a,b)=>a.x-b.x);
+  if(ahead.length){let d=`M${xc.toFixed(1)},${yc.toFixed(1)}`;ahead.forEach(n=>{d+=`L${n.x.toFixed(1)},${n.y.toFixed(1)}`;});g+=`<path d="${d}" fill="none" stroke="rgba(160,170,225,.5)" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>`;}
+  if(xc>xe+1)g+=`<path d="M${xe.toFixed(1)},${ye.toFixed(1)}Q${((xe+xc)/2).toFixed(1)},${(((ye+yc)/2)+4).toFixed(1)} ${xc.toFixed(1)},${yc.toFixed(1)}" fill="none" stroke="url(#${id}t)" stroke-width="3.6" stroke-linecap="round" style="filter:drop-shadow(0 0 5px rgba(60,200,255,.7))"/>`;
+  nodes.forEach(n=>{g+=`<line x1="${n.x.toFixed(1)}" y1="${(n.y+8).toFixed(1)}" x2="${n.x.toFixed(1)}" y2="142" stroke="${n.c}" stroke-opacity=".5" stroke-dasharray="1.6 3.2"/><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="9" fill="${n.c}" fill-opacity=".14"/><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="5.6" fill="${n.c}" stroke="#090a1e" stroke-width="2.4" style="filter:drop-shadow(0 0 5px ${n.c})"/>`;});
+  /* ป้ายราคาปัจจุบัน + จรวด */
+  const ptx=f(cur),pw=ptx.length*7.6+18,px0=Math.max(2,Math.min(338-pw,xc-pw/2));
+  g+=`<rect x="${px0.toFixed(1)}" y="${(yc-37).toFixed(1)}" width="${pw.toFixed(1)}" height="21" rx="10.5" fill="rgba(12,12,34,.95)" stroke="rgba(255,255,255,.85)" stroke-width="1.2" style="filter:drop-shadow(0 0 6px rgba(255,255,255,.28))"/><text x="${(px0+pw/2).toFixed(1)}" y="${(yc-22.5).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${ptx}</text>`;
+  g+=`<g transform="translate(${xc.toFixed(1)},${yc.toFixed(1)}) rotate(-14)" style="filter:drop-shadow(0 0 6px rgba(255,255,255,.85))"><path d="M-6,-4.6 -11,-9.4 -9.2,-2.6Z M-6,4.6 -11,9.4 -9.2,2.6Z" fill="#ffc23c"/><path d="M12,0C7,-6.4 -3,-7 -9,-4.2L-5.2,0 -9,4.2C-3,7 7,6.4 12,0Z" fill="#fff" stroke="#ffc23c" stroke-width="1.6" stroke-linejoin="round"/><circle cx="2.4" cy="0" r="2.2" fill="#4a7cff"/></g>`;
+  const lab=(x,y,anc,nm,v,c)=>`<text x="${x.toFixed(1)}" y="${y}" text-anchor="${anc}" font-size="10.5" font-weight="800" fill="${c}">${nm}</text><text x="${x.toFixed(1)}" y="${y+14}" text-anchor="${anc}" font-size="13.5" font-weight="800" fill="#fff">${f(v)}</text>`;
+  nodes.forEach(n=>{g+=lab(Math.max(32,Math.min(308,n.x)),156,'middle',n.k,n.p,n.c);});
+  if(hasSl){const xs=X(o.sl);g+=lab(Math.max(6,Math.min(xs,xs>230?334:xs)),186,xs>230?'end':'start',o.slLbl||'SL',o.sl,'#ff5a78');}
+  const svg=`<svg class="trn-svg" viewBox="0 0 340 214" role="img" aria-label="Trend Rider path">${g}</svg>`;
+  const pill=(c,t)=>`<span class="trn-pill" style="--c:${c}">${t}</span>`;
+  const pills=pill('#2de0a0',o.tp1Hit?'TP1 ✓ ถึงแล้ว':(p1==null?'→ TP1':`→ TP1 ${p1}%`))+pill('#38bdf8',p2==null?'→ TP2':`→ TP2 ${p2}%`)+pill(pl>=0?'#2de0a0':'#ff5a78',`${pl>=0?'+':''}${pl.toFixed(2)} จากจุดเข้า`);
+  const rs=rTxt.length>6?60:72;
+  return `<div class="trn-id"><span class="trn-pair">XAUUSD</span><span class="trn-dir ${buy?'b':'s'}">${buy?'▲ BUY':'▼ SELL'}</span><span class="trn-desc">${o.desc}</span></div>
+<div class="trn-hero"><div class="trn-wm ${buy?'b':'s'}">${buy?'BUY':'SELL'}</div><div class="trn-r ${up?'up':'dn'}" style="font-size:${rs}px">${rTxt}</div></div>
+<div class="trn-sub"><b class="${pl>=0?'up':'dn'}">${pl>=0?'+':''}${pl.toFixed(2)} จุด</b><span>FLOATING P/L · จากจุดเข้า</span></div>
+<div class="trn-path">${svg}</div><div class="trn-pills">${pills}</div>`;
+}
 function renderTRHud(cur){
   const res=document.getElementById('trRes'),el=document.getElementById('trHud');
   if(!res||!el||res.style.display==='none')return;
@@ -10444,7 +10512,7 @@ function renderTRHud(cur){
   const rm=(pl!=null&&r0>0)?pl/r0:null;
   const t=new Date(lock.lockedAt).toLocaleString('th-TH',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
   const ring=rm!=null?`<div class="hud-ring on"><div><div class="rg-t">FLOATING</div><div class="rg-s" style="color:${rm>=0?'var(--green)':'var(--red)'}">${rm>=0?'+':''}${rm.toFixed(2)}<small>R</small></div></div></div>`:'';
-  el.innerHTML=`<div class="sr-lbl hud-top"><span class="hud-chip"><i class="hud-dot"></i>TREND RIDER</span><span class="hud-state lk">🚀 RIDING${lock.tp1Hit?' · TP1 ✅':''}</span></div><div class="hud-time">🕒 เข้าเมื่อ ${t}</div><div class="hud-main"><div class="hud-who"><div class="hud-arrow">${dir==='BUY'?'↑':'↓'}</div><div class="hud-dw"><div class="hud-dirline"><div class="sr-dir">${dir}</div><span class="hud-pair">XAUUSD</span></div><div class="hud-desc">ถือยาวตามเทรนด์ • Chandelier ${TR_CHANDELIER_MULT}×ATR H4</div></div></div>${ring}</div>`;
+  el.innerHTML=`<div class="sr-lbl hud-top"><span class="hud-chip"><i class="hud-dot"></i>TREND RIDER</span><span class="hud-state lk">${TRI_ROCKET}RIDING${lock.tp1Hit?' · TP1 ✓':''}</span></div><div class="hud-time">${TRI_CLOCK}เข้าเมื่อ ${t}</div>`+trHeroHtml({id:'trnA',dir,entry:lock.entry,sl:lock.sl,tp1:lock.tp1,tp2:lock.tp2,cur,r:rm,tp1Hit:lock.tp1Hit,slLbl:'SL (TRAILING)',desc:`• ถือยาวตามเทรนด์ • Chandelier ${TR_CHANDELIER_MULT}×ATR H4`});
   renderSignalProgressBar('trProg',{dir,entry:lock.entry,sl:lock.sl,tp1:lock.tp1,tp2:lock.tp2},cur);
 }
 
@@ -15740,10 +15808,9 @@ function updateTRM15(){
     const hold=(Date.now()-p.t)/3600000,holdTxt=hold<1?`${Math.max(1,Math.round(hold*60))} นาที`:`${hold.toFixed(1)} ชม.`;
     const ring=`<div class="hud-ring on"><div><div class="rg-t">FLOATING</div><div class="rg-s" style="color:${fl>=0?'var(--green)':'var(--red)'}">${fl>=0?'+':''}${fl.toFixed(2)}<small>R</small></div></div></div>`;
     main=`<div class="sig-res hud ${buy?'hud-buy':'hud-sell'}" style="display:block;margin:0;">
-      <div class="sr-lbl hud-top"><span class="hud-chip"><i class="hud-dot"></i>TREND RIDER M15</span><span class="hud-state lk">📈 PAPER${p.tp1Hit?' · TP1 ✅':''}</span></div>
-      <div class="hud-time">🕒 เข้าเมื่อ ${tOpen}</div>
-      <div class="hud-main"><div class="hud-who"><div class="hud-arrow">${buy?'↑':'↓'}</div><div class="hud-dw"><div class="hud-dirline"><div class="sr-dir">${buy?'BUY':'SELL'}</div><span class="hud-pair">XAUUSD</span></div><div class="hud-desc">เทรนด์ H4 + M15 ย่อแล้วไปต่อ • SL ATR×1.5</div></div></div>${ring}</div>
-      <div class="trh-box">${trHoloSvg({id:'trhB',dir:buy?'BUY':'SELL',entry:p.entry,sl:p.sl,tp1:p.tp1,tp2:p.tp2,cur,slLbl:p.tp1Hit?'SL (BE)':'SL'})}</div>
+      <div class="sr-lbl hud-top"><span class="hud-chip"><i class="hud-dot"></i>TREND RIDER M15</span><span class="hud-state lk">${TRI_ROCKET}PAPER${p.tp1Hit?' · TP1 ✓':''}</span></div>
+      <div class="hud-time">${TRI_CLOCK}เข้าเมื่อ ${tOpen}</div>
+      ${trHeroHtml({id:'trnB',dir:buy?'BUY':'SELL',entry:p.entry,sl:p.sl,tp1:p.tp1,tp2:p.tp2,cur,r:fl,tp1Hit:p.tp1Hit,slLbl:p.tp1Hit?'SL (BE)':'SL',desc:'• เทรนด์ H4 + M15 ย่อแล้วไปต่อ • SL ATR×1.5'})}
       <div class="sr-grid">
         <div class="sr-box"><div class="sr-bl">Entry</div><div class="sr-bv" style="color:var(--indigo);">${f2(p.entry)}</div></div>
         <div class="sr-box"><div class="sr-bl">${p.tp1Hit?'SL (BE)':'SL'}</div><div class="sr-bv" style="color:var(--red);">${f2(p.sl)}</div></div>
@@ -15755,7 +15822,7 @@ function updateTRM15(){
       </div>
       <div id="trm15Prog" style="margin:10px 0;"></div>
       <div class="hud-pl"><div class="hud-pl-l">Floating P/L</div><div style="font-size:19px;font-weight:800;color:${plPts>=0?'var(--green)':'var(--red)'};text-shadow:0 0 14px color-mix(in srgb,currentColor 45%,transparent);">${plPts>=0?'+':''}${plPts.toFixed(2)} จุด (${fl>=0?'+':''}${fl.toFixed(2)}R)</div></div>
-      <div class="sr-txt">📈 ไม้เสมือน ${buy?'BUY':'SELL'} มาตั้งแต่ ${tOpen} · SL ${f2(p.entry-p.dir*p.risk)} · TP1/TP2 = 1R/2R · ปิดครึ่งที่ TP1 แล้วเลื่อน SL มาที่ราคาเข้า · หมดเวลา 12 ชม.</div>
+      <div class="sr-txt">${TRI_ROCKET}ไม้เสมือน ${buy?'BUY':'SELL'} มาตั้งแต่ ${tOpen} · SL ${f2(p.entry-p.dir*p.risk)} · TP1/TP2 = 1R/2R · ปิดครึ่งที่ TP1 แล้วเลื่อน SL มาที่ราคาเข้า · หมดเวลา 12 ชม.</div>
     </div>`;
   }else{
     if(badge){badge.textContent='WAITING';badge.style.whiteSpace='nowrap';badge.style.color='#c4a8ff';badge.style.background='rgba(139,92,246,.1)';badge.style.border='1px solid rgba(167,139,250,.55)';}
@@ -19536,7 +19603,7 @@ function _generateTrendRiderCore(cur){
   document.getElementById('trExtreme').textContent=locked.extreme.toFixed(2);
   const days=(Date.now()-locked.lockedAt)/86400000;
   document.getElementById('trDays').textContent=days<1?`${Math.round(days*24)} ชม.`:`${days.toFixed(1)} วัน`;
-  try{const _hb=document.getElementById('trHolo');if(_hb)_hb.innerHTML=trHoloSvg({id:'trhA',dir:locked.dir,entry:locked.entry,sl:locked.sl,tp1:locked.tp1,tp2:locked.tp2,cur,slLbl:'SL (TRAILING)'});
+  try{const _hb=document.getElementById('trHolo');if(_hb)_hb.innerHTML='';
     const _fe=document.getElementById('trFromEntry');if(_fe){const _p=locked.dir==='BUY'?cur-locked.entry:locked.entry-cur;_fe.textContent=(_p>=0?'+':'')+_p.toFixed(2);_fe.style.color=_p>=0?'var(--green)':'var(--red)';}}catch(e){}
   const pl=locked.dir==='BUY'?cur-locked.entry:locked.entry-cur;
   const risk=Math.abs(locked.entry-(locked.dir==='BUY'?locked.entry-locked.atr*TR_CHANDELIER_MULT:locked.entry+locked.atr*TR_CHANDELIER_MULT));
@@ -19553,7 +19620,7 @@ function _generateTrendRiderCore(cur){
   }
   const pendingTxt=locked.pendingExit?` · ⏳ กำลังยืนยันหลุด Trailing Stop (${locked.pendingExit.count}/3)...`:'';
   const sl0Txt=locked.sl0!=null?` · SL เริ่มต้น ${locked.sl0.toFixed(2)}`:'';
-  document.getElementById('trReason').textContent=`🚀 ถือ ${locked.dir}${locked.mode==='STRONG'?' (โหมด Strong)':''} มาตั้งแต่ ${new Date(locked.lockedAt).toLocaleString('th-TH',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}${sl0Txt} · TP1/TP2 = ${TR_TP1_R}R/${TR_TP2_R}R ของ SL เริ่มต้น เป็นเป้าแนะนำให้ทยอยปิด (ระบบไม่ปิดให้อัตโนมัติ) — ส่วนที่เหลือใช้ Trailing Stop รัดตาม${locked.dir==='BUY'?'จุดสูงสุด':'จุดต่ำสุด'}ที่เคยไปถึง (${TR_CHANDELIER_MULT}×ATR H4 = ${(locked.atr*TR_CHANDELIER_MULT).toFixed(2)} จุด) ออกเมื่อหลุด Trailing Stop จริง หรือ HTF Lock พลิกทิศตรงข้าม${pendingTxt}`;
+  document.getElementById('trReason').innerHTML=TRI_ROCKET+_escH(`ถือ ${locked.dir}${locked.mode==='STRONG'?' (โหมด Strong)':''} มาตั้งแต่ ${new Date(locked.lockedAt).toLocaleString('th-TH',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}${sl0Txt} · TP1/TP2 = ${TR_TP1_R}R/${TR_TP2_R}R ของ SL เริ่มต้น เป็นเป้าแนะนำให้ทยอยปิด (ระบบไม่ปิดให้อัตโนมัติ) — ส่วนที่เหลือใช้ Trailing Stop รัดตาม${locked.dir==='BUY'?'จุดสูงสุด':'จุดต่ำสุด'}ที่เคยไปถึง (${TR_CHANDELIER_MULT}×ATR H4 = ${(locked.atr*TR_CHANDELIER_MULT).toFixed(2)} จุด) ออกเมื่อหลุด Trailing Stop จริง หรือ HTF Lock พลิกทิศตรงข้าม${pendingTxt}`);
 }
 
 // ═══ TREND RIDER BACKTEST (ใหม่) — พิสูจน์เกณฑ์ ADX≥20/Chandelier 3×ATR/Overextension filter ด้วยข้อมูลจริง ~1 ปี
