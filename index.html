@@ -5866,6 +5866,36 @@ body:not(.glass3d):not(.light-mode) #overallBias{text-shadow:0 0 12px currentCol
 .trn-sub b.up.s{color:#ff5f9a;text-shadow:0 0 12px rgba(255,70,140,.5)}
 .trn-sub b.dn.s{color:#ff4a5a;text-shadow:0 0 12px rgba(255,60,70,.45)}
 html body .cf-radar{width:82%!important;height:auto}
+
+/* v21.456 — TPO ส่วนล่าง: พาเลตต์นีออนจากภาพ (น้ำเงิน→ม่วง→แมเจนต้า→ส้ม→เหลือง) */
+html body:not(.glass3d):not(.light-mode) .tpx-t i,html body:not(.glass3d):not(.light-mode) .tpx-lg i{background:linear-gradient(90deg,#1e90ff,#8a3cff 30%,#ff2bd6 58%,#ff8a1a 82%,#ffd21a)!important}
+html body:not(.glass3d):not(.light-mode) .tpx-t i{box-shadow:0 0 9px -3px rgba(255,43,214,.55)!important}
+html body:not(.glass3d):not(.light-mode) .tpx-lg i{box-shadow:0 0 9px -3px rgba(138,60,255,.6)!important}
+html body:not(.glass3d):not(.light-mode) .tpx-r.here em{color:#ff5fe0!important;text-shadow:0 0 10px rgba(255,43,214,.45)}
+html body:not(.glass3d):not(.light-mode) .tpx-r span{color:#ff5fe0!important;text-shadow:0 0 10px rgba(255,43,214,.45)}
+html body:not(.glass3d):not(.light-mode) .tpx-tri{border-color:transparent #ff5fe0 transparent transparent!important}
+html body:not(.glass3d):not(.light-mode) #vahVal,html body:not(.glass3d):not(.light-mode) #pocVal,html body:not(.glass3d):not(.light-mode) #valVal,html body:not(.glass3d):not(.light-mode) #vwapVal{background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:800!important}
+html body:not(.glass3d):not(.light-mode) #vahVal{background-image:linear-gradient(90deg,#ff8a1a,#ff3a2a);filter:drop-shadow(0 0 6px rgba(255,100,30,.45))}
+html body:not(.glass3d):not(.light-mode) #pocVal{background-image:linear-gradient(90deg,#ffe21a,#ffa31a);filter:drop-shadow(0 0 6px rgba(255,200,30,.45))}
+html body:not(.glass3d):not(.light-mode) #valVal{background-image:linear-gradient(90deg,#1e90ff,#19d6ff);filter:drop-shadow(0 0 6px rgba(30,160,255,.5))}
+html body:not(.glass3d):not(.light-mode) #vwapVal{background-image:linear-gradient(90deg,#a24dff,#ff2bd6);filter:drop-shadow(0 0 6px rgba(220,60,230,.5))}
+html body:not(.glass3d):not(.light-mode) div:has(>#vahVal)>div:first-child{color:#ff8a4a!important}
+html body:not(.glass3d):not(.light-mode) div:has(>#pocVal)>div:first-child{color:#ffd21a!important}
+html body:not(.glass3d):not(.light-mode) div:has(>#valVal)>div:first-child{color:#4aaeff!important}
+html body:not(.glass3d):not(.light-mode) div:has(>#vwapVal)>div:first-child{color:#e55bff!important}
+
+/* v21.457 — Trend Rider hero โทนเข้ม + SELL watermark ใหญ่ขึ้น; Confluence card มืดลง */
+.trn-wm{font-size:132px!important;top:-14px!important;left:-6px!important;letter-spacing:-4px!important}
+html body:not(.glass3d):not(.light-mode) .trn-r.up.b{background-image:linear-gradient(90deg,#1fae78,#1a9bb0)!important;filter:drop-shadow(0 0 12px rgba(30,170,140,.34))!important}
+html body:not(.glass3d):not(.light-mode) .trn-r.dn.b{background-image:linear-gradient(90deg,#d63a4e,#d9772c)!important;filter:drop-shadow(0 0 12px rgba(210,70,60,.32))!important}
+html body:not(.glass3d):not(.light-mode) .trn-r.up.s{background-image:linear-gradient(90deg,#e0307f,#b8152f)!important;filter:drop-shadow(0 0 12px rgba(220,40,100,.34))!important}
+html body:not(.glass3d):not(.light-mode) .trn-r.dn.s{background-image:linear-gradient(90deg,#8e0f2c,#c52a34)!important;filter:drop-shadow(0 0 10px rgba(190,30,50,.3))!important}
+html body:not(.glass3d):not(.light-mode) .trn-sub b.up.b{color:#27b886!important;text-shadow:0 0 10px rgba(30,170,130,.3)!important}
+html body:not(.glass3d):not(.light-mode) .trn-sub b.up.s{color:#e0407f!important;text-shadow:0 0 10px rgba(220,50,110,.3)!important}
+html body:not(.glass3d):not(.light-mode) .trn-sub b.dn.s{color:#cf3340!important;text-shadow:0 0 10px rgba(190,40,50,.3)!important}
+html body:not(.glass3d):not(.light-mode) .trn-wm.s{-webkit-text-stroke:1.3px rgba(220,50,110,.3)}
+html body:not(.glass3d):not(.light-mode) .trn-wm.b{-webkit-text-stroke:1.3px rgba(35,170,130,.28)}
+html body:not(.glass3d):not(.light-mode) #csCard{background:linear-gradient(165deg,rgba(18,15,46,.96),rgba(8,8,24,.98))!important}
 </style>
 <body>
 
@@ -7515,7 +7545,7 @@ html body .cf-radar{width:82%!important;height:auto}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.455 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.457 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -13722,13 +13752,13 @@ function updateVolProfile(price,chg){
     const segs=runs.map(r=>`<div class="tpx-sg z${r.z}" style="flex:${r.n}"><u></u><b>${zn[r.z]}</b></div>`).join('');
     const hereB=profile.find(b=>price>=b.lo&&price<b.hi);
     const top=[...(hereB?[hereB]:[]),...[...profile].sort((x,y)=>y.vol-x.vol).filter(b=>b!==hereB)].slice(0,3);
-    const rows=top.map(b=>{const pct=Math.max(8,b.vol/maxVol*100),here=b===hereB,ri=[...top].sort((x,y)=>y.vol-x.vol).indexOf(b),ends=['#ec5b8f','#f27a72','#f2955a','#e9b94a'];
-      return `<div class="tpx-r${here?' here':''}"><em>${b.hi.toFixed(1)}</em><div class="tpx-t"><i style="width:${pct.toFixed(0)}%;background:linear-gradient(90deg,#4457d6,#8a4fcf 50%,${ends[ri]||ends[3]})"></i></div>${here?'<span><s class="tpx-tri"></s>ตอนนี้</span>':'<span></span>'}</div>`;}).join('');
+    const rows=top.map(b=>{const pct=Math.max(8,b.vol/maxVol*100),here=b===hereB,ri=[...top].sort((x,y)=>y.vol-x.vol).indexOf(b),ends=['#ff2bd6','#ff4a6a','#ff8a1a','#ffd21a'];
+      return `<div class="tpx-r${here?' here':''}"><em>${b.hi.toFixed(1)}</em><div class="tpx-t"><i style="width:${pct.toFixed(0)}%;background:linear-gradient(90deg,#1e90ff,#8a3cff 48%,${ends[ri]||ends[3]})"></i></div>${here?'<span><s class="tpx-tri"></s>ตอนนี้</span>':'<span></span>'}</div>`;}).join('');
     const pd=poc.hi-price,pdTxt=poc===hereB?'ราคาอยู่ที่ระดับ POC':`POC ${poc.hi.toFixed(1)} ${pd>0?'เหนือ':'ใต้'}ราคา ${Math.abs(pd).toFixed(1)}`;
     el.innerHTML=`<div class="tpx-cap">ACTIVITY ต่อระดับราคา</div>${chartSvg}<div class="tpx-ax">${axis}</div><div class="tpx-sgs">${segs}</div>
       <div class="tpx-cap" style="margin-top:8px">ระดับราคาที่ถูกแตะบ่อยที่สุด</div><div class="tpx-rs">${rows}</div>
       <div class="tpx-lg"><span>Low</span><i></i><span>High</span></div>
-      <div class="tpx-inf">📍 ${pdTxt} · ${hasRealData?(useRange?'High–Low H1 (ไม่ใช่ volume)':'นับจากราคาปิด H1 (ไม่ใช่ volume)'):'ค่าประมาณ'}</div>`;
+      <div class="tpx-inf"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="url(#tpPg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2.5px;margin-right:5px;filter:drop-shadow(0 0 3px rgba(255,60,200,.5))"><defs><linearGradient id="tpPg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2bd6"/><stop offset="1" stop-color="#ff8a1a"/></linearGradient></defs><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>${pdTxt} · ${hasRealData?(useRange?'High–Low H1 (ไม่ใช่ volume)':'นับจากราคาปิด H1 (ไม่ใช่ volume)'):'ค่าประมาณ'}</div>`;
   }
   const pocEl=document.getElementById('pocVal'),vahEl=document.getElementById('vahVal'),valEl=document.getElementById('valVal');
   if(pocEl)pocEl.textContent=poc.hi.toFixed(2);
