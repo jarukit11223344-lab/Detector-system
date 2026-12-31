@@ -7623,7 +7623,7 @@ html body #m15cEmpty .m15w-c{font-size:10px;padding:2px 9px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.462 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.463 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7833,7 +7833,9 @@ function _locBasis(){
   return{pts:+med.toFixed(2),n:a.length,at:now,local:true};
 }
 async function sampleLocalSpotBasis(rawCur){
-  if(_locBusy||!(rawCur>100)||Date.now()-_locLast<90000)return;
+  // v21.463 — ตัวนี้ยิง proxy→TwelveData ทุก 90 วิ ต่อแท็บที่เปิดอยู่ (กินเครดิต/ชนลิมิตต่อนาที) → ข้ามเลยถ้า cron ส่ง basis ที่ใช้ได้อยู่ · ถ้าต้องใช้จริงยิงห่างเป็น 10 นาที
+  const _cronOk=_spotBasis&&Number.isFinite(_spotBasis.pts)&&Math.abs(_spotBasis.pts)<=60&&Date.now()-_spotBasis.at<=6*3600000;
+  if(_cronOk||_locBusy||!(rawCur>100)||Date.now()-_locLast<600000)return;
   _locBusy=true;_locLast=Date.now();
   try{
     const target='https://query1.finance.yahoo.com/v8/finance/chart/XAUUSD=X?interval=1m&range=1d';
