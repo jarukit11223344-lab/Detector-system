@@ -5941,6 +5941,22 @@ html body:not(.glass3d):not(.light-mode) #m15cRes .hud-state.lk{padding:8px 16px
 body.glass3d .m15c-sub,body.glass3d .m15c-chip,body.light-mode .m15c-sub,body.light-mode .m15c-chip{display:none}
 html body:not(.glass3d):not(.light-mode) #m15cRes .sr-bs{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;font-size:9.5px;width:100%}
 html body:not(.glass3d):not(.light-mode) #m15cRes .sr-bs .ch{margin:0!important}
+
+/* v21.460 — M15 Confirmation สถานะรอ */
+.m15w{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 14px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035)}
+.m15w-g{position:relative;width:74px;height:74px;flex:none}
+.m15w-ring{width:74px;height:74px;display:block;overflow:visible}
+.m15w-n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.m15w-n b{font-size:18px;font-weight:800;color:#fff}
+.m15w-n small{font-size:9px;color:var(--t3)}
+.m15w-b{min-width:0;flex:1}
+.m15w-t{font-size:12.5px;line-height:1.5;color:var(--t2);font-weight:500}
+.m15w-cs{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.m15w-c{font-size:11px;font-weight:800;padding:4px 11px;border-radius:999px;border:1px solid;letter-spacing:.2px}
+.m15w-c.g{color:#ffc94a;border-color:rgba(255,201,74,.4);background:rgba(255,201,74,.08)}
+.m15w-c.c{color:#38d6f0;border-color:rgba(56,214,240,.4);background:rgba(56,214,240,.08)}
+.m15w-c.r{color:#ff6a90;border-color:rgba(255,74,122,.4);background:rgba(255,74,122,.08)}
+.m15w-c.gr{color:#2de0a0;border-color:rgba(45,224,160,.4);background:rgba(45,224,160,.08)}
 </style>
 <body>
 
@@ -7591,7 +7607,7 @@ html body:not(.glass3d):not(.light-mode) #m15cRes .sr-bs .ch{margin:0!important}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.459 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.460 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -10005,6 +10021,17 @@ function renderM15ConfirmSessionStats(arr){
   el.innerHTML=['Asian','London','London+NY Overlap','New York'].map(n=>{const v=bySession[n]||{win:0,loss:0};return _sessRowHTML(n,v.win,v.loss);}).join('');
 }
 function clearM15ConfirmHistory(){ if(!confirm('ล้างประวัติ M15 Confirmation History ทั้งหมด?'))return; localStorage.removeItem('gtM15ConfirmHistory'); pushM15ConfirmHistoryToCloud(true); renderM15ConfirmHistoryCard(); renderM15ConfirmStatsLine(); }
+function m15WaitHtml(r){ // v21.460 — สถานะรอ: วงคะแนน + ข้อความ + ชิป (แทนข้อความล้วน)
+  const _cl=t=>String(t||'').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F\u23F3]/gu,'').replace(/^\s+/,'');
+  const txt=_escH(_cl(r.text));
+  if(typeof r.h1Score!=='number')return '<div class="m15w"><div class="m15w-t">'+txt+'</div></div>';
+  const sc=Math.max(0,Math.min(10,r.h1Score)),mn=M15_CONFIRM_MIN_H1_SCORE,R=30,C=2*Math.PI*R;
+  const a=(mn/10)*2*Math.PI-Math.PI/2,tx1=(40+Math.cos(a)*(R-7)).toFixed(1),ty1=(40+Math.sin(a)*(R-7)).toFixed(1),tx2=(40+Math.cos(a)*(R+9)).toFixed(1),ty2=(40+Math.sin(a)*(R+9)).toFixed(1);
+  const below=sc<mn,col=below?'#ffc94a':(r.h1Dir==='SELL'?'#ff4a7a':'#2de0a0');
+  const ring='<svg viewBox="0 0 80 80" class="m15w-ring"><circle cx="40" cy="40" r="'+R+'" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="7"/><circle cx="40" cy="40" r="'+R+'" fill="none" stroke="'+col+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+(sc/10*C).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 40 40)" style="filter:drop-shadow(0 0 4px '+col+')"/><line x1="'+tx1+'" y1="'+ty1+'" x2="'+tx2+'" y2="'+ty2+'" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><div class="m15w-n"><b>'+sc.toFixed(1)+'</b><small>/10</small></div>';
+  const chips=below?'<span class="m15w-c g">ต้องการ ≥'+mn.toFixed(1)+'</span><span class="m15w-c c">ขาดอีก '+(mn-sc).toFixed(1)+'</span>':(r.h1Dir?'<span class="m15w-c '+(r.h1Dir==='SELL'?'r':'gr')+'">H1 '+_escH(r.h1Dir)+'</span><span class="m15w-c c">รอ M15</span>':'');
+  return '<div class="m15w"><div class="m15w-g">'+ring+'</div><div class="m15w-b"><div class="m15w-t">'+txt+'</div><div class="m15w-cs">'+chips+'</div></div></div>';
+}
 function renderM15Confirmation(){
   const res=document.getElementById('m15cRes'),empty=document.getElementById('m15cEmpty');
   if(!res||!empty)return; // การ์ดนี้อาจยังไม่ถูก render ในบาง build
@@ -10100,7 +10127,7 @@ function renderM15Confirmation(){
   if(!r.ready){
     res.style.display='none';
     empty.style.display='block';
-    empty.textContent=r.text;
+    empty.innerHTML=m15WaitHtml(r);
     _lastM15ConfirmNotify={key:null}; // หลุดจากสถานะ confirmed แล้ว — รีเซ็ต กันเคส confirm ใหม่รอบหน้าไม่ notify เพราะ key เดิมค้าง
     return;
   }
