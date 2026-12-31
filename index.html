@@ -7678,7 +7678,7 @@ html body:not(.glass3d):not(.light-mode) .sc-w i.dn{box-shadow:0 0 5px rgba(255,
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.471 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.472 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7686,6 +7686,16 @@ html body:not(.glass3d):not(.light-mode) .sc-w i.dn{box-shadow:0 0 5px rgba(255,
 </div><!-- /wrap -->
 
 <script>
+// v21.472 — ประหยัดโควตา TwelveData: Yahoo เลิกให้ XAUUSD=X (404 ตายตัว) แต่ gold-data-proxy ตกไปถาม TwelveData ทุกครั้ง = เสีย 1 credit/คำขอ
+// → ตัดคำขอ XAUUSD=X ผ่าน proxy ฝั่งแอปทิ้ง (ตอบ 404 ทันที) + จำผลล้มเหลวของ proxy ไว้ 90 วิ ไม่ยิงซ้ำ (cron เป็นคนดึงข้อมูลหลักอยู่แล้ว)
+(function(){const _f=window.fetch.bind(window);const _neg={};
+window.fetch=function(u,o){try{const url=typeof u==='string'?u:(u&&u.url)||'';
+if(url.indexOf('gold-data-proxy')>-1){let d=url;try{d=decodeURIComponent(decodeURIComponent(url));}catch(e){}
+if(/chart\/XAUUSD=X/.test(d))return Promise.resolve(new Response('{"error":"XAUUSD=X skipped (dead symbol)"}',{status:404}));
+const k=url;const n=_neg[k];if(n&&Date.now()<n)return Promise.resolve(new Response('{"error":"proxy cooldown"}',{status:503}));
+return _f(u,o).then(r=>{if(!r.ok)_neg[k]=Date.now()+90000;else delete _neg[k];return r;});}}catch(e){}
+return _f(u,o);};})();
+
 // v20.48 — ลดความร้อน/แบต: interval ที่ถี่ ≤ 60 วิ ไม่ทำงานตอนแท็บ/แอปอยู่เบื้องหลัง (ตัวที่ช้ากว่า 1 นาทีทำงานตามเดิม)
 (function(){const _si=window.setInterval.bind(window);window.setInterval=function(f,ms,...a){if(typeof f==='function'&&(ms||0)<=60000)return _si(function(){if(document.hidden)return;return f.apply(this,arguments);},ms,...a);return _si(f,ms,...a);};})();
 // ═══ CONFIG ═══
