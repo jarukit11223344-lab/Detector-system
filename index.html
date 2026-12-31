@@ -6026,8 +6026,8 @@ html body:not(.glass3d):not(.light-mode) #mkEvCard .mk-grid.g3{gap:7px!important
 html body:not(.glass3d):not(.light-mode) #mkEvCard .mk-lbl{margin:11px 0 7px!important}
 html body:not(.glass3d):not(.light-mode) #extRiskBox{padding-top:13px!important;padding-bottom:13px!important}
 html body:not(.glass3d):not(.light-mode) #mkEvCard .mk-grid .mk-bar{margin-top:4px!important}
-html body:not(.glass3d):not(.light-mode) .sc-w i.up{box-shadow:0 0 5px rgba(110,100,255,.45),inset 0 0 0 1.5px rgba(205,210,255,.85)!important}
-html body:not(.glass3d):not(.light-mode) .sc-w i.dn{box-shadow:0 0 5px rgba(255,120,60,.4),inset 0 0 0 1.5px rgba(255,235,190,.85)!important}
+html body:not(.glass3d):not(.light-mode) .sc-w i.up{box-shadow:0 0 5px rgba(110,100,255,.4),inset 0 0 0 1px rgba(200,205,255,.4)!important}
+html body:not(.glass3d):not(.light-mode) .sc-w i.dn{box-shadow:0 0 5px rgba(255,120,60,.38),inset 0 0 0 1px rgba(255,225,180,.4)!important}
 </style>
 <body>
 
@@ -7678,7 +7678,7 @@ html body:not(.glass3d):not(.light-mode) .sc-w i.dn{box-shadow:0 0 5px rgba(255,
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.470 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.471 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -20505,7 +20505,9 @@ function updateSMC(price,chg){
 // Forex spot (XAUUSD=X) ไม่มี volume ให้เลย ต้องใช้ COMEX Gold Futures (GC=F) ซึ่งมี volume จริงรายแท่ง
 // เก็บ close/high/low/volume แบบ align index กันเอง (กรอง null พร้อมกันทุก field ไม่แยกกรองแบบเดิมที่เสี่ยง index เพี้ยน)
 let volCacheGC=null,volCacheGCTime=0;
+let _volWhy='';
 async function fetchVolumeGC(){
+  _volWhy='';
   if(volCacheGC&&Date.now()-volCacheGCTime<60000)return volCacheGC;
   const proxies=[
     s=>`https://gold-data-proxy.jarukit11223344.workers.dev/?url=${encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(s)+'?interval=1h&range=5d')}`,
@@ -20514,14 +20516,17 @@ async function fetchVolumeGC(){
     s=>`https://corsproxy.io/?url=${encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(s)+'?interval=1h&range=5d')}`,
     s=>`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(s)+'?interval=1h&range=5d')}`,
   ];
+  let _pi=0;
   for(const mkP of proxies){
+    const _tag=['proxy','jina','allorigins','corsproxy','codetabs'][_pi++]||'?';
     try{
       const r=await fetch(mkP('GC=F'),{signal:AbortSignal.timeout(9000)});
-      if(!r.ok)continue;
-      const txt=await r.text();const m=txt.match(/\{[\s\S]*\}/);if(!m)continue;
+      if(!r.ok){if(!_volWhy||_pi===1)_volWhy=_tag+' HTTP '+r.status;continue;}
+      const _src=(r.headers.get('X-Data-Source')||'');
+      const txt=await r.text();const m=txt.match(/\{[\s\S]*\}/);if(!m){if(_pi===1)_volWhy=_tag+' ตอบไม่ใช่ JSON';continue;}
       const result=JSON.parse(m[0])?.chart?.result?.[0];
       const q=result?.indicators?.quote?.[0];
-      if(!q||!q.close||!q.volume||!q.high||!q.low)continue;
+      if(!q||!q.close||!q.volume||!q.high||!q.low){if(_pi===1)_volWhy=_tag+(q&&!q.volume?' ไม่มี volume'+(_src?' (แหล่ง '+_src+')':''):' ไม่มีแท่ง');continue;}
       const n=q.close.length;
       const closes=[],highs=[],lows=[],vols=[];
       for(let i=0;i<n;i++){
@@ -20579,7 +20584,7 @@ async function updateDeltaVolume(price,chg){
   const data=await fetchVolumeGC();
   if(!data){
     if(bigEl){bigEl.textContent='—';bigEl.style.color='var(--t3)';}
-    if(subEl)subEl.textContent='โหลด Volume จริง (GC=F) ไม่สำเร็จตอนนี้ — จะลองใหม่รอบถัดไป';
+    if(subEl)subEl.textContent='โหลด Volume จริง (GC=F) ไม่สำเร็จตอนนี้'+(_volWhy?' ['+_volWhy+']':'')+' — จะลองใหม่รอบถัดไป';
     if(advEl)advEl.innerHTML='⏳ รอข้อมูล volume จริงจาก futures';
     return;
   }
