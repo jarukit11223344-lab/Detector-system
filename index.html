@@ -5912,7 +5912,7 @@ html body:not(.glass3d):not(.light-mode) div:has(>#vwapVal)>div:first-child{colo
 html body:not(.glass3d):not(.light-mode) #mkEvCard .mk-grid>.dr{background:linear-gradient(160deg,rgba(34,30,84,.6),rgba(12,12,34,.74))!important;border:1px solid rgba(130,112,255,.26)!important}
 html body:not(.glass3d):not(.light-mode) #mkEvCard .mk-grid .dt[data-s=f]{background:rgba(130,112,255,.14)!important}
 /* M15 Confirmation */
-html body:not(.glass3d):not(.light-mode) #m15cRes[style*="block"]{border:1px solid rgba(255,200,80,.28)!important;background:linear-gradient(170deg,rgba(18,15,40,.9),rgba(8,8,22,.95))!important}
+/* v21.465 — ลบกรอบทองของ #m15cRes ให้ใช้กรอบไล่สีของการ์ดสัญญาณ (.sig-buy-r/.sig-sell-r) เหมือน M15 Entry Signal */
 html body:not(.glass3d):not(.light-mode) #m15cState{color:#ffc94a!important;border:1px solid rgba(255,200,80,.5);background:rgba(255,200,80,.06);padding:8px 16px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:1.4px;display:inline-flex;align-items:center}
 html body:not(.glass3d):not(.light-mode) #m15cRes .hud-chip{border-color:rgba(255,200,80,.45)!important}
 html body:not(.glass3d):not(.light-mode) #m15cRes .sr-grid{display:grid;grid-template-columns:minmax(0,1fr) 122px minmax(0,1fr);grid-template-areas:"a c b" "d c e";gap:9px 8px;align-items:stretch}
@@ -5973,6 +5973,13 @@ html body #m15cEmpty .m15w-n small{font-size:8px}
 html body #m15cEmpty .m15w-t{font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 html body #m15cEmpty .m15w-cs{margin-top:5px;gap:5px}
 html body #m15cEmpty .m15w-c{font-size:10px;padding:2px 9px}
+/* v21.464 — M15 รอ: พาเลตต์นีออนจากภาพ (เหลือง/ส้ม/แมเจนต้า/ม่วง/น้ำเงิน บนพื้นดำ-ส้มไหม้) */
+html body:not(.glass3d):not(.light-mode) #m15cEmpty .m15w{border:1.5px solid transparent;background:radial-gradient(120% 140% at 100% 100%,rgba(190,70,20,.30),transparent 60%) padding-box,linear-gradient(160deg,#120a16,#07060d) padding-box,linear-gradient(135deg,#ff2bd6 0%,#8a3cff 38%,#2a7cff 62%,#ffd21a 100%) border-box;box-shadow:0 0 18px -8px rgba(255,90,40,.5),0 0 14px -8px rgba(138,60,255,.5)}
+html body:not(.glass3d):not(.light-mode) #m15cEmpty .m15w-n b{color:#fff;text-shadow:0 0 10px rgba(255,150,40,.35)}
+html body:not(.glass3d):not(.light-mode) #m15cEmpty .m15w-c.g{color:#ffd21a;border-color:rgba(255,210,26,.55);background:rgba(255,160,20,.1);box-shadow:0 0 10px -4px rgba(255,170,30,.6)}
+html body:not(.glass3d):not(.light-mode) #m15cEmpty .m15w-c.c{color:#c49bff;border-color:rgba(160,100,255,.55);background:rgba(138,60,255,.12);box-shadow:0 0 10px -4px rgba(138,60,255,.6)}
+html body:not(.glass3d):not(.light-mode) #m15cEmpty .m15w-c.gr{color:#4db8ff;border-color:rgba(42,124,255,.55);background:rgba(42,124,255,.12)}
+html body:not(.glass3d):not(.light-mode) #m15cEmpty .m15w-c.r{color:#ff5fe0;border-color:rgba(255,43,214,.5);background:rgba(255,43,214,.1)}
 </style>
 <body>
 
@@ -7623,7 +7630,7 @@ html body #m15cEmpty .m15w-c{font-size:10px;padding:2px 9px}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.463 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.466 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -10049,8 +10056,8 @@ function m15WaitHtml(r){ // v21.460 — สถานะรอ: วงคะแ�
   if(typeof r.h1Score!=='number')return '<div class="m15w"><div class="m15w-t">'+txt+'</div></div>';
   const sc=Math.max(0,Math.min(10,r.h1Score)),mn=M15_CONFIRM_MIN_H1_SCORE,R=30,C=2*Math.PI*R;
   const a=(mn/10)*2*Math.PI-Math.PI/2,tx1=(40+Math.cos(a)*(R-7)).toFixed(1),ty1=(40+Math.sin(a)*(R-7)).toFixed(1),tx2=(40+Math.cos(a)*(R+9)).toFixed(1),ty2=(40+Math.sin(a)*(R+9)).toFixed(1);
-  const below=sc<mn,col=below?'#ffc94a':(r.h1Dir==='SELL'?'#ff4a7a':'#2de0a0');
-  const ring='<svg viewBox="0 0 80 80" class="m15w-ring"><circle cx="40" cy="40" r="'+R+'" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="7"/><circle cx="40" cy="40" r="'+R+'" fill="none" stroke="'+col+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+(sc/10*C).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 40 40)" style="filter:drop-shadow(0 0 4px '+col+')"/><line x1="'+tx1+'" y1="'+ty1+'" x2="'+tx2+'" y2="'+ty2+'" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><div class="m15w-n"><b>'+sc.toFixed(1)+'</b><small>/10</small></div>';
+  const below=sc<mn,_g=below?['#ffd21a','#ff7a1a']:(r.h1Dir==='SELL'?['#ff2bd6','#ff7a1a']:['#19d6ff','#2a7cff']),col='url(#m15wg)',_gc=_g[1];
+  const ring='<svg viewBox="0 0 80 80" class="m15w-ring"><defs><linearGradient id="m15wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+_g[0]+'"/><stop offset="1" stop-color="'+_g[1]+'"/></linearGradient></defs><circle cx="40" cy="40" r="'+R+'" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="7"/><circle cx="40" cy="40" r="'+R+'" fill="none" stroke="'+col+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+(sc/10*C).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 40 40)" style="filter:drop-shadow(0 0 4px '+_gc+')"/><line x1="'+tx1+'" y1="'+ty1+'" x2="'+tx2+'" y2="'+ty2+'" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><div class="m15w-n"><b>'+sc.toFixed(1)+'</b><small>/10</small></div>';
   const chips=below?'<span class="m15w-c g">ต้องการ ≥'+mn.toFixed(1)+'</span><span class="m15w-c c">ขาดอีก '+(mn-sc).toFixed(1)+'</span>':(r.h1Dir?'<span class="m15w-c '+(r.h1Dir==='SELL'?'r':'gr')+'">H1 '+_escH(r.h1Dir)+'</span><span class="m15w-c c">รอ M15</span>':'');
   return '<div class="m15w"><div class="m15w-g">'+ring+'</div><div class="m15w-b"><div class="m15w-t">'+txt+'</div><div class="m15w-cs">'+chips+'</div></div></div>';
 }
@@ -17322,13 +17329,19 @@ function vixMoodLabel(v){
 }
 // v20.22 — แถว "ส่วนต่างราคา spot กับฟิวเจอร์ส" ใน System Status (ข้อมูลจาก cron: lastRunStatus.priceBasis, พ่วงกับ write เดิม)
 // เกณฑ์ 80 จุด ตรงกับ M15_MAX_SPOT_BASIS ใน cron — เกินแล้ว M15 Entry/Confirmation จะถูกข้ามอัตโนมัติ
-function sysPriceBasisRowInfo(pb,nowMs){
+// v21.466 — กรณีที่ตกไปใช้สำรองเฉพาะชุด GC=F 15m (Yahoo ไม่ส่งแท่ง 15m ของ futures — เป็นประจำ) และไม่มีล้มเหลว → ถือเป็นปกติ (เขียว + โน้ต) ไม่ใช่เหลือง
+function _sysOnlyM15Fb(ds){
+  if(!ds||!(Number(ds.failed)===0)||!Array.isArray(ds.fb)||!ds.fb.length)return false;
+  return ds.fb.every(x=>/^GC=F 15m\//.test(String(x)));
+}
+function sysPriceBasisRowInfo(pb,nowMs,ds){
   if(!pb||!(pb.spot>0)||!(pb.futures>0))return null;
   const ageMin=pb.at?Math.round(((nowMs||Date.now())-new Date(pb.at).getTime())/60000):null;
   const prem=pb.premium!=null?pb.premium:pb.futures-pb.spot, abs=Math.abs(prem);
   const dirTxt=prem>=0?'ฟิวเจอร์สแพงกว่า spot':'ฟิวเจอร์สถูกกว่า spot';
   const diagTxt=pb.spotDiag&&Object.keys(pb.spotDiag).length?'<br>แหล่ง spot ที่ล้มรอบนั้น: '+Object.entries(pb.spotDiag).map(([k,v])=>`${_escH(k)} → ${_escH(v)}`).join(' · '):''; // v20.24 — บอกสาเหตุ (HTTP/timeout/รูปแบบข้อมูลเปลี่ยน)
   const txt=`GC=F ${pb.futures.toFixed(2)} · spot ${pb.spot.toFixed(2)} · ส่วนต่าง ${prem>=0?'+':''}${prem.toFixed(1)} จุด (${dirTxt})${pb.spotSources>=2?` · spot median ${pb.spotSources} แหล่ง`:''}${pb.basisAdj?` · ปรับ gold-api ${pb.basisAdj.pts>=0?'−':'+'}${Math.abs(pb.basisAdj.pts).toFixed(1)} จุดให้ตรง spot (วัดจาก ${pb.basisAdj.n} รอบ)`:(pb.basisDiag?' · ยังไม่ปรับราคา gold-api: '+({samples:'เก็บตัวอย่างส่วนต่างได้ '+(pb.basisDiag.n||0)+' รอบ (ต้อง ≥4)',mad:'ส่วนต่างแกว่ง (MAD '+pb.basisDiag.mad+' จุด)',max:'ส่วนต่างใหญ่ผิดปกติ ('+pb.basisDiag.med+' จุด)',noproxy:'ยังไม่มีราคา spot จาก proxy เทียบ',noA:'gold-api.com ไม่ตอบ',small:'ส่วนต่างเล็กมาก ไม่ต้องปรับ'}[pb.basisDiag.why]||''):'')}${ageMin!=null?` · ${ageMin} นาทีที่แล้ว`:''}${diagTxt}`;
+  if(pb.mixed&&_sysOnlyM15Fb(ds)){const _r=sysPriceBasisRowInfo({...pb,mixed:false},nowMs);if(_r&&_r.ok===true)_r.detail+='<br>แท่ง M15 ของ GC=F มาจาก TwelveData (Yahoo ไม่ส่งแท่ง 15m) — ไม่กระทบตัวเลขส่วนต่างนี้';return _r;}
   if(pb.mixed)return {ok:'warn',detail:txt+'<br>รอบนั้นมีข้อมูลบางส่วนมาจาก TwelveData (spot) ตัวเลขส่วนต่างจึงไม่แน่นอน',extra:'ใช้แหล่งสำรอง'};
   if(pb.spotSources===1)return {ok:'warn',detail:txt+'<br>ราคา spot รอบนั้นมาจากแหล่งเดียว (อีก 2 แหล่งไม่ตอบ) — ระบบข้ามการล็อก/ตัดสินไม้ M15 และ TP/SL ของ H1 ในรอบนั้นเพื่อกันราคาเพี้ยน ถ้าเห็นข้อความนี้ติดกันหลายรอบ แปลว่า metals.live หรือ goldprice.org ล่ม',extra:'spot แหล่งเดียว'};
   if(abs>80)return {ok:false,detail:txt+'<br>เกิน 80 จุด — M15 Entry / M15 Confirmation ถูกข้ามอัตโนมัติ (กันระดับ SL/TP ผิดฐานราคา) เช็คว่าราคาฟีดตัวไหนเพี้ยน หรือเพิ่งเปลี่ยนสัญญาฟิวเจอร์ส',extra:'⚠️ เกินเกณฑ์'};
@@ -17351,6 +17364,7 @@ function sysDataSourceRowInfo(ds){
   const fbL=Array.isArray(ds.fb)&&ds.fb.length?'<br>ตกไปใช้สำรอง: '+ds.fb.map(x=>_escH(String(x))).join(' · '):'';
   const txt=`รอบล่าสุด: Yahoo ตรง ${y} · ผ่าน proxy ${p} · TwelveData ${td} · ล้มเหลว ${f}`+fbL;
   if(f>0)return {ok:false,detail:txt+'<br>ดึงข้อมูลบางส่วนไม่ได้ — คะแนนบางตัวอาจเป็นกลางในรอบนั้น',extra:'⚠️ มีข้อมูลขาด'};
+  if(_sysOnlyM15Fb(ds))return {ok:true,detail:txt+'<br>แท่ง M15 ของ GC=F มาจาก TwelveData (spot — ไม่มี volume) เพราะ Yahoo ไม่ส่งแท่ง 15m · ชุดอื่น (H1/H4/D1) ยังมาจาก Yahoo ตรง'};
   if(p+td>0)return {ok:'warn',detail:txt+(td>0?'<br>TwelveData เป็นราคา spot (ไม่ใช่ futures GC=F) และมักไม่มี volume':'<br>Yahoo ตรงใช้ไม่ได้ — ใช้ proxy แทน'),extra:'ใช้แหล่งสำรอง'};
   return {ok:true,detail:txt};
 }
@@ -17403,7 +17417,7 @@ async function checkSystemStatus(){
       cronHtml=statusRow('Telegram Background Worker', d.healthy, detail+kvTxt, d.healthy?'ทำงานปกติ':'⚠️ อาจมีปัญหา');
       const dsi=sysDataSourceRowInfo(d.lastRunStatus.dataSources); // v20.19
       if(dsi)dsHtml=statusRow('แหล่งข้อมูลราคา (cron)',dsi.ok,dsi.detail,dsi.extra);
-      const pbi=sysPriceBasisRowInfo(d.lastRunStatus.priceBasis); // v20.22
+      const pbi=sysPriceBasisRowInfo(d.lastRunStatus.priceBasis,undefined,d.lastRunStatus.dataSources); // v20.22
       if(pbi)dsHtml+=statusRow('ส่วนต่างราคา spot กับฟิวเจอร์ส',pbi.ok,pbi.detail,pbi.extra);
       const sci=sysSpotCandlesRowInfo(d.lastRunStatus.spotCandles); // v20.26
       if(sci)dsHtml+=statusRow('แท่ง spot สำหรับตัดสิน TP/SL',sci.ok,sci.detail,sci.extra);
