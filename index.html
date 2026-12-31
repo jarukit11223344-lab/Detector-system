@@ -5896,6 +5896,51 @@ html body:not(.glass3d):not(.light-mode) .trn-sub b.dn.s{color:#cf3340!important
 html body:not(.glass3d):not(.light-mode) .trn-wm.s{-webkit-text-stroke:1.3px rgba(220,50,110,.3)}
 html body:not(.glass3d):not(.light-mode) .trn-wm.b{-webkit-text-stroke:1.3px rgba(35,170,130,.28)}
 html body:not(.glass3d):not(.light-mode) #csCard{background:linear-gradient(165deg,rgba(18,15,46,.96),rgba(8,8,24,.98))!important}
+
+/* v21.458 — TPO ล่าง โทนฮอกซากอน (น้ำเงิน→ม่วง→ชมพู) · Markets&Events กล่องเข้าสีการ์ด · M15 Confirmation layout 3 คอลัมน์ */
+html body:not(.glass3d):not(.light-mode) .tpx-t i,html body:not(.glass3d):not(.light-mode) .tpx-lg i{background:linear-gradient(90deg,#2a5cff,#6a3cf0 38%,#b43ce0 68%,#ff4f9a)!important;box-shadow:0 0 8px -3px rgba(150,70,255,.5)!important}
+html body:not(.glass3d):not(.light-mode) .tpx-r.here em,html body:not(.glass3d):not(.light-mode) .tpx-r span{color:#d27bff!important;text-shadow:0 0 9px rgba(170,70,255,.4)}
+html body:not(.glass3d):not(.light-mode) .tpx-tri{border-color:transparent #d27bff transparent transparent!important}
+html body:not(.glass3d):not(.light-mode) #vahVal{background-image:linear-gradient(90deg,#d94fe0,#ff4f9a)!important;filter:drop-shadow(0 0 5px rgba(230,80,170,.4))!important}
+html body:not(.glass3d):not(.light-mode) #pocVal{background-image:linear-gradient(90deg,#b07cff,#8a4fff)!important;filter:drop-shadow(0 0 5px rgba(150,90,255,.45))!important}
+html body:not(.glass3d):not(.light-mode) #valVal{background-image:linear-gradient(90deg,#2a7cff,#4d9bff)!important;filter:drop-shadow(0 0 5px rgba(50,120,255,.45))!important}
+html body:not(.glass3d):not(.light-mode) #vwapVal{background-image:linear-gradient(90deg,#7a5cff,#c04fe0)!important;filter:drop-shadow(0 0 5px rgba(160,80,240,.45))!important}
+html body:not(.glass3d):not(.light-mode) div:has(>#vahVal)>div:first-child{color:#e46ad8!important}
+html body:not(.glass3d):not(.light-mode) div:has(>#pocVal)>div:first-child{color:#b78cff!important}
+html body:not(.glass3d):not(.light-mode) div:has(>#valVal)>div:first-child{color:#5a9cff!important}
+html body:not(.glass3d):not(.light-mode) div:has(>#vwapVal)>div:first-child{color:#a56cf0!important}
+html body:not(.glass3d):not(.light-mode) #mkEvCard .mk-grid>.dr{background:linear-gradient(160deg,rgba(34,30,84,.6),rgba(12,12,34,.74))!important;border:1px solid rgba(130,112,255,.26)!important}
+html body:not(.glass3d):not(.light-mode) #mkEvCard .mk-grid .dt[data-s=f]{background:rgba(130,112,255,.14)!important}
+/* M15 Confirmation */
+html body:not(.glass3d):not(.light-mode) #m15cRes[style*="block"]{border:1px solid rgba(255,200,80,.28)!important;background:linear-gradient(170deg,rgba(18,15,40,.9),rgba(8,8,22,.95))!important}
+html body:not(.glass3d):not(.light-mode) #m15cState{color:#ffc94a!important;border:1px solid rgba(255,200,80,.5);background:rgba(255,200,80,.06);padding:8px 16px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:1.4px;display:inline-flex;align-items:center}
+html body:not(.glass3d):not(.light-mode) #m15cRes .hud-chip{border-color:rgba(255,200,80,.45)!important}
+html body:not(.glass3d):not(.light-mode) #m15cRes .sr-grid{display:grid;grid-template-columns:minmax(0,1fr) 122px minmax(0,1fr);grid-template-areas:"a c b" "d c e";gap:9px 8px;align-items:stretch}
+html body:not(.glass3d):not(.light-mode) #m15cRes .sr-grid .sr-box:nth-child(1){grid-area:a}
+html body:not(.glass3d):not(.light-mode) #m15cRes .sr-grid .sr-box:nth-child(2){grid-area:b}
+html body:not(.glass3d):not(.light-mode) #m15cRes .sr-grid .sr-box:nth-child(3){grid-area:d}
+html body:not(.glass3d):not(.light-mode) #m15cRes .sr-grid .sr-box:nth-child(4){grid-area:e;--bd:#22d3ee;border-color:rgba(34,211,238,.4)!important;background:linear-gradient(160deg,rgba(34,211,238,.1),transparent 70%)!important}
+html body:not(.glass3d):not(.light-mode) #m15cRes .sr-grid .sr-box:nth-child(4) .sr-bv{color:#38d6f0!important}
+html body:not(.glass3d):not(.light-mode) #m15cRes .m15c-core{grid-area:c;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+html body:not(.glass3d):not(.light-mode) #m15cRes .sr-box{padding:9px 9px 8px!important;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+html body:not(.glass3d):not(.light-mode) #m15cRes .sr-bl{font-size:8.5px!important;letter-spacing:.7px;white-space:nowrap;display:flex;align-items:center;gap:4px;margin:0}
+html body:not(.glass3d):not(.light-mode) #m15cRes .sr-bl::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--bd,currentColor)}
+html body:not(.glass3d):not(.light-mode) #m15cRes .sr-bv{font-size:15px!important;line-height:1.15;letter-spacing:-.2px}
+html body:not(.glass3d):not(.light-mode) #m15cRes .m15c-sub{font-size:9.5px;color:var(--t3);line-height:1.2}
+html body:not(.glass3d):not(.light-mode) #m15cRes .m15c-chip{font-size:9px;font-weight:800;letter-spacing:.6px;padding:3px 8px;border-radius:7px;color:var(--bd);border:1px solid color-mix(in srgb,var(--bd) 45%,transparent);background:color-mix(in srgb,var(--bd) 12%,transparent);margin-top:2px}
+html body:not(.glass3d):not(.light-mode) #m15cRes .m15c-ring{width:122px;height:122px;display:block}
+html body:not(.glass3d):not(.light-mode) #m15cRes .m15c-age{display:flex;flex-direction:column;align-items:center;margin-top:6px;line-height:1.3;text-align:center}
+html body:not(.glass3d):not(.light-mode) #m15cRes .m15c-age span{font-size:10px;color:var(--t2)}
+html body:not(.glass3d):not(.light-mode) #m15cRes .m15c-age b{font-size:14px;color:#fff;font-weight:800}
+html body:not(.glass3d):not(.light-mode) #m15cRes .m15c-age small{font-size:8.5px;color:var(--t3)}
+html body:not(.glass3d):not(.light-mode) #m15cRes .hud-pg{border-radius:16px;background:rgba(255,255,255,.03)}
+html body:not(.glass3d):not(.light-mode) #m15cReason{display:block;padding:11px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);font-size:10.5px!important;line-height:1.55}
+body.glass3d .m15c-core,body.light-mode .m15c-core{display:none}
+html body:not(.glass3d):not(.light-mode) #m15cRes .age-bar,html body:not(.glass3d):not(.light-mode) #m15cRes .hud-cp,html body:not(.glass3d):not(.light-mode) #m15cRes .ab-t,html body:not(.glass3d):not(.light-mode) #m15cRes .ab-s,html body:not(.glass3d):not(.light-mode) #m15cRes .hud-age{display:none!important}
+html body:not(.glass3d):not(.light-mode) #m15cRes .hud-state.lk{padding:8px 16px;border-radius:999px;font-size:12px;letter-spacing:1.4px}
+body.glass3d .m15c-sub,body.glass3d .m15c-chip,body.light-mode .m15c-sub,body.light-mode .m15c-chip{display:none}
+html body:not(.glass3d):not(.light-mode) #m15cRes .sr-bs{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;font-size:9.5px;width:100%}
+html body:not(.glass3d):not(.light-mode) #m15cRes .sr-bs .ch{margin:0!important}
 </style>
 <body>
 
@@ -6342,6 +6387,7 @@ html body:not(.glass3d):not(.light-mode) #csCard{background:linear-gradient(165d
       <div class="sr-box"><div class="sr-bl">Stop Loss</div><div class="sr-bv" id="m15cSL" style="color:var(--red);">—</div></div>
       <div class="sr-box"><div class="sr-bl">Target 1</div><div class="sr-bv" id="m15cTP1" style="color:var(--green);">—</div></div>
       <div class="sr-box"><div class="sr-bl">Target 2</div><div class="sr-bv" id="m15cTP2" style="color:var(--green);">—</div></div>
+      <div class="m15c-core" id="m15cCore"></div>
     </div>
     <div id="m15cProgress" style="margin:10px 0;"></div>
     <div class="sr-txt" id="m15cReason">—</div>
@@ -7545,7 +7591,7 @@ html body:not(.glass3d):not(.light-mode) #csCard{background:linear-gradient(165d
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.457 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.459 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -10091,13 +10137,23 @@ function renderM15ConfirmationLocked(sig,cur){
   document.getElementById('m15cSL').innerHTML=sig.sl.toFixed(2)+(slSuffix?`<span class="sl-sfx">${slSuffix}</span>`:'');
   document.getElementById('m15cTP1').textContent=sig.tp1.toFixed(2);
   document.getElementById('m15cTP2').textContent=sig.tp2.toFixed(2);
+  try{ /* v21.458 รายละเอียดใต้กล่อง + วงล็อก (แสดงเฉพาะโหมดปกติ) */
+    const _core=document.getElementById('m15cCore');
+    if(_core){
+      const _el=Math.max(0,Date.now()-(sig.lockedAt||Date.now())),_fr=Math.min(1,_el/M15_CONFIRM_TIMEOUT_MS);
+      const _m=Math.floor(_el/60000),_h=Math.floor(_m/60),_age=_h>0?`${_h} ชม. ${_m%60} น.`:`${_m} น.`;
+      const _R=57,_C=2*Math.PI*_R,_col=sig.dir==='BUY'?'#2de0a0':'#ff4a7a';
+      let _dots='';for(let i=0;i<28;i++){const a=i/28*2*Math.PI-Math.PI/2;_dots+=`<circle cx="${(63+Math.cos(a)*_R).toFixed(1)}" cy="${(63+Math.sin(a)*_R).toFixed(1)}" r="1.9" fill="rgba(255,255,255,.14)"/>`;}
+      _core.innerHTML=`<svg viewBox="0 0 126 126" class="m15c-ring"><circle cx="63" cy="63" r="${_R}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="8"/>${_dots}<circle cx="63" cy="63" r="${_R}" fill="none" stroke="${_col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(Math.max(.012,_fr)*_C).toFixed(1)} ${_C.toFixed(1)}" transform="rotate(-90 63 63)" style="filter:drop-shadow(0 0 5px ${_col})"/><circle cx="63" cy="63" r="40" fill="rgba(20,16,10,.7)" stroke="rgba(255,200,80,.4)" stroke-width="1"/><g fill="none" stroke="#ffc94a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(48 40) scale(1.25)"><rect x="3" y="11" width="18" height="11" rx="2.5"/><path d="M7 11V7.5a5 5 0 0 1 10 0V11"/><circle cx="12" cy="16.5" r="1.3" fill="#ffc94a"/></g><text x="63" y="83" text-anchor="middle" font-size="8" font-weight="700" letter-spacing="2.2" fill="#d9a93a" font-family="Inter,sans-serif">LOCKED</text></svg><div class="m15c-age"><span>อายุไม้</span><b>${_age}</b><small>หมดอายุ ${Math.round(M15_CONFIRM_TIMEOUT_MS/3600000)} ชม.</small></div>`;
+    }
+  }catch(e){console.warn('m15c extras',e);}
   renderSignalProgressBar('m15cProgress',sig,cur);
   const dist=cur!=null?(sig.dir==='BUY'?(cur-sig.entry):(sig.entry-cur)):null;
   const distTxt=dist!=null?` ราคาปัจจุบัน ${cur.toFixed(2)} (${dist>=0?'+':''}${dist.toFixed(2)} จากจุดเข้า)`:'';
   const slLabel=sig.tp1Hit?`SL trailing (${sig.sl.toFixed(2)})`:`SL (${sig.sl.toFixed(2)})`;
   const pendingLbl={tp1:'ถึง TP1',tp2:'ถึง TP2',sl:'โดน SL'};
-  const pendingTxt=sig.pendingOutcome?` · ⏳ กำลังยืนยัน${pendingLbl[sig.pendingOutcome.type]||sig.pendingOutcome.type} (${sig.pendingOutcome.count}/3)...`:'';
-  document.getElementById('m15cReason').textContent=`🔒 ล็อกตัวเลขนี้ไว้${sig.tp1Hit?' (ถึง TP1 แล้ว — ปิดครึ่งพอร์ตเสมือน SL ครึ่งที่เหลือ trail ตามราคาต่อไป กันขาดทุนแล้ว)':''} จะไม่เปลี่ยนจนกว่าราคาจะถึง TP2 (${sig.tp2.toFixed(2)}) หรือโดน ${slLabel}${sig.tp1Hit?' หรือมีสัญญาณใหม่ตรงข้ามเกิดขึ้น':''} ·${distTxt}${pendingTxt}`;
+  const pendingTxt=sig.pendingOutcome?` · กำลังยืนยัน${pendingLbl[sig.pendingOutcome.type]||sig.pendingOutcome.type} (${sig.pendingOutcome.count}/3)...`:'';
+  document.getElementById('m15cReason').innerHTML='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#ffc94a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'+_escH(`ล็อกตัวเลขนี้ไว้${sig.tp1Hit?' (ถึง TP1 แล้ว — ปิดครึ่งพอร์ตเสมือน SL ครึ่งที่เหลือ trail ตามราคาต่อไป กันขาดทุนแล้ว)':''} จะไม่เปลี่ยนจนกว่าราคาจะถึง TP2 (${sig.tp2.toFixed(2)}) หรือโดน ${slLabel}${sig.tp1Hit?' หรือมีสัญญาณใหม่ตรงข้ามเกิดขึ้น':''} ·${distTxt}${pendingTxt}`);
 }
 function generateM15Confirmation(){renderM15Confirmation();}
 
@@ -10458,7 +10514,7 @@ function renderSignalProgressBar(containerId,sig,cur){
     if(dEl.textContent!==dir)dEl.textContent=dir;
     res.classList.add('hud');['hud-buy','hud-sell','hud-wait'].forEach(c=>res.classList.remove(c));res.classList.add('hud-'+dir.toLowerCase());
     const ar=g('Arrow');if(ar){if(dir==='BUY'||dir==='SELL')ar.textContent=dir==='BUY'?'↑':'↓';else if(!ar.querySelector('svg'))ar.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke-linecap="round" style="display:block;margin:auto;filter:drop-shadow(0 0 4px rgba(255,190,30,.55))"><defs><linearGradient id="pgW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd21a"/><stop offset="1" stop-color="#ff8a1a"/></linearGradient></defs><path d="M8.5 6v12M15.5 6v12" stroke="url(#pgW)" stroke-width="3.4"/></svg>';}
-    const st=g('State');if(st){st.textContent=res.dataset.src==='cron'?'🤖 CRON':locked?'🔒 LOCKED':(id==='wlRes'?'👀 WATCH':'● LIVE');st.className='hud-state'+(locked?' lk':'');}
+    const st=g('State');if(st){if(locked&&res.dataset.src!=='cron')st.innerHTML='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>LOCKED';else st.textContent=res.dataset.src==='cron'?'🤖 CRON':(id==='wlRes'?'👀 WATCH':'● LIVE');st.className='hud-state'+(locked?' lk':'');}
     const ds=g('Desc');if(ds&&id==='wlRes')ds.textContent=(dir==='BUY'?'เฝ้าดูฝั่งซื้อ':dir==='SELL'?'เฝ้าดูฝั่งขาย':'ยังไม่มีทิศ')+' • ยังไม่ใช่คำสั่งเข้า';else if(ds)ds.textContent=dir==='BUY'?'สัญญาณเข้าออเดอร์ฝั่งซื้อ'+(cf.tf?' • '+cf.desc:' • '+cf.desc):dir==='SELL'?'สัญญาณเข้าออเดอร์ฝั่งขาย'+' • '+cf.desc:'ยังไม่แนะนำเข้า • '+cf.desc;
     const rg=g('Ring'),sc=document.getElementById(cf.score);
     if(rg){
@@ -11341,7 +11397,7 @@ function renderM15EntryLocked(sig,cur){
   const distTxt=dist!=null?` · ราคาปัจจุบัน ${cur.toFixed(2)} (${dist>=0?'+':''}${dist.toFixed(2)} จากจุดเข้า)`:'';
   const lockNote=sig.tp1Hit?'ถึง TP1 แล้ว — ปิดครึ่งพอร์ตเสมือน SL ครึ่งที่เหลือ trail ตามราคาต่อไป กันขาดทุนแล้ว จะไม่เปลี่ยนจนกว่าจะถึง TP2 โดน trailing stop หรือมีสัญญาณใหม่ตรงข้ามเกิดขึ้น':'จะไม่เปลี่ยนจนกว่าราคาจะถึง TP2 หรือโดน SL';
   const pendingLbl={tp1:'ถึง TP1',tp2:'ถึง TP2',sl:'โดน SL'};
-  const pendingTxt=sig.pendingOutcome?` · ⏳ กำลังยืนยัน${pendingLbl[sig.pendingOutcome.type]||sig.pendingOutcome.type} (${sig.pendingOutcome.count}/3)...`:'';
+  const pendingTxt=sig.pendingOutcome?` · กำลังยืนยัน${pendingLbl[sig.pendingOutcome.type]||sig.pendingOutcome.type} (${sig.pendingOutcome.count}/3)...`:'';
   const _ag=sig.aligned&&sig.aligned.length?sig.aligned:[];
   const _agTxt=_ag.length?_ag.slice(0,4).join(', ')+(_ag.length>4?` +${_ag.length-4}`:''):'—';
   const _full=`🔒 ล็อกตัวเลขนี้ไว้แล้ว ${lockNote} · ปัจจัยที่แข็งแรงตอนล็อก: ${_ag.length?_ag.join(', '):'—'} · SL/TP คำนวณจาก ATR M15 (${sig.atr?sig.atr.toFixed(2):'—'})${distTxt}${pendingTxt} · แสดงผลอย่างเดียว ไม่ auto-log เข้า Signal History — จดบันทึก position เองถ้าเข้าจริง`;
@@ -13758,7 +13814,7 @@ function updateVolProfile(price,chg){
     el.innerHTML=`<div class="tpx-cap">ACTIVITY ต่อระดับราคา</div>${chartSvg}<div class="tpx-ax">${axis}</div><div class="tpx-sgs">${segs}</div>
       <div class="tpx-cap" style="margin-top:8px">ระดับราคาที่ถูกแตะบ่อยที่สุด</div><div class="tpx-rs">${rows}</div>
       <div class="tpx-lg"><span>Low</span><i></i><span>High</span></div>
-      <div class="tpx-inf"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="url(#tpPg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2.5px;margin-right:5px;filter:drop-shadow(0 0 3px rgba(255,60,200,.5))"><defs><linearGradient id="tpPg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2bd6"/><stop offset="1" stop-color="#ff8a1a"/></linearGradient></defs><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>${pdTxt} · ${hasRealData?(useRange?'High–Low H1 (ไม่ใช่ volume)':'นับจากราคาปิด H1 (ไม่ใช่ volume)'):'ค่าประมาณ'}</div>`;
+      <div class="tpx-inf"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="url(#tpPg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2.5px;margin-right:5px;filter:drop-shadow(0 0 3px rgba(255,60,200,.5))"><defs><linearGradient id="tpPg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a8cff"/><stop offset="1" stop-color="#ff4f9a"/></linearGradient></defs><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>${pdTxt} · ${hasRealData?(useRange?'High–Low H1 (ไม่ใช่ volume)':'นับจากราคาปิด H1 (ไม่ใช่ volume)'):'ค่าประมาณ'}</div>`;
   }
   const pocEl=document.getElementById('pocVal'),vahEl=document.getElementById('vahVal'),valEl=document.getElementById('valVal');
   if(pocEl)pocEl.textContent=poc.hi.toFixed(2);
@@ -17243,7 +17299,8 @@ function sysDataSourceRowInfo(ds){
   if(!ds)return null;
   const y=Number(ds.yahoo)||0,p=Number(ds.proxy)||0,td=Number(ds.twelvedata)||0,f=Number(ds.failed)||0; // v20.30 — บังคับเป็นตัวเลข (ข้อมูลมาจาก worker)
   if(y+p+td+f===0)return null; // รอบนั้นไม่ได้ดึงข้อมูล (ตลาดปิด/ข้ามรอบ) — ไม่โชว์เลขศูนย์ที่ชวนสับสน
-  const txt=`รอบล่าสุด: Yahoo ตรง ${y} · ผ่าน proxy ${p} · TwelveData ${td} · ล้มเหลว ${f}`;
+  const fbL=Array.isArray(ds.fb)&&ds.fb.length?'<br>ตกไปใช้สำรอง: '+ds.fb.map(x=>_escH(String(x))).join(' · '):'';
+  const txt=`รอบล่าสุด: Yahoo ตรง ${y} · ผ่าน proxy ${p} · TwelveData ${td} · ล้มเหลว ${f}`+fbL;
   if(f>0)return {ok:false,detail:txt+'<br>ดึงข้อมูลบางส่วนไม่ได้ — คะแนนบางตัวอาจเป็นกลางในรอบนั้น',extra:'⚠️ มีข้อมูลขาด'};
   if(p+td>0)return {ok:'warn',detail:txt+(td>0?'<br>TwelveData เป็นราคา spot (ไม่ใช่ futures GC=F) และมักไม่มี volume':'<br>Yahoo ตรงใช้ไม่ได้ — ใช้ proxy แทน'),extra:'ใช้แหล่งสำรอง'};
   return {ok:true,detail:txt};
@@ -19698,7 +19755,7 @@ function _generateTrendRiderCore(cur){
     badge.style.background=locked.dir==='BUY'?'rgba(34,211,153,.1)':'rgba(244,63,94,.1)';
     badge.style.borderColor=locked.dir==='BUY'?'rgba(34,211,153,.25)':'rgba(244,63,94,.25)';
   }
-  const pendingTxt=locked.pendingExit?` · ⏳ กำลังยืนยันหลุด Trailing Stop (${locked.pendingExit.count}/3)...`:'';
+  const pendingTxt=locked.pendingExit?` · กำลังยืนยันหลุด Trailing Stop (${locked.pendingExit.count}/3)...`:'';
   const sl0Txt=locked.sl0!=null?` · SL เริ่มต้น ${locked.sl0.toFixed(2)}`:'';
   document.getElementById('trReason').innerHTML=TRI_ROCKET+_escH(`ถือ ${locked.dir}${locked.mode==='STRONG'?' (โหมด Strong)':''} มาตั้งแต่ ${new Date(locked.lockedAt).toLocaleString('th-TH',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}${sl0Txt} · TP1/TP2 = ${TR_TP1_R}R/${TR_TP2_R}R ของ SL เริ่มต้น เป็นเป้าแนะนำให้ทยอยปิด (ระบบไม่ปิดให้อัตโนมัติ) — ส่วนที่เหลือใช้ Trailing Stop รัดตาม${locked.dir==='BUY'?'จุดสูงสุด':'จุดต่ำสุด'}ที่เคยไปถึง (${TR_CHANDELIER_MULT}×ATR H4 = ${(locked.atr*TR_CHANDELIER_MULT).toFixed(2)} จุด) ออกเมื่อหลุด Trailing Stop จริง หรือ HTF Lock พลิกทิศตรงข้าม${pendingTxt}`);
 }
