@@ -7682,7 +7682,7 @@ body:not(.glass3d):not(.light-mode) #trRes.sig-res.hud-buy,body:not(.glass3d):no
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.474 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.475 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -20537,17 +20537,17 @@ async function fetchVolumeGC(){
       const r=await fetch(mkP('GC=F'),{signal:AbortSignal.timeout(_pi===1?15000:9000)});
       if(!r.ok){if(!_volWhy||_pi===1)_volWhy=_tag+' HTTP '+r.status;continue;}
       const _src=(r.headers.get('X-Data-Source')||'');
-      const txt=await r.text();const m=txt.match(/\{[\s\S]*\}/);if(!m){if(_pi===1)_volWhy=_tag+' ตอบไม่ใช่ JSON';continue;}
+      const txt=await r.text();const m=txt.match(/\{[\s\S]*\}/);if(!m){if(!_volWhy||_pi===1)_volWhy=_tag+' ตอบไม่ใช่ JSON';continue;}
       const result=JSON.parse(m[0])?.chart?.result?.[0];
       const q=result?.indicators?.quote?.[0];
-      if(!q||!q.close||!q.volume||!q.high||!q.low){if(_pi===1)_volWhy=_tag+(q&&!q.volume?' ไม่มี volume'+(_src?' (แหล่ง '+_src+')':''):' ไม่มีแท่ง');continue;}
+      if(!q||!q.close||!q.volume||!q.high||!q.low){if(!_volWhy||_pi===1)_volWhy=_tag+(q&&!q.volume?' ไม่มี volume'+(_src?' (แหล่ง '+_src+')':''):' ไม่มีแท่ง');continue;}
       const n=q.close.length;
       const closes=[],highs=[],lows=[],vols=[];
       for(let i=0;i<n;i++){
         if(q.close[i]==null||q.high[i]==null||q.low[i]==null||q.volume[i]==null)continue;
         closes.push(q.close[i]);highs.push(q.high[i]);lows.push(q.low[i]);vols.push(q.volume[i]);
       }
-      if(closes.length<5)continue;
+      if(closes.length<5){if(!_volWhy||_pi===1)_volWhy=_tag+' ข้อมูลไม่ครบ ('+closes.length+'/'+n+' แท่งมี volume)';continue;}
       volCacheGC={closes,highs,lows,vols};volCacheGCTime=Date.now();
       return volCacheGC;
     }catch(e){if(!_volWhy||_pi===1)_volWhy=_tag+(e&&e.name==='TimeoutError'?' หมดเวลา':' เชื่อมต่อไม่ได้');}
