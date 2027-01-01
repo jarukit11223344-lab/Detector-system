@@ -7688,7 +7688,7 @@ body:not(.glass3d):not(.light-mode) .section-card:has(#trRes) .tr2-frame,body:no
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.482 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.483 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -9353,16 +9353,18 @@ function getMarketOpenElapsedMs(fromMs,toMs){
   }
   return elapsed;
 }
+const MARKET_HOLIDAYS_ET=['2027-01-01']; // v21.483 — วันหยุดตลาด (วันที่ตามเวลา New York) ตลาดปิดถึง 18:00 ET ของวันนั้น · ใส่เอง เพิ่มวันอื่นได้ที่นี่ (และใน worker ที่ตัวแปร MARKET_HOLIDAYS)
 function isMarketClosed(d){
   d=d||new Date();
   // v20.28 — ใช้เวลา New York (ปิดศุกร์ 17:00 ET → เปิดอาทิตย์ 17:00 ET) แทน UTC ตายตัว 21:00 (ถูกเฉพาะฤดู DST; ฤดูหนาวคลาด 1 ชม. ตรงกับ cron)
-  const _p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',hour12:false}).formatToParts(d);
+  const _p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',hour12:false,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);
   const _m={};for(const x of _p)_m[x.type]=x.value;
   let hour=parseInt(_m.hour,10);if(hour===24)hour=0;
   const day=_m.weekday;
   if(day==='Sat')return true;
   if(day==='Sun'&&hour<17)return true;
   if(day==='Fri'&&hour>=17)return true;
+  if(hour<18&&MARKET_HOLIDAYS_ET.indexOf(_m.year+'-'+_m.month+'-'+_m.day)>-1)return true; // v21.483 — วันหยุด
   return false;
 }
 
@@ -9814,7 +9816,7 @@ function generateWatchlistSignal(){
   if(isMarketClosed()){
     wlRes.style.display='none';
     wlEmpty.style.display='block';
-    wlEmpty.textContent='🌙 ตลาดปิดช่วงสุดสัปดาห์ — งดวิเคราะห์จนกว่าตลาดจะเปิด';
+    wlEmpty.textContent='🌙 ตลาดปิด (สุดสัปดาห์/วันหยุด) — งดวิเคราะห์จนกว่าตลาดจะเปิด';
     if(wlDisagree)wlDisagree.style.display='none';
     return;
   }
@@ -10144,7 +10146,7 @@ function renderM15Confirmation(){
   renderM15ConfirmStatsLine();
   if(isMarketClosed()){
     res.style.display='none';empty.style.display='block';
-    empty.textContent='🌙 ตลาดปิดช่วงสุดสัปดาห์ — งดวิเคราะห์จนกว่าตลาดจะเปิด';
+    empty.textContent='🌙 ตลาดปิด (สุดสัปดาห์/วันหยุด) — งดวิเคราะห์จนกว่าตลาดจะเปิด';
     return;
   }
   const cur=livePrice;
@@ -11315,7 +11317,7 @@ function generateM15EntrySignal(){
   syncM15ServerLock();
   if(isMarketClosed()){
     resEl.style.display='none';emptyEl.style.display='block';
-    emptyEl.textContent='🌙 ตลาดปิดช่วงสุดสัปดาห์ — งดวิเคราะห์จนกว่าตลาดจะเปิด';
+    emptyEl.textContent='🌙 ตลาดปิด (สุดสัปดาห์/วันหยุด) — งดวิเคราะห์จนกว่าตลาดจะเปิด';
     return;
   }
   const cur=livePrice;
