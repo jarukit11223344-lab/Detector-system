@@ -7682,7 +7682,7 @@ body:not(.glass3d):not(.light-mode) #trRes.sig-res.hud-buy,body:not(.glass3d):no
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.478 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.479 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7699,7 +7699,10 @@ if(/chart\/XAUUSD=X/.test(d))return Promise.resolve(new Response('{"error":"XAUU
 const k=url;const n=_neg[k];if(n&&Date.now()<n)return Promise.resolve(new Response('{"error":"proxy cooldown"}',{status:503}));
 return _f(u,o).then(r=>{if(!r.ok)_neg[k]=Date.now()+90000;else delete _neg[k];
 try{const T=window._tdUse||(window._tdUse={since:Date.now(),n:{},fail:0,last:0});
-if(!r.ok){T.fail++;const fk=((d.match(/interval=([0-9a-z]+)/)||[])[1]||'?')+' HTTP '+r.status;const FB=T.failBy||(T.failBy={});FB[fk]=(FB[fk]||0)+1;}else if(((r.headers.get('X-Data-Source'))||'').indexOf('twelvedata')>-1){const iv=(d.match(/interval=([0-9a-z]+)/)||[])[1]||'?';T.n[iv]=(T.n[iv]||0)+1;T.last=Date.now();}}catch(e){}
+const iv=(d.match(/interval=([0-9a-z]+)/)||[])[1]||'?';
+if(/v8\/finance\/chart\//.test(d)){const sy=(d.match(/chart\/([^?&]+)/)||[])[1]||'?';const ak=sy+' '+iv;const A=T.all||(T.all={});A[ak]=(A[ak]||0)+1;
+if(r.ok){const hv=r.headers.get('X-Data-Source');if(hv===null)T.hNull=(T.hNull||0)+1;else T.hSeen=(T.hSeen||0)+1;}}
+if(!r.ok){T.fail++;const fk=iv+' HTTP '+r.status;const FB=T.failBy||(T.failBy={});FB[fk]=(FB[fk]||0)+1;}else if(((r.headers.get('X-Data-Source'))||'').indexOf('twelvedata')>-1){T.n[iv]=(T.n[iv]||0)+1;T.last=Date.now();}}catch(e){}
 return r;});}}catch(e){}
 return _f(u,o);};})();
 // v21.477 — ตอน Yahoo ไม่ส่งแท่งแล้ว proxy ตกไป TwelveData (เสียเครดิตทุกคำขอ): ถ้าเพิ่งได้แท่งจาก TwelveData ใน 20 นาทีล่าสุด ให้ cache แท่ง M5/M15 นาน 3 นาที (ปกติ 45/60 วิ)
@@ -17496,13 +17499,13 @@ async function checkSystemStatus(){
       const T=window._tdUse,cr=d.lastRunStatus&&d.lastRunStatus.dataSources?d.lastRunStatus.dataSources.twelvedata:null;
       const tot=T?Object.values(T.n).reduce((x,y)=>x+y,0):0;
       const mins=T?Math.max(1,Math.round((Date.now()-T.since)/60000)):0;
-      const rate=tot&&mins>=3?tot/mins*60:null;
+      const _ic=T&&T.all?Object.keys(T.all).filter(k=>/^GC=F (1m|2m|5m|15m)$/.test(k)).reduce((x,k)=>x+T.all[k],0):0;const _t2=Math.max(tot,_ic);const rate=_t2&&mins>=3?_t2/mins*60:null;
       const br=T&&tot?Object.keys(T.n).sort((x,y)=>T.n[y]-T.n[x]).map(k=>k+': '+T.n[k]).join(' · '):'ยังไม่มีคำขอที่ตกไปใช้ TwelveData';
       const nonY=[];
       if(T)Object.keys(T.n).forEach(k=>{if(T.n[k])nonY.push('แอป GC=F '+k);});
       const _fbl=d.lastRunStatus&&d.lastRunStatus.dataSources&&d.lastRunStatus.dataSources.fb;
       if(Array.isArray(_fbl))_fbl.forEach(x=>{if(/TwelveData/.test(x)){const m=String(x).match(/^(\S+ \S+?)\//);nonY.push('cron '+(m?m[1]:String(x).slice(0,14)));}});
-      const det=`แอปเครื่องนี้ (ตั้งแต่เปิดหน้า ${mins} นาที): ${_escH(tot)} คำขอ — ${_escH(br)}${T&&T.fail?` · proxy ตอบล้มเหลว ${_escH(T.fail)} ครั้ง (อาจเสียเครดิตหรือไม่ก็ได้)${T.failBy?': '+_escH(Object.keys(T.failBy).map(k=>k+' ×'+T.failBy[k]).join(' · ')):''}`:''}${rate!=null?`<br>อัตราราว ${_escH(Math.round(rate))} ต่อชั่วโมง${rate>60?' — ถ้าเปิดค้างทั้งวันจะกินโควตา 800/วัน':''}`:''}${nonY.length?`<br><span style="color:#fbbf24;font-weight:700;">ไม่ได้มาจาก Yahoo (ใช้ TwelveData): ${_escH(nonY.join(' · '))}</span>`:''}<br>cron รอบล่าสุด: ${cr!=null?_escH(cr)+' คำขอ':'—'} · นับเฉพาะเครื่องนี้ (เครื่อง/แท็บอื่นไม่รวม) ยอดจริงดูที่หน้าเว็บ TwelveData${_tdFbActive()?'<br>ตอนนี้แท่ง M5/M15 ในแอป cache 3 นาที เพื่อประหยัดเครดิต':''}`;
+      const det=`แอปเครื่องนี้ (ตั้งแต่เปิดหน้า ${mins} นาที): ${_escH(tot)} คำขอ — ${_escH(br)}${T&&T.fail?` · proxy ตอบล้มเหลว ${_escH(T.fail)} ครั้ง (อาจเสียเครดิตหรือไม่ก็ได้)${T.failBy?': '+_escH(Object.keys(T.failBy).map(k=>k+' ×'+T.failBy[k]).join(' · ')):''}`:''}${rate!=null?`<br>อัตราราว ${_escH(Math.round(rate))} ต่อชั่วโมง${rate>60?' — ถ้าเปิดค้างทั้งวันจะกินโควตา 800/วัน':''}`:''}${T&&T.all?`<br>คำขอแท่งผ่าน proxy (ทุกแหล่ง): ${_escH(Object.keys(T.all).sort((x,y)=>T.all[y]-T.all[x]).slice(0,8).map(k=>k+' ×'+T.all[k]).join(' · '))}<br>อ่านหัว X-Data-Source ได้ ${_escH(T.hSeen||0)} · อ่านไม่ได้ ${_escH(T.hNull||0)}${(T.hNull||0)>0&&!(T.hSeen||0)?' — เบราว์เซอร์มองไม่เห็นหัวนี้ จึงแยกไม่ได้ว่าแท่งมาจาก Yahoo หรือ TwelveData':''}`:''}${nonY.length?`<br><span style="color:#fbbf24;font-weight:700;">ไม่ได้มาจาก Yahoo (ใช้ TwelveData): ${_escH(nonY.join(' · '))}</span>`:''}<br>cron รอบล่าสุด: ${cr!=null?_escH(cr)+' คำขอ':'—'} · นับเฉพาะเครื่องนี้ (เครื่อง/แท็บอื่นไม่รวม) ยอดจริงดูที่หน้าเว็บ TwelveData${_tdFbActive()?'<br>ตอนนี้แท่ง M5/M15 ในแอป cache 3 นาที เพื่อประหยัดเครดิต':''}`;
       dsHtml+=statusRow('เครดิต TwelveData',rate!=null&&rate>60?'warn':true,det,'ช่วยหาที่มาของเครดิต');
     }catch(e){}
     const eri=sysErrorRowInfo(d.recentErrors); // v20.19
