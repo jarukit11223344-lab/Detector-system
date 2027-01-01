@@ -7682,7 +7682,7 @@ body:not(.glass3d):not(.light-mode) #trRes.sig-res.hud-buy,body:not(.glass3d):no
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.479 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.480 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -20543,8 +20543,9 @@ function updateSMC(price,chg){
 let volCacheGC=null,volCacheGCTime=0;
 let _volWhy='';
 async function fetchVolumeGC(){
-  _volWhy='';
   if(volCacheGC&&Date.now()-volCacheGCTime<60000)return volCacheGC;
+  if(window._volFailUntil&&Date.now()<window._volFailUntil)return null; // v21.480 — ล้มเหลวล่าสุด: พัก 5 นาที ไม่ยิง proxy ซ้ำทุกครั้งที่การ์ดรีเฟรช (แต่ละครั้งที่ proxy ตกไป TwelveData เสีย 1 เครดิต) · เก็บ _volWhy เดิมไว้แสดง
+  _volWhy='';
   const proxies=[
     s=>`https://gold-data-proxy.jarukit11223344.workers.dev/?url=${encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(s)+'?interval=1h&range=5d')}`,
     s=>`https://r.jina.ai/https://query1.finance.yahoo.com/v8/finance/chart/${s}?interval=1h&range=5d`,
@@ -20570,10 +20571,11 @@ async function fetchVolumeGC(){
         closes.push(q.close[i]);highs.push(q.high[i]);lows.push(q.low[i]);vols.push(q.volume[i]);
       }
       if(closes.length<5){if(!_volWhy||_pi===1)_volWhy=_tag+' ข้อมูลไม่ครบ ('+closes.length+'/'+n+' แท่งมี volume'+(_src?' · แหล่ง '+_src:' · ไม่มีหัว X-Data-Source = Yahoo')+')';continue;}
-      volCacheGC={closes,highs,lows,vols};volCacheGCTime=Date.now();
+      volCacheGC={closes,highs,lows,vols};volCacheGCTime=Date.now();window._volFailUntil=0;
       return volCacheGC;
     }catch(e){if(!_volWhy||_pi===1)_volWhy=_tag+(e&&e.name==='TimeoutError'?' หมดเวลา':' เชื่อมต่อไม่ได้');}
   }
+  window._volFailUntil=Date.now()+300000;
   return null;
 }
 
