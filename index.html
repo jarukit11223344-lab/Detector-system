@@ -6028,6 +6028,10 @@ html body:not(.glass3d):not(.light-mode) #extRiskBox{padding-top:13px!important;
 html body:not(.glass3d):not(.light-mode) #mkEvCard .mk-grid .mk-bar{margin-top:4px!important}
 html body:not(.glass3d):not(.light-mode) .sc-w i.up{box-shadow:0 0 5px rgba(110,100,255,.4),inset 0 0 0 1px rgba(200,205,255,.4)!important}
 html body:not(.glass3d):not(.light-mode) .sc-w i.dn{box-shadow:0 0 5px rgba(255,120,60,.38),inset 0 0 0 1px rgba(255,225,180,.4)!important}
+
+/* v21.474 — Trend Rider (H4 #trRes + M15 #trm15Body): พื้นหลังการ์ดมืดเข้มขึ้น (โหมดปกติเท่านั้น) */
+body:not(.glass3d):not(.light-mode) #trRes.sig-res.hud-sell,body:not(.glass3d):not(.light-mode) #trm15Body .sig-res.hud-sell{background:linear-gradient(160deg,#1a0a22,#0f0818 45%,#08060f) padding-box,linear-gradient(135deg,#b922a1 0%,#b92232 42%,#b92d26 72%,#b94426 100%) border-box!important}
+body:not(.glass3d):not(.light-mode) #trRes.sig-res.hud-buy,body:not(.glass3d):not(.light-mode) #trm15Body .sig-res.hud-buy{background:linear-gradient(160deg,#061b1f,#071219 45%,#05080f) padding-box,linear-gradient(135deg,#18a7be 0%,#15a76d 40%,#5cb949 75%,#b9991c 100%) border-box!important}
 </style>
 <body>
 
@@ -7678,7 +7682,7 @@ html body:not(.glass3d):not(.light-mode) .sc-w i.dn{box-shadow:0 0 5px rgba(255,
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.472 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.474 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -20530,7 +20534,7 @@ async function fetchVolumeGC(){
   for(const mkP of proxies){
     const _tag=['proxy','jina','allorigins','corsproxy','codetabs'][_pi++]||'?';
     try{
-      const r=await fetch(mkP('GC=F'),{signal:AbortSignal.timeout(9000)});
+      const r=await fetch(mkP('GC=F'),{signal:AbortSignal.timeout(_pi===1?15000:9000)});
       if(!r.ok){if(!_volWhy||_pi===1)_volWhy=_tag+' HTTP '+r.status;continue;}
       const _src=(r.headers.get('X-Data-Source')||'');
       const txt=await r.text();const m=txt.match(/\{[\s\S]*\}/);if(!m){if(_pi===1)_volWhy=_tag+' ตอบไม่ใช่ JSON';continue;}
@@ -20546,7 +20550,7 @@ async function fetchVolumeGC(){
       if(closes.length<5)continue;
       volCacheGC={closes,highs,lows,vols};volCacheGCTime=Date.now();
       return volCacheGC;
-    }catch(e){}
+    }catch(e){if(!_volWhy||_pi===1)_volWhy=_tag+(e&&e.name==='TimeoutError'?' หมดเวลา':' เชื่อมต่อไม่ได้');}
   }
   return null;
 }
