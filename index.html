@@ -5413,7 +5413,7 @@ html body .tpx-tri{border-color:transparent #ff7ad0 transparent transparent!impo
 html body .tpx-lg{color:#9a8fc4!important}
 html body .tpx-inf{color:#b6a9dd!important;border-top-color:rgba(150,110,255,.22)!important}
 /* v21.399 — Daily Plan: ฮีโร่ (ทิศ | วง | Win/ATR) + แผงแนว/Circuit Breaker คู่กัน + บรรทัดสรุปไม้เปิด/ข่าว */
-html body #secDailyPlan .dp-hero.v3{grid-template-columns:minmax(0,1fr) 128px minmax(0,1fr);gap:4px;align-items:center;border-bottom:0;padding:4px 0 8px}
+html body #secDailyPlan .dp-hero.v3{grid-template-columns:minmax(0,1fr) 128px minmax(0,1fr);gap:4px;align-items:center;border-bottom:0;padding:9px 0 3px}
 .dp-hero.v3 .dh-c{gap:12px}
 .dp-hero.v3 .dh-mid{display:flex;flex-direction:column;align-items:center;gap:5px}
 .dp-hero.v3 .dh-r{width:128px;height:128px}
@@ -6049,7 +6049,7 @@ html body:not(.glass3d):not(.light-mode) #sweepList>div[style*="90,208,255"]{bac
 .dh-lg .dg{background:#3a9bff!important;box-shadow:0 0 6px #3a9bff!important}
 
 /* v21.487 เกจ Daily Plan ใหญ่ขึ้น ~20% โดยไม่เพิ่มความสูงการ์ด (ขยายด้วย transform ไม่กินพื้นที่ layout) */
-html body #secDailyPlan .dp-hero.v3 .dh-r{transform:translateY(-4px) scale(1.2);transform-origin:50% 50%}
+html body #secDailyPlan .dp-hero.v3 .dh-r{transform:scale(1.2);transform-origin:50% 50%}
 
 /* v21.492 Trading Sessions — เลย์เอาต์วงโคจร (UTC sun) + การ์ดเซสชัน 2x2 + วงนาฬิกา + แบนเนอร์ NY Open ล่างสุด */
 .so{margin:2px 0 12px}
@@ -6110,6 +6110,16 @@ html body .ai-hero{box-shadow:inset 0 0 26px rgba(150,70,255,.16)!important}
 
 /* v21.503 แถบ NY Open / Overlap: ลดแสงเฉพาะขอบ (พื้นหลังและตัวหนังสือคงเดิม) */
 html body:not(.light-mode) .sess-next{background:linear-gradient(rgba(18,20,54,.95),rgba(18,20,54,.95)) padding-box,linear-gradient(100deg,rgba(79,107,255,.42),rgba(138,92,245,.4) 60%,rgba(181,101,245,.4)) border-box!important;box-shadow:none!important}
+
+/* v21.505 ไอคอนนาฬิกาทราย (วาดเอง แทนอีโมจิ ⏳) */
+.hg-i{display:inline-block;vertical-align:-.2em;margin-right:7px;color:#9b8cff;filter:drop-shadow(0 0 3px rgba(155,140,255,.4))}
+
+/* v21.507 Worker Auth Key: สีกล่อง/ปุ่มให้เข้ากับการ์ด System Status (ม่วงน้ำเงินเข้ม) */
+html body:not(.light-mode) #authKeyToggle{background:rgba(20,16,56,.55)!important;border:1px dashed rgba(124,104,240,.5)!important;color:#a7a0d8!important}
+html body:not(.light-mode) #authKeyPanel{background:linear-gradient(rgba(26,20,72,.55),rgba(16,13,44,.55))!important;border:1px solid rgba(124,104,240,.45)!important}
+html body:not(.light-mode) #authKeyPanel code{background:rgba(124,104,240,.16)!important;color:#c9c3f2}
+html body:not(.light-mode) #authKeyPanel button[onclick^="changeAuthKey"]{background:rgba(124,104,240,.16)!important;border:1px solid rgba(140,120,255,.5)!important;color:#b9adff!important}
+html body:not(.light-mode) #authKeyPanel button[onclick^="testAuthKey"]{background:rgba(61,220,151,.09)!important;border:1px solid rgba(61,220,151,.42)!important;color:#46dca0!important}
 </style>
 <body>
 
@@ -6426,7 +6436,7 @@ html body:not(.light-mode) .sess-next{background:linear-gradient(rgba(18,20,54,.
     <div><div class="sh-title">Daily Plan</div><div class="sh-sub sub-collapsed-only">สรุปสั้นก่อนเทรด · HTF · ข่าว</div></div>
     <span class="sh-badge" id="dpVerdict" style="display:none;font-size:9px;padding:3px 8px;border-radius:6px;font-weight:700;white-space:nowrap;"></span>
   </div>
-  <div id="dailyPlanBody"><div class="dp-wait">⏳ รอข้อมูล...</div></div>
+  <div id="dailyPlanBody"><div class="dp-wait"><svg class="hg-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11"/><path d="M8 3v3c0 2.6 2.6 4.2 4 6-1.4 1.8-4 3.4-4 6v3M16 3v3c0 2.6-2.6 4.2-4 6 1.4 1.8 4 3.4 4 6v3"/><path d="M9.6 19.2h4.8L12 16.4z" fill="#a99cf0" stroke="none"/></svg>รอข้อมูล...</div></div>
 </div>
 
 <!-- ── QUICK SIGNAL (Nova card style) ── -->
@@ -6526,7 +6536,7 @@ html body:not(.light-mode) .sess-next{background:linear-gradient(rgba(18,20,54,.
     <span id="agHtfHead" class="ag-htf-h"></span>
   </div>
   <div id="agreementSummaryBody">
-    <div style="font-size:11px;color:var(--t3);text-align:center;padding:10px 0;">⏳ รอราคาสด...</div>
+    <div style="font-size:11px;color:var(--t3);text-align:center;padding:10px 0;"><svg class="hg-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11"/><path d="M8 3v3c0 2.6 2.6 4.2 4 6-1.4 1.8-4 3.4-4 6v3M16 3v3c0 2.6-2.6 4.2-4 6 1.4 1.8 4 3.4 4 6v3"/><path d="M9.6 19.2h4.8L12 16.4z" fill="#a99cf0" stroke="none"/></svg>รอราคาสด...</div>
   </div>
 </div>
 
@@ -6561,7 +6571,7 @@ html body:not(.light-mode) .sess-next{background:linear-gradient(rgba(18,20,54,.
     <div id="m15cProgress" style="margin:10px 0;"></div>
     <div class="sr-txt" id="m15cReason">—</div>
   </div>
-  <div id="m15cEmpty" style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;">⏳ รอข้อมูล H1/M15 ให้ครบก่อน...</div>
+  <div id="m15cEmpty" style="font-size:11px;color:var(--t3);text-align:center;padding:14px 0;"><svg class="hg-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11"/><path d="M8 3v3c0 2.6 2.6 4.2 4 6-1.4 1.8-4 3.4-4 6v3M16 3v3c0 2.6-2.6 4.2-4 6 1.4 1.8 4 3.4 4 6v3"/><path d="M9.6 19.2h4.8L12 16.4z" fill="#a99cf0" stroke="none"/></svg>รอข้อมูล H1/M15 ให้ครบก่อน...</div>
 </div>
 
 <!-- ── item C — M15 ENTRY SIGNAL (แสดงผลอย่างเดียว ไม่ auto-log — สำหรับคนเทรดสไตล์ M15+H1) ── -->
@@ -7759,7 +7769,7 @@ html body:not(.light-mode) .sess-next{background:linear-gradient(rgba(18,20,54,.
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.503 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.507 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7829,7 +7839,7 @@ function promptAuthKey(force){
     try{ localStorage.setItem('gtAuthKey', WORKER_AUTH_KEY); }catch(e){}
   }
 }
-function toggleAuthKeyPanel(){const p=document.getElementById('authKeyPanel'),b=document.getElementById('authKeyToggle');if(!p)return;const show=p.style.display==='none';p.style.display=show?'block':'none';if(b)b.textContent=show?'🔒 ซ่อน Auth Key':'🔑 ตั้งค่า Auth Key (ซ่อนอยู่ — กดเพื่อแสดง)';}
+function toggleAuthKeyPanel(){const p=document.getElementById('authKeyPanel'),b=document.getElementById('authKeyToggle');if(!p)return;const show=p.style.display==='none';p.style.display=show?'block':'none';if(b)b.innerHTML=show?'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px;margin-right:4px"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/></svg>ซ่อน Auth Key':'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1.5px;margin-right:4px"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></svg>ตั้งค่า Auth Key (ซ่อนอยู่ — กดเพื่อแสดง)';}
 function resetAuthKey(){ try{ localStorage.removeItem('gtAuthKey'); }catch(e){} WORKER_AUTH_KEY=''; promptAuthKey(true); }
 (function(){
   const _origFetch = window.fetch.bind(window);
@@ -7925,7 +7935,7 @@ function tickClock(){
   document.getElementById('spLon').className='sp '+(lon?'sp-on':'sp-off');
   document.getElementById('spNY').className='sp '+(ny?'sp-on2':'sp-off');
   const active=SESS.filter(s=>isOpen(s,h)).map(s=>s.n);
-  document.getElementById('aiSessRef').textContent=active.length?active.join('+'):'Off-hours';
+  document.getElementById('aiSessRef').textContent=active.length?active.map(n=>n==='New York'?'NY':n).join('+'):'Off-hours';
   document.getElementById('sessList').innerHTML='<div class="sg">'+SESS.map(se=>{
     const op=isOpen(se,h),pr=op?prog(se,h):0,c=sessUiCol(se),q=x=>String(x).padStart(2,'0');
     return `<div class="sg-c${op?' on':''}" style="--c:${c}"><div class="sg-t"><span class="sg-n"><i></i>${se.n}</span><b>${Math.round(pr)}%</b></div><div class="sg-b"><span class="sg-h">${q((se.o+7)%24)}:00-${q((se.c+7)%24)}:00</span><em class="${op?'son':'sof'}">${op?'OPEN':'CLOSED'}</em></div></div>`;
@@ -9451,6 +9461,7 @@ function getMarketOpenElapsedMs(fromMs,toMs){
   }
   return elapsed;
 }
+const HG_SVG='<svg class="hg-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11"/><path d="M8 3v3c0 2.6 2.6 4.2 4 6-1.4 1.8-4 3.4-4 6v3M16 3v3c0 2.6-2.6 4.2-4 6 1.4 1.8 4 3.4 4 6v3"/><path d="M9.6 19.2h4.8L12 16.4z" fill="#a99cf0" stroke="none"/></svg>';
 const MKT_MOON_SVG='<svg viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.2em;margin-right:7px;color:#9b8cff;filter:drop-shadow(0 0 4px rgba(155,140,255,.45))" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z" fill="rgba(155,140,255,.16)"/><path d="M16.5 3.5v3M15 5h3" stroke-width="1.5"/></svg>';
 const MKT_CLOSED_HTML=MKT_MOON_SVG+'ตลาดปิด (สุดสัปดาห์/วันหยุด) — งดวิเคราะห์จนกว่าตลาดจะเปิด';
 const MARKET_HOLIDAYS_ET=['2027-01-01']; // v21.483 — วันหยุดตลาด (วันที่ตามเวลา New York) ตลาดปิดถึง 18:00 ET ของวันนั้น · ใส่เอง เพิ่มวันอื่นได้ที่นี่ (และใน worker ที่ตัวแปร MARKET_HOLIDAYS)
@@ -10356,7 +10367,7 @@ function renderM15Confirmation(){
   }
 
   const r=freshConfirm||evalM15Confirmation();
-  if(!r){res.style.display='none';empty.style.display='block';empty.textContent='⏳ รอข้อมูล H1/M15 ให้ครบก่อน...';return;}
+  if(!r){res.style.display='none';empty.style.display='block';empty.innerHTML=HG_SVG+'รอข้อมูล H1/M15 ให้ครบก่อน...';return;}
   if(!r.ready){
     res.style.display='none';
     empty.style.display='block';
@@ -11226,7 +11237,7 @@ function updateAgreementSummary(){
   const el=document.getElementById('agreementSummaryBody');
   if(!el)return;
   const cur=livePrice;
-  if(!cur){el.innerHTML='<div style="font-size:11px;color:var(--t3);text-align:center;padding:10px 0;">⏳ รอราคาสด...</div>';return;}
+  if(!cur){el.innerHTML='<div style="font-size:11px;color:var(--t3);text-align:center;padding:10px 0;"><svg class="hg-i" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11"/><path d="M8 3v3c0 2.6 2.6 4.2 4 6-1.4 1.8-4 3.4-4 6v3M16 3v3c0 2.6-2.6 4.2-4 6 1.4 1.8 4 3.4 4 6v3"/><path d="M9.6 19.2h4.8L12 16.4z" fill="#a99cf0" stroke="none"/></svg>รอราคาสด...</div>';return;}
   const chg=livePriceData.chgPct||0;
   const savedTF=csTF;
 
@@ -20768,7 +20779,7 @@ async function updateDeltaVolume(price,chg){
   if(!data){
     if(bigEl){bigEl.textContent='—';bigEl.style.color='var(--t3)';}
     if(subEl)subEl.textContent='โหลด Volume จริง (GC=F) ไม่สำเร็จตอนนี้'+(_volWhy?' ['+_volWhy+']':'')+' — จะลองใหม่รอบถัดไป';
-    if(advEl)advEl.innerHTML='⏳ รอข้อมูล volume จริงจาก futures';
+    if(advEl)advEl.innerHTML=HG_SVG+'รอข้อมูล volume จริงจาก futures';
     return;
   }
   const N=5; // ใช้ 5 แท่ง H1 ล่าสุด (≈5 ชั่วโมง) ให้ยังตอบสนองความเปลี่ยนแปลงได้ทันโดยไม่ผันผวนเกินไป
