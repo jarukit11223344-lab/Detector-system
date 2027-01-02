@@ -6050,6 +6050,52 @@ html body:not(.glass3d):not(.light-mode) #sweepList>div[style*="90,208,255"]{bac
 
 /* v21.487 เกจ Daily Plan ใหญ่ขึ้น ~20% โดยไม่เพิ่มความสูงการ์ด (ขยายด้วย transform ไม่กินพื้นที่ layout) */
 html body #secDailyPlan .dp-hero.v3 .dh-r{transform:translateY(-4px) scale(1.2);transform-origin:50% 50%}
+
+/* v21.492 Trading Sessions — เลย์เอาต์วงโคจร (UTC sun) + การ์ดเซสชัน 2x2 + วงนาฬิกา + แบนเนอร์ NY Open ล่างสุด */
+.so{margin:2px 0 12px}
+.so-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.so-k{font-size:10px;font-weight:800;letter-spacing:2.4px;color:#8f95c8}
+.so-t{font-family:var(--mono);font-size:38px;font-weight:800;line-height:1.05;color:#fff;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.so-t i{font-style:normal;margin:0 3px}
+.so-th{margin-top:3px;font-size:12.5px;color:#7f9bff}
+.so-r{text-align:right}
+.so-r .so-k{color:color-mix(in srgb,var(--nc) 55%,#b9c3ff)}
+.so-cd{font-family:var(--sans);font-size:38px;font-weight:800;line-height:1.05;color:color-mix(in srgb,var(--nc) 40%,#9fb0ff);letter-spacing:-.5px}
+.so-ut{margin-top:3px;font-size:11px;color:#8f95c8}
+.so-svg{display:block;width:100%;height:auto;margin-top:2px;overflow:visible}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px}
+.sg-c{border-radius:14px;padding:9px 11px 10px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+.sg-c.on{border-color:color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 10px color-mix(in srgb,var(--c) 22%,transparent)}
+.sg-t{display:flex;justify-content:space-between;align-items:center}
+.sg-n{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800;color:#7c7f9c}
+.sg-n i{width:9px;height:9px;border-radius:50%;background:#7c7f9c;flex:none}
+.sg-c.on .sg-n{color:var(--c)}.sg-c.on .sg-n i{background:var(--c);box-shadow:0 0 7px var(--c)}
+.sg-t b{font-family:var(--mono);font-size:13px;font-weight:700;color:#6f7290}
+.sg-c.on .sg-t b{color:#fff}
+.sg-b{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:6px}
+.sg-h{font-family:var(--mono);font-size:10.5px;color:#9a9dbd;white-space:nowrap}
+.sg-b em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.6px;padding:3px 10px;border-radius:12px;white-space:nowrap}
+.sg-b em.son{color:#34e08a;background:rgba(30,160,90,.2);border:1px solid rgba(40,220,130,.5)}
+.sg-b em.sof{color:#b7b2e8;background:rgba(60,50,130,.3);border:1px solid rgba(110,100,200,.4)}
+html body .sd-wrap{justify-content:flex-start!important;gap:22px!important;padding:10px 16px!important}
+html body .sd-svg{width:124px!important;max-width:124px!important;flex:none}
+html body .sd-legend{gap:7px!important;font-size:13.5px!important}
+html body .sd-lg span{gap:9px!important}
+html body .sd-lg em{font-size:10.5px!important;margin-top:1px!important}
+html body .sd-dot{width:10px!important;height:10px!important;box-shadow:0 0 9px currentColor}
+
+/* v21.494 Trading Sessions: แถบ NY Open ไปล่างสุด + ลดความสูงการ์ด */
+.so{margin:0 0 6px}
+.so-t,.so-cd{font-size:33px}
+.so-th{margin-top:1px;font-size:12px}
+.so-svg{width:92%;margin:0 auto}
+.sg{gap:6px;margin:2px 0 8px}
+.sg-c{padding:7px 10px 8px}
+.sg-b{margin-top:6px}
+html body .sd-wrap{padding:8px 14px!important;gap:20px!important}
+html body .sd-svg{width:112px!important;max-width:112px!important}
+html body .sd-legend{gap:5px!important}
+html body .sess-next{margin-top:8px!important;padding-top:6px!important;padding-bottom:6px!important}
 </style>
 <body>
 
@@ -7048,9 +7094,8 @@ html body #secDailyPlan .dp-hero.v3 .dh-r{transform:translateY(-4px) scale(1.2);
 <div class="section-card">
   <div class="sh sh-nw"><div><div class="sh-title">Trading Sessions</div><div class="sh-sub sub-collapsed-only">UTC · Real-time status</div></div></div>
   <div id="sessList"></div>
-  <div class="hdiv"></div>
-  <div class="sess-next"><div class="sess-next-k">Next high-vol window</div><div class="sess-next-v" id="nextWin">—</div></div>
   <div id="sessDial" class="sess-dial"></div>
+  <div class="sess-next"><div class="sess-next-k">Next high-vol window</div><div class="sess-next-v" id="nextWin">—</div></div>
 </div>
 
 <!-- ── RISK CALCULATOR (Nova card) ── -->
@@ -7700,7 +7745,7 @@ html body #secDailyPlan .dp-hero.v3 .dh-r{transform:translateY(-4px) scale(1.2);
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.491 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.494 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7824,11 +7869,11 @@ function renderSessDial(){ // v21.181 — นาฬิกา 24 ชม. (เว�
   const arc=(r,h1,h2)=>{const sp=((h2-h1)%24+24)%24||24;const[x1,y1]=pt(r,h1),[x2,y2]=pt(r,h1+sp);return `M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${sp>12?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;};
   const radii=[88,76,64,52];
   const rings=SESS.map((se,i)=>{const r=radii[i],op=isOpen(se,uh),h1=(se.o+7)%24,h2=(se.c+7)%24;
-    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="8"/><path d="${arc(r,h1,h2)}" fill="none" stroke="${sessUiCol(se)}" stroke-width="8" stroke-linecap="round" opacity="${op?1:.85}"${op?` style="filter:drop-shadow(0 0 4px ${sessUiCol(se)}88)"`:''}/>`;}).join('');
-  const[hx1,hy1]=pt(36,tf),[hx2,hy2]=pt(94,tf);
-  const lab=[['00',0],['06',6],['12',12],['18',18]].map(([t,h])=>{const[x,y]=pt(106,h);return `<text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)" font-family="monospace">${t}</text>`;}).join('');
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="11"/><path d="${arc(r,h1,h2)}" fill="none" stroke="${sessUiCol(se)}" stroke-width="11" stroke-linecap="round" opacity="${op?1:.85}"${op?` style="filter:drop-shadow(0 0 4px ${sessUiCol(se)}88)"`:''}/>`;}).join('');
+  const[hx1,hy1]=pt(36,tf),[hx2,hy2]=pt(92,tf);
+  const lab='';const _unusedLab=[].map(([t,h])=>{const[x,y]=pt(106,h);return `<text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)" font-family="monospace">${t}</text>`;}).join('');
   const lg=SESS.map(se=>{const op=isOpen(se,uh);return `<div class="sd-lg${op?' on':''}"><span style="color:${sessUiCol(se)};font-weight:800;"><b class="sd-dot" style="background:${sessUiCol(se)}"></b>${se.n}</span><em>${p2((se.o+7)%24)}:00–${p2((se.c+7)%24)}:00</em></div>`;}).join('');
-  el.innerHTML=`<div class="sd-wrap"><svg viewBox="-14 -14 228 228" class="sd-svg">${rings}<line x1="${hx1.toFixed(1)}" y1="${hy1.toFixed(1)}" x2="${hx2.toFixed(1)}" y2="${hy2.toFixed(1)}" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>${lab}<text x="${cx}" y="${cy+3}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff" font-family="var(--sans)">${p2(th)}:${p2(tm)}</text><text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="7.5" fill="rgba(255,255,255,.55)">เวลาไทย</text></svg><div class="sd-legend">${lg}</div></div>`;
+  el.innerHTML=`<div class="sd-wrap"><svg viewBox="-2 -2 204 204" class="sd-svg">${rings}<line x1="${hx1.toFixed(1)}" y1="${hy1.toFixed(1)}" x2="${hx2.toFixed(1)}" y2="${hy2.toFixed(1)}" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>${lab}<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="21" font-weight="800" fill="#fff" font-family="var(--mono)" letter-spacing=".5">${p2(th)}:${p2(tm)}</text><text x="${cx}" y="${cy+19}" text-anchor="middle" font-size="9" fill="rgba(255,255,255,.55)">ไทย</text></svg><div class="sd-legend">${lg}</div></div>`;
 }
 function tickClock(){
   const n=new Date(),h=n.getUTCHours();
@@ -7840,10 +7885,10 @@ function tickClock(){
   document.getElementById('spNY').className='sp '+(ny?'sp-on2':'sp-off');
   const active=SESS.filter(s=>isOpen(s,h)).map(s=>s.n);
   document.getElementById('aiSessRef').textContent=active.length?active.join('+'):'Off-hours';
-  document.getElementById('sessList').innerHTML=SESS.map(se=>{
-    const op=isOpen(se,h),pr=op?prog(se,h):0;
-    return `<div class="sess-bar-row"><span class="sbn" style="color:${op?sessUiCol(se):'var(--t3)'};">${se.n}</span><div class="sbb sbs">${Array.from({length:24},(_,i)=>`<i${i<Math.round(pr/100*24)?` class="f" style="background:${sessUiCol(se)};box-shadow:0 0 6px ${sessUiCol(se)}66"`:''}></i>`).join('')}</div><span class="sbst ${op?'son':'sof'}">${op?'OPEN':'CLOSED'}</span><span class="sbp${op?' on':''}">${Math.round(pr)}%</span></div>`;
-  }).join('');
+  document.getElementById('sessList').innerHTML='<div class="sg">'+SESS.map(se=>{
+    const op=isOpen(se,h),pr=op?prog(se,h):0,c=sessUiCol(se),q=x=>String(x).padStart(2,'0');
+    return `<div class="sg-c${op?' on':''}" style="--c:${c}"><div class="sg-t"><span class="sg-n"><i></i>${se.n}</span><b>${Math.round(pr)}%</b></div><div class="sg-b"><span class="sg-h">${q((se.o+7)%24)}:00-${q((se.c+7)%24)}:00</span><em class="${op?'son':'sof'}">${op?'OPEN':'CLOSED'}</em></div></div>`;
+  }).join('')+'</div>';
   try{renderSessDial();}catch(e){}
   const _p2=x=>String(x).padStart(2,'0');
   try{renderSessTL();}catch(e){}
@@ -10885,14 +10930,23 @@ function renderSessTL(){
   const n=new Date(),hf=n.getUTCHours()+n.getUTCMinutes()/60,uh=n.getUTCHours(),p2=x=>String(x).padStart(2,'0');
   const key=SESS.map(s=>s.o+'-'+s.c).join()+'|'+Math.floor(hf*60);
   if(key===_tlKey)return;_tlKey=key;
-  const op=SESS.filter(se=>isOpen(se,uh)),cur=op.length?op[op.length-1]:null;
-  const seg=se=>se.c>se.o?[[se.o,se.c]]:[[se.o,24],[0,se.c]];
-  const lanes=SESS.map((se,i)=>{const o=isOpen(se,uh),c=sessUiCol(se);
-    return seg(se).map(([a,b])=>`<i class="un-b${o?' on':''}" style="top:calc(var(--lg,10px)*${i});left:${a/24*100}%;width:${(b-a)/24*100}%;background:${c};${o?`box-shadow:0 0 9px ${c}aa`:''}"></i>`).join('');}).join('');
-  let tk='';for(let i=0;i<=48;i++){tk+=`<i class="${i%12===0?'mj':i%2===0?'md':''}"></i>`;}
-  const info=cur?`<strong style="color:${sessUiCol(cur)}">${cur.n}</strong><span class="un-op">OPEN</span>`:`<strong style="color:#8f95b8">Off-hours</strong>`;
-  const sub=cur?`${Math.round(prog(cur,uh))}% · ${p2((cur.o+7)%24)}:00–${p2((cur.c+7)%24)}:00 ไทย`:'ไม่มี session เปิดอยู่';
-  el.innerHTML=`<div class="un"><div class="un-top"><div><div class="un-l">UTC NOW</div><div class="un-t">${p2(uh)}<i>:</i>${p2(n.getUTCMinutes())}</div></div><div class="un-r"><div>${info}</div><small>${sub}</small></div></div><div class="un-ln">${lanes}</div><div class="un-rl"><div class="un-tk">${tk}</div><div class="un-lb"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div><u class="un-cur" style="left:${hf/24*100}%"></u></div></div>`;
+  const mm=n.getUTCMinutes(),CX=170,CY=92,ORB=[[150,62],[124,52],[98,42],[70,30]];
+  const ang=h=>h/24*2*Math.PI-Math.PI/2,pos=(i,h)=>[CX+ORB[i][0]*Math.cos(ang(h)),CY+ORB[i][1]*Math.sin(ang(h))];
+  const arcP=(i,h1,h2)=>{const sp=((h2-h1)%24+24)%24||24,A=pos(i,h1),B=pos(i,h1+sp);return `M${A[0].toFixed(1)} ${A[1].toFixed(1)}A${ORB[i][0]} ${ORB[i][1]} 0 ${sp>12?1:0} 1 ${B[0].toFixed(1)} ${B[1].toFixed(1)}`;};
+  const guides=ORB.map(o=>`<ellipse cx="${CX}" cy="${CY}" rx="${o[0]}" ry="${o[1]}" fill="none" stroke="rgba(170,160,255,.13)" stroke-width=".8" stroke-dasharray="1.5 3.5"/>`).join('');
+  const arcs=SESS.map((se,i)=>{const o=isOpen(se,uh),c=sessUiCol(se);return `<path d="${arcP(i,se.o,se.c)}" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round" opacity="${o?1:.5}"${o?` style="filter:drop-shadow(0 0 4px ${c}99)"`:''}/>`;}).join('');
+  const SHN={Sydney:'S',Tokyo:'T',London:'L','New York':'NY'};
+  const pl=SESS.map((se,i)=>{const o=isOpen(se,uh),c=sessUiCol(se),p=pos(i,hf),t=SHN[se.n];return `<g${o?'':' opacity=".6"'}><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="8.6" fill="${c}" stroke="rgba(255,255,255,.55)" stroke-width="1"${o?` style="filter:drop-shadow(0 0 5px ${c}aa)"`:''}/><text x="${p[0].toFixed(1)}" y="${(p[1]+(t.length>1?2.2:3)).toFixed(1)}" text-anchor="middle" font-size="${t.length>1?6.6:8.6}" font-weight="800" fill="#fff" font-family="var(--sans)">${t}</text></g>`;}).join('');
+  const nxt=SESS.map((se,i)=>({se,i,d:((se.o-hf)%24+24)%24||24})).sort((x,y)=>x.d-y.d)[0];
+  const tot=Math.round(nxt.d*60),cd=Math.floor(tot/60)+'h '+p2(tot%60)+'m',nc=sessUiCol(nxt.se);
+  const SHU={Sydney:'SYDNEY','New York':'NY',London:'LONDON',Tokyo:'TOKYO'}[nxt.se.n];
+  const dp=pos(nxt.i,nxt.se.o),dlab=(dp[0]<CX?'end':'start');
+  const NL=p2(nxt.se.o%24)+':00';
+  const sun=`<defs><radialGradient id="soSun"><stop offset="0" stop-color="#ffe2a0"/><stop offset=".45" stop-color="#ffa82e"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient></defs><circle cx="${CX}" cy="${CY}" r="24" fill="url(#soSun)" opacity=".85"/><text x="${CX}" y="${CY+3}" text-anchor="middle" font-size="8" font-weight="800" fill="#3a1d00" font-family="var(--mono)" letter-spacing=".5">UTC</text>`;
+  const p1=pos(3,hf);
+  const lb=[['00',0,-1,-7],['06',6,9,3],['12',12,0,14],['18',18,-9,3]].map(([t,h,dx,dy])=>{const o=[CX+ORB[0][0]*Math.cos(ang(h)),CY+ORB[0][1]*Math.sin(ang(h))];return `<text x="${(o[0]+dx*(h%12?1:0)).toFixed(1)}" y="${(o[1]+dy).toFixed(1)}" text-anchor="${h===6?'start':h===18?'end':'middle'}" font-size="8.5" fill="rgba(200,195,235,.6)" font-family="var(--mono)">${t}</text>`;}).join('');
+  const svg=`<svg class="so-svg" viewBox="0 18 340 152">${guides}${arcs}${sun}<line x1="${CX}" y1="${CY}" x2="${p1[0].toFixed(1)}" y2="${p1[1].toFixed(1)}" stroke="rgba(255,255,255,.55)" stroke-width="1" stroke-dasharray="3 3"/><path d="M${dp[0].toFixed(1)} ${(dp[1]-5.5).toFixed(1)}l5 5.5-5 5.5-5-5.5z" fill="#fff" style="filter:drop-shadow(0 0 4px #fff)"/><text x="${(dp[0]+(dlab==='end'?-9:9)).toFixed(1)}" y="${(dp[1]+14).toFixed(1)}" text-anchor="${dlab}" font-size="7.5" font-weight="700" fill="#e9e6ff" font-family="var(--mono)">${SHU} ${NL}</text>${pl}${lb}</svg>`;
+  el.innerHTML=`<div class="so"><div class="so-top"><div class="so-l"><div class="so-k">UTC NOW</div><div class="so-t">${p2(uh)}<i>:</i>${p2(mm)}</div><div class="so-th">เวลาไทย ${p2((uh+7)%24)}:${p2(mm)}</div></div><div class="so-r" style="--nc:${nc}"><div class="so-k">${SHU} OPEN IN</div><div class="so-cd">${cd}</div><div class="so-ut">${NL} UTC · ${p2((nxt.se.o+7)%24)}:00 ไทย</div></div></div>${svg}</div>`;
 }
 
 // ── Risk: แถบช่องแบบน้ำดื่ม (1 ช่อง = 0.5% ของพอร์ต) ──
