@@ -6078,10 +6078,10 @@ html body #secDailyPlan .dp-hero.v3 .dh-r{transform:translateY(-4px) scale(1.2);
 .sg-b em.son{color:#34e08a;background:rgba(30,160,90,.2);border:1px solid rgba(40,220,130,.5)}
 .sg-b em.sof{color:#b7b2e8;background:rgba(60,50,130,.3);border:1px solid rgba(110,100,200,.4)}
 html body .sd-wrap{justify-content:flex-start!important;gap:22px!important;padding:10px 16px!important}
-html body .sd-svg{width:124px!important;max-width:124px!important;flex:none}
+html body .sd-svg{width:128px!important;max-width:128px!important;flex:none}
 html body .sd-legend{gap:7px!important;font-size:13.5px!important}
 html body .sd-lg span{gap:9px!important}
-html body .sd-lg em{font-size:10.5px!important;margin-top:1px!important}
+html body .sd-lg em{font-size:10.5px!important;color:#a3a7c4!important;margin-top:1px!important}
 html body .sd-dot{width:10px!important;height:10px!important;box-shadow:0 0 9px currentColor}
 
 /* v21.494 Trading Sessions: แถบ NY Open ไปล่างสุด + ลดความสูงการ์ด */
@@ -6092,10 +6092,26 @@ html body .sd-dot{width:10px!important;height:10px!important;box-shadow:0 0 9px 
 .sg{gap:6px;margin:2px 0 8px}
 .sg-c{padding:7px 10px 8px}
 .sg-b{margin-top:6px}
-html body .sd-wrap{padding:8px 14px!important;gap:20px!important}
-html body .sd-svg{width:112px!important;max-width:112px!important}
+html body .sd-wrap{padding:8px 14px!important;gap:16px!important}
+html body .sd-svg{width:128px!important;max-width:128px!important}
 html body .sd-legend{gap:5px!important}
 html body .sess-next{margin-top:8px!important;padding-top:6px!important;padding-bottom:6px!important}
+
+/* v21.497 Edge Watch: แผง "ไม้ที่ถูกด่านกัน" กดพับ/ขยายได้ (จำสถานะไว้) */
+.ew-gm-h{cursor:pointer;-webkit-tap-highlight-color:transparent;align-items:center}
+.ew-gm-h span{margin-left:auto}
+.ew-gm-c{display:inline-block;width:7px;height:7px;border-right:2px solid var(--t3);border-bottom:2px solid var(--t3);transform:rotate(45deg) translate(-2px,-2px);margin-left:2px;transition:transform .2s;flex:none;text-decoration:none}
+.ew-gm.col .ew-gm-c{transform:rotate(-45deg) translate(-1px,-1px)}
+.ew-gm.col .ew-gm-body{display:none}
+.ew-gm.col .ew-gm-h{margin-bottom:0}
+/* v21.498 AI Signal Generator: กลับพื้นเดิม — แก้เฉพาะ 4 มุม: เงาเรืองนอกกล่องโดน sc-body ตัดเป็นสี่เหลี่ยม เลยเห็นสามเหลี่ยมสว่างที่มุม → เปลี่ยนเป็นเงาด้านใน (ตามขอบมน) */
+html body .ai-hero{box-shadow:inset 0 0 26px rgba(150,70,255,.16)!important}
+
+/* v21.500 แผงวงนาฬิกา: ลดความสูง — รายชื่อเซสชันแน่นขึ้น (บรรทัด/ช่องไฟ) + padding บน-ล่างน้อยลง */
+html body .sd-wrap{padding:6px 14px!important}
+html body .sd-legend{gap:2px!important}
+html body .sd-lg span{line-height:1.15!important}
+html body .sd-lg em{line-height:1.1!important;margin-top:0!important}
 </style>
 <body>
 
@@ -7745,7 +7761,7 @@ html body .sess-next{margin-top:8px!important;padding-top:6px!important;padding-
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.496 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.500 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7896,11 +7912,11 @@ function renderSessDial(){ // v21.181 — นาฬิกา 24 ชม. (เว�
   const arc=(r,h1,h2)=>{const sp=((h2-h1)%24+24)%24||24;const[x1,y1]=pt(r,h1),[x2,y2]=pt(r,h1+sp);return `M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${sp>12?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;};
   const radii=[88,76,64,52];
   const rings=SESS.map((se,i)=>{const r=radii[i],op=isOpen(se,uh),h1=(se.o+7)%24,h2=(se.c+7)%24;
-    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="11"/><path d="${arc(r,h1,h2)}" fill="none" stroke="${sessUiCol(se)}" stroke-width="11" stroke-linecap="round" opacity="${op?1:.85}"${op?` style="filter:drop-shadow(0 0 4px ${sessUiCol(se)}88)"`:''}/>`;}).join('');
-  const[hx1,hy1]=pt(36,tf),[hx2,hy2]=pt(92,tf);
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="9"/><path d="${arc(r,h1,h2)}" fill="none" stroke="${sessUiCol(se)}" stroke-width="9" stroke-linecap="round" opacity="${op?1:.8}" style="filter:drop-shadow(0 0 ${op?5:3}px ${sessUiCol(se)}${op?'cc':'66'})"/>`;}).join('');
+  const[hx1,hy1]=pt(53,tf),[hx2,hy2]=pt(95,tf);
   const lab='';const _unusedLab=[].map(([t,h])=>{const[x,y]=pt(106,h);return `<text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)" font-family="monospace">${t}</text>`;}).join('');
   const lg=SESS.map(se=>{const op=isOpen(se,uh);return `<div class="sd-lg${op?' on':''}"><span style="color:${sessUiCol(se)};font-weight:800;"><b class="sd-dot" style="background:${sessUiCol(se)}"></b>${se.n}</span><em>${p2((se.o+7)%24)}:00–${p2((se.c+7)%24)}:00</em></div>`;}).join('');
-  el.innerHTML=`<div class="sd-wrap"><svg viewBox="-2 -2 204 204" class="sd-svg">${rings}<line x1="${hx1.toFixed(1)}" y1="${hy1.toFixed(1)}" x2="${hx2.toFixed(1)}" y2="${hy2.toFixed(1)}" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>${lab}<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="21" font-weight="800" fill="#fff" font-family="var(--mono)" letter-spacing=".5">${p2(th)}:${p2(tm)}</text><text x="${cx}" y="${cy+19}" text-anchor="middle" font-size="9" fill="rgba(255,255,255,.55)">ไทย</text></svg><div class="sd-legend">${lg}</div></div>`;
+  el.innerHTML=`<div class="sd-wrap"><svg viewBox="-2 -2 204 204" class="sd-svg"><circle cx="100" cy="100" r="98" fill="rgba(255,255,255,.035)"/>${rings}<line x1="${hx1.toFixed(1)}" y1="${hy1.toFixed(1)}" x2="${hx2.toFixed(1)}" y2="${hy2.toFixed(1)}" stroke="#fff" stroke-width="2.6" stroke-linecap="round" style="filter:drop-shadow(0 0 3px #fff)"/>${lab}<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="25" font-weight="800" fill="#fff" font-family="var(--sans)" letter-spacing=".3">${p2(th)}:${p2(tm)}</text><text x="${cx}" y="${cy+21}" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.55)">ไทย</text></svg><div class="sd-legend">${lg}</div></div>`;
 }
 function tickClock(){
   const n=new Date(),h=n.getUTCHours();
@@ -21353,10 +21369,12 @@ document.addEventListener('visibilitychange',()=>{document.documentElement.class
       return '<div class="ew-gm-r"><b>'+g+'</b><span>'+o.n+' ครั้ง'+(o.sole?' · เดี่ยว '+o.sole:'')+'</span><span>ชนะ '+Math.round(o.w/o.n*100)+'%</span><em style="color:'+col+'">'+f(avg)+'</em><i style="color:'+col+';border-color:'+col+'66">'+tag+'</i></div>';
     }).join('');
     var tot=done.length?done.reduce(function(s,x){return s+x.r;},0)/done.length:0;
-    return '<div class="ew-gm"><div class="ew-gm-h"><b>ไม้ที่ถูกด่านกัน <small>(Confluence ≥ เกณฑ์)</small></b><span>'+done.length+' ตัดสินแล้ว'+(pend?' · รอ '+pend:'')+(done.length?' · เฉลี่ย '+f(tot):'')+'</span></div>'
-      +(rows||'<div class="ew-gm-e">ยังไม่มีข้อมูล — จะบันทึกเองเมื่อ Confluence ถึงเกณฑ์แต่ถูกด่านอื่นกัน แล้วตามผล 8 ชม.ตลาดเปิด</div>')
+    var gmOpen=true;try{gmOpen=localStorage.getItem('gtEwGmOpen')!=='0';}catch(e){}
+    return '<div class="ew-gm'+(gmOpen?'':' col')+'"><div class="ew-gm-h" onclick="ewGmToggle(this)" role="button" tabindex="0"><b>ไม้ที่ถูกด่านกัน <small>(Confluence ≥ เกณฑ์)</small></b><span>'+done.length+' ตัดสินแล้ว'+(pend?' · รอ '+pend:'')+(done.length?' · เฉลี่ย '+f(tot):'')+'</span><s class="ew-gm-c"></s></div>'
+      +'<div class="ew-gm-body">'+(rows||'<div class="ew-gm-e">ยังไม่มีข้อมูล — จะบันทึกเองเมื่อ Confluence ถึงเกณฑ์แต่ถูกด่านอื่นกัน แล้วตามผล 8 ชม.ตลาดเปิด</div>')+'</div>'
       +'</div>';
   }
+  window.ewGmToggle=function(h){var p=h&&h.parentNode;if(!p)return;var c=p.classList.toggle('col');try{localStorage.setItem('gtEwGmOpen',c?'0':'1');}catch(e){}};
   function swInfo(){
     var sw=null;try{if(typeof _pmServer!=='undefined'&&_pmServer&&_pmServer.shadowWide)sw=_pmServer.shadowWide;}catch(e){}
     return sw;
