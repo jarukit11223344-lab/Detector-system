@@ -6107,11 +6107,9 @@ html body .sess-next{margin-top:8px!important;padding-top:6px!important;padding-
 /* v21.498 AI Signal Generator: กลับพื้นเดิม — แก้เฉพาะ 4 มุม: เงาเรืองนอกกล่องโดน sc-body ตัดเป็นสี่เหลี่ยม เลยเห็นสามเหลี่ยมสว่างที่มุม → เปลี่ยนเป็นเงาด้านใน (ตามขอบมน) */
 html body .ai-hero{box-shadow:inset 0 0 26px rgba(150,70,255,.16)!important}
 
-/* v21.500 แผงวงนาฬิกา: ลดความสูง — รายชื่อเซสชันแน่นขึ้น (บรรทัด/ช่องไฟ) + padding บน-ล่างน้อยลง */
-html body .sd-wrap{padding:6px 14px!important}
-html body .sd-legend{gap:2px!important}
-html body .sd-lg span{line-height:1.15!important}
-html body .sd-lg em{line-height:1.1!important;margin-top:0!important}
+
+/* v21.503 แถบ NY Open / Overlap: ลดแสงเฉพาะขอบ (พื้นหลังและตัวหนังสือคงเดิม) */
+html body:not(.light-mode) .sess-next{background:linear-gradient(rgba(18,20,54,.95),rgba(18,20,54,.95)) padding-box,linear-gradient(100deg,rgba(79,107,255,.42),rgba(138,92,245,.4) 60%,rgba(181,101,245,.4)) border-box!important;box-shadow:none!important}
 </style>
 <body>
 
@@ -7761,7 +7759,7 @@ html body .sd-lg em{line-height:1.1!important;margin-top:0!important}
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.500 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.503 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
