@@ -7745,7 +7745,7 @@ html body .sess-next{margin-top:8px!important;padding-top:6px!important;padding-
 
 <!-- FOOTER -->
 <div style="text-align:center;padding:14px 0 6px;font-size:10.5px;color:var(--t3);border-top:1px solid rgba(255,255,255,.06);">
-  ⚡ Gold Trade AI v21.494 · Chart: TradingView · Price: Yahoo Finance ·
+  ⚡ Gold Trade AI v21.496 · Chart: TradingView · Price: Yahoo Finance ·
   <span style="color:var(--red);">⚠️ การเทรดมีความเสี่ยงสูง</span>
 </div>
 
@@ -7753,6 +7753,33 @@ html body .sess-next{margin-top:8px!important;padding-top:6px!important;padding-
 </div><!-- /wrap -->
 
 <script>
+// v21.495 — ลดคำขอ/ตัวจับเวลาที่ยิงซ้ำโดยไม่จำเป็น (ครอบ setInterval ตัวเดียว ไม่แตะตรรกะวิเคราะห์):
+//  1) แท็บถูกซ่อน/พับจอเกิน 2 นาที → ข้ามรอบ (ดึงข้อมูล/คำนวณ) · พอกลับมาเปิด รันรอบที่ค้างทันทีทีละตัว (เว้น 0.7 วิ)
+//  2) ตลาดปิด (สุดสัปดาห์/วันหยุด ราคาไม่ขยับ) → รอบดึงข้อมูลหนักรันไม่เกิน 1 ครั้ง/6 นาที · ตลาดเปิดเมื่อไหร่กลับเป็นรอบเดิมทันที
+//  ตัวที่ไม่ยุ่ง: ตัวจับเวลา <15 วิ (นาฬิกา/นับถอยหลัง/ราคาเร็ว), catchUpSignalOutcomes, ตัวที่คำนวณเวลาล้วนๆ (Kill Zone/Session/ปฏิทิน), BTC
+(function(){const _si=window.setInterval.bind(window);let hidAt=0;const pend=new Set();
+const NOCLOSE={updateKillZones:1,updateSessionOverlap:1,renderEconCalendar:1,fetchBTCPrice:1,renderNews:1};
+const CLOSEMS={30000:1,45000:1,90000:1,300000:1,600000:1,900000:1};
+const closed=()=>{try{return typeof isMarketClosed==='function'&&isMarketClosed();}catch(e){return false;}};
+window.setInterval=function(fn,ms){
+  if(typeof fn!=='function'||!(ms>=15000))return _si.apply(window,arguments);
+  const args=Array.prototype.slice.call(arguments,2),nm=fn.name||'';
+  if(!nm&&ms===600000)return _si.apply(window,arguments); // catchUpSignalOutcomes (ออกแบบรองรับแท็บพักอยู่แล้ว)
+  let last=Date.now();
+  const canClose=!!CLOSEMS[ms]&&!NOCLOSE[nm];
+  const w=function(){
+    const now=Date.now();
+    if(hidAt&&now-hidAt>120000){if(nm!=='fetchGoldPrice')pend.add(w);return;}
+    if(canClose&&now-last<360000&&closed())return;
+    last=now;return fn.apply(this,args);
+  };
+  w.force=function(){last=Date.now();return fn.apply(null,args);};
+  return _si(w,ms);
+};
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){hidAt=Date.now();return;}
+  hidAt=0;let i=0;pend.forEach(w=>{setTimeout(()=>{try{w.force();}catch(e){}},700*(i++));});pend.clear();
+});})();
 // v21.472 — ประหยัดโควตา TwelveData: Yahoo เลิกให้ XAUUSD=X (404 ตายตัว) แต่ gold-data-proxy ตกไปถาม TwelveData ทุกครั้ง = เสีย 1 credit/คำขอ
 // → ตัดคำขอ XAUUSD=X ผ่าน proxy ฝั่งแอปทิ้ง (ตอบ 404 ทันที) + จำผลล้มเหลวของ proxy ไว้ 90 วิ ไม่ยิงซ้ำ (cron เป็นคนดึงข้อมูลหลักอยู่แล้ว)
 (function(){const _f=window.fetch.bind(window);const _neg={};
@@ -18398,6 +18425,7 @@ function checkCSThresholdCross(score){
   if(_lastCSAboveThreshold===null){_lastCSAboveThreshold=above;return;}
   if(above&&!_lastCSAboveThreshold&&Date.now()-(window._csCrossT||0)<30*60000){_lastCSAboveThreshold=above;return;} // v21.42 กันคะแนนแกว่งรอบเกณฑ์แล้วเด้งซ้ำ
   if(above&&!_lastCSAboveThreshold){
+    if(isMarketClosed()){_lastCSAboveThreshold=above;return;} // v21.496 ตลาดปิด/วันหยุด: คะแนนจากข้อมูลค้าง ไม่แจ้ง
     window._csCrossT=Date.now();
     showToast(`🔔 Confluence กลับมาน่าเข้าแล้ว! ${score.toFixed(1)}/10 (≥ เกณฑ์ ${QS_THRESHOLD.toFixed(1)})`,4500);
     if(loadCSAlertEnabled()){
@@ -18426,6 +18454,7 @@ function checkADXTrendCross(){
   if(_lastADXAbove18===null){_lastADXAbove18=above;return;}
   if(above&&!_lastADXAbove18&&Date.now()-(window._adxCrossT||0)<30*60000){_lastADXAbove18=above;return;} // v21.42
   if(above&&!_lastADXAbove18){
+    if(isMarketClosed()){_lastADXAbove18=above;return;} // v21.496 ตลาดปิด: ไม่แจ้ง
     window._adxCrossT=Date.now();
     showToast(`📈 ADX ข้าม 18 แล้ว! (${adxVal.toFixed(0)}) — ตลาดเริ่มมีเทรนด์ชัดเจน หลุด sideways`,4500);
     if(loadADXAlertEnabled()){
@@ -18459,6 +18488,7 @@ function checkHTFLockChange(prev,cur){
   }else if(prev.locked&&cur.locked&&prev.bias!==cur.bias){
     msg=`🔄 HTF Bias Lock เพิ่งกลับทิศ! จาก ${biasTxt(prev.bias)} → ${biasTxt(cur.bias)} — เทรนด์ใหญ่ D1/H4/H1 เปลี่ยนจริง`;
   }else return;
+  if(isMarketClosed())return; // v21.496 ตลาดปิด: ไม่แจ้ง
   showToast(msg,5500);
   if(loadHTFAlertEnabled())sendTelegramMessage(msg);
 }
